@@ -31,14 +31,14 @@ const pageTitle = title ? `Avium Anthology - ${title}` : 'Avium Anthology';
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <ClientRouter />
     <script is:inline>try { if (localStorage.getItem('avium-session')) document.documentElement.classList.add('signed'); } catch (e) {}</script>
-    <!-- A numbered episode's address lost its title on 7 December 2026: what the reader had ticked and how far they had read is carried to the new addresses, once. -->
+    <!-- A numbered episode's address lost its title on 7 December 2026: what the reader had ticked and how far they had read is carried to the new addresses, once. The two parts of Akane Shikinami-Hoffmann S1E5 became one episode the same day, and are carried to it. -->
     <script is:inline>
       try {
-        if (localStorage.getItem('aa:ids') !== '2') {
-          const to = (id) => { const m = id.match(/^(.+\/s\d+e\d+)-(.+)$/); if (!m || m[1] === 'turulia/s1e03') return id; const part = m[1] === 'akane-shikinami-hoffmann/s1e05' && m[2].match(/part-\d$/); return part ? m[1] + '-' + part[0] : m[1]; };
+        if (localStorage.getItem('aa:ids') !== '3') {
+          const to = (id) => { const m = id.match(/^(.+\/s\d+e\d+)-(.+)$/); if (!m || m[1] === 'turulia/s1e03') return id; return m[1]; };
           const done = JSON.parse(localStorage.getItem('aa:done')); if (Array.isArray(done)) localStorage.setItem('aa:done', JSON.stringify([...new Set(done.map(to))]));
           const at = JSON.parse(localStorage.getItem('aa:at')); if (at && typeof at === 'object') localStorage.setItem('aa:at', JSON.stringify(Object.fromEntries(Object.entries(at).map(([k, v]) => [to(k), v]))));
-          localStorage.setItem('aa:ids', '2');
+          localStorage.setItem('aa:ids', '3');
         }
       } catch { /* private window */ }
     </script>

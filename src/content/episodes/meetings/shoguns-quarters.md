@@ -6,7 +6,7 @@ posted: "2025-10-14"
 ic_dates: ["1925-12-27"]
 set_from: "1925-12-27"
 set_to: "1925-12-27"
-tags: []
+tags: ["Early Work"]
 cast: ["Hideki Otonashi", "Masashi Miyamoto", "Suiren Makinami", "Mayu Kitta"]
 words: 1095
 discord: "1427773599045124280"

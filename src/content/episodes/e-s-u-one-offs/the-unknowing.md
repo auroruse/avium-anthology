@@ -6,7 +6,7 @@ posted: "2025-12-08"
 ic_dates: ["1928-01-17"]
 set_from: "1928-01-17"
 set_to: "1928-01-17"
-tags: ["Sensitive Content"]
+tags: ["Strong Language"]
 banner: "/media/e-s-u-one-offs/the-unknowing/banner.webp"
 cast: ["Dockworker", "Akane Shikinami-Hoffmann", "Special Agent Langley", "Agent 1", "Agent 2", "Suiren Makinami", "Agent 3"]
 words: 2436

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SeriesLedger from '../components/SeriesLedger.astro';
 import Foot from '../components/Foot.astro';
+import Marks from '../components/Marks.astro';
 import { catalog, shelved, opening, nation, years, href, still, code, of, span, count } from '../lib/catalog.mjs';
 import { cloth } from '../lib/cloth.mjs';
 import { url } from '../lib/base.mjs';
@@ -85,6 +86,7 @@ const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its m
             <div class="what">
               <h3>{x.d.title}</h3>
               <p class="of">{x.nation.flag && <img src={x.nation.flag} alt="" />}<span>{x.series}</span>{x.code && <span class="num">{x.code}</span>}</p>
+              <Marks d={x.d} />
             </div>
             <div class="more">
               {x.lede && <p class="lede">{x.lede}</p>}
@@ -177,6 +179,7 @@ const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its m
   .one h3 { font: 400 clamp(24px, 2.4vw, 34px)/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
   .one .of { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--text-2); font-size: 14px; }
   .one .of img { height: 12px; width: auto; }
+  .one .marks { margin-top: 14px; }
   .lede { font: 400 17px/1.55 var(--read); color: var(--text-2); max-width: 36em; }
   .one dl { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 18px 0 0; font-size: 14px; }
   .one dl div { display: flex; gap: 8px; }

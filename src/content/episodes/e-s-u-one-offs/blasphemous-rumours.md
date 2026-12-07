@@ -6,7 +6,7 @@ posted: "2025-10-29"
 ic_dates: ["1914-12", "1919-11-30", "1920", "1920-08-15", "1922-11-30"]
 set_from: "1920"
 set_to: "1920-08-15"
-tags: ["Sensitive Content"]
+tags: ["Violence", "Gore", "Abuse", "Discrimination"]
 cast: ["Archer Maine", "Karl Miller", "Emilie Henderson", "Gabriel Snipes", "Konrad Aalto"]
 words: 3176
 discord: "1433177426745360556"

@@ -19,8 +19,7 @@ entries:
   - { episode: meetings/shoguns-study, tier: optional }
   - { episode: meetings/undisclosed-execution-ground, tier: recommended }
   - { episode: meetings/shoguns-quarters, tier: optional }
-  - { episode: akane-shikinami-hoffmann/s1e05-part-1, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e05-part-2, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e05, tier: recommended }
   - { episode: akane-shikinami-hoffmann/s1e06, tier: recommended }
   - { episode: nch-fubuki/s1e01, tier: recommended }
   - { episode: nch-fubuki/s1e02, tier: recommended }

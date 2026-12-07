@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foot from '../components/Foot.astro';
+import Marks from '../components/Marks.astro';
 import { catalog, still, nation, code, href, of, span } from '../lib/catalog.mjs';
 
 const { episodes, series } = await catalog();
@@ -50,7 +51,7 @@ const decades = [1890, 1900, 1910, 1920, 1930];
                   <span class:list={['pic', { card: !pic }]}>{pic ? <img src={pic.mid} alt="" width={pic.w} height={pic.h} loading="lazy" /> : <i>{series[d.series].name}</i>}</span>
                   <span class="name"><span>{d.title}</span></span>
                   <span class="by">{series[d.series].name}{code(d) && <span class="num">{code(d)}</span>}</span>
-                  <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
+                  <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}<Marks d={d} bare /></span>
                 </a>
               </li>
             ))}
@@ -99,6 +100,8 @@ const decades = [1890, 1900, 1910, 1920, 1930];
   .cell .by .num { color: var(--text-3); }
   .cell .of { display: flex; align-items: center; gap: 8px; color: var(--text-3); min-height: 1.45em; }
   .cell .of img { height: 12px; width: auto; }
+  .cell .of .marks { margin-left: auto; flex-wrap: nowrap; gap: 10px; }
+  .cell .of .marks [data-tip]:hover::after { left: auto; right: -9px; }
   .ruler { padding-bottom: clamp(2px, 1svh, 10px); }
   .axis { position: relative; height: 44px; border-bottom: 1px solid var(--line); cursor: pointer; touch-action: none; }
   .axis svg { position: absolute; inset: 0 0 0 0; width: 100%; height: 100%; fill: var(--text-3); }

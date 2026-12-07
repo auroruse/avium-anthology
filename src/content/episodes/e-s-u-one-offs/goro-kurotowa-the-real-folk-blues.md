@@ -6,7 +6,7 @@ posted: "2026-02-22"
 ic_dates: ["1929-06-05"]
 set_from: "1929-06-05"
 set_to: "1929-06-05"
-tags: ["Sensitive Content"]
+tags: []
 banner: "/media/e-s-u-one-offs/goro-kurotowa-the-real-folk-blues/banner.webp"
 cast: ["Special Agent Kurotowa", "Nicholas A. Andersen", "Klaus Grimm", "Larry Foulke", "Cassandra Conway"]
 words: 2517

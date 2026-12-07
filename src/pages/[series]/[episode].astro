@@ -3,6 +3,7 @@ import { url } from '../../lib/base.mjs';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Foot from '../../components/Foot.astro';
+import Marks from '../../components/Marks.astro';
 import { catalog, still, nation, code, href, of, span, count } from '../../lib/catalog.mjs';
 
 export async function getStaticPaths() {
@@ -24,7 +25,7 @@ const pic = still(d.banner), nextPic = next && still(next.data.banner);
 const who = of(d).map(nation);
 ---
 <Base title={`${d.title} (${name})`} image={pic?.src} reading>
-  <article class="ep" data-id={e.id} data-next={next ? href(next) : ''} data-prev={prev ? href(prev) : ''} data-where={[name, code(d), d.title].filter(Boolean).join('  ')} style={`--tint: ${pic?.color || '#20242c'}`} data-color={pic?.color || '#20242c'}>
+  <article class="ep" data-id={e.id} data-next={next ? href(next) : ''} data-prev={prev ? href(prev) : ''} data-where={`${[name, code(d)].filter(Boolean).join(' ')} · ${d.title}`} style={`--tint: ${pic?.color || '#20242c'}`} data-color={pic?.color || '#20242c'}>
     <div class="shot" aria-hidden="true">
       {pic && <img class="soft" src={pic.thumb} alt="" />}
       {pic && <img class="sharp" src={pic.src} srcset={pic.set} sizes="100vw" alt="" width={pic.w} height={pic.h} />}
@@ -39,6 +40,7 @@ const who = of(d).map(nation);
         <span class="num">{count(d.words)} WORDS</span>
         <span class="num">{Math.max(1, Math.round(d.words / 240))} MIN</span>
       </p>
+      <Marks d={d} />
     </header>
     <div class="text" id="text"><Content /></div>
     <nav class="turn" aria-label="Episode">
@@ -49,7 +51,7 @@ const who = of(d).map(nation);
     {next ? (
       <a class="next" href={href(next)}>
         <span class="frame">{nextPic && <img src={nextPic.src} srcset={nextPic.set} sizes="100vw" alt="" loading="lazy" />}</span>
-        <span class="words"><span class="label">Next</span><span class="t">{next.data.title}</span><span class="label">{[names[next.data.series], code(next.data)].filter(Boolean).join('  ')}</span></span>
+        <span class="words"><span class="label">Next</span><span class="t">{next.data.title}</span><span class="label">{[names[next.data.series], code(next.data)].filter(Boolean).join('  ')}</span><Marks d={next.data} /></span>
       </a>
     ) : <Foot />}
   </article>
@@ -252,6 +254,8 @@ const who = of(d).map(nation);
   .next .words { position: sticky; top: 0; height: 100svh; margin-top: -100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 0 var(--gutter); text-shadow: 0 1px 24px #000; }
   .next .t { font: 300 clamp(32px, 5.4vw, 60px)/1.05 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; max-width: 18ch; text-wrap: balance; }
   .next .label { color: var(--text); font-size: 14px; font-weight: 500; }
+  .next .marks { justify-content: center; max-width: 560px; margin-top: 8px; color: var(--text); }
+  .open .marks { margin-top: 16px; color: var(--text-2); font-size: 13px; }
   html:not(.motion) .next { height: auto; }
   html:not(.motion) .next .frame, html:not(.motion) .next .words { position: relative; height: 70svh; margin-top: 0; }
   html:not(.motion) .next .words { margin-top: -70svh; }

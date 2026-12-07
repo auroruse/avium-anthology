@@ -6,7 +6,7 @@ posted: "2025-10-13"
 ic_dates: ["1924-12-10"]
 set_from: "1924-12-10"
 set_to: "1924-12-10"
-tags: []
+tags: ["Early Work"]
 cast: ["Suiren Makinami", "Masashi Miyamoto"]
 words: 1279
 discord: "1427412564324913202"

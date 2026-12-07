@@ -6,7 +6,7 @@ posted: "2026-02-12"
 ic_dates: ["1928-12-06"]
 set_from: "1928-12-06"
 set_to: "1928-12-06"
-tags: ["Sensitive Content"]
+tags: []
 banner: "/media/e-s-u-one-offs/alyssa-traton-eyes-without-a-face/banner.webp"
 cast: ["Archer Maine", "Alyssa Traton", "Gen. Arianne Malloran", "Gabriel Snipes", "Waiter"]
 words: 2241

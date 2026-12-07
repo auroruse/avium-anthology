@@ -1377,7 +1377,29 @@
    "replace": "",
    "why": "Discord pings on a line of their own"
   },
-    {"find": "# June 6th, 1932.\n\n## Arctic Sea, off the Rudanian Coast.", "replace": "# Arctic Sea, off the Rudanian Coast, 6 June 1932", "in": ["war-room/operation-knightfall"], "why": "the date and the place were posted as two headers; one scene header (Kirin, 7 Dec 2026)"},
-    {"find": "09 Novermber, 1930", "replace": "9 November, 1930", "in": ["meetings/dry-season"], "why": "a misspelt month kept the date from being read (7 Dec 2026)"}
-  ]
+  {
+   "find": "# June 6th, 1932.\n\n## Arctic Sea, off the Rudanian Coast.",
+   "replace": "# Arctic Sea, off the Rudanian Coast, 6 June 1932",
+   "in": [
+    "war-room/operation-knightfall"
+   ],
+   "why": "the date and the place were posted as two headers; one scene header (Kirin, 7 Dec 2026)"
+  },
+  {
+   "find": "09 Novermber, 1930",
+   "replace": "9 November, 1930",
+   "in": [
+    "meetings/dry-season"
+   ],
+   "why": "a misspelt month kept the date from being read (7 Dec 2026)"
+  },
+  {
+   "find": "\n\nAkane Shikinami-Hoffmann | V. Requiem for the Machine That Learned to Feel: Part 1",
+   "replace": "",
+   "in": [
+    "akane-shikinami-hoffmann/s1e05"
+   ],
+   "why": "the label that closed the first of the two threads, now the middle of one episode"
+  }
+ ]
 }

@@ -2,6 +2,7 @@
 // The Compendium (DESIGN.md section 5): every arc by its standing, then the standalones, and the reading order as a checklist.
 import Base from '../layouts/Base.astro';
 import Foot from '../components/Foot.astro';
+import Marks from '../components/Marks.astro';
 import { catalog, shelved, still, nation, years, span, count, code, href, of, sets } from '../lib/catalog.mjs';
 import { url } from '../lib/base.mjs';
 
@@ -103,7 +104,7 @@ let n = 0;
                   <a class:list={['row', inside && 'member']} href={href(e)} data-in={inside || undefined} hidden={!!inside} data-rank={i} data-name={d.title.toLowerCase()} data-nation={who.name.toLowerCase() || 'zzz'} data-set={d.set_from || '9999'} data-words={d.words}>
                     <span class="num n">{inside ? '' : i + 1}</span>
                     <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
-                    <span class="name"><span>{d.title}</span></span>
+                    <span class="what"><span class="name"><span>{d.title}</span></span><Marks d={d} bare /></span>
                     <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
                     <span class="num keep">{span(d.set_from, d.set_to)}</span>
                     <span></span>
@@ -156,7 +157,7 @@ let n = 0;
                     <a class="row" href={href(e)}>
                       <span class="num n">{n}</span>
                       <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
-                      <span class="name"><span>{d.title}</span></span>
+                      <span class="what"><span class="name"><span>{d.title}</span></span><Marks d={d} bare /></span>
                       <span class="of">{series[d.series].kind === 'standalone' ? nation(of(d)[0]).name : series[d.series].name}{series[d.series].kind !== 'standalone' && code(d) && <span class="num">&ensp;{code(d)}</span>}</span>
                       <span class:list={['tier', r.tier]}>{tiers[r.tier]}</span>
                       <span class="num keep">{span(d.set_from, d.set_to)}</span>
@@ -264,7 +265,7 @@ let n = 0;
     .ledger.arcs .row .pic, .ledger.steps .row .pic { grid-row: span 2; }
     .ledger.arcs .row .n, .ledger.steps .row .n { display: none; }
     .ledger.arcs .row.heads { display: none; }
-    .ledger.steps .row > :not(.pic):not(.name):not(.keep) { display: none; }
+    .ledger.steps .row > :not(.pic):not(.name):not(.what):not(.keep) { display: none; }
     .ledger.steps .row .keep { grid-column: 2; font-size: 13px; }
   }
 </style>

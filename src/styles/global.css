@@ -162,6 +162,24 @@ a.row:hover .pic img { transform: scale(1.06); }
 @keyframes sway { 0%, 14% { transform: none; } 50%, 64% { transform: translateX(var(--slide)); } 100% { transform: none; } }
 /* Centred in the row, the serif's letters stand 2.5px lower than the sans beside them: the name is lifted so both sit on one line. */
 .row .name { color: var(--text); font: 400 17px/1.25 var(--read); position: relative; top: -0.15em; }
+.row .what { display: grid; gap: 5px; min-width: 0; }
+/* What an episode is marked as, under its name: a sign drawn in lines and the words, with no box round them. */
+.marks { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-3); font: 500 12px/1 var(--ui); white-space: nowrap; transition: color 0.2s; }
+.marks > span { display: inline-flex; align-items: center; gap: 6px; }
+.marks svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
+a.row:hover .marks, a.row:focus-visible .marks { color: var(--text-2); }
+/* The sign takes the colour of its kind; the words stay grey. */
+/* A sign standing alone says what it is when it is pointed at. */
+.marks.bare { gap: 6px 12px; }
+.marks.bare svg { width: 15px; height: 15px; }
+.marks [data-tip] { position: relative; }
+.marks [data-tip]:hover::after { content: attr(data-tip); position: absolute; left: -9px; bottom: calc(100% + 8px); z-index: 5; padding: 6px 9px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font: 500 12px/1 var(--ui); white-space: nowrap; pointer-events: none; }
+.marks .cross svg { color: var(--ignis); }
+.marks .blood svg { color: #e0655c; }
+.marks .sex svg { color: #dc7fb6; }
+.marks .harm svg { color: #a890f2; }
+.marks .mild svg { color: #d6a548; }
+.row.member .marks { padding-left: 22px; }
 .row .of { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
 .row .of img { height: 12px; width: auto; flex: none; }
 .row .end { text-align: right; }
@@ -180,7 +198,7 @@ a.row:hover .pic img { transform: scale(1.06); }
   .row { column-gap: 14px; row-gap: 2px; padding: 10px 0; }
   .row.heads { display: none; }
   .row .pic { width: 84px; grid-row: span 2; }
-  .row > :not(.pic):not(.name):not(.keep):not(.n) { display: none; }
+  .row > :not(.pic):not(.name):not(.what):not(.keep):not(.n) { display: none; }
   .row .keep { grid-column: 2; font-size: 13px; }
   .ledger.order .row .n { grid-row: span 2; }
 }

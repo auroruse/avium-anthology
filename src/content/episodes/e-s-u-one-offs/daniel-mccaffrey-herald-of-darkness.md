@@ -6,7 +6,7 @@ posted: "2026-01-20"
 ic_dates: ["1928-11-02"]
 set_from: "1928-11-02"
 set_to: "1928-11-02"
-tags: ["Sensitive Content"]
+tags: ["Gore"]
 banner: "/media/e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness/banner.webp"
 cast: ["Lieutenant McCaffrey", "Margaret", "Cloaked Figure", "Stern", "Akane?", "Kanade?", "Suiren?", "George Elwood"]
 words: 4131

@@ -7,7 +7,7 @@ posted: "2026-02-28"
 ic_dates: ["1929"]
 set_from: "1929"
 set_to: "1929"
-tags: ["Sensitive Content"]
+tags: ["Violence", "Gore", "Strong Language"]
 banner: "/media/turulia-one-offs/the-devil-behind-the-door/banner.webp"
 cast: ["Kalovski Torin", "Istvan Fekete", "Emma Fekete"]
 words: 1840

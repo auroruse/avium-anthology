@@ -1,6 +1,7 @@
 ---
 // Episodes as a ledger. The columns are the same wherever episodes are listed.
 // With `grouped`, meetings that are one run stand as one row that opens to them (catalog.mjs: sets).
+import Marks from './Marks.astro';
 import { still, nation, code, href, of, span, years, count, sets } from '../lib/catalog.mjs';
 const { episodes, showSeries = false, seriesName = () => '', grouped = false } = Astro.props;
 const items = grouped ? sets(episodes) : episodes.map((e) => ({ e }));
@@ -16,7 +17,10 @@ const runs = items.some((x) => x.set);
           <a class:list={['row', inside && 'member']} href={href(e)} data-season={d.season ?? ''} data-in={inside || undefined} hidden={!!inside}>
             <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
             <span class="num">{code(d)}</span>
-            <span class="name"><span>{showSeries && <span class="tag">{seriesName(d.series)}&ensp;</span>}{d.title}</span></span>
+            <span class="what">
+              <span class="name"><span>{showSeries && <span class="tag">{seriesName(d.series)}&ensp;</span>}{d.title}</span></span>
+              <Marks d={d} />
+            </span>
             <span class="of">{of(d).slice(0, 1).map((id) => { const n = nation(id); return <>{n.flag && <img src={n.flag} alt="" />}{n.name}</>; })}</span>
             <span class="num keep">{span(d.set_from, d.set_to)}</span>
             <span class="num end">{count(d.words)}</span>

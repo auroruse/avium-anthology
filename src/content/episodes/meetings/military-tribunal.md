@@ -6,7 +6,7 @@ posted: "2025-06-10"
 ic_dates: ["1920-05-26"]
 set_from: "1920-05-26"
 set_to: "1920-05-26"
-tags: []
+tags: ["Early Work"]
 cast: ["Chief Adjudicator Hozumi Yagura", "Prosecutor Mayu Kitta", "Sergeant Kenji Nakamura", "Private Haruo Tanaka"]
 words: 719
 discord: "1381985684570505276"

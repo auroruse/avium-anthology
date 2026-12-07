@@ -51,6 +51,8 @@ const ACCOUNTS = readJson(path.join(ROOT, 'import', 'accounts.json'), {});
 const NATIONS = readJson(path.join(ROOT, 'src', 'data', 'nations.json'), {});
 import { tidy } from './tidy-marks.mjs';
 import { rolls, forces } from './rp-blocks.mjs';
+// What each episode is marked as (import/warnings.json, by its address; Early Work is set here too): read from the episodes themselves on 7 December 2026, and the writers' to correct.
+const WARNINGS = readJson(path.join(ROOT, 'import', 'warnings.json'), {});
 const FIXES = readJson(path.join(ROOT, 'import', 'fixes.json'), {});
 
 const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -139,7 +141,7 @@ function convert(thread) {
   const meta = { ...(RP ? { series: SERIES, title: thread.name } : readTitle(thread.name)), ...(SERIES_MAP[thread.id] || {}) };
   const seriesSlug = slug(meta.series || 'standalone');
   // A numbered episode's address is its number alone (nichirin/s1e01), so a new title never moves it (Kirin, 7 December 2026).
-  // Two episodes of one series with the same number are told apart by the series map's `tail` (s1e05-part-1).
+  // Two episodes of one series with the same number are told apart by the series map's `tail` (s1e03-the-letter).
   // One with no number goes by its title; a title set right in the series map keeps the address it already has (`slug`).
   const epSlug = meta.episode != null ? `s${meta.season}e${String(meta.episode).padStart(2, '0')}${meta.tail ? `-${meta.tail}` : ''}` : (meta.slug || slug(meta.title));
   const notes = { comments: 0, unquoted: 0, spoilers: 0, mentions: 0, subtext: 0, underline: 0, undatedHeaders: [] };
@@ -244,7 +246,9 @@ function convert(thread) {
     ...(meta.for ? { nation: meta.for } : RP ? (writers.some((u) => ACCOUNTS[u]?.for) ? { nation: [...new Set(writers.map((u) => ACCOUNTS[u]?.for || ACCOUNTS[u]?.nation || ACCOUNTS[u]).filter((n) => typeof n === 'string'))] } : {}) : writers.some((u) => ACCOUNTS[u]?.for) ? { nation: writers.map((u) => ACCOUNTS[u]?.for).find(Boolean) } : {}),
     posted: thread.created.slice(0, 10),
     ...(icDates.length ? { ic_dates: icDates, set_from: sorted[0], set_to: sorted.at(-1) } : {}),
-    tags: thread.tags.filter((t) => !/^\d+$/.test(t)),
+    // Certified Cinema and Story of the Week were given up (Kirin, 7 December 2026): threads that still carry them lose them here.
+    // Sensitive Content and PG-16 gave way to the warnings the same day.
+    tags: [...new Set([...thread.tags.filter((t) => !/^\d+$/.test(t) && !['Certified Cinema', 'Story of the Week', 'Sensitive Content', 'PG-16'].includes(t)), ...(WARNINGS[`${seriesSlug}/${epSlug}`] || [])])],
     ...(images[0]?.file === 'banner.webp' ? { banner: `/media/${seriesSlug}/${epSlug}/banner.webp` } : {}),
     cast,
     words: body.split(/\s+/).filter(Boolean).length,
@@ -277,8 +281,13 @@ function scene(thread) {
 }
 let converted = 0;
 const files =fs.readdirSync(path.join(FROM, 'threads')).filter((f) => f.endsWith('.json'));
+// A thread the series map sends `into` another is the rest of that episode, posted as a thread of its own: its messages follow the other's.
+const joined = {};
+for (const f of files) { const to = SERIES_MAP[f.replace(/\.json$/, '')]?.into; if (to) (joined[to] ||= []).push(...JSON.parse(fs.readFileSync(path.join(FROM, 'threads', f), 'utf8')).messages); }
 for (const f of files) {
   const thread = JSON.parse(fs.readFileSync(path.join(FROM, 'threads', f), 'utf8'));
+  if (SERIES_MAP[thread.id]?.into) continue;
+  thread.messages.push(...(joined[thread.id] || []));
   if (ONLY && !thread.name.toLowerCase().includes(ONLY.toLowerCase())) continue;
   if (!thread.messages.length || SERIES_MAP[thread.id]?.skip || (SERIES_MAP.only && !SERIES_MAP[thread.id])) continue;
   if (RP) {

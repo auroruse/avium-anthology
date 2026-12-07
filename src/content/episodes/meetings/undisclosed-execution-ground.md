@@ -6,7 +6,7 @@ posted: "2025-10-14"
 ic_dates: ["1924-12-11"]
 set_from: "1924-12-11"
 set_to: "1924-12-11"
-tags: []
+tags: ["Early Work"]
 cast: ["Takeshi Yamada", "Yuriko Okamura", "Masashi Miyamoto", "Suiren Makinami", "Mayu Kitta"]
 words: 932
 discord: "1427564100149444709"

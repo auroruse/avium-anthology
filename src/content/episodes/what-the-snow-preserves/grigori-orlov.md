@@ -6,7 +6,7 @@ posted: "2026-03-29"
 ic_dates: ["1886-03-13", "1894-07-15", "1897-03"]
 set_from: "1886-03-13"
 set_to: "1897-03"
-tags: ["Certified Cinema"]
+tags: []
 cast: ["Background Character", "Sonya Orlov", "Mikhail Orlov", "Grigori Orlov", "Dmitri Orlov", "Natalya Orlov"]
 words: 2460
 discord: "1487734019998093442"

@@ -6,7 +6,7 @@ posted: "2025-08-17"
 ic_dates: ["1923-10-01"]
 set_from: "1923-10-01"
 set_to: "1923-10-01"
-tags: []
+tags: ["Early Work"]
 cast: ["Masashi Miyamoto", "Keiko Miyamoto", "MoFA Yuriko Okamura"]
 words: 1403
 discord: "1406646029645774929"

@@ -116,7 +116,8 @@
   "1455362467487158384": { "banner": "import/banners/nichirin-s1e02.webp", "note": "nichirin S1E2: its opening still, given by Kirin on 7 December 2026", "title": "Home Is Where One Starts From" },
   "1455653840593617130": { "banner": "import/banners/nichirin-s1e03.webp", "note": "nichirin S1E3: its opening still, given by Kirin on 7 December 2026" },
   "1457523327597019146": { "banner": "import/banners/nichirin-s1e05.webp", "note": "nichirin S1E5: its opening still, given by Kirin on 7 December 2026" },
+  "1463091868278722652": { "banner": "import/banners/nichirin-s1e06.webp", "note": "nichirin S1E6: its opening still, given by Kirin on 7 December 2026" },
   "1463605910155956408": { "title": "Take Care of Yourself" },
-  "1433535087747792976": { "tail": "part-1" },
-  "1433550354930471122": { "tail": "part-2" }
+  "1433535087747792976": { "title": "Requiem for the Machine That Learned to Feel", "note": "posted in two threads, Part 1 and Part 2; one episode here (Kirin, 7 December 2026)" },
+  "1433550354930471122": { "into": "1433535087747792976" }
 }

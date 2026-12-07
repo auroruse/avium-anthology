@@ -109,7 +109,8 @@ export async function catalog() {
     const rows = o.data.entries.map((x) => {
       if (x.section) return { ...x, episodes: [] };
       if (x.title) return { ...x, episodes: [] };
-      if (x.episode) return { ...x, episodes: [byId[x.episode]].filter(Boolean), title: byId[x.episode]?.data.title, one: true };
+      // An episode its writer has marked Early Work is optional, whatever the order says of it.
+      if (x.episode) return { ...x, ...(byId[x.episode]?.data.tags.includes('Early Work') ? { tier: 'optional' } : {}), episodes: [byId[x.episode]].filter(Boolean), title: byId[x.episode]?.data.title, one: true };
       const s = series[x.series];
       const eps = (s?.episodes || []).filter((e) => (x.season == null ? (x.from == null || (e.data.season ?? 1) === 1) : e.data.season === x.season)
         && (x.from == null || (e.data.episode >= x.from && e.data.episode <= x.to)));
