@@ -1,4 +1,5 @@
 name: "Archer Maine"
 kind: backstory
+owner: esu
 cloth: "#3c5724"
 spine: { face: gothic, ink: "#0d0c0b", caps: true, track: 0.04 }

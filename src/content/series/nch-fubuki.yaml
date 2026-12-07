@@ -1,4 +1,5 @@
 name: "NCH Fubuki"
 kind: backstory
+owner: nichirin
 cloth: "#f3f3f1"
 spine: { face: grotesk, ink: "#1b2d5a", caps: true, track: 0.06 }

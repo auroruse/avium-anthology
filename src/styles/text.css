@@ -1,0 +1,157 @@
+/* The text of an episode as the reader sets it (DESIGN.md section 3). The episode page, the editor and the live page all use it,
+   so what is written in the editor is what the reader shows. */
+.text { position: relative; z-index: 1; width: min(var(--column), 100% - 2 * var(--gutter)); margin: 12svh auto 0; font: 400 var(--size)/var(--lead) var(--face); font-variation-settings: 'opsz' 14;
+  --read: var(--face); --hang: 22px; --name: min(13rem, (100vw - var(--column)) / 2 - 2 * var(--hang) - var(--gutter)); --out: min(var(--column) * 1.5, 100vw - 2 * var(--gutter)); }
+.text p { margin: 0 0 1.05em; overflow-wrap: break-word; }
+/* A list a writer typed keeps its numbers or its marks. */
+.text ol, .text ul { margin: 0 0 1.05em; padding-left: 1.4em; }
+.text ol { list-style: decimal; }
+.text ul { list-style: disc; }
+.text em { color: #dfe3ea; }
+/* Narration is italic and speech upright. Inside narration, what a writer stressed stands upright against it. */
+.text .tell { font-style: italic; }
+.text .tell .up { font-style: normal; }
+/* A word stressed inside narration stays italic and stands out by weight and brightness. */
+.text .tell em { font-weight: 700; color: #fff; }
+/* A paragraph a writer set apart in italics (a thought, a memory, words on a page) stands upright and inset. */
+.text .aside { font-style: normal; margin-inline: 2.2em; color: var(--text-2); }
+.text .aside .up, .text .aside em { font-style: italic; color: var(--text); }
+/* A thing in the story, written or sent: one look for each kind (blocks.mjs). */
+.text .paper { margin: 1.8em 0; overflow-wrap: anywhere; }
+.text .paper p { margin: 0 0 0.9em; }
+.text .paper p:last-child { margin-bottom: 0; }
+.text .paper hr { width: 100%; margin: 1em 0; background: var(--line); }
+.text .paper .by { text-align: right; }
+.text .wire { font: 400 0.8em/1.65 var(--mono); letter-spacing: 0.03em; padding: 1.1em 0; border-block: 1px solid #ffffff55; }
+.text .radio { font: 400 0.8em/1.65 var(--mono); padding-left: 1.4em; border-left: 1px solid var(--ignis); color: var(--text-2); }
+.text .hand { margin-inline: 2.2em; padding-left: 1.2em; border-left: 1px solid #ffffff55; }
+.text .document { font: 400 0.86em/1.6 var(--ui); padding: 1.4em 1.6em; border: 1px solid var(--line); background: #0b0c0ecc; }
+.text .label { width: fit-content; max-width: 100%; margin-inline: auto; font: 500 0.78em/1.5 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 0.7em 1.3em; border: 1px solid #ffffff55; }
+@media (max-width: 700px) { .text .aside, .text .hand { margin-inline: 0.9em; } .text .document { padding: 1.1em 1em; } }
+
+/* Speech stands apart from narration: a hairline runs down its left side, and the speaker's name stands outside it. */
+.text .line { position: relative; margin-bottom: 0.9em; padding-left: var(--hang); }
+.text .line::before { content: ''; position: absolute; left: 0; top: 0.4em; bottom: 0.45em; width: 1px; background: #ffffff38; }
+.text .line .who { display: block; font: 500 14px/1.3 var(--ui); color: var(--text-2); margin-bottom: 0.15em; }
+/* One speaker's run of lines is one unbroken hairline under one name. */
+.text .line.same { margin-top: -0.45em; }
+.text .line.same::before { top: -0.9em; }
+.text .line.same .who { display: none; }
+/* Quotation marks are set by the page, dim, and the opening one hangs outside the line so the words keep their edge.
+   A speaker's run of lines closes only at its end. */
+.text .line .say::before { content: '“'; display: inline-block; width: 0.5em; margin-left: -0.5em; color: var(--text-3); }
+.text .line .say::after { content: '”'; color: var(--text-3); }
+.text .line:has(+ .line.same) .say::after { content: none; }
+/* Said under the breath. */
+.text .line .low { font-size: 0.82em; color: var(--text-2); }
+.text .line .low em { color: inherit; }
+/* With room beside the text, the names stand in the margin, the way a script is set, and narration keeps the full measure. */
+@media (min-width: 1100px) {
+  .text .line { padding-left: 0; }
+  .text .line::before { left: calc(-1 * var(--hang)); }
+  .text .line .who { position: absolute; right: calc(100% + 2 * var(--hang)); top: calc((var(--size) * var(--lead) - 18.2px) / 2 + 3px); width: var(--name); margin: 0; text-align: right; white-space: nowrap; overflow: hidden; }
+  /* A name too long for the margin runs out under a fade. */
+  .text .line .who.long { text-align: left; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), #0000); }
+}
+
+/* A scene opens under a hairline: the time small, the place large under it. */
+.text .scene { position: relative; display: flex; flex-direction: column; gap: 0.5em; font: 300 clamp(24px, 1.5em, 32px)/1.2 var(--read); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; color: var(--text); margin: 3.8em 0 1.4em; padding-top: 1.05em; scroll-margin-top: calc(var(--bar) + 24px); text-wrap: balance; }
+.text .scene::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: #ffffff33; transform-origin: 0 50%; transform: scaleX(var(--drawn, 1)); }
+.text .scene .time { font: 500 13px/1.4 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-2); }
+.text .scene.timed { margin-bottom: 1.1em; }
+.text .scene:first-child { margin-top: 0; }
+.text .scene a { color: inherit; }
+/* A sound, as loud as it was written. It may run wider than the text. */
+.text .sound { width: var(--out); margin: 1.5em 0 1.5em calc(50% - var(--out) / 2); font: 700 clamp(34px, 2.7em, 60px)/1.05 var(--ui); letter-spacing: -0.02em; text-align: center; overflow-wrap: anywhere; }
+.text .sound em { color: inherit; }
+/* A small sound. */
+.text .sfx { font: italic 400 0.9em/1.5 var(--read); letter-spacing: 0.12em; color: var(--text-2); text-align: center; margin: 1.7em 0; }
+/* A line the writer set large. */
+.text .said { font: italic 300 clamp(23px, 1.45em, 32px)/1.28 var(--read); font-variation-settings: 'opsz' 40; text-align: center; text-wrap: balance; max-width: 30ch; margin: 2em auto; }
+.text .said em, .text .quote em { color: inherit; }
+/* An epigraph, and who said it. */
+.text .quote { font: italic 300 clamp(21px, 1.25em, 27px)/1.42 var(--read); font-variation-settings: 'opsz' 40; text-align: center; text-wrap: balance; max-width: 36ch; margin: 2.6em auto; }
+.text .credit { font: 500 14px/1.4 var(--ui); color: var(--text-2); text-align: center; margin: -1.9em 0 2.8em; }
+.text .verse { font: italic 400 0.9em/1.65 var(--read); color: var(--text-2); text-align: center; margin: 2em 0 2.6em; }
+.text .verse em { color: inherit; }
+.text .small { font-size: 0.82em; color: var(--text-2); }
+
+/* Who is at a meeting and where: a label, then an office and a name on each line, the names in one column. */
+.text .sheet { display: grid; gap: 1.5em; margin: 0 0 2.2em; padding: 1.3em 0 1.4em; border-block: 1px solid var(--line); font: 400 15px/1.45 var(--ui); }
+.text .sheet p { margin: 0; }
+.text .sheet-label, .text .roll-by, .text .roll-out .heads, .text .forces .grp { font: 500 13px/1.4 var(--ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); }
+.text .sheet-label { padding-bottom: 0.7em; }
+.text .sheet-place { font: 400 1.05em/1.4 var(--read); color: var(--text); }
+.text .sheet ul, .text .roll ul, .text .forces ul { list-style: none; margin: 0; padding: 0; }
+/* One set of columns for the whole roll, so every occupation, name and nation starts on the same line as the one above it. */
+.text .sheet ul { display: grid; grid-template-columns: fit-content(46%) minmax(0, 1fr) auto; column-gap: 28px; }
+.text .sheet li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: 0.32em 0; }
+.text .sheet .role { color: var(--text-2); }
+.text .sheet ul.bare { grid-template-columns: minmax(0, 1fr) auto; }
+.text .sheet .bare .role { display: none; }
+.text .sheet .who { font: 400 17px/1.3 var(--read); color: var(--text); }
+.text .sheet .nats { display: flex; gap: 6px; justify-content: flex-end; }
+.text .sheet .nat { font: 500 12px/1 var(--ui); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--text-2); border: 1px solid var(--line); padding: 5px 7px 4px; }
+.text .sheet .grp { display: block; grid-column: 1 / -1; padding-top: 1em; color: var(--text); font-weight: 500; }
+.text .sheet .grp:first-child { padding-top: 0; }
+
+/* A dice roll: what is rolled for and who rolls, the modifiers on the left, each die and what it comes to on the right. */
+.text .roll { margin: 1.9em 0; padding: 1.1em 0 1.2em; border-block: 1px solid var(--line); font: 400 15px/1.4 var(--ui); font-variant-numeric: tabular-nums; }
+.text .roll p { margin: 0; }
+.text .roll-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 0.9em; }
+.text .roll-for { display: grid; gap: 0.2em; font: 400 1.02em/1.3 var(--read); color: var(--text); }
+.text .roll-by { flex: none; white-space: nowrap; }
+.text .roll-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: start; }
+.text .roll-mods li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding: 0.18em 0; color: var(--text-2); }
+.text .roll-mods b { font-weight: 500; text-align: right; color: var(--text); }
+.text .roll-mods .net { margin-top: 0.4em; padding-top: 0.5em; border-top: 1px solid var(--line); color: var(--text); }
+.text .roll-mods.odds { margin-top: 0.9em; }
+.text .roll-mods.odds li { grid-template-columns: 56px minmax(0, 1fr); }
+.text .roll-out { display: grid; grid-template-columns: auto 38px minmax(38px, auto); column-gap: 10px; row-gap: 6px; align-items: center; justify-content: end; }
+.text .roll-out li { display: contents; }
+.text .roll-out .heads span { text-align: center; font-size: 11px; }
+.text .roll-out .what { text-align: right; color: var(--text-2); padding-right: 6px; }
+.text .roll-out b { display: grid; place-items: center; height: 38px; min-width: 38px; padding: 0 8px; font-weight: 500; font-size: 16px; }
+.text .roll-out .die { border: 1px solid var(--text-3); color: var(--text-2); }
+.text .roll-out .die:empty { border-color: #0000; }
+.text .roll-out .die.top { border-color: var(--text); color: var(--text); }
+.text .roll-out .got { background: var(--text); color: var(--black); }
+.text .roll-out .got.none { background: none; }
+.text .roll-out .note span { grid-column: 1 / -1; text-align: right; font: 500 12px/1.4 var(--ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text); }
+
+/* A list of forces: its name, then each thing and how many, the numbers in one column. */
+.text .forces { margin: 1.9em 0; padding: 1.1em 0 1.2em; border-block: 1px solid var(--line); font: 400 15px/1.4 var(--ui); font-variant-numeric: tabular-nums; }
+.text .forces + .forces, .text .roll + .roll, .text .forces + .roll { margin-top: -1.9em; border-top: 0; }
+.text .forces-name { margin: 0 0 0.8em; font: 400 1.15em/1.25 var(--read); color: var(--text); }
+.text .forces ul { columns: 2; column-gap: 48px; }
+.text .forces.deep ul { columns: 1; max-width: 26em; }
+.text .forces li { display: flex; justify-content: space-between; gap: 16px; padding: 0.2em 0; color: var(--text-2); break-inside: avoid; }
+.text .forces li b { font-weight: 500; color: var(--text); }
+.text .forces li i { font-style: normal; color: var(--text-3); margin-left: 8px; }
+.text .forces .item { padding-left: 16px; color: var(--text-3); }
+.text .forces .grp { padding-top: 0.9em; }
+.text .forces .grp:first-child { padding-top: 0; }
+@media (max-width: 700px) {
+  .text .roll-body { grid-template-columns: minmax(0, 1fr); row-gap: 1em; }
+  .text .roll-head { flex-direction: column; gap: 4px; }
+  .text .roll-out { justify-content: start; grid-template-columns: minmax(0, 1fr) 38px minmax(38px, auto); }
+  .text .roll-out .what { text-align: left; }
+  .text .forces ul { columns: 1; }
+  .text .sheet ul { grid-template-columns: minmax(0, 1fr) auto; }
+  .text .sheet li { row-gap: 2px; }
+  .text .sheet .role { grid-column: 1 / -1; }
+  .text .sheet .role:empty { display: none; }
+  .text .sheet .nats { flex-wrap: wrap; }
+}
+.text .close { font: 500 14px/1.4 var(--ui); letter-spacing: 0.14em; color: var(--text-2); text-align: center; margin: 4.4em 0 0; }
+.text .close a { color: inherit; }
+.text .after { font: 500 14px/1.4 var(--ui); color: var(--text-3); text-align: center; margin: 1em 0 0; }
+.text hr { border: 0; width: 44px; height: 1px; background: #ffffff55; margin: 3.4em auto; }
+.text pre { font: 400 0.8em/1.6 var(--mono); background: #0b0c0ecc; border: 1px solid var(--line); padding: 1.3em 1.5em; margin: 1.8em 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.text code { font-family: var(--mono); font-size: 0.86em; }
+.text blockquote { margin: 1.4em 0; padding-left: 1.2em; border-left: 1px solid #ffffff55; color: var(--text-2); }
+.text a { color: var(--ignis); }
+/* A picture is half again as wide as the text and stands still; a tall one is held to the height of the screen. */
+.text .cut { width: var(--out); margin: 3.4em 0 3.4em calc(50% - var(--out) / 2); }
+.text .cut img { display: block; width: min(100%, calc(84svh * var(--ar))); height: auto; margin-inline: auto; outline: 1px solid #ffffff14; outline-offset: -1px; }
+@media (max-width: 700px) { .text { --out: 100vw; } .text .sound { padding-inline: var(--gutter); } }

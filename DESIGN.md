@@ -1,6 +1,6 @@
 # Avium Anthology: design file
 
-Approved by Kirin on 7 December 2026 (section 7 holds the answers). Every page is built against this file, and when a build and this file disagree the file changes first, on purpose.
+Approved by Kirin on 7 December 2026 (section 8 holds the answers). Every page is built against this file, and when a build and this file disagree the file changes first, on purpose.
 
 Direction given so far (Kirin, 7 December 2026): a modern website; a beautiful landing page; immersive stories; smooth and immersive animations; the landing page recreates the bookshelf of stripe.press; ignore the divider ornaments from the Discord posts.
 
@@ -20,11 +20,11 @@ Later the same day, with the first pages standing: "Make the site as fluid, intu
 
 Shelf · Compendium · Timeline · Editor
 
-Kirin's four tabs, 7 December 2026. The brand mark links to the Shelf. A series and an episode each have their own page. Editor is not built: its page has the title and who is signed in, or Sign In, and nothing else yet. Main Line and Nations were pages and are gone (Kirin, 7 December 2026): the main line is a section of the Compendium and its reading order is the Compendium's second arrangement; a nation is named beside a story and has no page.
+Kirin's four tabs, 7 December 2026. The brand mark links to the Shelf. A series and an episode each have their own page. The Editor is section 5: on the published site its page has the title and who is signed in, or Sign In, and nothing else until its server is deployed. Main Line and Nations were pages and are gone (Kirin, 7 December 2026): the main line is a section of the Compendium and its reading order is the Compendium's second arrangement; a nation is named beside a story and has no page.
 
 ### Signing in
 
-With GitHub, the way the Football Engine does it (Kirin, 7 December 2026), through the same registry server and the same session, so on the same site signing in to one signs in to the other. The bar ends in Sign In with the GitHub mark; signed in, it is the person's GitHub picture, and pressing it shows their name, their standing (Overseer, Writer and their nations, or Reader) and Sign Out. A writer is whoever the accounts list names for a nation. Signing in changes nothing else until the Editor is built.
+With GitHub, the way the Football Engine does it (Kirin, 7 December 2026), through the same registry server and the same session, so on the same site signing in to one signs in to the other. The bar ends in Sign In with the GitHub mark; signed in, it is the person's GitHub picture, and pressing it shows their name, their standing (Overseer, Writer and their nations, or Reader) and Sign Out. A writer is whoever the accounts list names for a nation. What a writer may do is the Editor's rules (section 5).
 
 ### Pages
 
@@ -234,11 +234,63 @@ Series and episode pages have none: the still is the ground. The sources are in 
 
 ---
 
-## 5. Not this
+## 5. The editor
+
+Built 7 December 2026 from Kirin's outline. It is the one part of the site that puts use before looks: a tool row, the page, and the details beside it, laid out as the Talopedia's editor is because writers know that one. The page is set in the reader's own styles (`src/styles/text.css`, shared with the episode page), so what is written looks as it will be read. Every control is one height, the form's labels stand in one column, and messages and questions stand over the page.
+
+### One reading, two users
+
+- The reader marks what every piece of a posted episode is by reading it (`src/lib/remark-script.mjs`). The editor runs that same code in the browser (`src/lib/script.mjs`), so an episode opened in the editor is exactly what the reader shows. Nothing in the reading touches a file: the picture sizes and attendee lists are handed in.
+- An episode the editor saves says what each piece is and is read by the letter, with no guessing: `format: 2` in its front matter. The forms: `# Place | Time` for a scene; `Name: line` for speech where the name is in the cast, `Name: -# line` under the breath, `[says] line` with no name; `[sound]`, `[sfx]`, `[large]`, `[epigraph]`, `[credit]`, `[end]`, `[after]`, `[small]`, `[verse]`, `[aside]` at the head of a paragraph; `[tell]` for narration that would otherwise read as one of those; the fenced kinds (`wire`, `hand`, `document`, `label`, `radio`, `roll`, `forces`) and ` ```attendees ` (`venue: place`, then `occupation | name | nation, nation`, and `= Heading`); a picture alone; `---`. Inside a line `*this*` is stress and `~~this~~` stands upright. HTML typed into such an episode is words, never markup.
+- Posted episodes are not rewritten. One becomes `format: 2` the first time it is saved from the editor.
+- **The proof** is `npm run check`. `scripts/check-format.mjs` reads every episode into blocks, writes it back in those forms, and requires the page made from what was written to be the page made from the episode as it stands, the blocks to read back the same, and the editor's own page to hand back the same blocks: 314 of 314 on 7 December 2026. `scripts/check-rules.mjs` proves who may do what and what a save comes to.
+
+### The page
+
+A block is one of: Narration, Speech, Set Apart, One-Liner, Sound, Quiet Sound, Epigraph, Credit, Verse, Small Text, Ending, After The Ending; Scene, Scene Break, Picture; Telegram, Handwriting, Document, Sign, Transmission; Attendees. A roll or a list of forces from an imported war room is shown and can be moved or removed, not rewritten. Inside a line: Stress, Bold, and Upright (in narration).
+
+- **Tool row:** File, Undo, Redo, Stress, Bold, Upright, the kind of the piece the caret is in (pressing it changes the kind), Insert, then on the right what state the work is in, Details, and Save (Publish on the site).
+- **Typing:** Enter makes a new piece; `Name: ` at the head of a paragraph makes it that person's speech; `# ` opens a scene; `---` is a scene break; Enter at the end of a line of speech starts the next line and asks who speaks; Enter on an empty piece, or Backspace at the head of one, makes it narration. Shift and Enter is a line break. A letter or a telegram keeps its lines as typed.
+- **Who speaks.** A line's name is pressed to change it. The list offers, in order, whoever spoke before the last speaker (lines alternate), this episode's speakers, this series', the writer's own nation's, then everyone who has spoken on the site; typing narrows it, Enter, Tab or a colon takes the marked name or the name typed. Under The Breath is on the same list. A person may speak under a name that is not theirs (Kirin, 7 December 2026: Cassandra Conway is also the Maiden in White; someone disguised or unseen): the Details list every speaker in the episode with who they are, kept in the episode as `as`, and `src/data/characters.json` holds the standing ones by hand.
+- **A scene** is typed where it stands: the time above, the place under it. The time is put in the reader's one form when the field is left (7:45 pm, 19 july 1930 becomes 19:45, 19 July 1930).
+- **Pasting.** Text copied from Discord or a document is read the way a posted episode is, so a pasted story arrives as scenes, speech, sounds and the rest; a document's italics and bold are kept. A picture can be pasted or dropped onto the page.
+- **Pictures.** The browser makes each one WebP at most 2560 wide (or sends it as it came where it cannot). `scripts/media.mjs` makes the 1600 and 800 versions and the thumb and measures it, before every build and after every save on the dev server. A replaced picture gets a new name, and a picture nothing uses any more is taken out.
+- **Details:** Series (or a new one), Season and Episode (both empty for an episode known by its title), Title, Authors, Written For, Banner, Series Still, Tags, Speakers, and what follows from them: the address, when it is set, the words. When it is set comes from the scenes unless the episode had dates given by hand.
+- **Drafts** are kept in the browser as the writer types, pictures included, and nothing is asked when leaving: unsaved work comes back as a draft. Delete Draft under File throws it away.
+- Under 1040px the Details stand above the page, shut until asked for; under 760px the tool row is two rows.
+
+### Who may do what
+
+`src/lib/rules.mjs` (Kirin, 7 December 2026), asked by the editor to show only what a person can do and by the server before it commits:
+
+- The overseer may do anything.
+- A writer may add a story or a series and change their own stories, and what they save is live at once. A story belongs to whoever owns its arc, the series' `owner`; a crossover in someone's arc is theirs, and its co-authors cannot change it. On a shelf with no owner (Standalones) a story is its first author's.
+- A writer may add and change their own nation's meetings. A meeting of several nations and the War Room are the overseer's.
+- Of a series' record a writer may change its still. Its book's cover, cloth and spine, where it stands in the Compendium and its name are the overseer's.
+- A writer's byline names their own nation, with whoever else wrote.
+
+Meetings and wars are still played on Discord and filed by the archiver. Stories are written here.
+
+### Saving
+
+A save is worked out by `src/lib/saving.mjs`: the files written, the folder moved when an address changes, the pictures no longer used. On the dev server the server itself writes them, as the overseer (`scripts/dev-editor.mjs`). On the site they go to the Anthology's own server (`server/worker.js`, a Cloudflare Worker), which reads the registry's sign-in with the registry's secret, checks the rules, and commits to main as the registry's GitHub App; the site rebuilds. Until that server is deployed (`src/lib/server.mjs` holds its address) the published editor stays shut. At the foot of an episode, Edit shows for whoever may change it.
+
+### Live writing
+
+Kirin, 7 December 2026: live crossover writing happens on the site, where people can watch, with no set turns ("Set turns goes against creativity"; "Don't make it like a game. It's collaborative live writing"), and with no Discord channel.
+
+- The owner of an arc opens a session from File with a series, a title and the writers. Everyone in it may write and post whenever they like; the beats stand in the order they arrived.
+- **What writers have:** who is here and who is writing now; Ping, to tell someone it is over to them (on its own, or with a post: Then Ping); Raise Hand, to say they want in, which comes down when they post. A beat posted while someone is writing appears above their own at once. A ping changes the tab's title and shows the browser's notice when the tab is not being looked at.
+- **The host** is whoever opened it: they add and remove writers, may fix, move or remove any beat, and end or resume the session. A writer may fix or remove their own beats.
+- **Watching.** `/live/?id=` opens for anyone: the episode in the reader's look, each beat arriving as it is posted, with no names, hands or counts. While a session runs the bar carries a Live mark that opens it.
+- **Ending.** The host ends the session and opens it as an episode: a draft on the desk, bylined to everyone who posted, to be given a banner and published. Pictures are added then, not during the session.
+- A session is one Durable Object on the server (`Room` in `server/worker.js`); it keeps the beats and passes the pings and hands along, and enforces nothing but who may fix what.
+
+## 6. Not this
 
 No light cream or beige. No card grids. No rounded corners or pills. No gradient washes. No uppercase tracked label above every heading. No middle-dot strings as decoration (the foot row's facts are the one list of that kind). No arrow glued to link text. No fade-in on every section. No explainer copy. No ornaments from the Discord posts. Nothing of Stripe's own design beyond the idea of the shelf.
 
-## 6. Build
+## 7. Build
 
 Astro, static, GitHub Pages, as the Talopedia.
 
@@ -252,7 +304,7 @@ Data work with no visual side, to do first: drop the 490 divider strips (13 of t
 
 Skills installed in `.claude/skills/` for this build: Anthropic's `frontend-design` and GreenSock's seven official GSAP skills.
 
-## 7. Decisions
+## 8. Decisions
 
 Answered by Kirin, 7 December 2026.
 

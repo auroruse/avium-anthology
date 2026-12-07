@@ -1,0 +1,24 @@
+# The Anthology's server (worker.js): the editor's saves and the live sessions.
+# Secrets, set once with `npx wrangler secret put <NAME>` from this folder:
+#   PRIVATE_KEY     the key of the registry's GitHub App ("Avium Football Registry"), which must be installed on REPO
+#   SESSION_SECRET  the registry server's own, so the sign-in it gives is good here too
+# Then `npx wrangler deploy`, and put the address it prints in src/lib/server.mjs.
+name = "avium-anthology"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[vars]
+REPO = "auroruse/avium-anthology"
+APP_ID = "5241706"
+APP_ORIGINS = "https://auroruse.github.io,http://localhost:4331,http://localhost:4330"
+OVERSEERS = "auroruse"
+
+# A live session is one Durable Object (Room in worker.js); the one named "index" lists the sessions running.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

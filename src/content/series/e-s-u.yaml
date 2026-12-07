@@ -1,4 +1,5 @@
 name: "E.S.U"
 kind: main
+owner: esu
 cloth: "#08090b"
 spine: { face: grotesk, ink: "#1c66bb", caps: true, track: 0.04, place: middle }

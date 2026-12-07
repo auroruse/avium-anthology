@@ -1,4 +1,5 @@
 name: "The Engawa"
 kind: side
+owner: nichirin
 cloth: "#b08a5b"
 spine: { face: literata, ink: "#2a1c10" }

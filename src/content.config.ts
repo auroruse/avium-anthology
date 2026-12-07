@@ -19,6 +19,8 @@ const episodes = defineCollection({
     cast: z.array(z.string()).default([]),        // speakers, in order of first line
     words: z.number().default(0),
     discord: z.string().optional(),               // the forum thread it was imported from
+    format: z.number().optional(),                // 2: saved by the editor, and read by the letter (src/lib/remark-script.mjs)
+    as: z.record(z.string()).optional(),          // a name someone speaks under here, and who they are: { "The Maiden in White": "Cassandra Conway" }
   }),
 });
 
@@ -27,6 +29,7 @@ const series = defineCollection({
   schema: z.object({
     name: z.string(),
     kind: z.enum(['main', 'side', 'backstory', 'standalone', 'meeting', 'war']).default('side'),   // where it stands in the Compendium
+    owner: z.string().optional(),                 // the nation whose writer it belongs to (src/lib/rules.mjs); a shelf of many writers' stories has none
     cover: z.string().optional(),                 // the still on its book; a piece of its own cover when it has one, else this, else the first episode's banner
     cloth: z.string().optional(),                 // its book's cloth colour; a cover of its own overrides it
     spine: z.object({                             // how its name is set on the spine

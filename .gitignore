@@ -8,3 +8,8 @@ import/accounts.json
 backgrounds-shortlist.png
 # Cover source art; the shelf uses the copies in public/covers
 covers/*.png
+
+# The server's settings for this machine only
+server/.dev.vars
+server/.wrangler/
+.env.*.local

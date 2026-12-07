@@ -47,6 +47,12 @@ body:has(main.edge) .bar { padding-inline: var(--gutter); }
 .bar nav a:hover { color: var(--text); }
 .bar nav a[aria-current] { color: var(--text); border-color: var(--text); }
 /* The account: Sign In, or the person's picture with their name, standing and Sign Out under it. */
+/* A session being written now (src/scripts/live-mark.js): a mark in the bar that opens it. */
+.live-mark, .live-dot { display: inline-flex; align-items: center; gap: 8px; flex: none; font: 500 12px/1 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+.live-mark[hidden] { display: none; }
+.live-mark::before, .live-dot::before { content: ''; width: 7px; height: 7px; background: #e0655c; }
+.live-dot.off { color: var(--text-3); }
+.live-dot.off::before { background: var(--text-3); }
 .acct { position: relative; flex: none; display: flex; }
 .signin { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--line); font-weight: 500; font-size: 13px; transition: background 0.2s, border-color 0.2s; }
 .signin svg { width: 15px; height: 15px; }

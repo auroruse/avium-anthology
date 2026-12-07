@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Foot from '../components/Foot.astro';
+import '../styles/text.css';
+---
+<Base title="Live">
+  <!-- A session being written, for anyone to watch (DESIGN.md section 5): the page as the reader sets it, each beat arriving as it is posted. -->
+  <main class="watch" id="watch">
+    <header class="head wrap">
+      <p class="over"><span class="live-dot" id="w-dot">Live</span><span id="w-series"></span></p>
+      <h1 id="w-title">Live</h1>
+    </header>
+    <ul class="watch-list wrap" id="w-list" hidden></ul>
+    <div class="text" id="w-text"></div>
+    <Foot />
+  </main>
+</Base>
+<script>
+  import { watch } from '../scripts/watch.js';
+  document.addEventListener('astro:page-load', watch);
+</script>
+<style is:global>
+  .watch { position: relative; padding-top: var(--bar); }
+  .watch .head { padding-top: 12svh; padding-bottom: 3svh; }
+  .watch .over { display: flex; gap: 16px; align-items: center; font-weight: 500; font-size: 15px; color: var(--text-2); }
+  .watch h1 { font: 300 clamp(36px, 6vw, 64px)/1.04 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; margin-top: 14px; max-width: 18ch; text-wrap: balance; padding-block: 0.08em; }
+  .watch .text { margin-top: 6svh; min-height: 40svh; padding-bottom: 20svh; }
+  .watch .text > section { animation: watch-in 0.5s var(--ease) both; }
+  @keyframes watch-in { from { opacity: 0; transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { .watch .text > section { animation: none; } }
+  .watch-list { display: grid; margin-top: 4svh; border-top: 1px solid var(--line); }
+  .watch-list li { border-bottom: 1px solid var(--line); }
+  .watch-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 16px 0; }
+  .watch-list a b { font: 400 22px/1.2 var(--read); }
+  .watch-list a span { color: var(--text-2); font-size: 14px; }
+  .watch-list .none { padding: 16px 0; color: var(--text-3); }
+</style>

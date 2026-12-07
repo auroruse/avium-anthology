@@ -1,4 +1,5 @@
 name: "George Elwood"
 kind: main
+owner: esu
 cloth: "#071421"
 spine: { face: cardo, ink: "#dcdcd4", caps: true, track: 0.1 }

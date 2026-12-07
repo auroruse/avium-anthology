@@ -1,3 +1,4 @@
 name: "NICHIRIN"
 kind: main
+owner: nichirin
 spine: { face: caslon, ink: "#101010", caps: true }

@@ -1,35 +1,137 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foot from '../components/Foot.astro';
+import { getCollection } from 'astro:content';
+import '../styles/text.css';
+import '../styles/editor.css';
+import nations from '../data/nations.json';
+import accounts from '../data/accounts.json';
+import media from '../data/media.json';
+import attendees from '../data/attendees.json';
+import known from '../data/characters.json';
+import { TAGS } from '../lib/saving.mjs';
+import { WORDS, PAPERS } from '../scripts/editor/schema.js';
+
+// What the editor is handed with the page (DESIGN.md section 5): every episode and series, so it can list what a person may
+// open; the nations and whose they are; and everyone who has spoken, so a line of speech can be given its speaker by name.
+const episodes = (await getCollection('episodes')).map((e) => ({ id: e.id, title: e.data.title, series: e.data.series, season: e.data.season ?? null, episode: e.data.episode ?? null, authors: e.data.authors, cast: e.data.cast, as: e.data.as || {} }));
+const series = (await getCollection('series')).map((s) => ({ id: s.id, name: s.data.name, kind: s.data.kind, owner: s.data.owner || null })).sort((a, b) => a.name.localeCompare(b.name));
+// A speaker, with how many episodes they speak in, the series they are in, and the nation that writes them most.
+const people = {};
+for (const e of episodes) for (const name of e.cast) {
+  const p = (people[name] ||= { name, n: 0, series: [], tally: {} });
+  p.n++; if (!p.series.includes(e.series)) p.series.push(e.series);
+  if (e.authors.length === 1) p.tally[e.authors[0]] = (p.tally[e.authors[0]] || 0) + 1;
+}
+// The names one person speaks under (src/data/characters.json, by hand; and each episode's own `as`).
+const also = {};
+for (const [name, c] of Object.entries(known)) for (const a of c.also || []) also[a] = name;
+for (const e of episodes) for (const [shown, who] of Object.entries(e.as)) also[shown] = who;
+const cast = Object.values(people).map((p) => ({ name: p.name, n: p.n, series: p.series, nation: Object.entries(p.tally).sort((a, b) => b[1] - a[1])[0]?.[0] || null, ...(also[p.name] ? { is: also[p.name] } : {}) }));
+for (const [shown, who] of Object.entries(also)) if (!people[shown]) cast.push({ name: shown, n: 0, series: people[who]?.series || [], nation: null, is: who });
+// A nation no episode names yet is called by its id, set as a name.
+const names = { ...Object.fromEntries(Object.keys(accounts).map((id) => [id, id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')])), ...Object.fromEntries(Object.entries(nations).map(([id, n]) => [id, n.name])) };
+const data = { episodes: episodes.map(({ cast: _c, as: _a, ...e }) => e), series, nations: names, accounts, cast, media, attendees, tags: TAGS, dev: import.meta.env.DEV };
 ---
 <Base title="Editor" at="/editor/">
-  <main>
-    <div class="backdrop fill" data-backdrop="pattern" aria-hidden="true"></div>
-    <header class="head wrap desk">
+  <!-- The page scrolls as the browser scrolls it: the site's eased scrolling would fight the caret. -->
+  <main class="ed" id="ed" data-lenis-prevent>
+    <!-- Shown to anyone the editor is not open to: who is signed in, or Sign In. -->
+    <header class="head wrap ed-shut" id="ed-shut">
       <h1>Editor</h1>
       <p class="facts" id="desk"></p>
     </header>
-    <Foot at="/editor/" />
+
+    <div class="ed-open" id="ed-open" hidden>
+      <div class="ed-tools" role="toolbar" aria-label="Editor">
+        <div class="drop-wrap desk-only">
+          <button type="button" class="tool" data-menu="file">File<span class="caret" aria-hidden="true"></span></button>
+          <div class="ed-menu" id="menu-file" hidden>
+            <button type="button" data-do="new">New Episode</button>
+            <button type="button" data-do="live">New Live Session</button>
+            <button type="button" data-do="import">Open A File</button>
+            <button type="button" data-do="download">Download File</button>
+            <button type="button" data-do="drop-draft">Delete Draft</button>
+            <button type="button" data-do="delete" class="danger">Delete Episode</button>
+            <input type="search" id="open-q" placeholder="Search episodes" autocomplete="off" aria-label="Search episodes" />
+            <div class="menu-list" id="open-list"></div>
+          </div>
+        </div>
+        <span class="div"></span>
+        <button type="button" class="tool icon" data-do="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 16 16"><path d="M3 7h7a3.5 3.5 0 0 1 0 7H7"/><path d="M5.5 4.5 3 7l2.5 2.5"/></svg></button>
+        <button type="button" class="tool icon" data-do="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 16 16"><path d="M13 7H6a3.5 3.5 0 0 0 0 7h3"/><path d="M10.5 4.5 13 7l-2.5 2.5"/></svg></button>
+        <span class="div"></span>
+        <button type="button" class="tool icon" data-mark="em" title="Stress (Ctrl or Cmd + I)" aria-label="Stress"><i>I</i></button>
+        <button type="button" class="tool icon" data-mark="b" title="Bold (Ctrl or Cmd + B)" aria-label="Bold"><b>B</b></button>
+        <button type="button" class="tool icon" data-mark="up" title="Upright in narration (Ctrl or Cmd + U)" aria-label="Upright"><span class="upright">U</span></button>
+        <span class="div"></span>
+        <div class="drop-wrap">
+          <button type="button" class="tool kind" data-menu="text"><span id="kind-now">Narration</span><span class="caret" aria-hidden="true"></span></button>
+          <div class="ed-menu" id="menu-text" hidden>
+            {WORDS.map(([type, , label]) => <button type="button" data-kind={type}>{label}</button>)}
+          </div>
+        </div>
+        <div class="drop-wrap">
+          <button type="button" class="tool" data-menu="insert">Insert<span class="caret" aria-hidden="true"></span></button>
+          <div class="ed-menu" id="menu-insert" hidden>
+            <button type="button" data-insert="scene">Scene</button>
+            <button type="button" data-insert="rule">Scene Break</button>
+            <button type="button" data-insert="picture">Picture</button>
+            <span class="menu-sep"></span>
+            {PAPERS.map(([kind, label]) => <button type="button" data-insert="paper" data-paper={kind}>{label}</button>)}
+            <span class="menu-sep"></span>
+            <button type="button" data-insert="attendees">Attendees</button>
+          </div>
+        </div>
+        <span class="grow"></span>
+        <span class="ed-state" id="ed-state" role="status"></span>
+        <button type="button" class="tool live-only" id="live-hand" aria-pressed="false">Raise Hand</button>
+        <select class="live-only" id="live-then" aria-label="Ping after posting"></select>
+        <button type="button" class="tool desk-only" id="side-toggle" aria-expanded="true" aria-controls="ed-side">Details</button>
+        <button type="button" class="tool primary" id="save">Save</button>
+        <input type="file" id="pick-image" accept="image/*" hidden />
+        <input type="file" id="pick-file" accept=".md,.markdown,.txt,text/plain,text/markdown" hidden />
+      </div>
+
+      <div class="ed-body">
+        <section class="ed-page" id="ed-page">
+          <div class="text live-only" id="live-beats"></div>
+          <p class="ed-where" id="ed-where"></p>
+          <div class="text" id="pm"></div>
+        </section>
+
+        <aside class="ed-side" id="ed-side" aria-label="Details">
+          <div class="live-panel live-only" id="live-panel"></div>
+          <form class="ed-form desk-only" id="ed-form" autocomplete="off" onsubmit="return false">
+            <label class="f"><span>Series</span><select id="f-series"></select></label>
+            <label class="f" id="row-new-series" hidden><span>Name</span><input type="text" id="f-new-series" maxlength="80" /></label>
+            <div class="f two"><span>Number</span>
+              <span class="pair"><label><small>Season</small><input type="number" id="f-season" min="1" max="99" inputmode="numeric" /></label><label><small>Episode</small><input type="number" id="f-episode" min="0" max="999" inputmode="numeric" /></label></span>
+            </div>
+            <label class="f"><span>Title</span><input type="text" id="f-title" maxlength="200" /></label>
+            <div class="f"><span>Authors</span><div class="chips" id="f-authors"></div></div>
+            <label class="f"><span>Written For</span><select id="f-nation"></select></label>
+            <div class="f"><span>Banner</span>
+              <div class="pic" id="f-banner"><span class="pic-frame"><img alt="" hidden /><em>None</em></span><span class="pic-tools"><button type="button" data-pic="choose">Choose</button><button type="button" data-pic="remove">Remove</button></span></div>
+            </div>
+            <div class="f" id="row-still"><span>Series Still</span>
+              <div class="pic" id="f-still"><span class="pic-frame"><img alt="" hidden /><em>Unchanged</em></span><span class="pic-tools"><button type="button" data-pic="choose">Choose</button><button type="button" data-pic="remove">Remove</button></span></div>
+            </div>
+            <fieldset class="f tags"><legend>Tags</legend><div id="f-tags"></div></fieldset>
+            <div class="f"><span>Speakers</span><div class="cast" id="f-cast"><em>None</em></div></div>
+            <dl class="facts-list">
+              <div><dt>Address</dt><dd id="d-address"></dd></div>
+              <div><dt>Set</dt><dd id="d-set"></dd></div>
+              <div><dt>Words</dt><dd id="d-words" class="num"></dd></div>
+            </dl>
+          </form>
+        </aside>
+      </div>
+    </div>
+    <div class="ed-notes" id="ed-notes" aria-live="assertive"></div>
+    <script type="application/json" id="ed-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
   </main>
 </Base>
 <script>
-  // The Editor is not built. For now this page says who is signed in, or offers to sign in.
-  import { session, standing, signIn } from '../scripts/account.js';
-  document.addEventListener('astro:page-load', () => {
-    const desk = document.getElementById('desk');
-    if (!desk) return;
-    const s = session();
-    if (s) {
-      const who = Object.assign(document.createElement('span'), { className: 'who', textContent: s.login });
-      desk.replaceChildren(who, Object.assign(document.createElement('span'), { textContent: standing(s.login).label }));
-    } else {
-      const go = Object.assign(document.createElement('button'), { type: 'button', className: 'signin', textContent: 'Sign In' });
-      go.onclick = signIn; desk.replaceChildren(go);
-    }
-  });
+  import { start } from '../scripts/editor/desk.js';
+  document.addEventListener('astro:page-load', start);
 </script>
-<style>
-  main { position: relative; }
-  .desk { min-height: 72svh; }
-  .backdrop.fill { height: 100svh; inset: 0 0 auto 0; mask-image: linear-gradient(#000 55%, #0000); }
-</style>

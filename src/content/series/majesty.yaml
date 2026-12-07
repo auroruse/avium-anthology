@@ -1,4 +1,5 @@
 name: "Majesty"
 kind: main
+owner: esu
 cloth: "#2a4bc6"
 spine: { face: grotesk, ink: "#0b0b0d", caps: true, track: 0.14 }

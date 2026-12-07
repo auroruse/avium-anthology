@@ -1,4 +1,5 @@
 name: "Blue Moon"
 kind: main
+owner: esu
 cloth: "#27459a"
 spine: { face: literata, ink: "#f0e9d6", italic: true }

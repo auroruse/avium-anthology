@@ -1,4 +1,5 @@
 name: "Sundown"
 kind: main
+owner: nichirin
 cloth: "#d0612a"
 spine: { face: grotesk, ink: "#1b1210", caps: true, track: 0.1, place: middle }

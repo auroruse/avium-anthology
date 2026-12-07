@@ -17,15 +17,16 @@
  * - a thing in the story, written or sent (a ```wire, ```hand, ```document, ```label, ```radio), is set as its kind (blocks.mjs);
  * - a single line break inside a paragraph stays a line break, the way it was posted, unless the lines are prose
  *   (whole sentences with one of them long, or two long lines): then each is its own paragraph, and a speaker's keep their name.
+ *
+ * All of that is reading: it is for episodes as they were posted. An episode the editor has saved says what each piece is
+ * (`format: 2` in its front matter), and is read by the letter, with no guessing (`strict` below; the forms are in script.mjs).
+ *
+ * Nothing here reads a file: the picture sizes (src/data/media.json), the attendee lists (src/data/attendees.json) and where the
+ * site is served from are handed in (astro.config.mjs), so the editor runs the same code in the browser.
  */
-import fs from 'node:fs';
 import { readHead, readLoose, isSound } from './heads.mjs';
 import { block, sheets } from './blocks.mjs';
 
-const media = JSON.parse(fs.readFileSync(new URL('../data/media.json', import.meta.url), 'utf8'));
-// Where the site is served from (astro.config.mjs): every picture's address begins with it.
-const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '');
-const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
 // A line break counts as one, so two lines of a paragraph are never read as run together ("JUNE 13TH, 1929" over "0603 Hours").
 const text = (node) => (node.type === 'break' ? '\n' : node.value ?? (node.children || []).map(text).join(''));
 // Astro has turned straight quotes into curly ones by the time this runs, so a speaker is looked up with them straightened:
@@ -53,6 +54,80 @@ function tell(p) {
 /** Speech: a line typed all in italics is set upright like any other. Italics on part of a line stay. */
 const upright = (nodes) => (nodes.some((c) => c.type === 'emphasis') && nodes.every((c) => c.type === 'emphasis' || bare(c)) ? nodes.flatMap((c) => (c.type === 'emphasis' ? c.children : [c])) : nodes);
 const small = (p) => p.type === 'paragraph' && p.children[0]?.type === 'text' && SMALL.test(p.children[0].value);
+/** A still standing alone carries its size and colour. */
+function still(p, media, BASE) {
+  const first = p.children[0], m = media[first.url];
+  if (!m) return;
+  const wide = m.w / m.h >= 1.2;
+  first.data = { hProperties: { width: m.w, height: m.h, loading: 'lazy', srcset: [`${BASE}${first.url.replace(/\.webp$/, '-800.webp')} 800w`, m.w > 1600 && `${BASE}${first.url.replace(/\.webp$/, '-1600.webp')} 1600w`, `${BASE}${first.url} ${m.w}w`].filter(Boolean).join(', '), sizes: '(max-width: 700px) 100vw, 984px' } };
+  p.data = { hProperties: { className: ['cut', wide ? 'wide' : 'tall'], 'data-color': m.color, style: `--ar: ${(m.w / m.h).toFixed(4)}` } };
+}
+/** A fenced block is set as its kind; what it was is kept beside it for the editor. */
+function fenced(p) {
+  const html = block(p.lang, p.value);
+  if (html) { p.data = { src: { lang: p.lang, value: p.value } }; p.type = 'html'; p.value = html; delete p.lang; }
+}
+/** A scene header in its one form: the time small above, the place under it. */
+function scene(p, { place, time, hour }, links, n) {
+  p.type = 'heading'; p.depth = 2;
+  p.data = { hProperties: {
+    className: place ? ['scene'] : ['scene', 'timed'], id: `scene-${n}`,
+    'data-where': [place, time].filter(Boolean).join(', '), ...(hour == null ? {} : { 'data-hour': hour }),
+  } };
+  p.data.scene = { place: place ? placed(place, links) : null, where: place || '', time: time || '', hour };
+  p.children = [time && part('time', [word(time)]), time && place && word(' '), place && part('place', placed(place, links))].filter(Boolean);
+}
+
+// The pieces an editor-written episode names at the head of a paragraph, "[sound] CRACK!", and the class each is set in.
+export const NAMED = { tell: 'tell', says: 'line', aside: 'aside', sound: 'sound', sfx: 'sfx', large: 'said', epigraph: 'quote', credit: 'credit', end: 'close', after: 'after', small: 'small', verse: 'verse' };
+const NAME = new RegExp(`^\\[(${Object.keys(NAMED).join('|')})\\](?: |$)`);
+/**
+ * An episode the editor saved, read by the letter (the forms are written by script.mjs):
+ *   # Place | Time            a scene; either side of the bar may be empty
+ *   Name: line                speech, where the name is in the episode's cast; "Name: -# line" is said under the breath
+ *   [says] line               speech with no name
+ *   [sound] [sfx] [large] [epigraph] [credit] [end] [after] [small] [verse] [aside]   each what it says
+ *   [tell] ...                narration that would otherwise read as one of the above
+ *   ```wire and the other kinds, ```roll, ```forces, ```attendees; a picture alone; --- for a break
+ * Anything else is narration. Inside a line *this* is stress and ~~this~~ stands upright.
+ */
+function strict(tree, cast, media, BASE) {
+  const up = (node) => { if (!node.children) return; node.children = node.children.map((c) => (c.type === 'delete' ? part('up', c.children) : c.type === 'html' && node.type !== 'root' ? word(c.value) : c)); node.children.forEach(up); };
+  up(tree);
+  let last = null, n = 0;
+  for (const p of tree.children) {
+    if (p.type === 'heading') {
+      const t = text(p).trim(), at = t.lastIndexOf('|');
+      const place = (at < 0 ? t : t.slice(0, at)).trim(), time = at < 0 ? '' : t.slice(at + 1).trim();
+      scene(p, { place, time, hour: time ? readHead(time).hour ?? null : null }, linksIn(p), ++n);
+      delete p.data.scene; last = null;
+      continue;
+    }
+    // HTML typed into an episode is words, never markup.
+    if (p.type === 'html') { p.type = 'paragraph'; p.children = [word(p.value)]; delete p.value; }
+    if (p.type === 'code') fenced(p);
+    if (p.type !== 'paragraph') { last = null; continue; }
+    const first = p.children[0];
+    if (!first) continue;
+    if (first.type === 'image' && p.children.length === 1) { still(p, media, BASE); last = null; continue; }
+    const named = first.type === 'text' && first.value.match(NAME);
+    if (named) {
+      first.value = first.value.slice(named[0].length);
+      if (named[1] === 'says') { p.children = [part('say', p.children)]; p.data = { hProperties: { className: ['line', 'anon'] } }; }
+      else p.data = { hProperties: { className: [NAMED[named[1]]] } };
+      last = null;
+      continue;
+    }
+    const m = first.type === 'text' && first.value.match(/^([^:\n]{1,40}): /);
+    if (!m || !(cast.has(m[1]) || cast.has(straight(m[1])))) { p.data = { hProperties: { className: ['tell'] } }; last = null; continue; }
+    first.value = first.value.slice(m[0].length);
+    const hush = SMALL.test(first.value);
+    if (hush) first.value = first.value.replace(SMALL, '');
+    p.children = [{ type: 'strong', data: { hProperties: { className: ['who'] } }, children: [word(m[1])] }, part('say', hush ? [part('low', p.children)] : p.children)];
+    p.data = { hProperties: { className: ['line', ...(m[1] === last ? ['same'] : []), ...(hush ? ['hush'] : [])] } };
+    last = m[1];
+  }
+}
 
 /** A place as it is to be set, with the map links the writer gave its names put back on them. */
 function placed(place, links) {
@@ -68,8 +143,12 @@ function placed(place, links) {
   return parts;
 }
 
-export default function remarkScript() {
+export default function remarkScript({ media = {}, attendees = {}, base = '' } = {}) {
+  // Where the site is served from: every picture's address begins with it.
+  const BASE = base.replace(/\/$/, '');
+  const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
   return (tree, file) => {
+    const sizes = typeof media === 'function' ? media() : media;
     const cast = new Set(file.data?.astro?.frontmatter?.cast || []);
     const breaks = (node, at = '\n') => {
       if (!node.children) return;
@@ -79,7 +158,8 @@ export default function remarkScript() {
       node.children.forEach((c) => breaks(c, at));
     };
     breaks(tree);
-    sheets(tree, (file.path || '').split('/').pop().replace(/\.md$/, ''));
+    if (file.data?.astro?.frontmatter?.format === 2) { strict(tree, cast, sizes, BASE); if (BASE) based(tree); return; }
+    sheets(tree, (file.path || '').split('/').pop().replace(/\.md$/, ''), attendees);
     // Several quotations stacked in one paragraph, a line each, are several people speaking: each becomes its own line.
     tree.children = tree.children.flatMap((p) => {
       if (p.type !== 'paragraph' || !p.children.some((c) => c.type === 'break')) return [p];
@@ -120,14 +200,7 @@ export default function remarkScript() {
         return;
       }
       closed = false;
-      const links = linksIn(p);
-      p.type = 'heading'; p.depth = 2;
-      p.data = { hProperties: {
-        className: read.place ? ['scene'] : ['scene', 'timed'], id: `scene-${++scenes}`,
-        'data-where': [read.place, read.time].filter(Boolean).join(', '), ...(read.hour == null ? {} : { 'data-hour': read.hour }),
-      } };
-      p.data.scene = { place: read.place ? placed(read.place, links) : null, where: read.place || '', time: read.time || '', hour: read.hour };
-      p.children = [read.time && part('time', [word(read.time)]), read.time && read.place && word(' '), read.place && part('place', placed(read.place, links))].filter(Boolean);
+      scene(p, read, linksIn(p), ++scenes);
     };
 
     for (const p of tree.children) {
@@ -137,19 +210,10 @@ export default function remarkScript() {
         head(p, readHead(text(p).trim(), { last: p === closing, slanted }));
         continue;
       }
-      if (p.type === 'code') { const html = block(p.lang, p.value); if (html) { p.type = 'html'; p.value = html; delete p.lang; } }
+      if (p.type === 'code') fenced(p);
       if (p.type !== 'paragraph') { last = null; before = null; continue; }
       const first = p.children[0];
-      if (first.type === 'image' && p.children.length === 1) {
-        const m = media[first.url];
-        if (m) {
-          const wide = m.w / m.h >= 1.2;
-          first.data = { hProperties: { width: m.w, height: m.h, loading: 'lazy', srcset: [`${BASE}${first.url.replace(/\.webp$/, '-800.webp')} 800w`, m.w > 1600 && `${BASE}${first.url.replace(/\.webp$/, '-1600.webp')} 1600w`, `${BASE}${first.url} ${m.w}w`].filter(Boolean).join(', '), sizes: '(max-width: 700px) 100vw, 984px' } };
-          p.data = { hProperties: { className: ['cut', wide ? 'wide' : 'tall'], 'data-color': m.color, style: `--ar: ${(m.w / m.h).toFixed(4)}` } };
-        }
-        last = null; before = null;
-        continue;
-      }
+      if (first.type === 'image' && p.children.length === 1) { still(p, sizes, BASE); last = null; before = null; continue; }
       // A paragraph set all in bold (or bold and italic together, or underlined) is not left bold: it is what it is.
       // Several bold lines in one paragraph ("JUNE 13TH, 1929" over "0603 Hours") are one bold paragraph.
       const whole = (c) => (c.type === 'strong' ? c : c.type === 'emphasis' && c.children.length === 1 && c.children[0].type === 'strong' ? c.children[0] : null);

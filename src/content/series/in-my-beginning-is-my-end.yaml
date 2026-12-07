@@ -1,4 +1,5 @@
 name: "In My Beginning Is My End"
 kind: side
+owner: nichirin
 cloth: "#8a8f7a"
 spine: { face: caslon, ink: "#f1ead8", italic: true }

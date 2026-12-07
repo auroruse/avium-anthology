@@ -4,20 +4,9 @@ import nations from '../data/nations.json';
 import covers from '../data/covers.json';
 import groups from '../data/meeting-groups.json';
 import { url } from './base.mjs';
+import { span } from './dates.mjs';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const parts = (d) => d.split('-').map(Number);
-const one = (d, short) => { const [y, m, day] = parts(d); const mon = m && (short ? MONTHS[m - 1].slice(0, 3) : MONTHS[m - 1]); return [day, mon, y].filter(Boolean).join(' '); };
-/** "18–19 July 1930", "22 Aug – 20 Dec 1927", "1905–1916", from two dates of any precision. */
-export function span(from, to) {
-  if (!from) return '';
-  if (!to || to === from) return one(from);
-  const [y1, m1, d1] = parts(from), [y2, m2, d2] = parts(to);
-  if (y1 !== y2) return m1 || m2 ? `${one(from, true)} – ${one(to, true)}` : `${y1}–${y2}`;
-  if (m1 && m1 === m2 && d1 && d2) return `${d1}–${d2} ${MONTHS[m1 - 1]} ${y1}`;
-  if (m1 && m2) return `${[d1, MONTHS[m1 - 1].slice(0, 3)].filter(Boolean).join(' ')} – ${[d2, MONTHS[m2 - 1].slice(0, 3)].filter(Boolean).join(' ')} ${y1}`;
-  return String(y1);
-}
+export { span };
 export const years = (from, to) => (!from ? '' : from.slice(0, 4) === (to || from).slice(0, 4) ? from.slice(0, 4) : `${from.slice(0, 4)}–${to.slice(0, 4)}`);
 export const count = (n) => n.toLocaleString('en');
 // A still's three sizes as addresses, and the file it is (raw) as the records name it.
@@ -98,7 +87,7 @@ export async function catalog() {
     // A series' picture is a piece of its book's cover when it has one (covers/stills.json), else the still its record names, else its first episode's.
     const cut = covers[s.id]?.still;
     s.cover = cut ? still(cut.src, cut) : still(records[s.id]?.cover || s.episodes.find((e) => e.data.banner)?.data.banner);
-    s.cloth = records[s.id]?.cloth; s.spine = records[s.id]?.spine; s.kind = records[s.id]?.kind || 'side';
+    s.cloth = records[s.id]?.cloth; s.spine = records[s.id]?.spine; s.kind = records[s.id]?.kind || 'side'; s.owner = records[s.id]?.owner || null;
     s.book = covers[s.id]?.src ? url(covers[s.id].src) : null;
     s.seasons = [...new Set(s.episodes.map((e) => e.data.season).filter((n) => n != null))];
     s.posted = s.episodes.map((e) => e.data.posted).sort().at(-1);

@@ -6,11 +6,9 @@
  *   found here in the text and set as one sheet: the venue, then each person as occupation, name and nation. The people come
  *   from src/data/attendees.json where the meeting is listed there, and from the typed lines otherwise.
  */
-import fs from 'node:fs';
-
-// Who is at each meeting, checked by hand: src/data/attendees.json, by episode file name. A row is [occupation, name, nation]
-// (the nation may be several), and a line of text alone is a heading over the rows under it.
-const attendees = JSON.parse(fs.readFileSync(new URL('../data/attendees.json', import.meta.url), 'utf8'));
+// Who is at each meeting, checked by hand, is src/data/attendees.json, by episode file name: a row is [occupation, name, nation]
+// (the nation may be several), and a line of text alone is a heading over the rows under it. Whoever runs this hands it in
+// (astro.config.mjs for the site, the editor for itself), so nothing here reads a file and the same code runs in a browser.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fields = (value) => value.split('\n').map((l) => l.match(/^(\w+): ?(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]);
 // A heading typed in capitals is set as a sentence; one typed in mixed case is left as it is.
@@ -50,7 +48,7 @@ function forces(value) {
 }
 
 /** A fenced block the importer made, as the HTML it is set in; null for any other code block. */
-export const block = (lang, value) => (lang === 'roll' ? roll(value) : lang === 'forces' ? forces(value) : KINDS.includes(lang) ? paper(lang, value) : null);
+export const block = (lang, value) => (lang === 'roll' ? roll(value) : lang === 'forces' ? forces(value) : lang === 'attendees' ? sheet(curled(readSheet(value))) : KINDS.includes(lang) ? paper(lang, value) : null);
 
 // Words that are not narration or speech but a thing in the story, written or sent: a ```wire (telegram, cable, signal),
 // ```hand (a letter, a note, a diary or log entry), ```document (a report, an order, a ruling, an article),
@@ -111,7 +109,29 @@ const line = (role, name, nations) => `<li><span class="role">${esc(role || '')}
 // A list in which nobody's occupation is given has no column for it.
 const people = (rows) => `<ul${rows.some((r) => typeof r !== 'string' && r[0]) ? '' : ' class="bare"'}>${rows.map((r) => (typeof r === 'string' ? `<li class="grp">${esc(r)}</li>` : line(...r))).join('')}</ul>`;
 
-export function sheets(tree, slug) {
+/** A sheet as it is set: the venue first, then one roll of occupation, name and nation. */
+export const sheet = ({ venue = [], rows = [] }) => `<div class="sheet">${venue.length ? `<div class="sheet-part"><p class="sheet-label">Venue</p><p class="sheet-place">${esc(venue.join(', '))}</p></div>` : ''}${rows.length ? `<div class="sheet-part"><p class="sheet-label">Attendees</p>${people(rows)}</div>` : ''}</div>`;
+/**
+ * A sheet as the editor writes it, an ```attendees block: "venue: the place", then a line for each person as
+ * "occupation | name | nation, nation" (any of the three may be empty), and "= Observers" for a heading over the rows under it.
+ */
+export function readSheet(value) {
+  const venue = [], rows = [];
+  for (const l of value.split('\n').map((x) => x.trim()).filter(Boolean)) {
+    const v = l.match(/^venue:\s*(.*)$/i);
+    if (v) { if (v[1]) venue.push(v[1]); continue; }
+    if (l.startsWith('=')) { rows.push(l.slice(1).trim()); continue; }
+    const [role = '', name = '', nats = ''] = l.split('|').map((x) => x.trim());
+    rows.push([role, name, nats.split(',').map((x) => x.trim()).filter(Boolean)]);
+  }
+  return { venue, rows };
+}
+// A sheet from a block has its words as they were typed: its quotation marks are set as the page sets every other.
+const curl = (s) => String(s).replace(/(^|[\s(\[{\u2014\u2013-])"/g, '$1\u201c').replace(/"/g, '\u201d').replace(/(^|[\s(\[{\u2014\u2013-])'/g, '$1\u2018').replace(/'/g, '\u2019');
+const curled = ({ venue, rows }) => ({ venue: venue.map(curl), rows: rows.map((r) => (typeof r === 'string' ? curl(r) : [curl(r[0]), curl(r[1]), r[2].map(curl)])) });
+export const writeSheet = ({ venue = [], rows = [] }) => [...venue.map((v) => `venue: ${v}`), ...rows.map((r) => (typeof r === 'string' ? `= ${r}` : [r[0] || '', r[1] || '', [].concat(r[2] || []).filter(Boolean).join(', ')].join(' | ')))].join('\n');
+
+export function sheets(tree, slug, attendees = {}) {
   const known = attendees[slug];
   let set = false;
   const kids = tree.children;
@@ -120,8 +140,8 @@ export function sheets(tree, slug) {
   if (top >= 0 && kids[top].type === 'paragraph') {
     const rows = rowsOf(kids[top]);
     if (rows.length >= 3 && rows.every((r) => r.length > 1 && !r[0].bold && r.at(-1).bold && said(r).length <= 96)) {
-      const html = `<div class="sheet"><div class="sheet-part"><p class="sheet-label">Attendees</p>${people(known || rows.map((r) => { const who = person(r); return [who.role, who.name, who.tag]; }))}</div></div>`;
-      kids.splice(top, 1, { type: 'html', value: html });
+      const made = { venue: [], rows: known || rows.map((r) => { const who = person(r); return [who.role, who.name, who.tag]; }) };
+      kids.splice(top, 1, { type: 'html', value: sheet(made), data: { sheet: made } });
       set = true;
     }
   }
@@ -158,8 +178,7 @@ export function sheets(tree, slug) {
     const typed = parts.filter((p) => !p.place).flatMap((p) => p.lines).map((l) => { if (l.group) return l.group; const who = person(l.row); return [who.role, who.name, who.tag]; });
     const rows = known && !set ? known : known ? [] : typed;
     set = true;
-    const html = (place.length ? `<div class="sheet-part"><p class="sheet-label">Venue</p><p class="sheet-place">${esc(place.join(', '))}</p></div>` : '')
-      + (rows.length ? `<div class="sheet-part"><p class="sheet-label">Attendees</p>${people(rows)}</div>` : '');
-    kids.splice(i, j - i, { type: 'html', value: `<div class="sheet">${html}</div>` });
+    const made = { venue: place, rows };
+    kids.splice(i, j - i, { type: 'html', value: sheet(made), data: { sheet: made } });
   }
 }
