@@ -34,7 +34,7 @@ With GitHub, the way the Football Engine does it (Kirin, 7 December 2026), throu
 
 **Footer.** On every page: the four tabs as one row of large buttons, the current one marked, Editor dimmed. Under them the small line with the Talopedia and the Map.
 
-**Compendium.** Every series as a ledger, in the shelf's order: still, name, nation, set, episodes, words.
+**Compendium.** Every series as a ledger, the shelf's books first in the shelf's order and then every other series by nation: still, name, nation, set, episodes, words.
 
 **Series.** Reached by opening a book. The book's cover still fills the top of the page and the page continues out of it, with Read under the title (the same Read as the shelf's). Then the episodes as a ledger: number, still, title, set, words. Seasons are tabs.
 
@@ -70,34 +70,38 @@ A recreation of the stripe.press shelf in our own code, type and covers. Nothing
 │ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ ┌──────────────┐ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │
 │ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ │  NICHIRIN    │ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │  spines, and the
 │ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ │  [ still ]   │ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │  book in focus
-│ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ │ Read Episodes│ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │  facing out
+│ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ │              │ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │  facing out
 │ ▌▌ ▌▌▌ ▌ ▌▌▌▌ ▌▌ └──────────────┘ ▌▌▌ ▌ ▌▌ ▌▌▌▌ ▌ ▌▌▌ ▌▌             │
 │                                                                       │
-│ NICHIRIN · Nichirin · 1928 to 1930 · 32 episodes        Read  Episodes│  foot row
+│ NICHIRIN  Nichirin  1928–1930  42 EPISODES  218,304 WORDS         Read│  foot row
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
 - **One book per series.** The one-offs are bound together as one volume. 43 books.
 - **Thickness is the word count.** NICHIRIN and E.S.U are the thick volumes; a single episode is a slim one. Every book is the same height (Kirin, 7 December 2026), as on the stripe.press shelf.
 - **Each book stands apart from the next**, as on the stripe.press shelf, with a gap about half a thin spine wide. Through the gaps the books left of the centre show their front covers and the books right of it their plain backs.
-- **Order.** The main line first, in reading order, left to right; then every other series by nation. The label under the bar reads Main Line, then All Series, changing as the shelf passes from one to the other.
+- **Which books, and their order** (Kirin, 7 December 2026: "the shelf should only show a feature collection", "organize these properly for best browsing experience"). The shelf holds nineteen chosen series, listed in `src/content/orders/shelf.yaml`; every other series is in the Compendium. It opens on Beyond the Northern Wall, where the main story starts. To its right, the main story as it is read (Station to Station, MAJESTY, In My Beginning Is My End, NICHIRIN, Blue Moon, E.S.U, Clair de Lune, The Engawa, Sundown, GRUPPA KROVI), then the rest of the world (VARAHMEHR, The Southern Question, TURULIA). To its left, because the shelf is a ring, the books set before it, oldest furthest: NCH Fubuki, Mayu Kitta, George Elwood, Archer Maine, Die Toteninsel. No label stands over the shelf.
 - **A ring.** The last book stands to the left of the first, so the shelf is full on both sides wherever it is, and it can be turned past either end without stopping. *(added)*
-- **Travel.** The shelf moves sideways by dragging it (it can be thrown), a sideways swipe or wheel, the arrow keys, and pressing a spine or a name. It settles with one book centred. Scrolling down does not move it: it scrolls the page, and the shelf is left behind. As it goes, it falls back a little slower than the page and its lamp goes down. The book in focus is remembered for the visit, so coming back from a series returns to it.
+- **Travel.** The shelf moves sideways by dragging it (it can be thrown), a sideways swipe or wheel, the arrow keys, and pressing a spine or a name. It settles with one book centred. A move that starts from rest gathers speed before it slows (Kirin, 7 December 2026: "needs to have a speed curve or something for smoothness"), and takes longer the further it goes; a throw, or a move begun while the shelf is already moving, only slows. Scrolling down does not move it: it scrolls the page, and the shelf is left behind. As it goes, it falls back a little slower than the page and its lamp goes down. The book in focus is remembered for the visit, so coming back from a series returns to it.
 - **The book in focus** turns from spine to cover as it reaches the centre, and its neighbours part to give it room. It stops a few degrees short of square, so its depth still shows.
 - **Title row.** The focused series' name set large above the shelf, with its neighbours' names dimmed and in italics to either side, sliding with the shelf.
-- **Foot row.** Left: the focused series, its nation with flag, the years it is set in, its episode count. Right: Read and Episodes.
-- **Read** opens the first episode, or the episode after the last one this browser finished. **Episodes** opens the series page. When Read opens the episode the plate was taken from, the plate travels into that episode's opening still.
+- **Foot row** (Kirin, 7 December 2026). Left: the focused series, its nation with flag, the years it is set in, its episode count and its word count. Right: Read, alone. Nothing in the row is set in lowercase: the two counts are in capitals (18 EPISODES, 106,168 WORDS), the rest in capital case.
+- **Read** opens the series page, where its episodes are; the plate on the cover travels into that page's opening still. The series page's own Read is the one that opens an episode.
 - **Opening a book** (Episodes, or pressing the book in focus): the plate on its cover is the picture the series page opens on, so it travels there and grows into it, with no cut. Pressing any other book brings it to the centre.
 - **A link can name a book:** `/#nichirin` opens the shelf on it.
 - **Phones:** the same shelf, fewer books in view, the focused book about two thirds of the width, swiped sideways.
 - **Without WebGL, with reduced motion, and for screen readers:** the same series as a ledger. The ledger is always in the page; the shelf is drawn over it.
 
 **The books.** Clothbound, drawn in 3D with real light and soft shadow.
-- Cloth colour comes from the series' own key still, muted, so the shelf is as varied as the stories. A black and white still, or none, takes one of eight bookcloth colours, fixed per series.
-- The lettering is foil stamped into the cloth: it catches the lamp as the book turns.
-- Spine: the series name running down it, the nation below, the Anthology mark at the foot.
+- **Every spine is its own** (Kirin, 7 December 2026: "The books on the shelf are quite indiscernable right now, spine-wise", against the stripe.press shelf). A series record gives its book a cloth colour and a spine setting: one of six faces (Literata, Libre Caslon Condensed, Neue Montreal, IBM Plex Mono, Cardo, League Gothic), an ink, capitals or not, italic or not, tracking, and whether the name stands at the head of the spine or in its middle. Cloths run from near-black to bone and orange, and no book shares cloth, ink and face with the one beside it. A book with its own cover takes its cloth from the cover, and its record names an ink from the cover's own (gold for Beyond the Northern Wall, black for NICHIRIN).
+- A series with no setting of its own keeps the plain rule: cloth colour from its key still, muted (one of eight bookcloth colours when the still is black and white or missing), and Literata in cream foil.
+- The cloth has a weave that can be seen, as on the stripe.press shelf (Kirin, 7 December 2026: "Add book cover texture to books"): threads over and under, no two spun alike, standing up off the board so the lamp catches them. A series' own cover keeps its colours and takes the same relief.
+- A pale ink is foil stamped into the cloth: it catches the lamp as the book turns. A dark or coloured ink is pigment, flat on the cloth.
+- Spine: the series name running down it in its own face and ink, as large as the spine allows; the nation below and the Anthology mark at the foot, in the same ink, are the same on every book.
 - Cover: the series name, the nation, the years, and the key still set into the cover as a plate.
 - The key still is the first episode's banner until a series record names another. A series with no still has its name alone on the cover, set large, with the mark.
+- **A series can have its own cover** (Kirin, 7 December 2026: "Implement custom book covers"). A finished picture in `covers/`, named for its series (`covers/beyond-the-northern-wall.png`), takes the place of the drawn cover whole: nothing is added over it, no plate, no lettering, no hinge. The spine keeps its stamped lettering and takes its cloth colour from the picture's own ground beside the spine. `npm run covers` makes them ready (`public/covers/`, `src/data/covers.json`).
+- Every book is 2:3, the proportions the cover art is made at (2000 by 3000), so a cover is never cropped or stretched.
 
 **The room.** *(added)* One lamp over the centre of the shelf, so the books at the edges fall away into the dark. The board the books stand on is dark and polished and carries their reflections. Behind the shelf, the room takes the colour of the focused book's still, softly, once the shelf has stopped on it. The reader's pointer shifts the eye a few centimetres, so the shelf has depth to look into.
 
@@ -183,19 +187,20 @@ Two families.
 - **Page change:** the picture the reader clicked travels into its place on the next page (a ledger still into the episode's opening, a book cover into the series page), and the rest crosses through black in 300ms.
 - **Scrolling** is smoothed on every page.
 - **On load,** each page has one entrance: the shelf's lamp comes up as its books settle onto the board, left to right; the episode title sets line by line.
+- **Speed.** Nothing on the shelf jumps to a new state. A book coming forward, the cover's turn toward the pointer and the eye's shift each gather speed from rest and ease to a stop, on the clock and not by the frame, so they move alike on every screen.
 - **Hover:** a ledger row lights and its still grows slightly; on the shelf, the book under the pointer comes forward off the row, tips out and brightens, and the books beside it follow by less, so a wave runs along the spines as the pointer moves. The cover in focus turns to face the pointer. A name in the title row and its book answer each other: hovering either one brings out both.
 - **Reduced motion:** all of it stops; pages appear in their final state, the shelf is the ledger, the timeline's reel scrolls sideways by itself, and an episode's still stays with its opening.
 - No sound. No custom pointer. No parallax on text.
 
 ### Moving grounds
 
-Four pages have a moving ground behind them, chosen from React Bits' 68 backgrounds (Kirin, 7 December 2026: "Port all picks") and run without React. Each is faint, takes the pointer nowhere, stops when out of sight and is left out under reduced motion.
+Four pages have a moving ground behind them, chosen from React Bits' 68 backgrounds (Kirin, 7 December 2026: "Port all picks") and run without React. Each is plain to see at a glance and stays under the text (Kirin, 7 December 2026: Light Rays and Threads were "not obvious enough"), takes the pointer nowhere, stops when out of sight and is left out under reduced motion.
 
 | Page | Ground | As set here |
 |---|---|---|
-| Shelf | Light Rays | warm white, from the top centre: the lamp's light in the air, behind the books, fading as the shelf is left |
-| Compendium, and its views | Topography | grey contour lines behind the title, thinning out before the list; rises under the pointer |
-| Timeline | Threads | white, nearly level, behind the reel |
+| Shelf | Light Rays | warm white, from the top centre: the lamp's light in the air, behind the books, shafts plainly visible, fading as the shelf is left |
+| Compendium, and its views | Topography | grey contour lines behind the whole page, held in place while the list scrolls over them, so they never scroll away; rises under the pointer |
+| Timeline | Threads | white, nearly level, behind the reel, bright enough to read as threads |
 | Editor | Pattern Waves | grey halftone, like print |
 
 Series and episode pages have none: the still is the ground. The sources are in `src/scripts/backdrops/`, each with its notice (MIT + Commons Clause, David Haz).

@@ -2,6 +2,7 @@
 title: "Operational Losses 1"
 series: "horace-cobbler"
 authors: ["rudania"]
+nation: "elvester"
 posted: "2025-12-17"
 ic_dates: ["1928-03", "1914-11"]
 set_from: "1928-03"

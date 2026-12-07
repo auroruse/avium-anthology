@@ -4,6 +4,7 @@ series: "e-s-u"
 season: 1
 episode: 1
 authors: ["esu", "rudania"]
+nation: ["esu", "elvester"]
 posted: "2026-03-06"
 ic_dates: ["1929-09-20"]
 set_from: "1929-09-20"

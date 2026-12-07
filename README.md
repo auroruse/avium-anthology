@@ -12,5 +12,8 @@ Built with Astro. `DESIGN.md` is the design file: pages are built against it, an
 Episodes are markdown in `src/content/episodes/`, one file each. A series is a record in `src/content/series/`, and the
 main line's reading order is `src/content/orders/main-line.yaml`.
 
+A series can have its own cover on the shelf: put the finished picture in `covers/`, named for the series
+(`covers/beyond-the-northern-wall.png`, 2:3), and run `npm run covers`.
+
 The moving grounds in `src/scripts/backdrops/` are from React Bits (reactbits.dev), copyright David Haz, under MIT with
 the Commons Clause: they are used here as part of this site and are not to be sold or redistributed on their own.

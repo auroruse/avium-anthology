@@ -15,6 +15,9 @@ const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
 const text = (node) => (node.value ?? (node.children || []).map(text).join(''));
 const SCENE = /\d{4}|\d{1,2}[:.]\d{2}|\||~\s*\d|\b(morning|evening|night|noon|dawn|dusk|a\.?m\.?|p\.?m\.?)\b/i;
+// Astro has turned straight quotes into curly ones by the time this runs, so a speaker is looked up with them straightened:
+// the cast lists Eric D'Angelo and "Williams" as they were typed.
+const straight = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
 const CLOSE = /^\W*(to be continued|the end|end|fin|end of .*|finis)\W*$/i;
 
 export default function remarkScript() {
@@ -57,7 +60,7 @@ export default function remarkScript() {
         continue;
       }
       const m = first && first.type === 'text' && first.value.match(/^([^:\n]{1,40}): /);
-      if (!m || !cast.has(m[1])) { last = null; continue; }
+      if (!m || !(cast.has(m[1]) || cast.has(straight(m[1])))) { last = null; continue; }
       first.value = first.value.slice(m[0].length);
       p.children.unshift({ type: 'strong', data: { hProperties: { className: ['who'] } }, children: [{ type: 'text', value: m[1] }] });
       p.data = { hProperties: { className: m[1] === last ? ['line', 'same'] : ['line'] } };

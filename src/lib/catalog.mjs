@@ -24,16 +24,16 @@ export const nation = (id) => ({ id, name: nations[id]?.name || id || '', flag: 
 export const code = (d) => (d.episode != null ? `S${d.season}E${d.episode}` : '');
 export const href = (e) => url(`/${e.id}/`);
 /** Whose story an episode is: the nation it is written for, else the nations that wrote it. */
-export const of = (d) => (d.nation ? [d.nation] : d.authors);
+export const of = (d) => (d.nation ? [].concat(d.nation) : d.authors);
 
-/** The shelf's order: the main line as it is read, then every other series by nation. */
+/** The books on the shelf, in the order they stand (orders/shelf.yaml), and every series: the shelf's first, then the rest by nation. */
 export function shelved({ series, orders }) {
-  const line = [...new Set(orders['main-line'].rows.filter((r) => r.series && series[r.series]).map((r) => r.series))].map((id) => series[id]);
+  const shelf = [...new Set(orders.shelf.rows.filter((r) => r.series && series[r.series]).map((r) => r.series))].map((id) => series[id]);
   const weight = {};
   for (const s of Object.values(series)) weight[s.nation] = (weight[s.nation] || 0) + s.words;
-  const rest = Object.values(series).filter((s) => !line.includes(s))
+  const rest = Object.values(series).filter((s) => !shelf.includes(s))
     .sort((a, b) => (weight[b.nation] - weight[a.nation]) || String(a.nation).localeCompare(String(b.nation)) || (a.from || '9').localeCompare(b.from || '9'));
-  return { line, all: [...line, ...rest] };
+  return { shelf, all: [...shelf, ...rest] };
 }
 /** An episode's opening lines: its first paragraph of narration, cut at a sentence. */
 export function opening(body, most = 250) {
@@ -70,6 +70,7 @@ export async function catalog() {
     s.from = dated.map((e) => e.data.set_from).sort()[0];
     s.to = dated.map((e) => e.data.set_to).sort().at(-1);
     s.cover = still(records[s.id]?.cover || s.episodes.find((e) => e.data.banner)?.data.banner);
+    s.cloth = records[s.id]?.cloth; s.spine = records[s.id]?.spine;
     s.seasons = [...new Set(s.episodes.map((e) => e.data.season).filter((n) => n != null))];
     s.posted = s.episodes.map((e) => e.data.posted).sort().at(-1);
   }

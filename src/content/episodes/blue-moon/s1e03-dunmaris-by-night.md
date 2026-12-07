@@ -4,6 +4,7 @@ series: "blue-moon"
 season: 1
 episode: 3
 authors: ["esu", "rudania"]
+nation: ["esu", "elvester"]
 posted: "2026-02-19"
 ic_dates: ["1929-06-12"]
 set_from: "1929-06-12"

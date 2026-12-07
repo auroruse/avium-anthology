@@ -2,6 +2,7 @@
 title: "A Very Minor Incident"
 series: "standalone"
 authors: ["rudania"]
+nation: "elvester"
 posted: "2025-11-03"
 tags: []
 cast: ["Mary Dersham", "Prince Evan Caerwyn-Halbrecht"]

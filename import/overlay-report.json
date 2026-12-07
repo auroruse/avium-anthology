@@ -1,169 +1,123 @@
 [
  {
-  "episode": "mandatum-oculi-mundi/s1e01-nulla-poena-sine-lege",
+  "episode": "nichirin/s4e01-nulla-poena-sine-lege",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E1 — Nulla Poena Sine Lege.md",
-  "same": 67,
-  "changed": 1,
+  "same": 68,
+  "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "Kenzō Kamiya: The code of the Shogunate Armed Forces charges every commissioned officer with conduct in keeping with the honor of the service. The destruction of a civilian religious site, absent military necessity, in a war fought under a statute this government wrote to prosecute exactly this cate",
-    "now": "Kamiya: The code of the Shogunate Armed Forces charges every commissioned officer with conduct in keeping with the honor of the service. The destruction of a civilian religious site, absent military necessity, in a war fought under a statute this government wrote to prosecute exactly this category o"
-   }
-  ]
+  "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e02-kakugi-iv",
+  "episode": "nichirin/s4e02-kakugi-iv",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E2 — Kakugi IV.md",
   "same": 136,
   "changed": 0,
   "added": 0,
-  "dropped": 2,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e03-das-unheimliche",
+  "episode": "nichirin/s4e03-das-unheimliche",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E3 — Das Unheimliche.md",
   "same": 323,
   "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e04-a-cruel-directors-thesis",
+  "episode": "nichirin/s4e04-a-cruel-directors-thesis",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E4 — A Cruel Director's Thesis.md",
-  "same": 267,
-  "changed": 1,
-  "added": 1,
-  "dropped": 2,
-  "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "Takemikazuchi had been restrained for fifty-one hours, since the north gate at 04:10 on the ninth, when Takemikazuchi walked up to the duty officer with no signal sent, no request for extraction, and no notice given to any station between Shivon and Shinkeisei, and gave his own designation, and put ",
-    "now": "Takemikazuchi had been restrained for fifty-one hours, since the north gate at 10:10 on the fifth, when Takemikazuchi walked up to the duty officer with no signal sent, no request for extraction, and no notice given to any station between Shivon and Shinkeisei, and gave his own designation, and put "
-   }
-  ]
- },
- {
-  "episode": "mandatum-oculi-mundi/s1e05-requiem-for-a-dream",
-  "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E5 — Requiem for a Dream.md",
-  "same": 458,
+  "same": 269,
   "changed": 0,
-  "added": 1,
-  "dropped": 2,
+  "added": 0,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e06-proof-of-life",
+  "episode": "nichirin/s4e05-requiem-for-a-dream",
+  "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E5 — Requiem for a Dream.md",
+  "same": 459,
+  "changed": 0,
+  "added": 0,
+  "dropped": 0,
+  "unknownSpeakers": [],
+  "changes": []
+ },
+ {
+  "episode": "nichirin/s4e06-proof-of-life",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E6 — Proof of Life.md",
   "same": 128,
   "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e07-untouchable",
+  "episode": "nichirin/s4e07-untouchable",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E7 — Untouchable.md",
-  "same": 421,
-  "changed": 3,
+  "same": 424,
+  "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "Yachimata: Don't sulk. It was a good idea and it was the only one you had.",
-    "now": "Yachimata: Don't sulk. It was a good idea and it was the only one you had, which is the kindest thing anybody is going to say about it today."
-   },
-   {
-    "was": "Gendo Takahashi: Her scythe cannot clear a doorway. It cannot clear a two-metre ceiling. It has a dead length at the haft that any trained person walks into, and one did, twenty minutes ago, and she is forty. It is a bad weapon, and she is extremely good with it.She could draw anything in this build",
-    "now": "Takahashi: The scythe does not clear a doorway. It does not clear a two-metre ceiling. It has a dead length at the haft that any trained person walks into, and one did, twenty minutes ago, and she is forty. It is a bad weapon, and she is extremely good with it.She could draw anything in this buildin"
-   },
-   {
-    "was": "Masashi Miyamoto: I signed it at twenty-eight and Okamura was dead by seven the next morning. I have gone looking for the moment in myself where I decided that. It isn't there. It happened somewhere I don't have access to and it did the whole thing without me, and I have not put my hand near anythin",
-    "now": "Masashi: I signed it at twenty-eight and Okamura was dead by seven the next morning. I have gone looking for the moment in myself where I decided that. It isn't there. It happened somewhere I don't have access to and it did the whole thing without me, and I have not put my hand near anything that ca"
-   }
-  ]
+  "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e08-zei",
+  "episode": "nichirin/s4e08-zei",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E8 — Zei.md",
-  "same": 330,
-  "changed": 2,
+  "same": 332,
+  "changed": 0,
   "added": 0,
-  "dropped": 2,
+  "dropped": 0,
   "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "Thirty-one years distributed across a hundred unlogged shifts, nine subordinate clauses, one absence on a shelf in a ward office, and whatever two women were still carrying out of a lobby in January. At six-forty on the morning of the fourteenth of February, a man who will never know any of that pul",
-    "now": "Thirty-one years distributed across a hundred unlogged shifts, nine subordinate clauses, one absence on a shelf in a ward office, and whatever two women were still carrying out of a lobby in January. At six-forty on the morning of the fourteenth of February, a man who will never know any of that pul"
-   },
-   {
-    "was": "## Gōtoku, Shinkeisei | 06:44,",
-    "now": "## Gōtoku, Shinkeisei | 06:44"
-   }
-  ]
+  "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e09-the-remains-of-the-day",
+  "episode": "nichirin/s4e09-the-remains-of-the-day",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E9 — The Remains of the Day.md",
   "same": 162,
   "changed": 0,
   "added": 0,
-  "dropped": 2,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
-  "episode": "mandatum-oculi-mundi/s1e10-you-can-not-redo",
+  "episode": "nichirin/s4e10-you-can-not-redo",
   "from": "Avium/Episodes/Mandatum Oculi Mundi/S1E10 — You Can (Not) Redo.md",
   "same": 376,
   "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
  {
   "episode": "sundown/s1e01-red-sorghum",
   "from": "Avium/Episodes/Sundown/S1E1 — Red Sorghum.md",
-  "same": 176,
-  "changed": 1,
+  "same": 177,
+  "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "The grave had been cut at the foot of the south terrace, in the open, with the earth turned up beside it in a heap somebody had squared with a spade. Duanmu Xin,the new president and the voice on the standards, stood at its head in a navy jacket buttoned to the throat and no coat, with the black gau",
-    "now": "The grave had been cut at the foot of the south terrace, in the open, with the earth turned up beside it in a heap somebody had squared with a spade. Duanmu Xin, the new President and the voice on the standards, stood at its head in a navy jacket buttoned to the throat and no coat, with the black ga"
-   }
-  ]
+  "changes": []
  },
  {
   "episode": "sundown/s1e02-kakugi-v",
   "from": "Avium/Episodes/Sundown/S1E2 — Kakugi V.md",
-  "same": 207,
-  "changed": 2,
+  "same": 209,
+  "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
-  "changes": [
-   {
-    "was": "Kiyoshi Kiryū: Eireland was never a special case. It is only closer.",
-    "now": "Kiryū: \"Eireland was never a special case. It is only closer.\""
-   },
-   {
-    "was": "Kiyoshi Kiryū: There is no such garrison.",
-    "now": "Kiryū: \"There is no such garrison.\""
-   }
-  ]
+  "changes": []
  },
  {
   "episode": "the-engawa/s1e01-yoroshiku",
@@ -171,7 +125,7 @@
   "same": 152,
   "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  },
@@ -181,7 +135,7 @@
   "same": 329,
   "changed": 0,
   "added": 0,
-  "dropped": 1,
+  "dropped": 0,
   "unknownSpeakers": [],
   "changes": []
  }

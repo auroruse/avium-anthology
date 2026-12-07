@@ -6,3 +6,5 @@ dist/
 # The import's list of Discord names, and working pictures
 import/accounts.json
 backgrounds-shortlist.png
+# Cover source art; the shelf uses the copies in public/covers
+covers/*.png

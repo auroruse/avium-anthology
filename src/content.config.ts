@@ -9,7 +9,7 @@ const episodes = defineCollection({
     season: z.number().optional(),
     episode: z.number().optional(),
     authors: z.array(z.string()).default([]),     // nations, as the Talopedia bylines them
-    nation: z.string().optional(),                // whose story it is, when not the writer's own nation
+    nation: z.union([z.string(), z.array(z.string())]).optional(),   // whose story it is, when not the writer's own nation: one, or one for each writer
     posted: z.string(),                           // the day it went up, YYYY-MM-DD
     ic_dates: z.array(z.string()).default([]),    // every in-world date its scene headers name
     set_from: z.string().optional(),              // when it is set, flashbacks and epilogues aside
@@ -27,6 +27,12 @@ const series = defineCollection({
   schema: z.object({
     name: z.string(),
     cover: z.string().optional(),                 // the still on its book; the first episode's banner when absent
+    cloth: z.string().optional(),                 // its book's cloth colour; a cover of its own overrides it
+    spine: z.object({                             // how its name is set on the spine
+      face: z.enum(['literata', 'caslon', 'grotesk', 'mono', 'cardo', 'gothic']).default('literata'),
+      ink: z.string().optional(), caps: z.boolean().default(false), italic: z.boolean().default(false),
+      track: z.number().default(0), place: z.enum(['top', 'middle']).default('top'),
+    }).optional(),
   }),
 });
 

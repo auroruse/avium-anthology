@@ -9,7 +9,7 @@ import { navigate } from 'astro:transitions/client';
 import { still } from './site.js';
 
 const FOV = 32;
-const RATIO = 0.69;     // a cover's width over its height
+const RATIO = 2 / 3;    // a cover's width over its height: the proportions cover art is made at
 const FRONT = 0.36;     // how far in front of the spines the focused cover stands
 const TURN = 84 * Math.PI / 180;   // how far it turns: not quite square to the reader, so its depth still shows
 const GAP = 0.012;      // the extra room its neighbours give it, each side
@@ -18,7 +18,9 @@ const FOIL = '#efe4c8';
 // A second sheet under each face says how the surface takes light: green is roughness, blue is metal.
 const MATT = 'rgb(0,238,0)', STAMPED = 'rgb(0,92,150)', PRINT = 'rgb(0,165,0)';
 const LAMP = 3.4, ROOM = 0.22;
-const CELLS = 16;       // weave tiles down a face
+const CELLS = 2;        // weave tiles down a face
+const PITCH = 4, TILE = 512;   // a thread's width and the weave tile's side, in a face sheet's pixels
+const BUMP = 1;         // how far the threads stand up off the board
 // Under the pointer: how far a spine comes forward and tips out, how far along the row its neighbours follow,
 // how much brighter it gets, and how far the focused cover turns to face the pointer.
 const PULL = 0.15, TIP = 0.1, REACH = 0.2, BESIDE = 0.55, SHINE = 0.34, FACE = [0.13, 0.075];
@@ -27,28 +29,58 @@ const READ = '"Literata Variable", Georgia, serif', UI = '"Neue Montreal", Helve
 
 const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ease = (t) => t * t * (3 - 2 * t);
-
-/** The cloth's weave: one thread over, one under, laid over the cloth's colour. */
-function weave() {
-  const [c, g] = sheet(64, 64);
-  for (let y = 0; y < 64; y += 2) for (let x = 0; x < 64; x += 2) {
-    const v = (((x + y) / 2) % 2 ? 214 : 255) - Math.random() * 22;
-    g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, 2, 2);
-  }
-  return c;
+// How a book turns as it nears the centre: no speed and no pull at either end, so the turn has no start or stop to see.
+const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+// A move that starts from rest: it gathers speed early, then takes most of its time to come to a stop.
+const sweep = (t) => 1 - (1 - t ** 1.7) ** 3;
+/** Moves s[key] toward `to` so it would arrive in about `time` seconds, keeping its speed in s[key + 'v']: it starts from rest,
+    never overshoots, and takes the same time on every screen. Says whether it is still moving. */
+function damp(s, key, to, time, dt) {
+  const w = 2 / time, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), off = s[key] - to, v = key + 'v', t = ((s[v] || 0) + w * off) * dt;
+  s[v] = ((s[v] || 0) - w * t) * e; s[key] = to + (off + t) * e;
+  if (Math.abs(s[key] - to) < 0.0005 && Math.abs(s[v]) < 0.002) { s[key] = to; s[v] = 0; return false; }
+  return true;
 }
-let threads = null;
+
+/** Bookcloth: a plain weave, one thread over and one under. Two sheets come out of it: the shade each thread lays
+    over the cloth's colour, and how high it stands, which is what the lamp catches. */
+function weave() {
+  const [shade, gs] = sheet(TILE, TILE), [high, gh] = sheet(TILE, TILE), a = gs.createImageData(TILE, TILE), b = gh.createImageData(TILE, TILE), n = TILE / PITCH;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // No two threads are spun alike: each has its own weight the whole way along it, and now and then one is a slub, thicker and paler.
+  const spun = () => Array.from({ length: n }, () => (rnd() < 0.12 ? 1 : 0.6 + rnd() * 0.28));
+  const warp = spun(), weft = spun(), round = (t) => Math.pow(Math.sin(Math.PI * t), 0.6);
+  for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) {
+    const i = (x / PITCH) | 0, j = (y / PITCH) | 0, u = (x % PITCH + 0.5) / PITCH, v = (y % PITCH + 0.5) / PITCH;
+    // Each thread runs the whole way, round across its width, rising over one thread and dipping under the next.
+    const down = warp[i] * round(u) * (0.25 + 0.375 * (1 + Math.cos(Math.PI * (j + v - 0.5 + i))));
+    const along = weft[j] * round(v) * (0.25 + 0.375 * (1 + Math.cos(Math.PI * (i + u + 0.5 + j))));
+    const up = Math.max(down, along) * (0.93 + rnd() * 0.07);
+    const at = (y * TILE + x) * 4, s = Math.round(255 * (0.74 + 0.26 * up)), r = Math.round(255 * up);
+    a.data[at] = a.data[at + 1] = a.data[at + 2] = s; b.data[at] = b.data[at + 1] = b.data[at + 2] = r; a.data[at + 3] = b.data[at + 3] = 255;
+  }
+  gs.putImageData(a, 0, 0); gh.putImageData(b, 0, 0);
+  return [shade, high];
+}
+let threads = null, relief = null;
 /** Cloth: the colour, then the weave over it. */
 function clothed(g, w, h, colour) {
   g.fillStyle = colour; g.fillRect(0, 0, w, h);
   g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(threads, 'repeat'); g.fillRect(0, 0, w, h); g.restore();
 }
-/** Lettering stamped into the cloth: a shadow where it is pressed in, then the foil. */
-function stamp(g, light, draw) {
-  if (!light) { g.save(); g.fillStyle = 'rgba(0,0,0,0.38)'; g.translate(0, 1.6); draw(); g.restore(); }
-  g.fillStyle = light ? STAMPED : FOIL; draw();
+/** Lettering on the cloth, in the book's own ink. A pale ink is foil: pressed in, with a shadow under it, and bright in the lamp.
+    A dark or coloured ink is pigment, flat on the cloth, so the second sheet leaves it matt. */
+function stamp(g, light, draw, b) {
+  if (light) { if (b.foil) { g.fillStyle = STAMPED; draw(); } return; }
+  if (b.foil) { g.save(); g.fillStyle = 'rgba(0,0,0,0.38)'; g.translate(0, 1.6); draw(); g.restore(); }
+  g.fillStyle = b.ink; draw();
 }
+// The faces a spine's name can be set in: family, weight, and how large it stands against the spine's width.
+const FACES = {
+  literata: [READ, 400, 0.44], caslon: [`"Libre Caslon Condensed Variable", ${READ}`, 500, 0.64], grotesk: [UI, 500, 0.4],
+  mono: [`"IBM Plex Mono", ui-monospace, monospace`, 400, 0.36], cardo: [`Cardo, ${READ}`, 400, 0.48], gothic: [`"League Gothic", ${UI}`, 400, 0.74],
+};
+const bright = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 /** The edges of the pages. */
 function pages() {
   const [c, g] = sheet(256, 4);
@@ -67,7 +99,7 @@ function board() {
 
 /** A spine: the name running down it, the nation below, the mark at the foot. */
 function spine(b, light) {
-  const h = 1024, w = Math.max(40, Math.round(h * b.t / b.h)), [c, g] = sheet(w, h);
+  const h = 1024, w = Math.max(40, Math.round(h * b.t / b.h)), [c, g] = sheet(w, h), ink = (draw) => stamp(g, light, draw, b);
   if (light) { g.fillStyle = MATT; g.fillRect(0, 0, w, h); } else {
     clothed(g, w, h, b.cloth);
     // The spine is rounded: darker toward both edges, a little light where it faces the lamp.
@@ -77,28 +109,32 @@ function spine(b, light) {
   }
   g.textBaseline = 'middle';
   const mark = Math.min(w * 0.5, 46), markTop = h - 58 - mark, head = 70;
-  stamp(g, light, () => { g.save(); g.translate((w - mark) / 2, markTop); g.scale(mark / 22, mark / 22); MARK.forEach((d) => g.fill(new Path2D(d))); g.restore(); });
+  ink(() => { g.save(); g.translate((w - mark) / 2, markTop); g.scale(mark / 22, mark / 22); MARK.forEach((d) => g.fill(new Path2D(d))); g.restore(); });
   const small = clamp(w * 0.26, 15, 24);
   let end = markTop - 44;
   if (b.nation) {
     g.font = `500 ${small}px ${UI}`;
     g.save(); g.globalAlpha = light ? 1 : 0.78;
-    stamp(g, light, () => { g.save(); g.translate(w / 2, end); g.rotate(Math.PI / 2); g.textAlign = 'right'; g.fillText(b.nation, 0, 1); g.restore(); });
+    ink(() => { g.save(); g.translate(w / 2, end); g.rotate(Math.PI / 2); g.textAlign = 'right'; g.fillText(b.nation, 0, 1); g.restore(); });
     g.restore();
     end -= g.measureText(b.nation).width + 40;
   }
-  let size = clamp(w * 0.44, 20, 56);
-  g.font = `400 ${size}px ${READ}`;
-  const wide = g.measureText(b.name).width;
-  if (wide > end - head) { size *= (end - head) / wide; g.font = `400 ${size}px ${READ}`; }
-  stamp(g, light, () => { g.save(); g.translate(w / 2, head); g.rotate(Math.PI / 2); g.fillText(b.name, 0, size * 0.04); g.restore(); });
+  // The name, in the book's own face: as large as the spine's width and length allow, and centred across it by its own ink.
+  const set = b.spine, [family, weight, share] = FACES[set.face] || FACES.literata, name = set.caps ? b.name.toUpperCase() : b.name;
+  const face = (px) => { g.font = `${set.italic ? 'italic ' : ''}${weight} ${px}px ${family}`; g.letterSpacing = `${(set.track || 0) * px}px`; return g.measureText(name); };
+  let size = clamp(w * share, 20, 78), q = face(size);
+  if (q.width > end - head) { size *= (end - head) / q.width; q = face(size); }
+  g.textBaseline = 'alphabetic';
+  const from = set.place === 'middle' ? head + (end - head - q.width) / 2 : head, drop = (q.actualBoundingBoxAscent - q.actualBoundingBoxDescent) / 2;
+  ink(() => { g.save(); g.translate(w / 2, from); g.rotate(Math.PI / 2); g.textAlign = 'left'; g.fillText(name, 0, drop); g.restore(); });
+  g.letterSpacing = '0px';
   return c;
 }
 
 /** A cover: the key still set in as a plate, the name under it, the nation and the years at the foot.
     A series with no still has the name alone, set large. */
 function cover(b, img, light) {
-  const h = 1024, w = Math.round(h * RATIO), m = Math.round(w * 0.105), room = w - 2 * m, [c, g] = sheet(w, h);
+  const h = 1024, w = Math.round(h * RATIO), m = Math.round(w * 0.105), room = w - 2 * m, [c, g] = sheet(w, h), ink = (draw) => stamp(g, light, draw, b);
   if (light) { g.fillStyle = MATT; g.fillRect(0, 0, w, h); } else {
     clothed(g, w, h, b.cloth);
     // The hinge: the groove a hardback's cover folds along, beside the spine.
@@ -118,26 +154,37 @@ function cover(b, img, light) {
     y += ph + Math.round(h * 0.065);
   } else y = Math.round(h * 0.12);
   g.textBaseline = 'alphabetic';
-  let size = img ? 84 : 128, lines;
+  // The name on the cover is in the face its spine is set in.
+  const set = b.spine, [family, weight, share] = FACES[set.face] || FACES.literata, name = set.caps ? b.name.toUpperCase() : b.name;
+  let size = Math.round((img ? 84 : 128) * Math.min(1.4, share / 0.44)), lines;
   for (;;) {
-    g.font = `300 ${size}px ${READ}`;
+    g.font = `${set.italic ? 'italic ' : ''}${family === READ ? 300 : weight} ${size}px ${family}`; g.letterSpacing = `${(set.track || 0) * size}px`;
     lines = [];
-    for (const word of b.name.split(' ')) {
+    for (const word of name.split(' ')) {
       const last = lines.at(-1);
       if (last != null && g.measureText(`${last} ${word}`).width <= room) lines[lines.length - 1] = `${last} ${word}`; else lines.push(word);
     }
     if ((lines.length <= (img ? 3 : 5) && lines.every((l) => g.measureText(l).width <= room)) || size <= 34) break;
     size -= 4;
   }
-  stamp(g, light, () => lines.forEach((l, i) => g.fillText(l, m - size * 0.03, y + size * 0.8 + i * size * 1.1)));
+  ink(() => lines.forEach((l, i) => g.fillText(l, m - size * 0.03, y + size * 0.8 + i * size * 1.1)));
+  g.letterSpacing = '0px';
   const foot = h - m;
-  if (!img) stamp(g, light, () => { g.save(); g.translate(m, foot - 148); g.scale(3, 3); MARK.forEach((d) => g.fill(new Path2D(d))); g.restore(); });
-  g.save(); g.globalAlpha = light ? 1 : 0.5; stamp(g, light, () => g.fillRect(m, foot - 46, room, 1.5)); g.restore();
+  if (!img) ink(() => { g.save(); g.translate(m, foot - 148); g.scale(3, 3); MARK.forEach((d) => g.fill(new Path2D(d))); g.restore(); });
+  g.save(); g.globalAlpha = light ? 1 : 0.5; ink(() => g.fillRect(m, foot - 46, room, 1.5)); g.restore();
   g.font = `500 25px ${UI}`; g.globalAlpha = light ? 1 : 0.82;
-  stamp(g, light, () => {
+  ink(() => {
     g.textAlign = 'left'; if (b.nation) g.fillText(b.nation, m, foot);
     g.textAlign = 'right'; g.fillText(b.years, w - m, foot);
   });
+  return c;
+}
+
+/** A series' own cover: the picture as it was made, filling the board. One of other proportions is cut to fit, from the middle. */
+function own(img) {
+  const h = 1536, w = Math.round(h * RATIO), [c, g] = sheet(w, h), k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, (w - img.naturalWidth * k) / 2, (h - img.naturalHeight * k) / 2, img.naturalWidth * k, img.naturalHeight * k);
   return c;
 }
 
@@ -145,7 +192,7 @@ let live = null;
 
 async function make(root) {
   const stage = root.querySelector('.stage'), canvas = stage.querySelector(':scope > canvas'), well = stage.querySelector('.well');
-  const run = stage.querySelector('.run'), titles = [...run.children], group = stage.querySelector('#shelf-group'), ghost = stage.querySelector('.ghost');
+  const run = stage.querySelector('.run'), titles = [...run.children], ghost = stage.querySelector('.ghost');
   const backs = [...stage.querySelectorAll('.back i')];
   const field = (k) => stage.querySelector(`[data-f="${k}"]`);
   const books = JSON.parse(root.querySelector('#shelf-data').textContent), N = books.length;
@@ -157,7 +204,8 @@ async function make(root) {
   const sharpest = renderer.capabilities.getMaxAnisotropy();
 
   const done = new AbortController(), on = (el, ev, fn, opt) => el.addEventListener(ev, fn, { signal: done.signal, ...opt });
-  let alive = true, dirty = true, tick = null, watch = null, idle = 0;
+  let alive = true, dirty = true, tick = null, watch = null, idle = 0, step = 1 / 60;
+  let bound = 0;   // where the shelf is going
   const pos = { f: 0 }, glow = { v: 0 };   // where the shelf is turned to, counted in books, and how far up the lamp is
   const wake = () => { dirty = true; };
   const tidy = [];
@@ -170,6 +218,10 @@ async function make(root) {
   // The title row is measured, so its face has to be in before the first frame.
   const type = getComputedStyle(titles[0]).fontFamily, names = books.map((b) => b.name).join(' ');
   await Promise.all([`300 80px ${READ}`, `400 40px ${READ}`, `500 24px ${UI}`].map((f) => document.fonts.load(f)).concat([`400 60px ${type}`, `italic 400 60px ${type}`].map((f) => document.fonts.load(f, names))));
+  // Every book's ink, and the faces their spines are set in.
+  books.forEach((b) => { b.spine ||= {}; b.ink = b.spine.ink || FOIL; b.foil = bright(b.ink) > 0.55; });
+  const used = [...new Set(books.map((b) => b.spine.face || 'literata'))].flatMap((f) => [`${FACES[f][1]} 40px ${FACES[f][0]}`, `italic ${FACES[f][1]} 40px ${FACES[f][0]}`]);
+  await Promise.all(used.map((f) => document.fonts.load(f, names + names.toUpperCase())));
   if (!alive) return null;
 
   // One lamp over the centre of the shelf, so the books at the edges fall away into the dark,
@@ -191,12 +243,15 @@ async function make(root) {
   const material = (o) => { const m = new MeshStandardMaterial({ roughness: 0.93, metalness: 0, ...o }); tidy.push(m); return m; };
   // Bookcloth: matt, with the pale bloom woven cloth shows at a glancing angle.
   const fabric = (b, o) => {
-    const m = new MeshPhysicalMaterial({ roughness: 0.95, metalness: 0, sheen: 0.22, sheenRoughness: 0.6, sheenColor: new Color(b.cloth).lerp(new Color('#ffffff'), 0.3), ...o });
+    const m = new MeshPhysicalMaterial({ roughness: 0.95, metalness: 0, sheen: 0.22, sheenRoughness: 0.6, sheenColor: new Color(b.cloth).lerp(new Color('#ffffff'), 0.3), bumpMap: grain, bumpScale: BUMP, ...o });
     tidy.push(m); return m;
   };
   const stamped = (sheetOf) => { const t = texture(sheetOf, null, true); return { roughnessMap: t, metalnessMap: t, roughness: 1, metalness: 1 }; };
-  threads = threads || weave();
+  if (!threads) [threads, relief] = weave();
   const plain = texture(threads, [CELLS * RATIO, CELLS]); plain.colorSpace = SRGBColorSpace;
+  // The weave's relief, laid thread for thread over the shade drawn into each face. A spine is narrower, so it has its own count across.
+  const grain = texture(relief, [CELLS * RATIO, CELLS]);
+  const narrow = (b) => { const t = grain.clone(); t.repeat.set(Math.max(40, Math.round(1024 * b.t / b.h)) / TILE, CELLS); t.needsUpdate = true; tidy.push(t); return t; };
   const edgeMap = texture(pages()); edgeMap.wrapS = RepeatWrapping;
   const paper = material({ map: edgeMap, roughness: 1 });
 
@@ -212,7 +267,7 @@ async function make(root) {
     b.w = b.h * RATIO; b.hov = 0; b.rise = 0; b.e = 0; b.x = 0;
     // Each face can give off a little of its own colour, which is how a book under the pointer brightens.
     b.cloth3 = fabric(b, { color: b.cloth, map: plain, emissive: b.cloth, emissiveMap: plain, emissiveIntensity: 0 });
-    const face = texture(spine(b)), back = b.back = fabric(b, { map: face, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: 0, ...stamped(spine(b, true)) });
+    const face = texture(spine(b)), back = b.back = fabric(b, { map: face, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: 0, bumpMap: narrow(b), ...stamped(spine(b, true)) });
     const shape = new RoundedBoxGeometry(b.t, b.h, b.w, 3, 0.007); tidy.push(shape);
     const faces = [b.cloth3, b.cloth3, paper, paper, back, paper];
     b.mesh = new Mesh(shape, faces);
@@ -228,18 +283,29 @@ async function make(root) {
   const dress = (b) => {
     if (b.cover || b.dressing) return;
     b.dressing = true;
-    const put = (img) => {
-      if (!alive) return;
-      const map = new CanvasTexture(cover(b, img)); map.colorSpace = SRGBColorSpace; map.anisotropy = sharpest;
-      const how = new CanvasTexture(cover(b, img, true)); how.anisotropy = sharpest;
-      b.cover = new MeshPhysicalMaterial({ map, roughnessMap: how, metalnessMap: how, roughness: 1, metalness: 1, sheen: 0.22, sheenRoughness: 0.6, sheenColor: b.cloth3.sheenColor,
-        emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0 });
+    const wear = (sheetOf, how) => {
+      const map = new CanvasTexture(sheetOf); map.colorSpace = SRGBColorSpace; map.anisotropy = sharpest;
+      b.cover = new MeshPhysicalMaterial({ map, sheen: 0.22, sheenRoughness: 0.6, sheenColor: b.cloth3.sheenColor, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0, bumpMap: grain, bumpScale: BUMP, ...how });
       b.mesh.material[0] = b.cover; wake();
     };
-    if (!b.still) return put(null);
-    const img = new Image(); img.onload = () => put(img); img.onerror = () => put(null); img.src = b.still.src;
+    const load = (src, then, otherwise) => { const img = new Image(); img.onload = () => { if (alive) then(img); }; img.onerror = () => { if (alive) otherwise(); }; img.src = src; };
+    // The drawn cover: cloth, the still as a plate, and foil that shines where the second sheet says it is stamped.
+    const put = (img) => {
+      const how = new CanvasTexture(cover(b, img, true)); how.anisotropy = sharpest;
+      const face = cover(b, img), extra = { roughnessMap: how, metalnessMap: how, roughness: 1, metalness: 1 };
+      // The plate is a print set into the cloth, so the weave stops at its edge: this cover has its own relief, flat under the picture.
+      if (b.plate) {
+        const [c, g] = sheet(face.width, face.height); g.fillStyle = g.createPattern(relief, 'repeat'); g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = '#808080'; g.fillRect(b.plate.x * c.width, b.plate.y * c.height, b.plate.w * c.width, b.plate.h * c.height);
+        extra.bumpMap = new CanvasTexture(c); extra.bumpMap.anisotropy = sharpest;
+      }
+      wear(face, extra);
+    };
+    const drawn = () => (b.still ? load(b.still.src, put, () => put(null)) : put(null));
+    // Its own cover, when the series has one: printed paper, matt all over. If the picture will not load, the drawn cover stands in.
+    if (b.art) load(b.art, (img) => wear(own(img), { roughness: 0.88, metalness: 0, sheen: 0 }), drawn); else drawn();
   };
-  const strip = (b) => { if (!b.cover) return; b.mesh.material[0] = b.cloth3; b.cover.map.dispose(); b.cover.roughnessMap.dispose(); b.cover.dispose(); b.cover = null; b.dressing = false; };
+  const strip = (b) => { if (!b.cover) return; b.mesh.material[0] = b.cloth3; b.cover.map.dispose(); b.cover.roughnessMap?.dispose(); if (b.cover.bumpMap !== grain) b.cover.bumpMap?.dispose(); b.cover.dispose(); b.cover = null; b.dressing = false; };
   tidy.push({ dispose: () => books.forEach(strip) });
 
   // The stage: where the books stand on the screen, and how many pixels a unit of shelf is.
@@ -275,7 +341,7 @@ async function make(root) {
     unit = h / (2 * tan * (far + FRONT));
     tw = titles.map((t) => t.offsetWidth); tg = gap();
     // A name wider than the screen slides from end to end while its book is in focus.
-    const fits = w - 2 * parseFloat(getComputedStyle(group).marginLeft || 0) - 8;
+    const fits = w - 2 * parseFloat(getComputedStyle(stage.querySelector('.at')).marginLeft || 0) - 8;
     titles.forEach((t, i) => { const over = Math.max(0, (tw[i] - fits) / 2); t.classList.toggle('long', over > 0); t.style.setProperty('--over', `${over.toFixed(0)}px`); });
     wake();
   }
@@ -299,7 +365,7 @@ async function make(root) {
     feel();
     const facing = hot.i >= 0 && books[hot.i].e > 0.5;
     const tx = facing ? (hot.v - 0.5) * 2 * FACE[1] : 0, ty = facing ? (hot.u - 0.5) * 2 * FACE[0] : 0;
-    if (Math.abs(tx - tilt.x) + Math.abs(ty - tilt.y) > 0.0004) { tilt.x += (tx - tilt.x) * 0.16; tilt.y += (ty - tilt.y) * 0.16; wake(); }
+    if (damp(tilt, 'x', tx, 0.16, step) | damp(tilt, 'y', ty, 0.16, step)) wake();
     for (let i = 0; i < N; i++) {
       const b = books[i], d = Math.abs(around(i));
       b.e = ease(Math.max(0, 1 - d)); b.a = b.e * TURN;
@@ -314,8 +380,7 @@ async function make(root) {
       let want = 0;
       if (hot.i === i || called === i) want = 1;
       else if (hot.i >= 0 && !facing) { const d = Math.max(0, Math.abs(x - hot.x) - b.t / 2) / REACH; if (d < 1) want = BESIDE * (1 - d) ** 2; }
-      const more = want - b.hov;
-      if (Math.abs(more) > 0.002) { b.hov += more * (more > 0 ? 0.28 : 0.12); wake(); } else b.hov = want;
+      if (damp(b, 'hov', want, want > b.hov ? 0.13 : 0.3, step)) wake();
       const out = b.hov * (1 - b.e);
       b.outer.position.set(x, b.rise, b.e * (FRONT - b.t / 2 + b.w / 2) + out * PULL + b.hov * b.e * 0.05);
       b.outer.rotation.x = out * TIP + tilt.x * b.e;
@@ -324,9 +389,9 @@ async function make(root) {
       b.outer2.position.copy(b.outer.position); b.outer2.rotation.x = b.outer.rotation.x; b.turn2.rotation.y = b.turn.rotation.y;
     });
     // The reader's pointer shifts the eye a little, so the shelf has depth to look into.
-    eye.x += (aim.x - eye.x) * 0.08; eye.y += (aim.y - eye.y) * 0.08;
+    const shifting = damp(eye, 'x', aim.x, 0.35, step) | damp(eye, 'y', aim.y, 0.35, step);
     camera.position.x = eye.x; camera.position.y = 0.5 + eye.y; camera.lookAt(eye.x * 0.35, 0.5 + eye.y * 0.35, 0);
-    if (Math.abs(aim.x - eye.x) + Math.abs(aim.y - eye.y) > 0.0005) wake();
+    if (shifting) wake();
 
     // The title row rides the same ring: the focused name upright, its neighbours dimmed and in italics.
     const half = stage.clientWidth / 2;
@@ -342,20 +407,16 @@ async function make(root) {
     if (now !== shown) show(now);
   }
 
-  // The foot row: the book in focus, and where Read and Episodes go.
+  // The foot row: the book in focus, and where Read goes.
   function show(i) {
     const b = books[i]; shown = i;
-    group.textContent = b.main ? 'Main Line' : 'All Series';
     field('name').textContent = b.name;
     const who = field('nation'); who.replaceChildren();
     if (b.nation) { if (b.flag) { const img = new Image(); img.src = b.flag; img.alt = ''; who.append(img); } who.append(b.nation); }
     field('years').textContent = b.years;
-    field('count').textContent = `${b.count} ${b.count === 1 ? 'episode' : 'episodes'}`;
-    let at = {}, last = -1;
-    try { at = JSON.parse(localStorage.getItem('aa:at')) || {}; } catch { /* private window */ }
-    b.episodes.forEach(([id], j) => { if (at[id] >= 0.97) last = j; });
-    field('read').href = (b.episodes[last + 1] || b.episodes[0])[1];
-    field('episodes').href = b.href;
+    field('count').textContent = `${b.count} ${b.count === 1 ? 'EPISODE' : 'EPISODES'}`;
+    field('words').textContent = `${b.words} WORDS`;
+    field('read').href = b.href;
     // The room behind the shelf takes the colour of the focused book's still, once the shelf has stopped on it.
     clearTimeout(dim);
     dim = setTimeout(() => {
@@ -366,7 +427,8 @@ async function make(root) {
     }, 260);
   }
 
-  tick = () => {
+  tick = (time, delta) => {
+    step = Math.min((delta || 16.7) / 1000, 1 / 30);   // the time since the last frame, never more than a slow frame's worth
     if (!dirty) return; dirty = false;
     if (gone >= 1) return;   // scrolled out of sight
     lamp.intensity = LAMP * glow.v * (1 - 0.8 * gone); scene.environmentIntensity = ROOM * glow.v * (1 - 0.8 * gone);
@@ -390,9 +452,13 @@ async function make(root) {
   // Travel: the shelf has its own place, apart from the page's scroll. Left alone, it settles with one book centred.
   const wrap = (v) => ((v % N) + N) % N;
   const keep = () => { pos.f = wrap(pos.f); try { sessionStorage.setItem('aa:shelf', books[Math.round(pos.f) % N].id); } catch { /* private window */ } };
-  const glide = (to, duration = 0.7) => { gsap.killTweensOf(pos); gsap.to(pos, { f: to, duration, ease: 'power3.out', onUpdate: wake, onComplete: keep }); };
+  // From rest the shelf gathers speed and then slows, longer for a longer way; already moving (a throw, a key held down) it only slows.
+  const glide = (to, duration, moving = gsap.isTweening(pos)) => {
+    gsap.killTweensOf(pos); bound = to;
+    gsap.to(pos, { f: to, duration: duration ?? 0.58 + 0.17 * Math.sqrt(Math.abs(to - pos.f)), ease: moving ? 'power3.out' : sweep, onUpdate: wake, onComplete: keep });
+  };
   const go = (i) => { const d = i - pos.f; glide(pos.f + d - N * Math.round(d / N)); };   // the short way round the ring
-  const settle = () => { if (!drag) glide(Math.round(pos.f), 0.45); };
+  const settle = () => { if (!drag) glide(Math.round(pos.f), 0.5); };
   const seen = () => scrollY < stage.clientHeight * 0.5;
 
   const pick = (ev) => { const hit = strike(ev.clientX, ev.clientY); return hit ? hit.object.userData.i : -1; };
@@ -414,7 +480,7 @@ async function make(root) {
     const was = drag; drag = null; canvas.classList.remove('held');
     if (was.moved) {
       const thrown = ev.timeStamp - was.when < 80 ? clamp(was.speed * 260, -7, 7) : 0;
-      return glide(Math.round(pos.f + thrown), 0.5 + Math.min(0.7, Math.abs(thrown) * 0.1));
+      return glide(Math.round(pos.f + thrown), 0.5 + Math.min(0.7, Math.abs(thrown) * 0.1), thrown !== 0);
     }
     if (ev.type === 'pointercancel') return settle();
     const i = pick(ev);
@@ -431,7 +497,8 @@ async function make(root) {
   on(document, 'keydown', (ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || !seen()) return;
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-    ev.preventDefault(); go(Math.round(pos.f) + (ev.key === 'ArrowRight' ? 1 : -1));
+    // A key pressed while the shelf is still moving counts from where it is going, so quick presses are not lost.
+    ev.preventDefault(); go((gsap.isTweening(pos) ? bound : Math.round(pos.f)) + (ev.key === 'ArrowRight' ? 1 : -1));
   });
   on(run, 'click', (ev) => { const t = ev.target.closest('.t'); if (t) go(titles.indexOf(t)); });
   on(run, 'pointerover', (ev) => { const t = ev.pointerType === 'mouse' && ev.target.closest('.t'); called = t ? titles.indexOf(t) : -1; wake(); });
@@ -454,9 +521,7 @@ async function make(root) {
     }
     if (leave) navigate(b.href);
   }
-  on(field('episodes'), 'click', () => open(shown, false));
-  // Read, when it opens the episode the plate was taken from: the plate becomes that episode's opening still.
-  on(field('read'), 'click', () => { const b = books[shown]; if (b.plateOf && field('read').getAttribute('href') === b.plateOf[1]) open(shown, false, `still-${b.plateOf[0]}`); });
+  on(field('read'), 'click', () => open(shown, false));
 
   watch = new ResizeObserver(frame);
   watch.observe(stage);

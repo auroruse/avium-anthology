@@ -1,1 +1,3 @@
 name: "NCH Fubuki"
+cloth: "#cfd5d8"
+spine: { face: mono, ink: "#1d2f52", caps: true }

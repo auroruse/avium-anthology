@@ -108,6 +108,8 @@ function overlay(episodeText, newerText) {
   return { stats, text: `---\n${front.replace(/^words: .*$/m, `words: ${count}`)}\n---\n\n${text}` };
 }
 
+// A vault folder whose episodes are filed here under another series: Mandatum Oculi Mundi is NICHIRIN's fourth season.
+const FILED = { 'mandatum-oculi-mundi': (season, episode) => ['nichirin', 4, episode] };
 /** Newer copies on disk, keyed "series/s1e02". */
 function newerCopies() {
   const found = new Map();
@@ -116,7 +118,9 @@ function newerCopies() {
     if (!fs.statSync(d).isDirectory()) continue;
     for (const f of fs.readdirSync(d)) {
       const m = f.match(/^S(\d+)E(\d+)\b.*\.md$/);
-      if (m) found.set(`${slug(dir)}/s${+m[1]}e${String(+m[2]).padStart(2, '0')}`, path.join(d, f));
+      if (!m) continue;
+      const [series, season, episode] = FILED[slug(dir)]?.(+m[1], +m[2]) || [slug(dir), +m[1], +m[2]];
+      found.set(`${series}/s${season}e${String(episode).padStart(2, '0')}`, path.join(d, f));
     }
   }
   if (fs.existsSync(SOURCES)) for (const dir of fs.readdirSync(SOURCES)) {

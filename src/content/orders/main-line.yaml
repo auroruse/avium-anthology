@@ -14,7 +14,7 @@ entries:
   - { series: beyond-the-northern-wall, season: 1 }
   - { series: station-to-station }
   - { title: The Hyperborea Talks I, kind: Meeting }
-  - { episode: standalone/the-unknowing }
+  - { episode: e-s-u-one-offs/the-unknowing }
   - { title: The Hyperborea Talks II, kind: Meeting }
   - { series: majesty, from: 1, to: 5 }
   - { series: in-my-beginning-is-my-end, side: true, note: Optional }
@@ -36,11 +36,11 @@ entries:
   - { title: Dry Season, kind: Meeting }
   - { title: Operation Monsoon, kind: War Room }
   - { title: Shamal, kind: Meeting }
-  - { series: mandatum-oculi-mundi, from: 1, to: 2 }
+  - { series: nichirin, season: 4, from: 1, to: 2 }
   - { title: The Fall of MAJESTY, kind: War Room }
   - { series: e-s-u, season: 2, from: 5, to: 6 }
   - { series: the-engawa, from: 2, to: 2, side: true }
-  - { series: mandatum-oculi-mundi, from: 3, to: 10 }
+  - { series: nichirin, season: 4, from: 3, to: 10 }
   - { series: e-s-u, season: 2, from: 7, to: 8 }
   - { series: majesty, from: 6, to: 6 }
   - { series: sundown, note: Ongoing }

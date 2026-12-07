@@ -5,13 +5,13 @@ import { still } from './site.js';
 
 const KINDS = {
   // The shelf: the lamp over it, as light in the air.
-  rays: [() => import('./backdrops/rays.js'), { raysOrigin: 'top-center', raysColor: '#fff0da', lightSpread: 0.75, rayLength: 1.5, raySharpness: 0.3,
-    glow: 0.3, haze: 0.45, atmosphere: 0, intensity: 0.75, raysSpeed: 0.5, mouseInfluence: 0.07, cursorShadow: false, clickPulse: false, opacity: 0.55 }, true],
+  rays: [() => import('./backdrops/rays.js'), { raysOrigin: 'top-center', raysColor: '#fff0da', lightSpread: 0.9, rayLength: 2.2, raySharpness: 0.3,
+    glow: 0.5, haze: 0.45, atmosphere: 0, intensity: 1.25, raysSpeed: 0.5, mouseInfluence: 0.07, cursorShadow: false, clickPulse: false, opacity: 1 }, true],
   // The Compendium: the country in contour lines, rising under the pointer.
   topography: [() => import('./backdrops/topography.js'), { color: '#8792a6', lineCount: 20, lineWidth: 1, glow: 0.25, brightness: 0.75, fog: 0.5,
     speed: 0.15, opacity: 0.55, clickEffect: 'none', parallax: 0.3 }, true],
   // The Timeline: threads running the way the reel runs.
-  threads: [() => import('./backdrops/threads.js'), { color: [1, 1, 1], angle: 6, speed: 0.35, lineCount: 70, brightness: 1, opacity: 0.32, enableMouseInteraction: true }, true],
+  threads: [() => import('./backdrops/threads.js'), { color: [1, 1, 1], angle: 6, speed: 0.35, lineCount: 90, brightness: 1.4, opacity: 0.75, enableMouseInteraction: true }, true],
   // The Editor: a halftone surface, like print, moving like cloth.
   pattern: [() => import('./backdrops/pattern.js'), { preset: 'silk', color: '#c9cfda', backgroundColor: '#000000', opacity: 0.5, fade: 'edges', cursorStrength: 0.4 }, false],
 };

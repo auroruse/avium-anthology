@@ -4,6 +4,7 @@ series: "wyndham-abbey"
 season: 1
 episode: 1
 authors: ["rudania"]
+nation: "elvester"
 posted: "2026-02-17"
 ic_dates: ["1929-05-03"]
 set_from: "1929-05-03"

@@ -170,7 +170,8 @@ function convert(thread) {
     // A byline is a Talopedia nation id. A writer with no nation on record gets none; the handle stays in the report.
     authors: [...new Set(writers.map((u) => ACCOUNTS[u]?.nation || ACCOUNTS[u]).filter((n) => typeof n === 'string'))],
     // Set when the story belongs to a nation other than its writer's own.
-    ...(writers.some((u) => ACCOUNTS[u]?.for) ? { nation: writers.map((u) => ACCOUNTS[u]?.for).find(Boolean) } : {}),
+    // The series map can say so for one thread ("for"): a writer who has played more than one nation.
+    ...(meta.for ? { nation: meta.for } : writers.some((u) => ACCOUNTS[u]?.for) ? { nation: writers.map((u) => ACCOUNTS[u]?.for).find(Boolean) } : {}),
     posted: thread.created.slice(0, 10),
     ...(icDates.length ? { ic_dates: icDates, set_from: sorted[0], set_to: sorted.at(-1) } : {}),
     tags: thread.tags.filter((t) => !/^\d+$/.test(t)),

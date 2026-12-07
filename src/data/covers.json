@@ -1,0 +1,10 @@
+{
+  "beyond-the-northern-wall": {
+    "src": "/covers/beyond-the-northern-wall.webp",
+    "cloth": "#1b2839"
+  },
+  "nichirin": {
+    "src": "/covers/nichirin.webp",
+    "cloth": "#b11d3e"
+  }
+}

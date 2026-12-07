@@ -4,6 +4,7 @@ series: "majesty"
 season: 1
 episode: 4
 authors: ["esu", "rudania"]
+nation: ["esu", "elvester"]
 posted: "2026-03-13"
 ic_dates: ["1929-11-05"]
 set_from: "1929-11-05"

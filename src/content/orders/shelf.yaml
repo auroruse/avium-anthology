@@ -1,0 +1,27 @@
+# The books on the shelf, in the order they stand (Kirin, 7 December 2026). The shelf is a ring and opens on the
+# first book: what is read after it stands to its right, and the books set before it stand to its left,
+# so the last five here are the ones a reader sees just left of the first.
+name: Shelf
+entries:
+  # the main story, as it is read
+  - { series: beyond-the-northern-wall }
+  - { series: station-to-station }
+  - { series: majesty }
+  - { series: in-my-beginning-is-my-end }
+  - { series: nichirin }
+  - { series: blue-moon }
+  - { series: e-s-u }
+  - { series: clair-de-lune }
+  - { series: the-engawa }
+  - { series: sundown }
+  - { series: gruppa-krovi }
+  # the rest of the world
+  - { series: varahmehr }
+  - { series: the-southern-question }
+  - { series: turulia }
+  # before the main story, oldest first
+  - { series: nch-fubuki }
+  - { series: mayu-kitta }
+  - { series: george-elwood }
+  - { series: archer-maine }
+  - { series: die-toteninsel }
