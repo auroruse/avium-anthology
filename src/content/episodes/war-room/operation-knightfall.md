@@ -9,7 +9,7 @@ set_to: "1932-06-06"
 tags: []
 banner: "/media/war-room/operation-knightfall/banner.webp"
 cast: ["George Elwood", "Mayu Kitta", "\"Williams\"", "Sae Kujō", "Seaman", "Grunt", "Intercom", "Ranger Lieutenant", "Arianne Malloran", "Nicholas A. Andersen", "Maiden in White", "Cassandra Conway"]
-words: 6917
+words: 6890
 discord: "1524899231557615778"
 ---
 
@@ -26,7 +26,7 @@ mod: +1 Submarine
 mod: -1 Thin Arctic ice
 mod: -1 Single submarine
 net: +1
-by: Elysian State of Unity
+by: E.S.U.
 dice: 13
 result: 14
 ```
@@ -44,16 +44,14 @@ for: Does MAJESTY detect their presence?
 mod: -1 Submarine
 mod: -1 Radio silence
 net: -2
-by: Elysian State of Unity
+by: E.S.U.
 dice: 5
 result: 3
 ```
 
 *The wolves fall off the scent. The prey slinks away back towards home base. And with it, the key to ending this INVISIBLE War.*
 
-# June 6th, 1932.
-
-## Arctic Sea, off the Rudanian Coast.
+# Arctic Sea, off the Rudanian Coast, 6 June 1932
 
 *The waves crashed against the side of the Type-3 submarines, rocking the metallic beasts gently from side to side. There was a gap of some 15 to 16 meters between the two vessels, yet the tension in both ships could be felt across the waves.*
 
@@ -165,7 +163,7 @@ for: Are the troopers able to reach land undetected?
 mod: +2 Prior successful approach
 mod: +1 Radio silence
 net: +3
-by: Elysian State of Poo
+by: E.S.U.
 dice: 13
 result: 16
 ```
@@ -179,7 +177,7 @@ for: Is the strike-force able to reach the compound's outskirts undetected?
 mod: +2 Prior successful approach
 mod: +1 Radio silence
 net: +3
-by: Elysian State of Poo
+by: E.S.U.
 dice: 12
 result: 15
 ```
@@ -228,7 +226,7 @@ mod: +3 surprise attack
 mod: +1 overwatch
 mod: -1 multiple simutaeneous targets
 net: +3
-by: Elysian State of Poo
+by: E.S.U.
 dice: 1
 dice: 6, 6
 result: 4
@@ -322,7 +320,7 @@ mod: +3 Element of Surprise
 mod: +1 Close Quarters
 mod: -2 Unknown amount of enemies.
 net: +2
-by: Elysian State of Poo
+by: E.S.U.
 dice: 7
 result: 9
 ```
@@ -365,7 +363,7 @@ mod: +1 Diversionary damage
 mod: -2 Numerical disadvantage
 mod: -2 Alerted enemy
 net: +1
-by: Elysian State of Poo
+by: E.S.U.
 dice: 20
 result: 21
 ```
@@ -431,7 +429,7 @@ mod: +3 No comms
 mod: -2 num disadv
 mod: -2 alerted enemy
 net: -1
-by: Elysian State of Poo
+by: E.S.U.
 dice: 8
 result: 7
 ```
@@ -460,7 +458,7 @@ She was talking to herself.
 
 ```roll
 for: Do they find any traces of her?
-by: Elysian State of Poo
+by: E.S.U.
 dice: 12
 ```
 

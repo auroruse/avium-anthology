@@ -48,6 +48,7 @@ const MEDIA = path.join(ROOT, 'public', 'media');
 const readJson = (p, fallback) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback);
 const SERIES_MAP = readJson(path.resolve(ROOT, arg('--map') || path.join('import', 'series-map.json')), {});
 const ACCOUNTS = readJson(path.join(ROOT, 'import', 'accounts.json'), {});
+const NATIONS = readJson(path.join(ROOT, 'src', 'data', 'nations.json'), {});
 import { tidy } from './tidy-marks.mjs';
 import { rolls, forces } from './rp-blocks.mjs';
 const FIXES = readJson(path.join(ROOT, 'import', 'fixes.json'), {});
@@ -270,7 +271,7 @@ function scene(thread) {
   }
   // A message that only repeats the thread's own name is its title, typed again.
   for (const m of thread.messages) if (!m.webhook_id && m.content.replace(/[*_#\s]/g, '').toLowerCase() === thread.name.replace(/[*_#\s]/g, '').toLowerCase()) m.content = '';
-  rolls(thread.messages);
+  rolls(thread.messages, (user) => { const a = ACCOUNTS[user], id = a && (a.for || a.nation || a); return NATIONS[id]?.name; });
   forces(thread.messages);
   thread.messages = thread.messages.filter((m) => m.content || m.fence || m.attachments.length);
 }

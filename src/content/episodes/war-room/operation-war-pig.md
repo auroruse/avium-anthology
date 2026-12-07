@@ -9,7 +9,7 @@ set_to: "1929"
 tags: []
 banner: "/media/war-room/operation-war-pig/banner.webp"
 cast: []
-words: 2013
+words: 1995
 discord: "1478492674234253432"
 ---
 
@@ -20,7 +20,7 @@ for: Is the newspaper succesfully sneaked into warehouses inside Slytlia?
 mod: +3 Trained operatives
 mod: +1 Mundane cargo
 net: +4
-by: Elysian State of Unity
+by: E.S.U.
 dice: 2
 result: 6
 ```
@@ -38,7 +38,7 @@ mod: +2 Physical evidence in hand
 mod: +2 Credible witness
 mod: -1 Bureaucracy
 net: +3
-by: Ymiria
+by: Alemannia
 dice: 7
 result: 10
 ```
@@ -57,7 +57,7 @@ mod: -2 A lot of people moving at once
 net: +0
 mod: +2 Mundane logistical cover
 mod: -2 Actively suspicious customs
-by: Elysian State of Unity
+by: E.S.U.
 dice: 8, 15
 result: Personnel = 10
 result: Equipment = 15
@@ -73,7 +73,7 @@ result: Equipment = 15
 for: What do the Authorities find?
 mod: -4 trained operatives wouldn't give too much info
 mod: +3 heavier, more suspicious items got halted
-by: Ymiria
+by: Alemannia
 dice: 16, 12
 result: Interrogation = 12
 result: Equipment = 15
@@ -100,7 +100,7 @@ mod: +3 Trained Operatives
 mod: +2 A good disguise
 mod: -2 Hap-hazard recon
 mod: -4 Slytlian government alerted
-by: Elysian State of Unity
+by: E.S.U.
 dice: 15, 20
 result: Terror attacks = 18
 result: Sabotage = 19
@@ -119,7 +119,7 @@ mod: +2 know roughly who they're looking for
 mod: -2 250 trained operatives who know they're burned will scatter and go to ground
 mod: -1 1930 Internal security is competent but not sophisticated
 net: +2
-by: Ymiria
+by: Alemannia
 dice: 2
 result: 4
 ```
@@ -158,7 +158,7 @@ mod: +2 know roughly what they are looking for
 mod: -2 trained operatives who know they are compromised will scatter and go to ground
 mod: -1 1930 internal security is competent but not highly sophisticated
 net: +3
-by: Ymiria
+by: Alemannia
 dice: 12
 result: 15
 ```
@@ -177,7 +177,7 @@ net: +3
 mod: +3 Trained operatives
 mod: +2 Successful installation
 mod: -2 1920's Radio Mines aren't always the most functional
-by: Elysian State of Unity
+by: E.S.U.
 dice: 2
 result: 5
 ```
@@ -197,7 +197,7 @@ mod: +3 Trained Operatives
 mod: +2 Chaos from Turulian invasion
 mod: +1 Still a decent disguise
 mod: -4 Border under heavy scrutiny and surveillance
-by: Elysian State of Unity
+by: E.S.U.
 dice: 8
 result: 10
 ```
@@ -212,7 +212,7 @@ for: Do the bogged down units break through?
 net: +2
 mod: +3 Trained Operatives
 mod: -1 Numerical inferiority
-by: Elysian State of Unity
+by: E.S.U.
 dice: 13
 result: 15
 ```

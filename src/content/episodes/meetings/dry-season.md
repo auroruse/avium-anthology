@@ -13,7 +13,7 @@ words: 2160
 discord: "1508768663485026376"
 ---
 
-# Bachstadt | 09 Novermber, 1930
+# Bachstadt | 9 November, 1930
 
 ## Attendees
 

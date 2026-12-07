@@ -15,7 +15,8 @@
  * - narration is marked so the reader sets it in italics, and speech is set upright, whichever way either was typed;
  *   a paragraph one writer set apart in italics in an episode typed plain stands upright and inset;
  * - a thing in the story, written or sent (a ```wire, ```hand, ```document, ```label, ```radio), is set as its kind (blocks.mjs);
- * - a single line break inside a paragraph stays a line break, the way it was posted.
+ * - a single line break inside a paragraph stays a line break, the way it was posted, unless the lines are prose
+ *   (whole sentences with one of them long, or two long lines): then each is its own paragraph, and a speaker's keep their name.
  */
 import fs from 'node:fs';
 import { readHead, readLoose, isSound } from './heads.mjs';
@@ -25,7 +26,8 @@ const media = JSON.parse(fs.readFileSync(new URL('../data/media.json', import.me
 // Where the site is served from (astro.config.mjs): every picture's address begins with it.
 const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
-const text = (node) => (node.value ?? (node.children || []).map(text).join(''));
+// A line break counts as one, so two lines of a paragraph are never read as run together ("JUNE 13TH, 1929" over "0603 Hours").
+const text = (node) => (node.type === 'break' ? '\n' : node.value ?? (node.children || []).map(text).join(''));
 // Astro has turned straight quotes into curly ones by the time this runs, so a speaker is looked up with them straightened:
 // the cast lists Eric D'Angelo and "Williams" as they were typed.
 const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
@@ -82,7 +84,18 @@ export default function remarkScript() {
     tree.children = tree.children.flatMap((p) => {
       if (p.type !== 'paragraph' || !p.children.some((c) => c.type === 'break')) return [p];
       const rows = p.children.reduce((all, c) => (c.type === 'break' ? [...all, []] : (all.at(-1).push(c), all)), [[]]).filter((r) => r.length);
-      return rows.length > 1 && rows.every(quoted) ? rows.map((children) => ({ type: 'paragraph', children })) : [p];
+      if (rows.length > 1 && rows.every(quoted)) return rows.map((children) => ({ type: 'paragraph', children }));
+      // Prose posted a paragraph to a line, with no empty line between: each line is its own paragraph where the lines are whole
+      // sentences and one is long, or where two of them are long. Lines of verse, an address or a list are short, and stay as posted.
+      const said = rows.map((r) => r.map(text).join('').trim());
+      if (rows.length < 2 || said.some((t) => SMALL.test(t)) || !((said.every((t) => /[.!?…"”’)]$/.test(t)) && said.some((t) => t.length >= 60)) || said.filter((t) => t.length >= 80).length >= 2)) return [p];
+      // A speaker's lines posted the same way are still theirs: each is given their name, which the page shows once.
+      const who = said[0].match(/^([^:\n]{1,40}): /);
+      const name = who && cast.has(straight(who[1])) ? who[0] : '';
+      return rows.map((children, k) => {
+        if (name && k && !/^[^:\n]{1,40}: /.test(said[k])) children = children[0].type === 'text' ? [word(name + children[0].value), ...children.slice(1)] : [word(name), ...children];
+        return { type: 'paragraph', children };
+      });
     });
 
     // The header an episode ends on, with nothing under it but small text, is its ending whatever it says.
@@ -113,6 +126,7 @@ export default function remarkScript() {
         className: read.place ? ['scene'] : ['scene', 'timed'], id: `scene-${++scenes}`,
         'data-where': [read.place, read.time].filter(Boolean).join(', '), ...(read.hour == null ? {} : { 'data-hour': read.hour }),
       } };
+      p.data.scene = { place: read.place ? placed(read.place, links) : null, where: read.place || '', time: read.time || '', hour: read.hour };
       p.children = [read.time && part('time', [word(read.time)]), read.time && read.place && word(' '), read.place && part('place', placed(read.place, links))].filter(Boolean);
     };
 
@@ -202,6 +216,23 @@ export default function remarkScript() {
     const told = tree.children.filter((p) => p.data?.slanted != null), odd = told.filter((p) => p.data.slanted).length;
     // Where several people wrote an episode, one of them typing in italics is a habit and means nothing.
     if ((file.data?.astro?.frontmatter?.authors || []).length < 2 && told.length >= 8 && odd && odd / told.length <= 0.2) for (const p of told) if (p.data.slanted) p.data.hProperties.className = ['aside'];
+    // One scene header posted as several, a line each ("WYNDHAM ABBEY", "DIRECTOR GENERAL'S OFFICE", "22nd May 1929"): where headers
+    // stand one straight after another and each is a place alone or a time alone, they are one header. A header that has both
+    // already is whole, and a second time begins another.
+    const out = []; let n = 0;
+    const half = (x) => !(x.where && x.time);
+    for (const p of tree.children) {
+      const s = p.data?.scene, prev = out.at(-1), q = prev?.data?.scene;
+      // A header made of such lines can still take another place after its time ("MARCH, 1928", "GREAT WAR MEMORIAL", "OUTSKIRTS OF DUNMARIS").
+      if (!(s && q && half(s) && (half(q) || q.made) && !(s.time && q.time))) { out.push(p); continue; }
+      q.made = true;
+      if (s.place) { q.place = q.place ? [...q.place, word(', '), ...s.place] : s.place; q.where = [q.where, s.where].filter(Boolean).join(', '); }
+      if (s.time) { q.time = s.time; q.hour = s.hour; }
+      prev.data.hProperties = { className: ['scene'], id: prev.data.hProperties.id, 'data-where': [q.where, q.time].filter(Boolean).join(', '), ...(q.hour == null ? {} : { 'data-hour': q.hour }) };
+      prev.children = [q.time && part('time', [word(q.time)]), q.time && word(' '), part('place', q.place)].filter(Boolean);
+    }
+    tree.children = out;
+    for (const p of out) if (p.data?.scene) { p.data.hProperties.id = `scene-${++n}`; delete p.data.scene; }
     if (BASE) based(tree);
   };
 }

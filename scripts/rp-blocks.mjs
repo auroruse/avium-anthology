@@ -77,7 +77,7 @@ function resultLines(content) {
 }
 
 /** Gathers every roll in a thread's messages into a block on the dice bot's message. */
-export function rolls(messages) {
+export function rolls(messages, nationOf = () => null) {
   // The bot's other posts (an emoji) are not part of anything.
   for (const m of messages) if ((isDot(m) && !ROLLS.test(m.content)) || (human(m) && /^-# [^\n]*$/.test(m.content.trim()) && m.content.length < 80)) { m.content = ''; m.gone = true; }
   const back = (j) => { while (j >= 0 && messages[j].gone) j--; return j; };
@@ -86,7 +86,11 @@ export function rolls(messages) {
     if (!isDot(dot)) continue;
     const thrown = dot.content.match(ROLLS);
     if (!thrown || dot.fence) continue;
-    const by = bare(dot.content.replace(ROLLS, '')).replace(/\[[^\]]*\]/g, '').split(' / ').pop().trim();
+    // Whose roll it is: the bot names the roller by the nickname worn that day ("Elysian State of Poo"), so the roll is given
+    // to the nation of the account that posted last before it. The nickname stands only where that account has no nation.
+    let who = i - 1;
+    while (who >= 0 && (messages[who].author.bot || messages[who].webhook_id)) who--;
+    const by = (who >= 0 && nationOf(messages[who].author.username)) || bare(dot.content.replace(ROLLS, '')).replace(/\[[^\]]*\]/g, '').split(' / ').pop().trim();
     const out = [];
     // What is rolled for: the posts just before the throw, back to the first line of setup.
     const setup = [];

@@ -9,7 +9,7 @@ set_to: "1930"
 tags: []
 banner: "/media/war-room/operation-midnight-lightning/banner.webp"
 cast: ["Ranger Captain", "Side Character", "Moshe Cohen", "Eric D'Angelo"]
-words: 1508
+words: 1499
 discord: "1491467498766209077"
 ---
 
@@ -74,7 +74,7 @@ for: How succesful is the recon?
 mod: -3 Open desert with few places to hide behind
 mod: +2 Ranger training
 net: -1
-by: Elysian State of Unity
+by: E.S.U.
 dice: 10
 result: 9
 ```
@@ -109,7 +109,7 @@ mod: +2 Ranger training
 mod: +2 Numerical superiority
 mod: +2 Flanking
 mod: -4 Turtle'd up
-by: Elysian State of Unity
+by: E.S.U.
 dice: 5
 result: 7
 ```
@@ -145,7 +145,7 @@ for: How succesful is the Elysian thrust into the heart of the camp?
 mod: +2 Ranger training
 mod: +2 Numerical superiority
 mod: +2 Flanking
-by: Elysian State of Unity
+by: E.S.U.
 dice: 12
 result: 18
 ```

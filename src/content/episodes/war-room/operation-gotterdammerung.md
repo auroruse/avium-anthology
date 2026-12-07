@@ -9,7 +9,7 @@ set_to: "1930-08"
 tags: []
 banner: "/media/war-room/operation-gotterdammerung/banner.webp"
 cast: []
-words: 1242
+words: 1221
 discord: "1503412254027026563"
 ---
 
@@ -25,7 +25,7 @@ mod: +3 surprise attack
 mod: +2 would've been mapped by k2 already
 mod: -2 fortified building
 net: +11
-by: Elysian State of Unity
+by: E.S.U.
 dice: 16
 result: 27
 ```
@@ -44,7 +44,7 @@ mod: -2 Elvesterian officer corps
 mod: -2 Career and family risk
 mod: -1 Unit cohesion
 net: -2
-by: Elysian State of Unity
+by: E.S.U.
 dice: 7
 result: 5
 ```
@@ -59,7 +59,7 @@ mod: +2 Superior training
 mod: +2 Surprise attack
 mod: +2 K2 intel
 net: -5
-by: Elysian State of Unity
+by: E.S.U.
 dice: 20, 5, 14
 result: 15
 result: 0
@@ -79,7 +79,7 @@ mod: +2 K2 intel
 mod: -2 Entrenched enemy
 mod: -1 Slight morale loss
 net: +3
-by: Elysian State of Unity
+by: E.S.U.
 dice: 4
 result: 7
 ```
@@ -136,7 +136,7 @@ mod: -7 num disadvantage
 mod: +2 training
 mod: +3 urban guerilla
 net: -2
-by: Elysian State of Unity
+by: E.S.U.
 dice: 6
 result: 4
 ```
@@ -148,7 +148,7 @@ result: 4
 ```roll
 for: How succesful is the evactuation?
 mod: +3 intact railway
-by: Elysian State of Unity
+by: E.S.U.
 dice: 13
 result: 16
 ```
@@ -173,7 +173,7 @@ The garrison pushes up to the train station's perimeter, but are not able to bre
 ```roll
 for: How succesful is the evacuation?
 mod: +3 Intact railway
-by: Elysian State of Unity
+by: E.S.U.
 dice: 17
 result: 20
 ```

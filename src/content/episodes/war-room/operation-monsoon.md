@@ -112,7 +112,7 @@ mod: +1 equipment adv
 mod: +2 air superiority
 target: Aram
 target: Deyrë Zor
-by: Ymiria
+by: Alemannia
 dice: 5, 17
 result: Aram = 12
 result: Deyrë Zor = 20+4
@@ -169,7 +169,7 @@ for: YMIRIAN GROUND OFFENSIVE
 mod: +1 minor num adv
 mod: +1 equipment adv
 mod: +2 air superiority
-by: Ymiria
+by: Alemannia
 dice: 19
 result: 20+3
 ```
@@ -275,7 +275,7 @@ To relieve the front artillery strikes are called on the advancing Shivonite for
 for: YMIRIAN ARTILLERY STRIKE
 mod: +1 equipment advantage
 mod: -2 bad terrain
-by: Ymiria
+by: Alemannia
 dice: 19
 result: 18
 ```
@@ -289,7 +289,7 @@ mod: +1 equipment adv
 mod: +2 air superiority
 mod: +2 Artillery Support
 mod: -2 terrain disadv
-by: Ymiria
+by: Alemannia
 dice: 7
 ```
 
@@ -379,7 +379,7 @@ target: Eretz
 target: Eshkarot
 target: Gonen
 target: Rabba
-by: Ymiria
+by: Alemannia
 dice: 8, 17, 10, 19, 2, 7, 18, 20
 result: Aram = 11
 result: Emes = 20
@@ -400,7 +400,7 @@ mod: +1 equipment adv
 mod: +2 air superiority
 mod: +2 Artillery Support
 mod: -2 terrain disadv
-by: Ymiria
+by: Alemannia
 dice: 17
 ```
 
@@ -501,7 +501,7 @@ target: Kadmona
 target: Eretz
 target: Eshkarot
 target: Hamath
-by: Ymiria
+by: Alemannia
 dice: 1, 18, 11, 15
 result: Kadmona = 4
 result: Eretz = 20+1
@@ -519,7 +519,7 @@ mod: +2 air superiority
 mod: +2 Artillery Support
 mod: -2 terrain disadv
 mod: +2 high morale
-by: Ymiria
+by: Alemannia
 dice: 5
 result: 9
 ```
@@ -574,7 +574,7 @@ mod: -5 paradrop
 mod: -3 numerical disadvantage
 mod: +2 air superiority
 mod: +3 no AA
-by: Ymiria
+by: Alemannia
 dice: 10
 ```
 
@@ -590,7 +590,7 @@ mod: -2 terrain disadv
 mod: +2 high morale
 target: Aram
 target: Hamath
-by: Ymiria
+by: Alemannia
 dice: 3, 8
 result: Aram = 8
 result: Hamath = 12

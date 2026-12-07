@@ -9,7 +9,7 @@ set_to: "1935"
 tags: []
 banner: "/media/war-room/the-kadmona-bank-shooting/banner.webp"
 cast: []
-words: 652
+words: 643
 discord: "1559630010871058482"
 ---
 
@@ -41,7 +41,7 @@ Realizing they are struggling to break through the guards’ defenses, the robbe
 ```roll
 mod: +2 numbers
 mod: +1 flank
-by: True Land of Zion
+by: Shivon
 dice: 18
 result: 20(+1)
 ```
@@ -53,7 +53,7 @@ for: HOW MUCH MONEY IS TAKEN?
 odds: 1-11 = 10,000
 odds: 12-18 = 100,000
 odds: 19-20 = 1,000,000
-by: True Land of Zion
+by: Shivon
 dice: 17
 ```
 
@@ -63,7 +63,7 @@ With the vault now open, the robbers move on to the next phase of their plan: es
 
 ```roll
 for: ———————————
-by: True Land of Zion
+by: Shivon
 dice: 10
 dice: 6
 ```
