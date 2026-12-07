@@ -137,9 +137,10 @@ function tagged(blocks, names, cast) {
 function convert(thread) {
   const meta = { ...(RP ? { series: SERIES, title: thread.name } : readTitle(thread.name)), ...(SERIES_MAP[thread.id] || {}) };
   const seriesSlug = slug(meta.series || 'standalone');
-  const num = meta.episode != null ? `s${meta.season}e${String(meta.episode).padStart(2, '0')}-` : '';
-  // A title set right in the series map keeps the address its episode already has (`slug`).
-  const epSlug = num + (meta.slug || slug(meta.title));
+  // A numbered episode's address is its number alone (nichirin/s1e01), so a new title never moves it (Kirin, 7 December 2026).
+  // Two episodes of one series with the same number are told apart by the series map's `tail` (s1e05-part-1).
+  // One with no number goes by its title; a title set right in the series map keeps the address it already has (`slug`).
+  const epSlug = meta.episode != null ? `s${meta.season}e${String(meta.episode).padStart(2, '0')}${meta.tail ? `-${meta.tail}` : ''}` : (meta.slug || slug(meta.title));
   const notes = { comments: 0, unquoted: 0, spoilers: 0, mentions: 0, subtext: 0, underline: 0, undatedHeaders: [] };
 
   // Who wrote it: the account that opened the thread, and any other account that posted a
@@ -153,7 +154,8 @@ function convert(thread) {
   const blocks = [], cast = [...(meta.cast || [])], dates = [], loose = [], images = [];
   // A picture given by hand (the series map's `banner`, a file in this repository) stands first, as the episode's opening still.
   if (meta.banner) images.push({ from: path.join(ROOT, meta.banner), file: 'banner.webp' });
-  let seen = images.length;
+  // It takes the place of the thread's own first picture, so the pictures after it keep their numbers.
+  let seen = 0;
   const ownerNation = ACCOUNTS[Object.entries(tally).find(([, t]) => t.id === thread.owner_id)?.[0]];
   for (const m of thread.messages) {
     if (m.author.bot && !m.webhook_id) continue;
@@ -164,6 +166,7 @@ function convert(thread) {
       if (a.width && a.height && a.width / a.height > 6) { blocks.push(BREAK); continue; }
       // Each picture keeps the number of its place among those posted, whether or not it is kept.
       const n = seen++, file = n ? `image-${n + 1}.webp` : 'banner.webp';
+      if (!n && meta.banner) continue;
       // Nichirin's own pictures that would show blurred are left out, to be made again (Kirin, 7 December 2026): an opening
       // still fills the screen and wants 2400 across, a picture in the text 1600. Other writers' pictures stay whatever their size.
       const mine = (RP ? ACCOUNTS[m.author.username] : ownerNation) === 'nichirin';
@@ -256,6 +259,7 @@ const report = [], names = {}, failed = [], left = [];
 const mediaFile = path.join(ROOT, 'src', 'data', 'media.json');
 const media = RP || ONLY ? readJson(mediaFile, {}) : {};
 const small = [];
+const taken = new Set();
 /** What in a roleplay thread is not the scene. */
 function scene(thread) {
   thread.messages = thread.messages.filter((m) => m.type === 0 || m.type === 19 || m.type === 20);   // a post, a reply, a roll called by command
@@ -291,6 +295,8 @@ for (const f of files) {
     hits[0].content = hits[0].content.replace(fix.from, fix.to);
   }
   const c = convert(thread);
+  if (taken.has(`${c.seriesSlug}/${c.epSlug}`)) throw new Error(`two threads make ${c.seriesSlug}/${c.epSlug}: give one a "tail" in import/series-map.json`);
+  taken.add(`${c.seriesSlug}/${c.epSlug}`);
   const dir = path.join(OUT, c.seriesSlug);
   fs.mkdirSync(dir, { recursive: true });
   // Emphasis typed the way Discord allows and Markdown does not is closed up (scripts/tidy-marks.mjs).

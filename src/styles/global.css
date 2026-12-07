@@ -157,8 +157,11 @@ a.row:hover .pic img { transform: scale(1.06); }
 /* The box reaches past the line above and below, so the cut at the right edge never takes the tail of a letter with it. */
 .name { white-space: nowrap; overflow: hidden; padding-block: 0.25em; margin-block: -0.25em; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
 .name > span { display: inline-block; }
-a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: translateX(var(--slide)); }
-.row .name { color: var(--text); font: 400 17px/1.25 var(--read); }
+/* A name too long for its place goes slowly to its end and back, resting at each. */
+.name.long > span { animation: sway var(--dur, 12s) linear infinite; }
+@keyframes sway { 0%, 14% { transform: none; } 50%, 64% { transform: translateX(var(--slide)); } 100% { transform: none; } }
+/* Centred in the row, the serif's letters stand 2.5px lower than the sans beside them: the name is lifted so both sit on one line. */
+.row .name { color: var(--text); font: 400 17px/1.25 var(--read); position: relative; top: -0.15em; }
 .row .of { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
 .row .of img { height: 12px; width: auto; flex: none; }
 .row .end { text-align: right; }
@@ -248,4 +251,5 @@ a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: t
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   * { transition-duration: 0s !important; }
+  .name.long > span { animation: none; }
 }

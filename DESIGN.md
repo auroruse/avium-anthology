@@ -61,6 +61,8 @@ Labels are the plain noun or verb: Read, Episodes, Next, Set, Words, Meeting. No
 
 Everything is read from files at build time: one markdown file per episode, one record per series, the reading order as one file, nations and flags copied from the Talopedia.
 
+- **Addresses** (Kirin, 7 December 2026: "a more intuitive system"). A numbered episode is at its series and its number, `/nichirin/s1e01/`, with no title in it, so a new title never moves the page, its pictures or a reader's place. Two episodes of one series that share a number carry a word after it (`s1e05-part-1`, the series map's `tail`). A meeting, a war room or a one-off has no number and goes by its name, `/meetings/kakugi-i/`.
+
 ---
 
 ## 2. The shelf

@@ -29,7 +29,7 @@ const parts = orders['main-line'].sections;
 const sizes = Object.fromEntries(['required', 'recommended', 'optional'].map((t) => [t, parts.reduce((n, p) => n + p.rows.filter((r) => r.episodes.length && r.tier === t).length, 0)]));
 const total = parts.reduce((n, p) => n + p.rows.filter((r) => r.episodes.length).length, 0);
 // An episode that only touches the main story carries no word for it.
-const tiers = { required: 'Required', recommended: 'Recommended' };
+const tiers = { required: 'Required', recommended: 'Recommended', optional: 'Optional' };
 let n = 0;
 ---
 <Base title="Compendium" at="/compendium/">
@@ -185,14 +185,15 @@ let n = 0;
   .switch[aria-checked='true'] { color: var(--black); background: var(--text); border-color: var(--text); }
   .switch[aria-checked='true'] i { background: var(--black); }
 
-  .cols { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-inline: var(--gutter); padding-top: 40px; }
+  .cols { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-inline: var(--gutter); padding-top: 40px; }
   /* The side list (after React Bits' Line Sidebar): a line and a name for each section; the lines near the pointer lengthen and their names step out. */
   .lines { position: sticky; top: calc(var(--bar) + 28px); align-self: start; max-height: calc(100svh - var(--bar) - 56px); font-size: 14px; }
-  .lines a { --k: 0; display: flex; align-items: center; gap: 12px; height: 34px; color: color-mix(in oklab, var(--text) calc(34% + 66% * var(--k)), #0000); }
-  .lines a i { flex: none; height: 1px; width: calc(22px + 34px * var(--k)); background: currentColor; transition: width 0.22s var(--ease); }
+  .lines a { --k: 0; display: flex; align-items: center; gap: 10px; height: 34px; color: color-mix(in oklab, var(--text) calc(34% + 66% * var(--k)), #0000); }
+  .lines a i { flex: none; height: 1px; width: calc(16px + 24px * var(--k)); background: currentColor; transition: width 0.22s var(--ease); }
   .lines a b { font-weight: 500; white-space: nowrap; transform: translateX(calc(8px * var(--k))); transition: transform 0.22s var(--ease); }
-  .lines a .num { color: var(--text-3); font-size: 12px; }
-  .lines a .size { margin-left: auto; }
+  /* The number before a name has one width, so every name starts on the same line; the longest name still clears its count with the line at full length. */
+  .lines a .num { flex: none; width: 18px; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .lines a .size { width: auto; margin-left: auto; }
   .lines a[aria-current] { --k: 1; }
   .lines .tally { color: var(--text-2); padding-bottom: 16px; font-size: 13px; }
   .lines .tally span { color: var(--text); font-size: 22px; }
@@ -230,9 +231,15 @@ let n = 0;
   .part > h2 { font-size: clamp(20px, 1.8vw, 26px); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
   .step .row { border-bottom: 0; }
-  .ledger.steps { --cols: 34px 96px minmax(0, 1fr) 220px 110px 190px 72px; }
-  .step .tier { color: var(--text-3); }
-  .step .tier.required { color: var(--text); }
+  /* Each column is as wide as its longest entry and no wider: the rest of the line is the name's. */
+  .ledger.steps { --cols: 28px 96px minmax(0, 1fr) 208px 112px 160px 44px; }
+  /* The three tiers: a square that is full, half full or empty, and the word a step dimmer each time. */
+  .step .tier { display: flex; align-items: center; gap: 8px; color: var(--text-3); white-space: nowrap; }
+  .step .tier::before { content: ''; flex: none; width: 10px; height: 10px; border: 1px solid currentColor; }
+  .step .tier.required { color: var(--text); font-weight: 500; }
+  .step .tier.required::before { background: currentColor; }
+  .step .tier.recommended { color: var(--text-2); }
+  .step .tier.recommended::before { box-shadow: inset 5px 0 0 currentColor; }
   .tick { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--text-3); transition: border-color 0.2s, background 0.2s; }
   .tick svg { width: 14px; height: 14px; fill: none; stroke: var(--black); stroke-width: 2; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.3s var(--ease); }
   .tick:hover { border-color: var(--text); }
@@ -257,5 +264,7 @@ let n = 0;
     .ledger.arcs .row .pic, .ledger.steps .row .pic { grid-row: span 2; }
     .ledger.arcs .row .n, .ledger.steps .row .n { display: none; }
     .ledger.arcs .row.heads { display: none; }
+    .ledger.steps .row > :not(.pic):not(.name):not(.keep) { display: none; }
+    .ledger.steps .row .keep { grid-column: 2; font-size: 13px; }
   }
 </style>

@@ -9,37 +9,37 @@
 name: Main Line
 entries:
   - { section: "Prologue" }
-  - { episode: akane-shikinami-hoffmann/s1e01-mother-are-you-listening, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e01, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e02, tier: recommended }
   - { episode: meetings/military-tribunal, tier: optional }
-  - { episode: akane-shikinami-hoffmann/s1e03-baptism-of-ice, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e03, tier: recommended }
   - { episode: meetings/emergency-meeting, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e04, tier: recommended }
   - { episode: meetings/the-trial-of-yuriko-okamura, tier: recommended }
   - { episode: meetings/shoguns-study, tier: optional }
   - { episode: meetings/undisclosed-execution-ground, tier: recommended }
   - { episode: meetings/shoguns-quarters, tier: optional }
-  - { episode: akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e06-schwanengesang, tier: recommended }
-  - { episode: nch-fubuki/s1e01-white-claudia, tier: recommended }
-  - { episode: nch-fubuki/s1e02-sincerely-yours, tier: recommended }
-  - { episode: nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world, tier: recommended }
-  - { episode: clarity/s1e01-the-impermanent, tier: recommended }
-  - { episode: clarity/s1e02-the-unbounding-of-prometheus, tier: recommended }
-  - { episode: clarity/s1e03-the-unrepentant, tier: recommended }
-  - { episode: clarity/s1e04-introspection, tier: recommended }
-  - { episode: clarity/s1e05-ambivalence, tier: recommended }
-  - { episode: clarity/s1e06-epitaph, tier: recommended }
-  - { episode: arlbern-1926/s1e01-a-moveable-feast, tier: optional }
-  - { episode: arlbern-1926/s1e02-for-the-love-of-the-game, tier: optional }
-  - { episode: george-elwood/s1e01-im-afraid-of-elysians, tier: recommended }
-  - { episode: george-elwood/s1e02-starman, tier: recommended }
-  - { episode: george-elwood/s1e03-blackstar, tier: recommended }
-  - { episode: george-elwood/s1e04-the-man-who-sold-the-world, tier: recommended }
-  - { episode: archer-maine/s1e01-under-the-north-star, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e05-part-1, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e05-part-2, tier: recommended }
+  - { episode: akane-shikinami-hoffmann/s1e06, tier: recommended }
+  - { episode: nch-fubuki/s1e01, tier: recommended }
+  - { episode: nch-fubuki/s1e02, tier: recommended }
+  - { episode: nch-fubuki/s1e03, tier: recommended }
+  - { episode: clarity/s1e01, tier: recommended }
+  - { episode: clarity/s1e02, tier: recommended }
+  - { episode: clarity/s1e03, tier: recommended }
+  - { episode: clarity/s1e04, tier: recommended }
+  - { episode: clarity/s1e05, tier: recommended }
+  - { episode: clarity/s1e06, tier: recommended }
+  - { episode: arlbern-1926/s1e01, tier: optional }
+  - { episode: arlbern-1926/s1e02, tier: optional }
+  - { episode: george-elwood/s1e01, tier: recommended }
+  - { episode: george-elwood/s1e02, tier: recommended }
+  - { episode: george-elwood/s1e03, tier: recommended }
+  - { episode: george-elwood/s1e04, tier: recommended }
+  - { episode: archer-maine/s1e01, tier: recommended }
   - { episode: meetings/outskirts-of-aquilla, tier: optional }
-  - { episode: archer-maine/s1e02-the-unknown-soldier, tier: recommended }
+  - { episode: archer-maine/s1e02, tier: recommended }
   - { episode: e-s-u-one-offs/blasphemous-rumours, tier: optional }
   - { episode: e-s-u-one-offs/everything-counts, tier: optional }
   - { episode: e-s-u-one-offs/precious, tier: optional }
@@ -49,265 +49,267 @@ entries:
   - { episode: e-s-u-one-offs/people-are-people, tier: optional }
   - { episode: meetings/nichirin-e-s-u-meeting, tier: recommended }
   - { episode: meetings/3rd-tripartite-conference, tier: optional }
-  - { section: "Part One: Hyperborea" }
-  - { episode: beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice, tier: required }
-  - { episode: beyond-the-northern-wall/s1e02-in-the-room-the-women-come-and-go, tier: required }
-  - { episode: beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe, tier: required }
-  - { episode: beyond-the-northern-wall/s1e04-here-sighs-and-laments, tier: required }
-  - { episode: beyond-the-northern-wall/s1e05-they-shall-not-die-again, tier: required }
-  - { episode: station-to-station/s1e01-2-may-1927, tier: required }
-  - { episode: station-to-station/s1e02-22-july-1927, tier: required }
-  - { episode: station-to-station/s1e03-ashes-to-ashes, tier: required }
-  - { episode: station-to-station/s1e04-tvc15, tier: required }
-  - { episode: station-to-station/s1e05-lazarus, tier: required }
+  - { section: "Part One: Hyperborea // Overture" }
+  - { episode: beyond-the-northern-wall/s1e01, tier: required }
+  - { episode: beyond-the-northern-wall/s1e02, tier: required }
+  - { episode: beyond-the-northern-wall/s1e03, tier: required }
+  - { episode: beyond-the-northern-wall/s1e04, tier: required }
+  - { episode: beyond-the-northern-wall/s1e05, tier: required }
+  - { episode: station-to-station/s1e01, tier: required }
+  - { episode: station-to-station/s1e02, tier: required }
+  - { episode: station-to-station/s1e03, tier: required }
+  - { episode: station-to-station/s1e04, tier: required }
+  - { episode: station-to-station/s1e05, tier: required }
   - { episode: e-s-u-one-offs/black-celebration-july-26th-1927, tier: optional }
   - { episode: meetings/4th-quadripartite-conference, tier: recommended }
   - { episode: meetings/the-hyperborea-talks-i, tier: required }
   - { episode: e-s-u-one-offs/the-unknowing, tier: required }
-  - { episode: beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust, tier: required }
+  - { episode: beyond-the-northern-wall/s1e06, tier: required }
   - { episode: e-s-u-one-offs/99-red-balloons, tier: optional }
   - { episode: meetings/the-hyperborea-talks-ii, tier: required }
   - { episode: horace-cobbler/operational-losses, tier: optional }
-  - { episode: archer-maine/s1e03-who-murdered-mrs-skrof, tier: recommended }
+  - { episode: archer-maine/s1e03, tier: recommended }
   - { episode: meetings/a-stormy-encounter, tier: recommended }
-  - { episode: archer-maine/s1e04-comet-in-moominland, tier: recommended }
-  - { episode: archer-maine/s1e05-tales-of-ensign-aalto, tier: recommended }
-  - { episode: in-my-beginning-is-my-end/s1e01-east-coker, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e02-not-known-because-not-looked-for, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e03-quick-now-here-now-always, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e04-intolerable-wrestle-with-words-and-meanings, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e05-a-condition-of-complete-simplicity, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e06-in-my-end-is-my-beginning, tier: optional }
+  - { episode: archer-maine/s1e04, tier: recommended }
+  - { episode: archer-maine/s1e05, tier: recommended }
+  - { episode: in-my-beginning-is-my-end/s1e01, tier: optional }
+  - { episode: in-my-beginning-is-my-end/s1e02, tier: optional }
+  - { episode: in-my-beginning-is-my-end/s1e03, tier: optional }
+  - { episode: in-my-beginning-is-my-end/s1e04, tier: optional }
+  - { episode: in-my-beginning-is-my-end/s1e05, tier: optional }
+  - { episode: in-my-beginning-is-my-end/s1e06, tier: optional }
   - { episode: meetings/rudania-e-s-u-meeting, tier: recommended }
   - { section: "Part Two: MAJESTY" }
-  - { episode: majesty/s1e01-invisible, tier: required }
-  - { episode: nichirin/s1e01-june-fifth, tier: required }
-  - { episode: nichirin/s1e02-three-meters, tier: required }
-  - { episode: nichirin/s1e03-at-the-still-point, tier: required }
-  - { episode: nichirin/s1e04-time-for-you-and-time-for-me, tier: required }
+  - { episode: majesty/s1e01, tier: required }
+  - { episode: nichirin/s1e01, tier: required }
+  - { episode: nichirin/s1e02, tier: required }
+  - { episode: nichirin/s1e03, tier: required }
+  - { episode: nichirin/s1e04, tier: required }
   - { episode: meetings/seele-i-after-the-knowledge-what-forgiveness, tier: recommended }
-  - { episode: nichirin/s1e05-teach-us-to-care-and-not-to-care, tier: required }
-  - { episode: nichirin/s1e06-the-wounded-surgeon-plies-the-steel, tier: required }
-  - { episode: nichirin/s1e07-the-houses-are-all-gone-under-the-sea, tier: required }
-  - { episode: blue-moon/s1e01-ring-a-ding-ding, tier: recommended }
-  - { episode: nichirin/s1e08-hurry-up-please-its-time-to-be-fine, tier: required }
-  - { episode: blue-moon/s1e02-fly-me-to-selene, tier: recommended }
-  - { episode: george-elwood/s1e05-neighborhood-threat, tier: required }
-  - { episode: george-elwood/s1e06-anyway-anyhow-anywhere, tier: required }
+  - { episode: nichirin/s1e05, tier: required }
+  - { episode: nichirin/s1e06, tier: required }
+  - { episode: nichirin/s1e07, tier: required }
+  - { episode: blue-moon/s1e01, tier: recommended }
+  - { episode: nichirin/s1e08, tier: required }
+  - { episode: blue-moon/s1e02, tier: recommended }
+  - { episode: george-elwood/s1e05, tier: required }
+  - { episode: george-elwood/s1e06, tier: required }
   - { episode: meetings/an-unexpected-meeting, tier: optional }
   - { episode: meetings/daedalus-i-an-invisible-war, tier: recommended }
   - { episode: meetings/george-elwood-under-pressure, tier: recommended }
   - { episode: meetings/the-e-s-u-askurias-summit, tier: recommended }
-  - { episode: george-elwood/s1e07-who-will-love-aladdin-sane, tier: required }
+  - { episode: george-elwood/s1e07, tier: required }
   - { episode: e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness, tier: optional }
   - { episode: e-s-u-one-offs/alyssa-traton-eyes-without-a-face, tier: optional }
   - { episode: meetings/rosa-industries-and-subsidiaries-turulia, tier: optional }
   - { episode: meetings/the-danube-conference, tier: optional }
-  - { episode: nichirin/s1e09-the-hollow-men, tier: required }
-  - { episode: nichirin/s1e10-humankind-cannot-bear-very-much-reality, tier: required }
-  - { episode: nichirin/s1e11-what-the-thunder-said, tier: required }
-  - { episode: nichirin/s1e12-ode-und-leer-das-meer, tier: required }
-  - { episode: george-elwood/s1e08-the-return-of-the-thin-white-duke, tier: recommended }
-  - { episode: george-elwood/s1e09-they-were-green-but-nobodys-home, tier: recommended }
-  - { episode: george-elwood/s1e10-how-many-times-does-an-angel-fall, tier: recommended }
+  - { episode: nichirin/s1e09, tier: required }
+  - { episode: nichirin/s1e10, tier: required }
+  - { episode: nichirin/s1e11, tier: required }
+  - { episode: nichirin/s1e12, tier: required }
+  - { episode: george-elwood/s1e08, tier: recommended }
+  - { episode: george-elwood/s1e09, tier: recommended }
+  - { episode: george-elwood/s1e10, tier: recommended }
   - { episode: e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out, tier: recommended }
-  - { episode: binkowicz/s1e01-the-man-who-truly-hates, tier: optional }
-  - { episode: binkowicz/s1e02-inner-conflict, tier: optional }
-  - { episode: s-is-for-survival/s1e01-s-is-for-survival, tier: optional }
-  - { episode: s-is-for-survival/s1e02-s-is-for-survival-ii, tier: optional }
-  - { episode: s-is-for-survival/s1e03-fighting-for-liberty, tier: optional }
-  - { episode: god-and-shivon/s1e01-the-meeting-with-a-dictator, tier: optional }
-  - { episode: god-and-shivon/s1e02-for-the-second-time, tier: optional }
-  - { episode: god-and-shivon/s1e03-nationalist-heart, tier: optional }
-  - { episode: resistance/s1e01-binkowicz-its-time-to-go, tier: optional }
-  - { episode: resistance/s1e02-afterthought, tier: optional }
+  - { episode: binkowicz/s1e01, tier: optional }
+  - { episode: binkowicz/s1e02, tier: optional }
+  - { episode: s-is-for-survival/s1e01, tier: optional }
+  - { episode: s-is-for-survival/s1e02, tier: optional }
+  - { episode: s-is-for-survival/s1e03, tier: optional }
+  - { episode: god-and-shivon/s1e01, tier: optional }
+  - { episode: god-and-shivon/s1e02, tier: optional }
+  - { episode: god-and-shivon/s1e03, tier: optional }
+  - { episode: resistance/s1e01, tier: optional }
+  - { episode: resistance/s1e02, tier: optional }
   - { episode: meetings/ambarino-meeting, tier: recommended }
-  - { episode: majesty/s1e02-union-of-the-snake, tier: recommended }
+  - { episode: majesty/s1e02, tier: recommended }
   - { episode: standalone/1812-hrs, tier: recommended }
-  - { episode: wyndham-abbey/s1e01-wyndham-abbey, tier: recommended }
-  - { episode: wyndham-abbey/s1e02-the-price-of-betrayal, tier: recommended }
+  - { episode: wyndham-abbey/s1e01, tier: recommended }
+  - { episode: wyndham-abbey/s1e02, tier: recommended }
   - { episode: meetings/icarus-turulia-meeting, tier: optional }
   - { episode: war-room/operation-war-pig, tier: optional }
   - { episode: e-s-u-one-offs/goro-kurotowa-the-real-folk-blues, tier: recommended }
-  - { episode: blue-moon/s1e03-dunmaris-by-night, tier: recommended }
-  - { episode: wyndham-abbey/s1e03-what-must-be-done, tier: recommended }
+  - { episode: blue-moon/s1e03, tier: recommended }
+  - { episode: wyndham-abbey/s1e03, tier: recommended }
   - { episode: a-thousand-cuts/k2, tier: recommended }
-  - { episode: e-s-u/s1e01-a-day-at-the-races, tier: required }
-  - { episode: majesty/s1e03-ordinary-world, tier: recommended }
+  - { episode: e-s-u/s1e01, tier: required }
+  - { episode: majesty/s1e03, tier: recommended }
   - { episode: meetings/turulian-invasion-of-slytlia-peace-talks, tier: recommended }
-  - { episode: majesty/s1e04-friends-of-mine, tier: recommended }
+  - { episode: majesty/s1e04, tier: recommended }
   - { episode: meetings/seele-ii-the-four-headed-dragon, tier: recommended }
-  - { episode: majesty/s1e05-goodnight-emilie, tier: recommended }
-  - { episode: e-s-u/s1e02-thats-life, tier: required }
+  - { episode: majesty/s1e05, tier: recommended }
+  - { episode: e-s-u/s1e02, tier: required }
   - { episode: meetings/e-s-u-sylesyjo-summit, tier: optional }
-  - { episode: e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name, tier: required }
+  - { episode: e-s-u/s1e03, tier: required }
   - { episode: meetings/tugend-general-army-rosa-industries, tier: optional }
-  - { episode: e-s-u/s1e04-heaven-knows-im-miserable-now, tier: required }
-  - { episode: e-s-u/s1e05-hides-the-face-lies-the-snake, tier: required }
-  - { episode: e-s-u/s1e06-sweetest-perfection, tier: required }
-  - { episode: e-s-u/s1e07-road-to-nowhere, tier: required }
-  - { episode: e-s-u/s1e08-naked-eyes, tier: required }
-  - { episode: e-s-u/s1e09-we-can-be-heroes-just-for-one-day, tier: required }
-  - { episode: e-s-u/s1e10-we-call-it-ford-hauer-for-short, tier: required }
-  - { episode: e-s-u/s1e11-to-the-cage, tier: required }
-  - { episode: e-s-u/s1e12-this-must-be-the-place, tier: required }
-  - { section: "Part Three: Monsoon" }
-  - { episode: nichirin/s2e01-air-on-the-g-string, tier: required }
-  - { episode: nichirin/s2e02-the-end-of-midsummer, tier: required }
-  - { episode: nichirin/s2e03-false-regeneration, tier: required }
-  - { episode: nichirin/s2e04-barefoot-in-the-park, tier: required }
-  - { episode: nichirin/s2e05-thanatos, tier: required }
-  - { episode: nichirin/s2e06-borderline-case, tier: required }
-  - { episode: nichirin/s2e07-good-or-dont-be, tier: required }
-  - { episode: nichirin/s2e08-a-step-forward-into-terror, tier: required }
+  - { episode: e-s-u/s1e04, tier: required }
+  - { episode: e-s-u/s1e05, tier: required }
+  - { episode: e-s-u/s1e06, tier: required }
+  - { episode: e-s-u/s1e07, tier: required }
+  - { episode: e-s-u/s1e08, tier: required }
+  - { episode: e-s-u/s1e09, tier: required }
+  - { episode: e-s-u/s1e10, tier: required }
+  - { episode: e-s-u/s1e11, tier: required }
+  - { episode: e-s-u/s1e12, tier: required }
+  - { episode: nichirin/s2e01, tier: required }
+  - { episode: nichirin/s2e02, tier: required }
+  - { episode: nichirin/s2e03, tier: required }
+  - { episode: nichirin/s2e04, tier: required }
+  - { episode: nichirin/s2e05, tier: required }
+  - { episode: nichirin/s2e06, tier: required }
+  - { episode: nichirin/s2e07, tier: required }
+  - { episode: nichirin/s2e08, tier: required }
   - { episode: meetings/binkowiczs-interrogation, tier: recommended }
   - { episode: meetings/trial-of-the-directorate, tier: recommended }
   - { episode: meetings/the-interview, tier: recommended }
   - { episode: meetings/peacekeepers, tier: optional }
-  - { episode: nichirin/s2e09-normal-blood, tier: required }
+  - { episode: nichirin/s2e09, tier: required }
   - { episode: meetings/kakugi-i, tier: recommended }
-  - { episode: nichirin/s2e10-komm-susser-tod, tier: required }
+  - { episode: nichirin/s2e10, tier: required }
   - { episode: meetings/kakugi-ii, tier: recommended }
-  - { episode: nichirin/s2e11-splitting-of-the-breast, tier: required }
-  - { episode: nichirin/s2e12-escape-to-the-beginning, tier: required }
-  - { episode: god-and-shivon/s1e04-a-new-beginning, tier: recommended }
-  - { episode: god-and-shivon/s1e05-the-man-in-the-ring, tier: recommended }
-  - { episode: nichirin/s3e01-beautiful-world, tier: required }
+  - { episode: nichirin/s2e11, tier: required }
+  - { episode: nichirin/s2e12, tier: required }
+  - { episode: god-and-shivon/s1e04, tier: recommended }
+  - { episode: god-and-shivon/s1e05, tier: recommended }
+  - { episode: nichirin/s3e01, tier: required }
   - { episode: meetings/1st-conference-of-alemannian-nations, tier: recommended }
   - { episode: meetings/the-first-radagorsk-conference, tier: recommended }
-  - { episode: nichirin/s3e02-life-in-a-glasshouse, tier: required }
+  - { episode: nichirin/s3e02, tier: required }
   - { episode: meetings/a-cabin-in-the-woods, tier: recommended }
   - { episode: meetings/a-terrible-time-for-company, tier: optional }
   - { episode: meetings/embers, tier: optional }
-  - { episode: nichirin/s3e03-you-and-whose-army, tier: required }
-  - { episode: nichirin/s3e04-bodysnatchers, tier: required }
+  - { episode: nichirin/s3e03, tier: required }
+  - { episode: nichirin/s3e04, tier: required }
   - { episode: war-room/operation-midnight-lightning, tier: recommended }
   - { episode: meetings/shivo-turulian-summit, tier: optional }
   - { episode: meetings/an-encounter-in-the-desert, tier: optional }
   - { episode: meetings/out-for-blood, tier: optional }
   - { episode: meetings/ambition, tier: optional }
-  - { episode: shneerson/s1e01-the-storm-approaches, tier: recommended }
-  - { episode: shneerson/s1e02-blood-and-iron, tier: recommended }
-  - { episode: nichirin/s3e05-like-spinning-plates, tier: required }
+  - { episode: shneerson/s1e01, tier: recommended }
+  - { episode: shneerson/s1e02, tier: recommended }
+  - { episode: nichirin/s3e05, tier: required }
   - { episode: meetings/majesty-i-eyes-on-the-prize, tier: recommended }
   - { episode: war-room/operation-gotterdammerung, tier: recommended }
   - { episode: war-room/operation-erbsunde, tier: recommended }
   - { episode: meetings/the-exchange-of-igo-scetsak, tier: optional }
   - { episode: meetings/majesty-ii-when-heavens-divide, tier: recommended }
   - { episode: meetings/the-second-turulian-war-peace-talks, tier: recommended }
-  - { episode: nichirin/s3e06-how-to-disappear-completely, tier: required }
-  - { episode: beyond-the-northern-wall/s2e01-whats-past-is-prologue, tier: required }
-  - { episode: beyond-the-northern-wall/s2e02-brave-new-world, tier: required }
-  - { episode: beyond-the-northern-wall/s2e03-be-not-afeard, tier: required }
-  - { episode: beyond-the-northern-wall/s2e04-lasciate-ogne-speranza, tier: required }
-  - { episode: beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro, tier: required }
-  - { episode: beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace, tier: required }
+  - { episode: nichirin/s3e06, tier: required }
+  - { section: "Part Three: Hyperborea // Encore" }
+  - { episode: beyond-the-northern-wall/s2e01, tier: required }
+  - { episode: beyond-the-northern-wall/s2e02, tier: required }
+  - { episode: beyond-the-northern-wall/s2e03, tier: required }
+  - { episode: beyond-the-northern-wall/s2e04, tier: required }
+  - { episode: beyond-the-northern-wall/s2e05, tier: required }
+  - { episode: beyond-the-northern-wall/s2e06, tier: required }
   - { episode: meetings/the-politburo-i, tier: recommended }
   - { episode: meetings/seele-iii-dead-reckoning, tier: recommended }
   - { episode: meetings/kakugi-iii, tier: recommended }
-  - { episode: clair-de-lune/s1e01-pianissimo, tier: recommended }
-  - { episode: clair-de-lune/s1e02-rubato, tier: recommended }
-  - { episode: clair-de-lune/s1e03-fermata, tier: recommended }
-  - { episode: clair-de-lune/s1e04-semplice, tier: recommended }
-  - { episode: clair-de-lune/s1e05-a-due, tier: recommended }
-  - { episode: clair-de-lune/s1e06-senza-sordino, tier: recommended }
-  - { episode: clair-de-lune/s1e07-cadenza, tier: recommended }
-  - { episode: clair-de-lune/s1e08-coda, tier: recommended }
-  - { episode: the-engawa/s1e01-yoroshiku, tier: recommended }
-  - { episode: nichirin/s3e07-lucky, tier: required }
-  - { episode: beyond-the-northern-wall/s3e01-yomotsu-hirasaka, tier: required }
-  - { episode: beyond-the-northern-wall/s3e02-do-not-look-upon-me, tier: required }
-  - { episode: beyond-the-northern-wall/s3e03-when-he-lit-the-fire, tier: required }
-  - { episode: beyond-the-northern-wall/s3e04-once-you-have-seen, tier: required }
-  - { episode: beyond-the-northern-wall/s3e05-eating-the-food-of-the-dead, tier: required }
-  - { episode: beyond-the-northern-wall/s3e06-the-purification, tier: required }
-  - { episode: nichirin/s3e08-no-surprises, tier: required }
-  - { episode: e-s-u/s2e01-det-basta-vi-har-hort, tier: required }
-  - { episode: e-s-u/s2e02-dancing-through-fire-shower, tier: required }
-  - { episode: e-s-u/s2e03-someday-maybe, tier: required }
-  - { episode: e-s-u/s2e04-you-know-my-name, tier: required }
+  - { episode: clair-de-lune/s1e01, tier: recommended }
+  - { episode: clair-de-lune/s1e02, tier: recommended }
+  - { episode: clair-de-lune/s1e03, tier: recommended }
+  - { episode: clair-de-lune/s1e04, tier: recommended }
+  - { episode: clair-de-lune/s1e05, tier: recommended }
+  - { episode: clair-de-lune/s1e06, tier: recommended }
+  - { episode: clair-de-lune/s1e07, tier: recommended }
+  - { episode: clair-de-lune/s1e08, tier: recommended }
+  - { episode: the-engawa/s1e01, tier: recommended }
+  - { episode: nichirin/s3e07, tier: required }
+  - { episode: beyond-the-northern-wall/s3e01, tier: required }
+  - { episode: beyond-the-northern-wall/s3e02, tier: required }
+  - { episode: beyond-the-northern-wall/s3e03, tier: required }
+  - { episode: beyond-the-northern-wall/s3e04, tier: required }
+  - { episode: beyond-the-northern-wall/s3e05, tier: required }
+  - { episode: beyond-the-northern-wall/s3e06, tier: required }
+  - { episode: nichirin/s3e08, tier: required }
+  - { episode: e-s-u/s2e01, tier: required }
+  - { episode: e-s-u/s2e02, tier: required }
+  - { episode: e-s-u/s2e03, tier: required }
+  - { episode: e-s-u/s2e04, tier: required }
   - { episode: e-s-u-one-offs/wish-you-were-here-hot-air-for-a-cool-breeze, tier: optional }
+  - { section: "Part Four: Monsoon" }
   - { episode: meetings/shivon-varahmehr-summit, tier: optional }
-  - { episode: hesam-pakdel/s1e01-the-letter-on-the-desk, tier: optional }
-  - { episode: hesam-pakdel/s1e02-the-book-she-was-reading, tier: optional }
-  - { episode: hesam-pakdel/s1e03-the-longest-night, tier: optional }
-  - { episode: hesam-pakdel/s2e01-the-commission, tier: optional }
-  - { episode: hesam-pakdel/s2e02-i-counted-the-bolts, tier: optional }
+  - { episode: hesam-pakdel/s1e01, tier: optional }
+  - { episode: hesam-pakdel/s1e02, tier: optional }
+  - { episode: hesam-pakdel/s1e03, tier: optional }
+  - { episode: hesam-pakdel/s2e01, tier: optional }
+  - { episode: hesam-pakdel/s2e02, tier: optional }
   - { episode: meetings/varahmehr-the-southern-question, tier: optional }
-  - { episode: the-southern-question/s1e01-rules-of-nature, tier: optional }
-  - { episode: the-southern-question/s1e02-dark-skies, tier: optional }
-  - { episode: the-southern-question/s1e03-the-stains-of-time, tier: optional }
-  - { episode: the-southern-question/s1e04-red-sun, tier: optional }
-  - { episode: the-southern-question/s1e05-im-my-own-master-now, tier: optional }
-  - { episode: the-southern-question/s1e06-the-war-still-rages-within, tier: optional }
-  - { episode: the-southern-question/s1e07-collective-consciousness, tier: optional }
-  - { episode: the-southern-question/s1e08-a-soul-cant-be-cut, tier: optional }
-  - { episode: the-southern-question/s1e09-a-stranger-i-remain, tier: optional }
-  - { episode: the-southern-question/s1e10-the-only-thing-i-know-for-real, tier: optional }
-  - { episode: the-southern-question/s1e11-it-has-to-be-this-way, tier: optional }
-  - { episode: the-southern-question/s1e12-return-to-ashes, tier: optional }
-  - { episode: varahmehr/s1e01-thirty-three-to-twenty-four, tier: optional }
-  - { episode: varahmehr/s1e02-the-folder, tier: optional }
-  - { episode: varahmehr/s1e03-ceiling, tier: optional }
-  - { episode: varahmehr/s1e04-the-first-component, tier: optional }
-  - { episode: varahmehr/s1e05-zugzwang, tier: optional }
-  - { episode: varahmehr/s1e06-roya, tier: optional }
-  - { episode: varahmehr/s1e07-the-prototype, tier: optional }
-  - { episode: varahmehr/s1e08-owj, tier: optional }
-  - { episode: varahmehr/s1e09-sayeh, tier: optional }
+  - { episode: the-southern-question/s1e01, tier: optional }
+  - { episode: the-southern-question/s1e02, tier: optional }
+  - { episode: the-southern-question/s1e03, tier: optional }
+  - { episode: the-southern-question/s1e04, tier: optional }
+  - { episode: the-southern-question/s1e05, tier: optional }
+  - { episode: the-southern-question/s1e06, tier: optional }
+  - { episode: the-southern-question/s1e07, tier: optional }
+  - { episode: the-southern-question/s1e08, tier: optional }
+  - { episode: the-southern-question/s1e09, tier: optional }
+  - { episode: the-southern-question/s1e10, tier: optional }
+  - { episode: the-southern-question/s1e11, tier: optional }
+  - { episode: the-southern-question/s1e12, tier: optional }
+  - { episode: varahmehr/s1e01, tier: optional }
+  - { episode: varahmehr/s1e02, tier: optional }
+  - { episode: varahmehr/s1e03, tier: optional }
+  - { episode: varahmehr/s1e04, tier: optional }
+  - { episode: varahmehr/s1e05, tier: optional }
+  - { episode: varahmehr/s1e06, tier: optional }
+  - { episode: varahmehr/s1e07, tier: optional }
+  - { episode: varahmehr/s1e08, tier: optional }
+  - { episode: varahmehr/s1e09, tier: optional }
   - { episode: meetings/dry-season, tier: recommended }
   - { episode: war-room/operation-monsoon, tier: required }
   - { episode: meetings/shamal, tier: recommended }
-  - { episode: downfall/s1e01-a-new-end, tier: recommended }
-  - { episode: nichirin/s4e01-nulla-poena-sine-lege, tier: required }
-  - { episode: nichirin/s4e02-kakugi-iv, tier: required }
+  - { episode: downfall/s1e01, tier: recommended }
+  - { episode: nichirin/s4e01, tier: required }
+  - { episode: nichirin/s4e02, tier: required }
+  - { section: "Part Five: Point of No Return" }
   - { episode: meetings/fifth-pentapartite-conference, tier: recommended }
   - { episode: meetings/2nd-conference-of-alemannian-nations, tier: recommended }
   - { episode: meetings/shogunate-delegation-to-perovska-aktau-and-kyakhta, tier: optional }
   - { episode: meetings/point-of-no-return-1931, tier: recommended }
-  - { section: "Part Four: Point of No Return" }
   - { episode: meetings/point-of-no-return-1932, tier: recommended }
   - { episode: meetings/point-of-no-return-confrontation, tier: required }
   - { episode: war-room/operation-knightfall, tier: required }
-  - { episode: e-s-u/s2e05-little-archer-a-slippery-fellow, tier: required }
-  - { episode: e-s-u/s2e06-in-the-countrys-distress, tier: required }
-  - { episode: the-engawa/s1e02-the-body-keeps-the-score, tier: optional }
+  - { episode: e-s-u/s2e05, tier: required }
+  - { episode: e-s-u/s2e06, tier: required }
+  - { episode: the-engawa/s1e02, tier: optional }
   - { episode: meetings/alemannian-elysian-summit, tier: optional }
-  - { episode: nichirin/s4e03-das-unheimliche, tier: required }
-  - { episode: nichirin/s4e04-a-cruel-directors-thesis, tier: required }
-  - { episode: nichirin/s4e05-requiem-for-a-dream, tier: required }
-  - { episode: nichirin/s4e06-proof-of-life, tier: required }
-  - { episode: nichirin/s4e07-untouchable, tier: required }
-  - { episode: nichirin/s4e08-zei, tier: required }
-  - { episode: nichirin/s4e09-the-remains-of-the-day, tier: required }
-  - { episode: nichirin/s4e10-you-can-not-redo, tier: required }
-  - { episode: e-s-u/s2e07-come-undone, tier: required }
-  - { episode: e-s-u/s2e08-see-you-space-cowboy, tier: required }
+  - { section: "Part Six: The Long Dusk" }
+  - { episode: nichirin/s4e03, tier: required }
+  - { episode: nichirin/s4e04, tier: required }
+  - { episode: nichirin/s4e05, tier: required }
+  - { episode: nichirin/s4e06, tier: required }
+  - { episode: nichirin/s4e07, tier: required }
+  - { episode: nichirin/s4e08, tier: required }
+  - { episode: nichirin/s4e09, tier: required }
+  - { episode: nichirin/s4e10, tier: required }
+  - { episode: e-s-u/s2e07, tier: required }
+  - { episode: e-s-u/s2e08, tier: required }
   - { episode: meetings/the-first-concord-of-nabataea, tier: optional }
-  - { episode: majesty/s1e06-heres-to-you, tier: required }
+  - { episode: majesty/s1e06, tier: required }
   - { episode: meetings/the-plowshare-talks, tier: optional }
   - { episode: meetings/daedalus-ii-the-conspiracy-of-the-ages, tier: optional }
-  - { episode: die-toteninsel/s1e01-katabasis, tier: recommended }
-  - { episode: die-toteninsel/s1e02-purgatorio, tier: recommended }
-  - { episode: die-toteninsel/s1e03-inferno, tier: recommended }
-  - { episode: gruppa-krovi/s1e01-a-star-called-ignis, tier: optional }
-  - { episode: gruppa-krovi/s1e02-summer-is-ending, tier: optional }
-  - { episode: gruppa-krovi/s1e03-the-star, tier: optional }
-  - { episode: sundown/s1e01-red-sorghum, tier: required }
+  - { episode: die-toteninsel/s1e01, tier: recommended }
+  - { episode: die-toteninsel/s1e02, tier: recommended }
+  - { episode: die-toteninsel/s1e03, tier: recommended }
+  - { episode: gruppa-krovi/s1e01, tier: optional }
+  - { episode: gruppa-krovi/s1e02, tier: optional }
+  - { episode: gruppa-krovi/s1e03, tier: optional }
+  - { episode: sundown/s1e01, tier: required }
   - { episode: meetings/government-meeting-delvin, tier: optional }
-  - { episode: sundown/s1e02-kakugi-v, tier: required }
-  - { episode: e-s-u/s3e01-when-the-lilacs-bloom, tier: required }
-  - { episode: e-s-u/s3e02-more-than-a-party, tier: required }
-  - { episode: e-s-u/s3e03-walking-in-my-shoes, tier: required }
-  - { episode: e-s-u/s3e04-the-pretender, tier: required }
+  - { episode: sundown/s1e02, tier: required }
+  - { episode: e-s-u/s3e01, tier: required }
+  - { episode: e-s-u/s3e02, tier: required }
+  - { episode: e-s-u/s3e03, tier: required }
+  - { episode: e-s-u/s3e04, tier: required }
   - { episode: meetings/soldiers-defying-borders, tier: optional }
   - { episode: meetings/the-politburo-ii, tier: recommended }
   - { episode: meetings/the-greyholm-summit, tier: optional }
-  - { episode: e-s-u/s3e05-psycho-killer, tier: required }
-  - { episode: e-s-u/s3e06-phantom-liberty, tier: required }
-  - { episode: e-s-u/s3e07-a-heros-tango, tier: required }
-  - { episode: e-s-u/s3e08-crosseyed-and-painless, tier: required }
+  - { episode: e-s-u/s3e05, tier: required }
+  - { episode: e-s-u/s3e06, tier: required }
+  - { episode: e-s-u/s3e07, tier: required }
+  - { episode: e-s-u/s3e08, tier: required }
   - { episode: meetings/meeting-of-the-three, tier: optional }
-  - { episode: e-s-u/s3e09-once-in-a-lifetime, tier: required }
+  - { episode: e-s-u/s3e09, tier: required }
   - { episode: war-room/the-kadmona-bank-shooting, tier: optional }
-  - { episode: e-s-u/s3e10-nightless-night, tier: required }
+  - { episode: e-s-u/s3e10, tier: required }

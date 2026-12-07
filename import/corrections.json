@@ -7,7 +7,7 @@
    "in": [
     "meetings/kakugi-i",
     "meetings/a-stormy-encounter",
-    "resistance/s1e01-binkowicz-its-time-to-go"
+    "resistance/s1e01"
    ],
    "why": "Kirin, 7 Dec 2026: the dictator is Thomas; Joseph is his father and his brother"
   },
@@ -214,7 +214,7 @@
    "find": " Recolotta was still a warzone when we visited. What if we'd been hit?",
    "replace": "",
    "in": [
-    "e-s-u/s3e01-when-the-lilacs-bloom"
+    "e-s-u/s3e01"
    ],
    "why": "Kirin, 7 Dec 2026: Recolotta is off the map"
   },
@@ -238,7 +238,7 @@
    "find": "I have report from Polabiny, Shogun-sama.",
    "replace": "I have report too, Shogun-sama.",
    "in": [
-    "nichirin/s2e07-good-or-dont-be"
+    "nichirin/s2e07"
    ],
    "why": "Kirin, 7 Dec 2026: Polabiny is off the map"
   },
@@ -378,7 +378,7 @@
    "find": "|1923 SEP 15, KASSA, TURULIA|",
    "replace": "# 1923 SEP 15, KASSA, TURULIA",
    "in": [
-    "false-stars/s1e02-if-i-can-make-it-home-this-winter"
+    "false-stars/s1e02"
    ],
    "why": "a scene header typed between bars, set as one"
   },
@@ -386,14 +386,14 @@
    "find": "|1924 NOV 4, OUT SKIRTS OF DOBREZLIEM, TURULIA|",
    "replace": "# 1924 NOV 4, OUTSKIRTS OF DOBREZLIEM, TURULIA",
    "in": [
-    "false-stars/s1e02-if-i-can-make-it-home-this-winter"
+    "false-stars/s1e02"
    ]
   },
   {
    "find": "|1924 NOV 5, OUTSKIRTS OF DOBREZLIEM, TURULIA, EARLY MORNING|",
    "replace": "# 1924 NOV 5, OUTSKIRTS OF DOBREZLIEM, TURULIA, EARLY MORNING",
    "in": [
-    "false-stars/s1e02-if-i-can-make-it-home-this-winter"
+    "false-stars/s1e02"
    ]
   },
   {
@@ -781,7 +781,7 @@
    "find": "Aliyah Henko: Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON\n\nAliyah Henko: > [Reply to](<https://discord.com/channels/@me/1454959801749737767/1454982293897613629>): @Aliyah Henko (<@!1420962569568653513>)\n> Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON\n-'T CARE! LET ME FREE!",
    "replace": "Aliyah Henko: Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON'T CARE! LET ME FREE!",
    "in": [
-    "god-and-shivon/s1e01-the-meeting-with-a-dictator"
+    "god-and-shivon/s1e01"
    ],
    "why": "a line cut in two by Discord's reply"
   },
@@ -871,7 +871,7 @@
    "find": "```\nBEDAUERN ZU MELDEN – KYOKO SHIKINAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET\n```",
    "replace": "```wire\nBEDAUERN ZU MELDEN – KYOKO SHIKINAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET\n```",
    "in": [
-    "akane-shikinami-hoffmann/s1e01-mother-are-you-listening"
+    "akane-shikinami-hoffmann/s1e01"
    ],
    "why": "a wire, marked as one"
   },
@@ -879,7 +879,7 @@
    "find": "```\nI'm a friend and I want to help you.\nYou're due for execution later today. I've been ordered to participate\nThat'll serve as your window of opportunity. I'll do my best to hit something else, and you'll play dead.\nOnce you're out of the camp, meet me in a tavern in Moose Pen, should be 7km north from where you'll wake up.\n```",
    "replace": "```hand\nI'm a friend and I want to help you.\nYou're due for execution later today. I've been ordered to participate\nThat'll serve as your window of opportunity. I'll do my best to hit something else, and you'll play dead.\nOnce you're out of the camp, meet me in a tavern in Moose Pen, should be 7km north from where you'll wake up.\n```",
    "in": [
-    "archer-maine/s1e03-who-murdered-mrs-skrof"
+    "archer-maine/s1e03"
    ],
    "why": "a hand, marked as one"
   },
@@ -887,7 +887,7 @@
    "find": "```\nEdge of camp. Possible contact. Pale shape, low, motionless. Unconfirmed.\n```",
    "replace": "```hand\nEdge of camp. Possible contact. Pale shape, low, motionless. Unconfirmed.\n```",
    "in": [
-    "beyond-the-northern-wall/s2e02-brave-new-world"
+    "beyond-the-northern-wall/s2e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -895,7 +895,7 @@
    "find": "```\nInterior Caldera. Preliminary Camp. Day 1.\n\nTwo personnel.\n\nSupplies: fish (endemic, classified pending), fresh water (thermal, mineral-rich), scrub vegetation, residual dried bear meat (~2 days). Shelter: basalt and scrub-branch, Altheim construction. Thermal source: geothermal. Defensive perimeter: 32 dire wolves (Canis dirus septentrionalis), non-hostile, rim-bound.\n\nBegin.\n```",
    "replace": "```hand\nInterior Caldera. Preliminary Camp. Day 1.\n\nTwo personnel.\n\nSupplies: fish (endemic, classified pending), fresh water (thermal, mineral-rich), scrub vegetation, residual dried bear meat (~2 days). Shelter: basalt and scrub-branch, Altheim construction. Thermal source: geothermal. Defensive perimeter: 32 dire wolves (Canis dirus septentrionalis), non-hostile, rim-bound.\n\nBegin.\n```",
    "in": [
-    "beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace"
+    "beyond-the-northern-wall/s2e06"
    ],
    "why": "a hand, marked as one"
   },
@@ -903,7 +903,7 @@
    "find": "```\nDear Shogun-sama,\n\nThank you for coming to see my mother. She was happy after you left. She said she wasn't, but I could tell because she made extra rice at dinner, and she only does that when she's in a good mood.\n\nMy father liked his job. He said the building was the quietest place in the city. I hope the people who attacked it got caught.\n\nA lady named Mio comes to our apartment now. She bought us mackerel on Tuesday because that's the fish my father liked. She's funny, but she's bad at cutting vegetables, and she argues with me about math. I drew a picture of our apartment so you can find it if you want to come back. Mio is in the picture too because she was there when I drew it.\n\nTsukiko Hamasaki\n```",
    "replace": "```hand\nDear Shogun-sama,\n\nThank you for coming to see my mother. She was happy after you left. She said she wasn't, but I could tell because she made extra rice at dinner, and she only does that when she's in a good mood.\n\nMy father liked his job. He said the building was the quietest place in the city. I hope the people who attacked it got caught.\n\nA lady named Mio comes to our apartment now. She bought us mackerel on Tuesday because that's the fish my father liked. She's funny, but she's bad at cutting vegetables, and she argues with me about math. I drew a picture of our apartment so you can find it if you want to come back. Mio is in the picture too because she was there when I drew it.\n\nTsukiko Hamasaki\n```",
    "in": [
-    "clair-de-lune/s1e02-rubato"
+    "clair-de-lune/s1e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -911,7 +911,7 @@
    "find": "```\nCOMMANDER SUIREN MAKINAMI PROMOTED TO ADMIRAL OF THE NAVY, EFFECTIVE IMMEDIATELY FOLLOWING THE DEATH OF ADMIRAL KUROSAWA.\n```",
    "replace": "```wire\nCOMMANDER SUIREN MAKINAMI PROMOTED TO ADMIRAL OF THE NAVY, EFFECTIVE IMMEDIATELY FOLLOWING THE DEATH OF ADMIRAL KUROSAWA.\n```",
    "in": [
-    "clarity/s1e02-the-unbounding-of-prometheus"
+    "clarity/s1e02"
    ],
    "why": "a wire, marked as one"
   },
@@ -919,7 +919,7 @@
    "find": "```\nShe has to be the one I think she is. There's no such things as coincidences in situations like these.\n\nI can't help but shake the feeling like we're on a ferry to our deaths.\nIf so, why is it still so cold?\n```",
    "replace": "```hand\nShe has to be the one I think she is. There's no such things as coincidences in situations like these.\n\nI can't help but shake the feeling like we're on a ferry to our deaths.\nIf so, why is it still so cold?\n```",
    "in": [
-    "die-toteninsel/s1e01-katabasis"
+    "die-toteninsel/s1e01"
    ],
    "why": "a hand, marked as one"
   },
@@ -927,7 +927,7 @@
    "find": "```\nJune 3rd... I think.\nEverything hurts. I've been coughing up blood for a few days now.\n\nAnother one of my teeth fell out.\nPlease just make it stop already\n```",
    "replace": "```hand\nJune 3rd... I think.\nEverything hurts. I've been coughing up blood for a few days now.\n\nAnother one of my teeth fell out.\nPlease just make it stop already\n```",
    "in": [
-    "die-toteninsel/s1e03-inferno"
+    "die-toteninsel/s1e03"
    ],
    "why": "a hand, marked as one"
   },
@@ -935,7 +935,7 @@
    "find": "```\nJune 16th\nI barely pulled and a clump of hair came off my head.\n\nMatthew won't talk to me anymore he just won't i asked if he knew anything about this but he was just quiet why won't you answer me\n```",
    "replace": "```hand\nJune 16th\nI barely pulled and a clump of hair came off my head.\n\nMatthew won't talk to me anymore he just won't i asked if he knew anything about this but he was just quiet why won't you answer me\n```",
    "in": [
-    "die-toteninsel/s1e03-inferno"
+    "die-toteninsel/s1e03"
    ],
    "why": "a hand, marked as one"
   },
@@ -943,7 +943,7 @@
    "find": "```\n-and as of this moment, we are under bombardment by Shogunate forces, marking the beginning of a war.\nAll personnel are now being mobilized and prepared for immediate action. The situation is serious, and every available resource is being directed toward our defense and survival.\n\nRemember who we are. We are Shivonites, and Shivonites are eternal. We endure, we stand together.\nStay alert, remain disciplined, and await further instructions.\n\nGodspeed, and may God help us all.\n```",
    "replace": "```radio\n-and as of this moment, we are under bombardment by Shogunate forces, marking the beginning of a war.\nAll personnel are now being mobilized and prepared for immediate action. The situation is serious, and every available resource is being directed toward our defense and survival.\n\nRemember who we are. We are Shivonites, and Shivonites are eternal. We endure, we stand together.\nStay alert, remain disciplined, and await further instructions.\n\nGodspeed, and may God help us all.\n```",
    "in": [
-    "downfall/s1e01-a-new-end"
+    "downfall/s1e01"
    ],
    "why": "a radio, marked as one"
   },
@@ -951,7 +951,7 @@
    "find": "```\nPROJECT PROMETHEUS INTERNAL REPORT\n\n***\n\nSUBJECT DESIGNATION: TX-12\nEXTRACTION SITE: Industrial District, Hürth\nDESCRIPTION: Subject TX-12, age 9, was screened by Nurse Evans on the 14th of March, 1904. Initial analysis proved promising,\nhowever upon injection of formula Charlie, subject began exhibiting immediate negative symptoms to the formula, including,\nbut not limited to:\n-Nausea\n-Dizziness\n-Heightened aggression\n-Hyperactivity\nSubject was immediately transferred into special care and taken off the candidate list.\n\nSTATUS: Euthanized\n```",
    "replace": "```document\nPROJECT PROMETHEUS INTERNAL REPORT\n\n***\n\nSUBJECT DESIGNATION: TX-12\nEXTRACTION SITE: Industrial District, Hürth\nDESCRIPTION: Subject TX-12, age 9, was screened by Nurse Evans on the 14th of March, 1904. Initial analysis proved promising,\nhowever upon injection of formula Charlie, subject began exhibiting immediate negative symptoms to the formula, including,\nbut not limited to:\n-Nausea\n-Dizziness\n-Heightened aggression\n-Hyperactivity\nSubject was immediately transferred into special care and taken off the candidate list.\n\nSTATUS: Euthanized\n```",
    "in": [
-    "e-s-u/s1e12-this-must-be-the-place"
+    "e-s-u/s1e12"
    ],
    "why": "a document, marked as one"
   },
@@ -959,7 +959,7 @@
    "find": "```\nDESCRIPTION: Subject JX-45, age 8, was screened by Nurse Peters on the 12th of April, 1905. Initial analysis showed signs of compatability to newly \ndistilled formula Echo. Initial signs pointed to wanted reactions to the formula in question, however upon activation began displaying the following symptoms:\n-Drowziness\n-Extremely heightened aggression\n-Inability to process pain stimuli\n-Hyperactivity\nSubject was immediately euthanized by on-site security.\n\nSTATUS: Euthanized\n```",
    "replace": "```document\nDESCRIPTION: Subject JX-45, age 8, was screened by Nurse Peters on the 12th of April, 1905. Initial analysis showed signs of compatability to newly \ndistilled formula Echo. Initial signs pointed to wanted reactions to the formula in question, however upon activation began displaying the following symptoms:\n-Drowziness\n-Extremely heightened aggression\n-Inability to process pain stimuli\n-Hyperactivity\nSubject was immediately euthanized by on-site security.\n\nSTATUS: Euthanized\n```",
    "in": [
-    "e-s-u/s1e12-this-must-be-the-place"
+    "e-s-u/s1e12"
    ],
    "why": "a document, marked as one"
   },
@@ -967,7 +967,7 @@
    "find": "```\nSTATUS: Deceased on operating table\n```",
    "replace": "```document\nSTATUS: Deceased on operating table\n```",
    "in": [
-    "e-s-u/s1e12-this-must-be-the-place"
+    "e-s-u/s1e12"
    ],
    "why": "a document, marked as one"
   },
@@ -975,7 +975,7 @@
    "find": "```\nPROJECT PROMETHEUS INTERNAL REPORT\n\n***\n\nSUBJECT DESIGNATION: CC-01 \"Cassandra\"\nEXTRACTION SITE: Lower Metropol, Metro Regima\nDESCRIPTION: Subject CC-01 continues as Project Prometheus' greatest success, and as a skilful operative in her own right. Screened by \nDr. Claus Emmerich in the 5th of July, 1905, her reaction to all formulas injected, or administered otherwise, have provided results\nwith little to no defects or negative symptoms. \n\nSubject CC-01 has through her participation provided invaluable information to perfect the formula of Project Prometheus, ultimately ending \nthe program as an overall success.\n\nSubject CC-01 maintained a long companionship with subject MX-02 during the training and conditioning period, providing clear evidence of \nher ability in the fields of teamwork, leadership, and superiority in overall performance.\n\nSTATUS: TRANSFERRED\n```",
    "replace": "```document\nPROJECT PROMETHEUS INTERNAL REPORT\n\n***\n\nSUBJECT DESIGNATION: CC-01 \"Cassandra\"\nEXTRACTION SITE: Lower Metropol, Metro Regima\nDESCRIPTION: Subject CC-01 continues as Project Prometheus' greatest success, and as a skilful operative in her own right. Screened by \nDr. Claus Emmerich in the 5th of July, 1905, her reaction to all formulas injected, or administered otherwise, have provided results\nwith little to no defects or negative symptoms. \n\nSubject CC-01 has through her participation provided invaluable information to perfect the formula of Project Prometheus, ultimately ending \nthe program as an overall success.\n\nSubject CC-01 maintained a long companionship with subject MX-02 during the training and conditioning period, providing clear evidence of \nher ability in the fields of teamwork, leadership, and superiority in overall performance.\n\nSTATUS: TRANSFERRED\n```",
    "in": [
-    "e-s-u/s1e12-this-must-be-the-place"
+    "e-s-u/s1e12"
    ],
    "why": "a document, marked as one"
   },
@@ -983,7 +983,7 @@
    "find": "```\nNAUSOL \n15 DOSES\n```",
    "replace": "```label\nNAUSOL \n15 DOSES\n```",
    "in": [
-    "e-s-u/s1e12-this-must-be-the-place"
+    "e-s-u/s1e12"
    ],
    "why": "a label, marked as one"
   },
@@ -991,7 +991,7 @@
    "find": "```\nSPECIAL ORDER ROMEO BRAVO\nNo.1 REQUESTS PHYSICAL AUDIENCE\nFUNDS INCLUDED FOR TRANSPORTATION\nDISPOSE OF PAPER BEFORE DEPARTURE\n```",
    "replace": "```wire\nSPECIAL ORDER ROMEO BRAVO\nNo.1 REQUESTS PHYSICAL AUDIENCE\nFUNDS INCLUDED FOR TRANSPORTATION\nDISPOSE OF PAPER BEFORE DEPARTURE\n```",
    "in": [
-    "e-s-u/s2e04-you-know-my-name"
+    "e-s-u/s2e04"
    ],
    "why": "a wire, marked as one"
   },
@@ -999,7 +999,7 @@
    "find": "```\nCampaign plans.\n```",
    "replace": "```hand\nCampaign plans.\n```",
    "in": [
-    "e-s-u/s3e02-more-than-a-party"
+    "e-s-u/s3e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1007,7 +1007,7 @@
    "find": "```\n40kg nitroglycerin, sld. Rqst No.2257EL, M12\n```",
    "replace": "```label\n40kg nitroglycerin, sld. Rqst No.2257EL, M12\n```",
    "in": [
-    "gruppa-krovi/s1e01-a-star-called-ignis"
+    "gruppa-krovi/s1e01"
    ],
    "why": "a label, marked as one"
   },
@@ -1015,7 +1015,7 @@
    "find": "```\nM12, 122mm, 15pcs\n```",
    "replace": "```label\nM12, 122mm, 15pcs\n```",
    "in": [
-    "gruppa-krovi/s1e02-summer-is-ending"
+    "gruppa-krovi/s1e02"
    ],
    "why": "a label, marked as one"
   },
@@ -1023,7 +1023,7 @@
    "find": "```\nNichirin's interests in this theater are being looked after.\n```",
    "replace": "```wire\nNichirin's interests in this theater are being looked after.\n```",
    "in": [
-    "nichirin/s3e02-life-in-a-glasshouse"
+    "nichirin/s3e02"
    ],
    "why": "a wire, marked as one"
   },
@@ -1031,7 +1031,7 @@
    "find": "```\nCome in.\n\n– M.\n```",
    "replace": "```hand\nCome in.\n\n– M.\n```",
    "in": [
-    "nichirin/s3e02-life-in-a-glasshouse"
+    "nichirin/s3e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1039,7 +1039,7 @@
    "find": "```\nFather is still filing. The notebook they inventoried at intake with the telephone numbers was a dead-drop system. Three people can read it and two of them work for him. The architecture didn't stop when he went to prison. I'm not coming in. Respectfully, you have what you need.\n\n– Kyouko\n```",
    "replace": "```hand\nFather is still filing. The notebook they inventoried at intake with the telephone numbers was a dead-drop system. Three people can read it and two of them work for him. The architecture didn't stop when he went to prison. I'm not coming in. Respectfully, you have what you need.\n\n– Kyouko\n```",
    "in": [
-    "nichirin/s3e02-life-in-a-glasshouse"
+    "nichirin/s3e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1047,7 +1047,7 @@
    "find": "```\nYou have what you need.\n```",
    "replace": "```hand\nYou have what you need.\n```",
    "in": [
-    "nichirin/s3e02-life-in-a-glasshouse"
+    "nichirin/s3e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1055,7 +1055,7 @@
    "find": "```\nAlive. Location: Shivon. Timeline: TBD.\n```",
    "replace": "```wire\nAlive. Location: Shivon. Timeline: TBD.\n```",
    "in": [
-    "nichirin/s3e03-you-and-whose-army"
+    "nichirin/s3e03"
    ],
    "why": "a wire, marked as one"
   },
@@ -1063,7 +1063,7 @@
    "find": "```\nSCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.\n```",
    "replace": "```wire\nSCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.\n```",
    "in": [
-    "nichirin/s3e03-you-and-whose-army"
+    "nichirin/s3e03"
    ],
    "why": "a wire, marked as one"
   },
@@ -1071,7 +1071,7 @@
    "find": "```\nSEELE DIRECTORATE — SPECIAL PROJECTS DIVISION.\n```",
    "replace": "```label\nSEELE DIRECTORATE — SPECIAL PROJECTS DIVISION.\n```",
    "in": [
-    "nichirin/s4e03-das-unheimliche"
+    "nichirin/s4e03"
    ],
    "why": "a label, marked as one"
   },
@@ -1079,7 +1079,7 @@
    "find": "```\nSHINAZUGAWA IS DEAD. DIED THE SEVENTH.\n```",
    "replace": "```wire\nSHINAZUGAWA IS DEAD. DIED THE SEVENTH.\n```",
    "in": [
-    "nichirin/s4e05-requiem-for-a-dream"
+    "nichirin/s4e05"
    ],
    "why": "a wire, marked as one"
   },
@@ -1087,7 +1087,7 @@
    "find": "```\nKONAKA, MASARU. 9 January 1933. Gunshot wound, neck.\n```",
    "replace": "```label\nKONAKA, MASARU. 9 January 1933. Gunshot wound, neck.\n```",
    "in": [
-    "nichirin/s4e08-zei"
+    "nichirin/s4e08"
    ],
    "why": "a label, marked as one"
   },
@@ -1095,7 +1095,7 @@
    "find": "```\nSgt. Tsuchiya, Karihira.\n```",
    "replace": "```label\nSgt. Tsuchiya, Karihira.\n```",
    "in": [
-    "nichirin/s4e09-the-remains-of-the-day"
+    "nichirin/s4e09"
    ],
    "why": "a label, marked as one"
   },
@@ -1103,7 +1103,7 @@
    "find": "```\nSCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.\n```",
    "replace": "```wire\nSCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.\n```",
    "in": [
-    "shneerson/s1e01-the-storm-approaches"
+    "shneerson/s1e01"
    ],
    "why": "a wire, marked as one"
   },
@@ -1111,7 +1111,7 @@
    "find": "```\nGEVURAH to TORIFUNE. Section 8, the 27th. Ground Corps walked from its own gate to the dead man and back all afternoon and photographed its own fucking boots. Nobody went a step east of him. Thirty paces inside their wire, two men knelt and one fired, a hundred and twelve paces, from a kneel, with our lamp lighting him up for them. One casing with our arsenal's mark, dated to 1915, thrown right. Somebody over there has kept our brass since Mizuhara and has a rifle to put it in, and the Ground Corps just took four rifles off its own post to work out which of ours did it. It'll find what it brought. Ask the Marshal-General how many of his men he means to hang before anybody reads a headstamp. I have the casing. Position not marked, nobody saw us. Tell me what you want done with it, because if I hand it to the army, it'll go in a box with the rifles. I'll hold it till you say. Don't take long. GEVURAH.\n```",
    "replace": "```wire\nGEVURAH to TORIFUNE. Section 8, the 27th. Ground Corps walked from its own gate to the dead man and back all afternoon and photographed its own fucking boots. Nobody went a step east of him. Thirty paces inside their wire, two men knelt and one fired, a hundred and twelve paces, from a kneel, with our lamp lighting him up for them. One casing with our arsenal's mark, dated to 1915, thrown right. Somebody over there has kept our brass since Mizuhara and has a rifle to put it in, and the Ground Corps just took four rifles off its own post to work out which of ours did it. It'll find what it brought. Ask the Marshal-General how many of his men he means to hang before anybody reads a headstamp. I have the casing. Position not marked, nobody saw us. Tell me what you want done with it, because if I hand it to the army, it'll go in a box with the rifles. I'll hold it till you say. Don't take long. GEVURAH.\n```",
    "in": [
-    "sundown/s1e01-red-sorghum"
+    "sundown/s1e01"
    ],
    "why": "a wire, marked as one"
   },
@@ -1119,7 +1119,7 @@
    "find": "> MINISTRY OF THE FEDERAL HEARTH\n> Vezārat-e Khedmat-e Mellī\n> Re: Qasr-e Tājir Federal Survey Base - Phase Two Construction\n> The Ministry hereby commissions Kār-e Mehr Industrial Supply to undertake Phase Two construction at the Qasr-e Tājir Federal Survey Base, comprising the following:\n> Expansion of accommodation block from thirty to seventy-five personnel capacity. Expansion of equipment storage facilities by a factor of three. Construction of a secondary perimeter extending the existing facility's footprint by approximately forty percent toward the southern boundary. Installation of additional water cisterns sufficient to support the expanded personnel capacity for a minimum of nine months without resupply. Construction of a hardened communications post with specifications appended in Annex C.\n> Confidentiality provisions of the original contract apply in full to all personnel, materials, and design specifications relating to this Phase Two construction. The contractor agrees that all information obtained in the course of the work shall not be disclosed to any party outside the contractor's senior management without explicit written authorisation from the Ministry.\n> Timeline: Twelve weeks from contract execution.\n> Compensation: As detailed in the financial annex.\n> Signed,\n> Office of the Federal Hearth 5 August 1930",
    "replace": "```document\nMINISTRY OF THE FEDERAL HEARTH\nVezārat-e Khedmat-e Mellī\nRe: Qasr-e Tājir Federal Survey Base - Phase Two Construction\nThe Ministry hereby commissions Kār-e Mehr Industrial Supply to undertake Phase Two construction at the Qasr-e Tājir Federal Survey Base, comprising the following:\nExpansion of accommodation block from thirty to seventy-five personnel capacity. Expansion of equipment storage facilities by a factor of three. Construction of a secondary perimeter extending the existing facility's footprint by approximately forty percent toward the southern boundary. Installation of additional water cisterns sufficient to support the expanded personnel capacity for a minimum of nine months without resupply. Construction of a hardened communications post with specifications appended in Annex C.\nConfidentiality provisions of the original contract apply in full to all personnel, materials, and design specifications relating to this Phase Two construction. The contractor agrees that all information obtained in the course of the work shall not be disclosed to any party outside the contractor's senior management without explicit written authorisation from the Ministry.\nTimeline: Twelve weeks from contract execution.\nCompensation: As detailed in the financial annex.\nSigned,\nOffice of the Federal Hearth 5 August 1930\n```",
    "in": [
-    "the-southern-question/s1e05-im-my-own-master-now"
+    "the-southern-question/s1e05"
    ],
    "why": "a document, marked as one"
   },
@@ -1127,7 +1127,7 @@
    "find": "> In late May 1930 the Ministry of the Federal Hearth commissioned the construction of a federal survey base at the southern boundary of Ahanestan's Barkeh shahrestān, in territory previously considered outside the federation's active administrative interest. This newspaper has confirmed that the base, completed in mid-May, has served as the operational headquarters for a geological survey commission whose work has extended substantially south of the original Ahanestan oil field boundaries. This newspaper has also confirmed that the survey's findings have produced figures of sufficient significance to prompt the Ministry to commission a Phase Two expansion of the facility in early August. The expansion increases personnel capacity from thirty to seventy-five and extends the facility's footprint forty percent further south. This newspaper raises the following questions, which the federal government has not publicly addressed.",
    "replace": "```document\nIn late May 1930 the Ministry of the Federal Hearth commissioned the construction of a federal survey base at the southern boundary of Ahanestan's Barkeh shahrestān, in territory previously considered outside the federation's active administrative interest. This newspaper has confirmed that the base, completed in mid-May, has served as the operational headquarters for a geological survey commission whose work has extended substantially south of the original Ahanestan oil field boundaries. This newspaper has also confirmed that the survey's findings have produced figures of sufficient significance to prompt the Ministry to commission a Phase Two expansion of the facility in early August. The expansion increases personnel capacity from thirty to seventy-five and extends the facility's footprint forty percent further south. This newspaper raises the following questions, which the federal government has not publicly addressed.\n```",
    "in": [
-    "the-southern-question/s1e06-the-war-still-rages-within"
+    "the-southern-question/s1e06"
    ],
    "why": "a document, marked as one"
   },
@@ -1135,7 +1135,7 @@
    "find": "> DĪVĀN-E ADL OF THE FEDERAL REPUBLIC OF VARAHMEHR\n> Advisory Opinion No. 1930/14\n> In the Matter of the Constitutional Implications of Federal Operations in the Southern Corridor and the Application of Article Three of the Peymān-e Mellī\n> Reference made by the Office of the Vazir-e Azam, 12 September 1930\n> Opinion delivered 4 October 1930\n> MAJORITY OPINION, Daryani C.J., joined by Naseri, Pourmohammadi, Esfandiari, Shokrollahi, and Vahedi JJ.\n> The Office of the Vazir-e Azam has requested this court's opinion on the following constitutional question: whether the federal government may extend the territorial reach of the federation through the demarcation of the frontier lines across territory inhabited by communities that have not consented to such demarcation, and if so, what obligations the Federal Compact places upon such an extension.\n> This court answers as follows.\n> The federal government may not extend the territorial reach of the federation through the demarcation of frontier lines across inhabited territory without the antecedent consultation of the communities present in that territory. The reasons for this conclusion are set forth in what follows.",
    "replace": "```document\nDĪVĀN-E ADL OF THE FEDERAL REPUBLIC OF VARAHMEHR\nAdvisory Opinion No. 1930/14\nIn the Matter of the Constitutional Implications of Federal Operations in the Southern Corridor and the Application of Article Three of the Peymān-e Mellī\nReference made by the Office of the Vazir-e Azam, 12 September 1930\nOpinion delivered 4 October 1930\nMAJORITY OPINION, Daryani C.J., joined by Naseri, Pourmohammadi, Esfandiari, Shokrollahi, and Vahedi JJ.\nThe Office of the Vazir-e Azam has requested this court's opinion on the following constitutional question: whether the federal government may extend the territorial reach of the federation through the demarcation of the frontier lines across territory inhabited by communities that have not consented to such demarcation, and if so, what obligations the Federal Compact places upon such an extension.\nThis court answers as follows.\nThe federal government may not extend the territorial reach of the federation through the demarcation of frontier lines across inhabited territory without the antecedent consultation of the communities present in that territory. The reasons for this conclusion are set forth in what follows.\n```",
    "in": [
-    "the-southern-question/s1e08-a-soul-cant-be-cut"
+    "the-southern-question/s1e08"
    ],
    "why": "a document, marked as one"
   },
@@ -1143,7 +1143,7 @@
    "find": "> The Peymān-e Mellī's Article Three provides, in language whose absoluteness this court has previously had occasion to affirm: 'Every person within the territory of the Federal Republic of Varahmehr is equal before the law. No person may be subjected to discrimination, diminishment of rights, denial of access to justice, or unequal treatment by any authority of the federal or provincial government on the basis of ethnicity, religion, heritage, origin, language, or any characteristic of birth or identity. This guarantee is absolute. It admits no exception, no qualification, and no suspension. It applies in peace and in crisis, in prosperity and in hardship, to citizens and to those who have not yet become citizens, to the peoples of the six ostān-hā and to those who arrive at the federation's borders from beyond them.'\n> The relevant language, for the question presently before this court, is the final clause: 'those who arrive at the federation's borders from beyond them.'\n> This court has been asked to opine on whether this language applies symmetrically - that is, whether it applies equally to those who arrive at the federation's borders by virtue of their own movement and to those who find the federation's borders moving toward them. The federal government has argued, in submissions made informally to this court through the Office of the Federal Hearth, that the language contemplates movement of persons toward the federation rather than movement of the federation toward persons.\n> This court rejects this reading.\n> The founders of the federation, in drafting Article Three, were not concerned with the direction of movement. They were concerned with the relationship between persons and authority. A person who arrives at the federation's borders from beyond them, and a person whom the federation's borders arrive at from beyond his settlement, stand in the same constitutional position. Both encounter federal authority. Both are entitled to the protection of Article Three. The Compact does not distinguish between these conditions because the Compact's authors did not contemplate a distinction. The protection is owed to the person. The direction of approach is not the constitutional question.",
    "replace": "```document\nThe Peymān-e Mellī's Article Three provides, in language whose absoluteness this court has previously had occasion to affirm: 'Every person within the territory of the Federal Republic of Varahmehr is equal before the law. No person may be subjected to discrimination, diminishment of rights, denial of access to justice, or unequal treatment by any authority of the federal or provincial government on the basis of ethnicity, religion, heritage, origin, language, or any characteristic of birth or identity. This guarantee is absolute. It admits no exception, no qualification, and no suspension. It applies in peace and in crisis, in prosperity and in hardship, to citizens and to those who have not yet become citizens, to the peoples of the six ostān-hā and to those who arrive at the federation's borders from beyond them.'\nThe relevant language, for the question presently before this court, is the final clause: 'those who arrive at the federation's borders from beyond them.'\nThis court has been asked to opine on whether this language applies symmetrically - that is, whether it applies equally to those who arrive at the federation's borders by virtue of their own movement and to those who find the federation's borders moving toward them. The federal government has argued, in submissions made informally to this court through the Office of the Federal Hearth, that the language contemplates movement of persons toward the federation rather than movement of the federation toward persons.\nThis court rejects this reading.\nThe founders of the federation, in drafting Article Three, were not concerned with the direction of movement. They were concerned with the relationship between persons and authority. A person who arrives at the federation's borders from beyond them, and a person whom the federation's borders arrive at from beyond his settlement, stand in the same constitutional position. Both encounter federal authority. Both are entitled to the protection of Article Three. The Compact does not distinguish between these conditions because the Compact's authors did not contemplate a distinction. The protection is owed to the person. The direction of approach is not the constitutional question.\n```",
    "in": [
-    "the-southern-question/s1e08-a-soul-cant-be-cut"
+    "the-southern-question/s1e08"
    ],
    "why": "a document, marked as one"
   },
@@ -1151,7 +1151,7 @@
    "find": "> The federal government's argument, were this court to accept it, would produce the following constitutional anomaly. A person who departs from the southern corridor and arrives at the federation's northern frontier would be entitled to the protections of Article Three from the moment of arrival. The same person, remaining in the southern corridor while the federation's frontier line is drawn across his settlement, would not be entitled to those protections until the line had been drawn and the federation had constituted him as a subject of its administration. The protections would be triggered by the federation's bureaucratic acts rather than by the encounter between persons and authority that the Compact was written to govern.\n> This court holds that the founders did not intend this anomaly.\n> The Compact's authors were not technicians. They were the representatives of six communities that had spent three years negotiating a document whose central purpose was the establishment of common protections that no community could withdraw and no future authority could partition. The founders had observed, in the years preceding the negotiation, the technique by which colonial authorities elsewhere had subjected populations to administration without the populations having any standing to contest the administration. The founders were not naïve about this technique. The federation was constituted, in part, to prevent its application within the territories the Compact was to govern.\n> The federal government's argument, if accepted, would permit the federation to do precisely what the founders sought to prevent. The federation would extend its administration over populations, and the populations would acquire constitutional standing only after the extension had been completed. The protections would arrive after the action they were intended to constrain. The Compact would have been written to constrain conduct it could not, by its own terms, constrain.\n> This is not the Compact this court was constituted to interpret.",
    "replace": "```document\nThe federal government's argument, were this court to accept it, would produce the following constitutional anomaly. A person who departs from the southern corridor and arrives at the federation's northern frontier would be entitled to the protections of Article Three from the moment of arrival. The same person, remaining in the southern corridor while the federation's frontier line is drawn across his settlement, would not be entitled to those protections until the line had been drawn and the federation had constituted him as a subject of its administration. The protections would be triggered by the federation's bureaucratic acts rather than by the encounter between persons and authority that the Compact was written to govern.\nThis court holds that the founders did not intend this anomaly.\nThe Compact's authors were not technicians. They were the representatives of six communities that had spent three years negotiating a document whose central purpose was the establishment of common protections that no community could withdraw and no future authority could partition. The founders had observed, in the years preceding the negotiation, the technique by which colonial authorities elsewhere had subjected populations to administration without the populations having any standing to contest the administration. The founders were not naïve about this technique. The federation was constituted, in part, to prevent its application within the territories the Compact was to govern.\nThe federal government's argument, if accepted, would permit the federation to do precisely what the founders sought to prevent. The federation would extend its administration over populations, and the populations would acquire constitutional standing only after the extension had been completed. The protections would arrive after the action they were intended to constrain. The Compact would have been written to constrain conduct it could not, by its own terms, constrain.\nThis is not the Compact this court was constituted to interpret.\n```",
    "in": [
-    "the-southern-question/s1e08-a-soul-cant-be-cut"
+    "the-southern-question/s1e08"
    ],
    "why": "a document, marked as one"
   },
@@ -1159,7 +1159,7 @@
    "find": "> This court therefore opines as follows.\n> Before any frontier demarcation is conducted in the territory addressed by Federal Survey Commission 1930/3, the federal government must conduct consultation with the communities present in that territory. The consultation must address, at minimum, the three founding questions that have been asked of the federation at every juncture in its constitutional history: whether the communities concerned may, after federal extension, elect to depart the federation. Whether the communities concerned may refuse participation in federal undertakings to which they object on principle. Whether the federation will guarantee refuge to any person, within the affected communities or beyond them, who requires it.\n> These questions are not procedural. They are the founding interrogations of the Compact itself. Azadestan-e Kuchak's delegation asked them in 1878. The federation answered yes. The federation has answered yes for fifty-two years. This court holds that the federation must answer them in the affirmative for the communities of the southern corridor, and must answer them before any frontier line is drawn, or the federation's answer to them for the past fifty-two years was a lie this court will not be the institution that ratifies.\n> In addition, this court holds that the consultation must be conducted in good faith. Consultation that occurs after the conclusion of the federal government has been reached is not consultation. Consultation that does not permit the communities concerned to influence the outcome is not consultation. Consultation that the federal government conducts as a procedural box-checking exercise prior to the action it had already determined to take is, in this court's view, more constitutionally injurious than no consultation at all, because it would convert the protections of Article Three into a federal performance.\n> This court is not the institution that authorises performances of constitutional protection. This court is the institution that determines whether constitutional protections have been observed.",
    "replace": "```document\nThis court therefore opines as follows.\nBefore any frontier demarcation is conducted in the territory addressed by Federal Survey Commission 1930/3, the federal government must conduct consultation with the communities present in that territory. The consultation must address, at minimum, the three founding questions that have been asked of the federation at every juncture in its constitutional history: whether the communities concerned may, after federal extension, elect to depart the federation. Whether the communities concerned may refuse participation in federal undertakings to which they object on principle. Whether the federation will guarantee refuge to any person, within the affected communities or beyond them, who requires it.\nThese questions are not procedural. They are the founding interrogations of the Compact itself. Azadestan-e Kuchak's delegation asked them in 1878. The federation answered yes. The federation has answered yes for fifty-two years. This court holds that the federation must answer them in the affirmative for the communities of the southern corridor, and must answer them before any frontier line is drawn, or the federation's answer to them for the past fifty-two years was a lie this court will not be the institution that ratifies.\nIn addition, this court holds that the consultation must be conducted in good faith. Consultation that occurs after the conclusion of the federal government has been reached is not consultation. Consultation that does not permit the communities concerned to influence the outcome is not consultation. Consultation that the federal government conducts as a procedural box-checking exercise prior to the action it had already determined to take is, in this court's view, more constitutionally injurious than no consultation at all, because it would convert the protections of Article Three into a federal performance.\nThis court is not the institution that authorises performances of constitutional protection. This court is the institution that determines whether constitutional protections have been observed.\n```",
    "in": [
-    "the-southern-question/s1e08-a-soul-cant-be-cut"
+    "the-southern-question/s1e08"
    ],
    "why": "a document, marked as one"
   },
@@ -1167,7 +1167,7 @@
    "find": "> DISSENTING OPINION, VAKILI J.\n> I write separately because I cannot join the majority's opinion, and because I consider the question before this court to admit of a reading that the majority has not given sufficient weight. I write at length because I consider the constitutional stakes high enough that my disagreement with my colleagues must be set forth with the precision that an advisory opinion of this consequence requires.\n> The federation is constituted under the Peymān-e Mellī. The Peymān-e Mellī establishes the federation's territorial scope, its administrative structure, and its protections for those within its jurisdiction. The protections of Article Three are extensive and they are, as the majority correctly notes, absolute within their proper sphere of application. The question this court was asked to opine on, however, is the question of what that proper sphere is.\n> The majority has held that Article Three's protections extend to persons outside the federation's territorial scope at the moment of their encounter with federal authority. I respectfully dissent from this holding.\n> The Compact's authors, in framing Article Three, were establishing the protections that the federation would provide to those within it. The language regarding 'those who arrive at the federation's borders from beyond them' was, in my reading, intended to address the position of those who entered the federation through movement of their own. The reading the majority adopts, by which the federation's borders themselves may not move without the consent of those at the destination, inverts the constitutional relationship between sovereignty and protection.\n> Under the majority's reading, the federation cannot extend its territorial scope through normal sovereign action without acquiring the consent of those whose territory will be incorporated. This consent requirement converts Article Three from a protection that the federation extends to persons under its administration into a veto that persons not yet under its administration possess over the federation's territorial decisions. The founders, in my view, did not intend Article Three to constrain federal sovereignty in this manner. The founders contemplated a federation capable of acting on its own territorial integrity, subject to the constraints of the Compact, and they did not contemplate that those constraints would include the prior consent of persons outside the federation's existing jurisdiction.",
    "replace": "```document\nDISSENTING OPINION, VAKILI J.\nI write separately because I cannot join the majority's opinion, and because I consider the question before this court to admit of a reading that the majority has not given sufficient weight. I write at length because I consider the constitutional stakes high enough that my disagreement with my colleagues must be set forth with the precision that an advisory opinion of this consequence requires.\nThe federation is constituted under the Peymān-e Mellī. The Peymān-e Mellī establishes the federation's territorial scope, its administrative structure, and its protections for those within its jurisdiction. The protections of Article Three are extensive and they are, as the majority correctly notes, absolute within their proper sphere of application. The question this court was asked to opine on, however, is the question of what that proper sphere is.\nThe majority has held that Article Three's protections extend to persons outside the federation's territorial scope at the moment of their encounter with federal authority. I respectfully dissent from this holding.\nThe Compact's authors, in framing Article Three, were establishing the protections that the federation would provide to those within it. The language regarding 'those who arrive at the federation's borders from beyond them' was, in my reading, intended to address the position of those who entered the federation through movement of their own. The reading the majority adopts, by which the federation's borders themselves may not move without the consent of those at the destination, inverts the constitutional relationship between sovereignty and protection.\nUnder the majority's reading, the federation cannot extend its territorial scope through normal sovereign action without acquiring the consent of those whose territory will be incorporated. This consent requirement converts Article Three from a protection that the federation extends to persons under its administration into a veto that persons not yet under its administration possess over the federation's territorial decisions. The founders, in my view, did not intend Article Three to constrain federal sovereignty in this manner. The founders contemplated a federation capable of acting on its own territorial integrity, subject to the constraints of the Compact, and they did not contemplate that those constraints would include the prior consent of persons outside the federation's existing jurisdiction.\n```",
    "in": [
-    "the-southern-question/s1e08-a-soul-cant-be-cut"
+    "the-southern-question/s1e08"
    ],
    "why": "a document, marked as one"
   },
@@ -1175,7 +1175,7 @@
    "find": "> Director Sepehr,\n> It is my unhappy duty to inform you that Mansoor Karimi, who has been advising the Hava-ye Mellī programme in an informal capacity since its establishment, passed away suddenly on 21 August in Nourabad. The cause was a sudden illness that struck him in the federal quarter shortly before noon. The federation has lost a senior advisor whose contributions across thirty-four years of service shaped a great many of its institutions, including, in his quieter way, the programme you direct.\n> I write to you personally because Mansoor spoke of you with respect and because the work you are doing matters to a great many people, some of whom you may never meet. I want you to know that his confidence in you was complete and that his absence does not diminish the foundation he helped you build. The programme is yours to carry now. He understood that it always was. He was proud, in the way he was proud of very few things, of the work you have done this past year.\n> Arrangements for his funeral will be handled by his family in the manner he requested. The federation will mark his passing privately, in the manner that befits a man whose work was conducted away from public attention. There will not be a public ceremony. \n> If there is anything I can do for you in the coming weeks, please do not hesitate to write.\n> With my deepest regret,\n> Senior Advisor\n> Office of the Federal Hearth",
    "replace": "```hand\nDirector Sepehr,\nIt is my unhappy duty to inform you that Mansoor Karimi, who has been advising the Hava-ye Mellī programme in an informal capacity since its establishment, passed away suddenly on 21 August in Nourabad. The cause was a sudden illness that struck him in the federal quarter shortly before noon. The federation has lost a senior advisor whose contributions across thirty-four years of service shaped a great many of its institutions, including, in his quieter way, the programme you direct.\nI write to you personally because Mansoor spoke of you with respect and because the work you are doing matters to a great many people, some of whom you may never meet. I want you to know that his confidence in you was complete and that his absence does not diminish the foundation he helped you build. The programme is yours to carry now. He understood that it always was. He was proud, in the way he was proud of very few things, of the work you have done this past year.\nArrangements for his funeral will be handled by his family in the manner he requested. The federation will mark his passing privately, in the manner that befits a man whose work was conducted away from public attention. There will not be a public ceremony. \nIf there is anything I can do for you in the coming weeks, please do not hesitate to write.\nWith my deepest regret,\nSenior Advisor\nOffice of the Federal Hearth\n```",
    "in": [
-    "varahmehr/s1e06-roya"
+    "varahmehr/s1e06"
    ],
    "why": "a hand, marked as one"
   },
@@ -1183,7 +1183,7 @@
    "find": "*Conditions.*",
    "replace": "```hand\nConditions.\n```",
    "in": [
-    "the-southern-question/s1e05-im-my-own-master-now"
+    "the-southern-question/s1e05"
    ],
    "why": "a hand, marked as one"
   },
@@ -1191,7 +1191,7 @@
    "find": "*One. The Phase Two timeline is twelve weeks. Kār-e Mehr will deliver in fourteen.*\n\n*Two. The personnel capacity expansion will be designed for seventy-five but constructed with structural and water capacity for one hundred. The Ministry will not be notified of this variance.*\n\n*Three. The hardened communications post specifications will be reviewed by Kār-e Mehr's senior structural engineer before construction begins. Any deficiencies in the federal specifications will be corrected without notifications to the Ministry.*\n\n*Four. The southern boundary expansion will include a defensive perimeter that the Phase Two specifications do not require. The defensive perimeter will not be itemised in the construction reports.*\n\n*Five. The work will be completed.*\n\n*Six. The confidentiality clause will be honored.*\n\n*Seven. None of the above will be discussed with any party - federal, commercial, domestic - outside of Kār-e Mehr's senior management.*",
    "replace": "```hand\nOne. The Phase Two timeline is twelve weeks. Kār-e Mehr will deliver in fourteen.\n\nTwo. The personnel capacity expansion will be designed for seventy-five but constructed with structural and water capacity for one hundred. The Ministry will not be notified of this variance.\n\nThree. The hardened communications post specifications will be reviewed by Kār-e Mehr's senior structural engineer before construction begins. Any deficiencies in the federal specifications will be corrected without notifications to the Ministry.\n\nFour. The southern boundary expansion will include a defensive perimeter that the Phase Two specifications do not require. The defensive perimeter will not be itemised in the construction reports.\n\nFive. The work will be completed.\n\nSix. The confidentiality clause will be honored.\n\nSeven. None of the above will be discussed with any party - federal, commercial, domestic - outside of Kār-e Mehr's senior management.\n```",
    "in": [
-    "the-southern-question/s1e05-im-my-own-master-now"
+    "the-southern-question/s1e05"
    ],
    "why": "a hand, marked as one"
   },
@@ -1199,7 +1199,7 @@
    "find": "*The third option is within their current tooling. It requires a seventeen percent reduction in mount weight tolerance. I don't know if that's acceptable. I thought you should have the numbers before tomorrow.*",
    "replace": "```hand\nThe third option is within their current tooling. It requires a seventeen percent reduction in mount weight tolerance. I don't know if that's acceptable. I thought you should have the numbers before tomorrow.\n```",
    "in": [
-    "varahmehr/s1e03-ceiling"
+    "varahmehr/s1e03"
    ],
    "why": "a hand, marked as one"
   },
@@ -1207,7 +1207,7 @@
    "find": "*This base was not built for six months.*",
    "replace": "```hand\nThis base was not built for six months.\n```",
    "in": [
-    "hesam-pakdel/s2e02-i-counted-the-bolts"
+    "hesam-pakdel/s2e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1215,7 +1215,7 @@
    "find": "*\"June 9th, 1903\"*",
    "replace": "```label\nJune 9th, 1903\n```",
    "in": [
-    "e-s-u/s1e04-heaven-knows-im-miserable-now"
+    "e-s-u/s1e04"
    ],
    "why": "a label, marked as one"
   },
@@ -1231,7 +1231,7 @@
    "find": "\n\nWRITTEN BY DAEDALUS\n\n",
    "replace": "\n\n```label\nWRITTEN BY DAEDALUS\n```\n\n",
    "in": [
-    "e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name"
+    "e-s-u/s1e03"
    ],
    "why": "a label, marked as one"
   },
@@ -1239,7 +1239,7 @@
    "find": "-= An Essay on the Gestalt =-\n\nWritten by Daedalus",
    "replace": "```label\nAn Essay on the Gestalt\nWritten by Daedalus\n```",
    "in": [
-    "station-to-station/s1e05-lazarus"
+    "station-to-station/s1e05"
    ],
    "why": "a label, marked as one"
   },
@@ -1247,7 +1247,7 @@
    "find": "**Droid cattle, now with 48-hour battery life! Get yours today!**",
    "replace": "```label\nDroid cattle, now with 48-hour battery life! Get yours today!\n```",
    "in": [
-    "e-s-u/s1e10-we-call-it-ford-hauer-for-short"
+    "e-s-u/s1e10"
    ],
    "why": "a label, marked as one"
   },
@@ -1255,7 +1255,7 @@
    "find": "*\"RESERVE PHYSICIAN'S VISIT FOR A.M\"*",
    "replace": "```hand\nRESERVE PHYSICIAN'S VISIT FOR A.M\n```",
    "in": [
-    "e-s-u/s2e05-little-archer-a-slippery-fellow"
+    "e-s-u/s2e05"
    ],
    "why": "a hand, marked as one"
   },
@@ -1263,7 +1263,7 @@
    "find": "*Something is out there. Not geological.*",
    "replace": "```hand\nSomething is out there. Not geological.\n```",
    "in": [
-    "the-southern-question/s1e01-rules-of-nature"
+    "the-southern-question/s1e01"
    ],
    "why": "a hand, marked as one"
   },
@@ -1271,7 +1271,7 @@
    "find": "*We are being watched. I cannot say how I know this. I know it.*",
    "replace": "```hand\nWe are being watched. I cannot say how I know this. I know it.\n```",
    "in": [
-    "the-southern-question/s1e01-rules-of-nature"
+    "the-southern-question/s1e01"
    ],
    "why": "a hand, marked as one"
   },
@@ -1279,7 +1279,7 @@
    "find": "*Formation consistent with grid references seven through fourteen. Strata uninterrupted. No sign of termination.*",
    "replace": "```hand\nFormation consistent with grid references seven through fourteen. Strata uninterrupted. No sign of termination.\n```",
    "in": [
-    "the-southern-question/s1e02-dark-skies"
+    "the-southern-question/s1e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1287,7 +1287,7 @@
    "find": "*Tomorrow I am going to ask Hussain what he knows.*",
    "replace": "```hand\nTomorrow I am going to ask Hussain what he knows.\n```",
    "in": [
-    "the-southern-question/s1e02-dark-skies"
+    "the-southern-question/s1e02"
    ],
    "why": "a hand, marked as one"
   },
@@ -1295,7 +1295,7 @@
    "find": "*Federal survey team departed southern access road at 06:30 on June 2. Direction of travel: south-southwest. Estimated distance from base: 47 kilometers at time of writing.*",
    "replace": "```document\nFederal survey team departed southern access road at 06:30 on June 2. Direction of travel: south-southwest. Estimated distance from base: 47 kilometers at time of writing.\n```",
    "in": [
-    "the-southern-question/s1e02-dark-skies"
+    "the-southern-question/s1e02"
    ],
    "why": "a document, marked as one"
   },
@@ -1303,7 +1303,7 @@
    "find": "*FEDERAL OPERATIONS IN THE SOUTHERN CORRIDOR: WHAT WE KNOW.*",
    "replace": "```label\nFEDERAL OPERATIONS IN THE SOUTHERN CORRIDOR: WHAT WE KNOW.\n```",
    "in": [
-    "the-southern-question/s1e06-the-war-still-rages-within"
+    "the-southern-question/s1e06"
    ],
    "why": "a label, marked as one"
   },
@@ -1311,7 +1311,7 @@
    "find": "*<< Kestrel to Puffin, Stork is on his way, I'll also send Swan over to take over your shift. >>*",
    "replace": "```radio\nKestrel to Puffin, Stork is on his way, I'll also send Swan over to take over your shift.\n```",
    "in": [
-    "station-to-station/s1e04-tvc15"
+    "station-to-station/s1e04"
    ],
    "why": "a radio, marked as one"
   },
@@ -1335,7 +1335,7 @@
    "find": "*Director.*",
    "replace": "```label\nDirector.\n```",
    "in": [
-    "majesty/s1e02-union-of-the-snake"
+    "majesty/s1e02"
    ],
    "why": "a label, marked as one"
   },
@@ -1343,7 +1343,7 @@
    "find": "**MERRY CHRISTMAS FROM SGT. GRAVER**",
    "replace": "```label\nMERRY CHRISTMAS FROM SGT. GRAVER\n```",
    "in": [
-    "george-elwood/s1e02-starman"
+    "george-elwood/s1e02"
    ],
    "why": "a label, marked as one"
   },
@@ -1351,7 +1351,7 @@
    "find": "`Report Shiratsuki 0700, 13 February. Standing assignment resumes. Equipment draw on arrival.`",
    "replace": "```document\nReport Shiratsuki 0700, 13 February. Standing assignment resumes. Equipment draw on arrival.\n```",
    "in": [
-    "nichirin/s4e06-proof-of-life"
+    "nichirin/s4e06"
    ],
    "why": "a document, marked as one"
   },
@@ -1367,7 +1367,7 @@
    "find": "\n``\n```",
    "replace": "\n\n```",
    "in": [
-    "nichirin/s4e08-zei"
+    "nichirin/s4e08"
    ],
    "why": "stray marks"
   },

@@ -17,18 +17,24 @@ function start() {
     window.lenis = lenis;
   }
   lenis?.resize();
+  sized.disconnect();
   fit(document);
   // The footer's icons are as tall as the notice beside them, however it wraps.
   watch?.disconnect();
   const notice = document.querySelector('.foot .small p');
   if (notice) { watch = new ResizeObserver(() => notice.parentElement.style.setProperty('--tall', `${notice.offsetHeight}px`)); watch.observe(notice); }
 }
+// Each name is measured again whenever its place changes width: a window resized, a list shown that was put away.
+const sized = new ResizeObserver((all) => all.forEach((one) => size(one.target)));
+function size(name) {
+  const over = name.firstElementChild.offsetWidth - name.clientWidth;
+  name.classList.toggle('long', over > 0);
+  name.style.setProperty('--slide', `${-(over + 32)}px`);
+  // About 18px a second each way, with a rest at both ends.
+  name.style.setProperty('--dur', `${Math.max(8, ((over + 32) / 18) * 2 / 0.72).toFixed(1)}s`);
+}
 function fit(root) {
-  for (const name of root.querySelectorAll('.row .name, .cell .name')) {
-    const over = name.firstElementChild.offsetWidth - name.clientWidth;
-    name.classList.toggle('long', over > 0);
-    name.style.setProperty('--slide', `${-(over + 32)}px`);
-  }
+  for (const name of root.querySelectorAll('.row .name, .cell .name')) { size(name); sized.observe(name); }
 }
 // A run of meetings is one row; pressing it shows the meetings in it, pressing again puts them away.
 document.addEventListener('click', (ev) => {
