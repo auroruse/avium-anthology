@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import SeriesLedger from '../components/SeriesLedger.astro';
+import Foot from '../components/Foot.astro';
+import { catalog, shelved, opening, nation, years, href, still, code, of, span, count } from '../lib/catalog.mjs';
+import { cloth } from '../lib/cloth.mjs';
+import { url } from '../lib/base.mjs';
+
+const { episodes, series, orders } = await catalog();
+const { line, all } = shelved({ series, orders });
+// Latest: the six newest episodes, each with its opening lines.
+const latest = [...episodes].sort((a, b) => b.data.posted.localeCompare(a.data.posted)).slice(0, 6).map((e) => {
+  const d = e.data;
+  return { d, to: href(e), key: e.id.replace(/\W/g, '-'), pic: still(d.banner), series: series[d.series].name, code: code(d), nation: nation(of(d)[0]),
+    lede: opening(e.body), set: span(d.set_from, d.set_to), posted: span(d.posted) };
+});
+
+// Thickness is the word count. Every book is the same height.
+const most = Math.max(...all.map((s) => s.words));
+const books = await Promise.all(all.map(async (s, i) => {
+  const owner = s.episodes.find((e) => s.cover && e.data.banner === s.cover.raw);
+  const n = nation(s.nation), h = 1;
+  return {
+    id: s.id, name: s.name, nation: n.name, flag: n.flag, years: years(s.from, s.to), count: s.episodes.length,
+    href: url(`/${s.id}/`), episodes: s.episodes.map((e) => [e.id, href(e)]), main: i < line.length,
+    still: s.cover && { src: s.cover.mid, w: s.cover.w, h: s.cover.h }, thumb: s.cover?.thumb, plateOf: owner && [owner.id.replace(/\W/g, '-'), href(owner)], cloth: await cloth(s.id, s.cover?.raw.replace(/\.webp$/, '-thumb.webp')),
+    h, t: +(0.058 + 0.2 * Math.sqrt(s.words / most)).toFixed(4),
+  };
+}));
+---
+<Base at="/">
+  <main>
+    <section class="shelf" id="shelf">
+      <div class="stage">
+        <div class="back" aria-hidden="true"><i></i><i></i></div>
+        <div class="backdrop rays" data-backdrop="rays" aria-hidden="true"></div>
+        <canvas aria-hidden="true"></canvas>
+        <p class="label group wrap" id="shelf-group">Main Line</p>
+        <div class="titles" aria-hidden="true">
+          <div class="run">{books.map((b) => <span class="t"><i>{b.name}</i><b>{b.name}</b></span>)}</div>
+        </div>
+        <div class="well"></div>
+        <div class="at wrap">
+          <p class="facts">
+            <span class="what" data-f="name">{books[0].name}</span>
+            <span class="who" data-f="nation"></span>
+            <span class="num" data-f="years"></span>
+            <span class="num" data-f="count"></span>
+          </p>
+          <p class="go"><a class="read" href={books[0].episodes[0][1]} data-f="read">Read</a><a href={books[0].href} data-f="episodes">Episodes</a></p>
+        </div>
+        <img class="ghost" alt="" hidden />
+      </div>
+      <script type="application/json" id="shelf-data" set:html={JSON.stringify(books)} />
+    </section>
+    <section class="wrap section fallback"><h2>Series</h2><SeriesLedger series={all} /></section>
+    <section class="latest" id="latest">
+      <header class="wrap top">
+        <h2>Latest</h2>
+        <p class="turn"><span class="num" data-count>1 / {latest.length}</span><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button></p>
+      </header>
+      <div class="wrap">
+        <ol class="reel">
+          {latest.map((x, i) => (
+            <li><a class:list={['shot', { on: !i }]} href={x.to} data-key={x.key} aria-label={x.d.title} draggable="false">
+              {x.pic
+                ? <img src={x.pic.mid} srcset={`${x.pic.mid} 800w, ${x.pic.src} ${x.pic.w || 1600}w`} sizes="(max-width: 860px) 86vw, 62vw" alt="" loading="lazy" draggable="false" />
+                : <span class="card">{x.d.title}</span>}
+            </a></li>
+          ))}
+        </ol>
+      </div>
+      <div class="wrap about">
+        {latest.map((x, i) => (
+          <article class:list={['one', { on: !i }]} inert={i > 0}>
+            <div class="what">
+              <h3>{x.d.title}</h3>
+              <p class="of">{x.nation.flag && <img src={x.nation.flag} alt="" />}<span>{x.series}</span>{x.code && <span class="num">{x.code}</span>}</p>
+            </div>
+            <div class="more">
+              {x.lede && <p class="lede">{x.lede}</p>}
+              <dl>
+                {x.set && <div><dt>Set</dt><dd class="num">{x.set}</dd></div>}
+                <div><dt>Posted</dt><dd class="num">{x.posted}</dd></div>
+                <div><dt>Words</dt><dd class="num">{count(x.d.words)}</dd></div>
+              </dl>
+            </div>
+            <p class="go"><a class="read" href={x.to}>Read</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <Foot at="/" />
+  </main>
+  <noscript><style>.shelf { display: none; } main .fallback { position: static; width: auto; height: auto; clip-path: none; padding-top: calc(var(--bar) + 72px); }</style></noscript>
+</Base>
+<script>
+  import '../scripts/shelf.js';
+  import '../scripts/latest.js';
+</script>
+<style is:global>
+  /* The shelf is drawn over the series ledger. The ledger stays in the page for screen readers,
+     and is the page itself where the shelf cannot be drawn. */
+  .shelf { position: relative; height: 100svh; overflow: clip; }
+  .stage { position: relative; height: 100svh; overflow: hidden; will-change: transform; padding-top: var(--bar); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; mask-image: linear-gradient(90deg, #0000, #000 10%, #000 90%, #0000); }
+  .stage > canvas.over { cursor: pointer; }
+  .stage > canvas.held { cursor: grabbing; }
+  .stage > :not(canvas, .back, .ghost, .backdrop) { position: relative; opacity: 0; transition: opacity 1s ease 0.2s; }
+  .stage.lit > :not(canvas, .back, .ghost, .backdrop) { opacity: 1; }
+  .stage .backdrop.on { opacity: calc(1 - var(--gone, 0)); transition: none; }
+  .back { position: absolute; inset: 0; overflow: hidden; opacity: 0.5; mask-image: linear-gradient(#0000 4%, #000 34%, #000 50%, #0000 76%); pointer-events: none; }
+  .back i { position: absolute; inset: -12%; background: center / cover no-repeat; filter: blur(64px) saturate(1.35); opacity: 0; transition: opacity 1.1s ease; }
+  .back i.on { opacity: 1; }
+  .group { padding-top: clamp(8px, 2svh, 22px); pointer-events: none; }
+  .titles { overflow: hidden; padding: clamp(2px, 1.2svh, 14px) 0 0; mask-image: linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000); pointer-events: none; }
+  .run { position: relative; column-gap: clamp(26px, 3.8vw, 72px); height: 1.2em; font-size: clamp(36px, min(4.5vw, 8.4svh), 74px); }
+  .t { position: absolute; left: 0; top: 0; will-change: transform; display: grid; justify-items: center; font: 400 1em/1.2 var(--display); letter-spacing: -0.012em; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+  .t > * { grid-area: 1 / 1; font-weight: 400; }
+  .t i { opacity: 0.44; }
+  .t b { font-style: normal; opacity: 0; }
+  .t.long.on b { animation: along 9s ease-in-out 0.9s infinite; }
+  @keyframes along { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(var(--over)); } 75% { transform: translateX(calc(-1 * var(--over))); } }
+  .well { pointer-events: none; }
+  .at { display: flex; align-items: center; gap: 12px 28px; padding-bottom: clamp(16px, 3.4svh, 34px); pointer-events: none; }
+  .at > * { pointer-events: auto; }
+  .at .facts { margin: 0; flex: 1; min-width: 0; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
+  .at .facts > * { flex: none; }
+  .at .facts .what { color: var(--text); font-weight: 500; }
+  .at .facts .who { color: var(--text-2); }
+  .at .facts span:empty { display: none; }
+  .ghost { position: absolute; left: 0; top: 0; object-fit: cover; pointer-events: none; }
+  main .fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+  .no-shelf .shelf { display: none; }
+  .no-shelf main .fallback { position: static; width: min(var(--wide), 100% - 2 * var(--gutter)); height: auto; overflow: visible; clip-path: none; padding: calc(var(--bar) + 72px) 0 24px; }
+  @media (max-width: 720px) {
+    .at { flex-direction: column; align-items: stretch; }
+    .go a { flex: 1; justify-content: center; }
+  }
+
+  /* Latest: the six newest episodes as a row of stills, one chosen. */
+  .latest { position: relative; background: var(--black); padding-top: clamp(56px, 10svh, 120px); overflow-x: clip; }
+  .latest .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: clamp(22px, 4svh, 44px); }
+  .latest h2 { font: 400 clamp(64px, 10vw, 148px)/0.86 var(--display); letter-spacing: -0.02em; }
+  .turn { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 14px; }
+  .turn span { margin-right: 10px; }
+  .turn button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--text); transition: background 0.2s, border-color 0.2s, opacity 0.2s; }
+  .turn button:hover:not(:disabled) { border-color: var(--text-2); background: var(--panel); }
+  .turn button:disabled { opacity: 0.3; cursor: default; }
+  .reel { position: relative; display: flex; gap: clamp(12px, 1.6vw, 22px); transition: transform 0.8s var(--ease); will-change: transform; touch-action: pan-y; user-select: none; }
+  .reel.held { transition: none; cursor: grabbing; }
+  .reel li { flex: none; width: 62%; }
+  .shot { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); opacity: 0.36; transition: opacity 0.5s var(--ease); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .shot .card { display: grid; place-items: center; height: 100%; padding: 8%; font: 400 clamp(26px, 3.4vw, 52px)/1.05 var(--display); text-align: center; }
+  .shot:hover, .shot:focus-visible { opacity: 0.72; }
+  .shot:hover img { transform: scale(1.035); }
+  .shot.on { opacity: 1; }
+  .about { display: grid; margin-top: clamp(18px, 2.8svh, 30px); border-top: 1px solid var(--line); }
+  .one { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; gap: 24px 44px; align-items: start; padding-top: 24px;
+    opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
+  .one.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.55s 0.18s, transform 0.7s var(--ease) 0.18s; }
+  .one h3 { font: 400 clamp(30px, 3.3vw, 48px)/1.04 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+  .one .of { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--text-2); font-size: 14px; }
+  .one .of img { height: 12px; width: auto; }
+  .lede { font: 400 17px/1.55 var(--read); color: var(--text-2); max-width: 36em; }
+  .one dl { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 18px 0 0; font-size: 14px; }
+  .one dl div { display: flex; gap: 8px; }
+  .one dt { color: var(--text-3); font-weight: 500; }
+  .one dd { margin: 0; color: var(--text-2); }
+  @media (max-width: 860px) {
+    .reel li { width: 86%; }
+    .one { grid-template-columns: minmax(0, 1fr); }
+    .one .go a { flex: 1; justify-content: center; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Foot from '../components/Foot.astro';
+---
+<Base title="Editor" at="/editor/">
+  <main>
+    <div class="backdrop fill" data-backdrop="pattern" aria-hidden="true"></div>
+    <header class="head wrap desk">
+      <h1>Editor</h1>
+      <p class="facts" id="desk"></p>
+    </header>
+    <Foot at="/editor/" />
+  </main>
+</Base>
+<script>
+  // The Editor is not built. For now this page says who is signed in, or offers to sign in.
+  import { session, standing, signIn } from '../scripts/account.js';
+  document.addEventListener('astro:page-load', () => {
+    const desk = document.getElementById('desk');
+    if (!desk) return;
+    const s = session();
+    if (s) {
+      const who = Object.assign(document.createElement('span'), { className: 'who', textContent: s.login });
+      desk.replaceChildren(who, Object.assign(document.createElement('span'), { textContent: standing(s.login).label }));
+    } else {
+      const go = Object.assign(document.createElement('button'), { type: 'button', className: 'signin', textContent: 'Sign In' });
+      go.onclick = signIn; desk.replaceChildren(go);
+    }
+  });
+</script>
+<style>
+  main { position: relative; }
+  .desk { min-height: 72svh; }
+  .backdrop.fill { height: 100svh; inset: 0 0 auto 0; mask-image: linear-gradient(#000 55%, #0000); }
+</style>

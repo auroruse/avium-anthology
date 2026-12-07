@@ -1,0 +1,178 @@
+/* Avium Anthology. Built against DESIGN.md: section 4 for the look, 2 and 3 for the shelf and the reader. */
+@font-face { font-family: 'Neue Montreal'; src: url('../fonts/NeueMontreal-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('../fonts/NeueMontreal-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('../fonts/NeueMontreal-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+/* The tint is a real colour, so the backdrop can cross from one still's colour to the next. */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #20242c; }
+
+:root {
+  color-scheme: dark;
+  --black: #000000; --panel: #101114; --line: #26282d;
+  --text: #f3f5f9; --text-2: #a4abb8; --text-3: #6f7786; --ignis: #7fa8ff;
+  --read: 'Literata Variable', Georgia, serif;
+  --display: 'Libre Caslon Condensed Variable', 'Literata Variable', Georgia, serif;   /* the shelf's title row */
+  --ui: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --bar: 56px; --gutter: clamp(18px, 3.2vw, 40px); --wide: 1240px; --column: 41rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --size: 20px;   /* the reading size; the reader's control moves it */
+}
+* { box-sizing: border-box; }
+html { background: var(--black); -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--black); }
+body { margin: 0; background: var(--black); color: var(--text); font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ignis); outline-offset: 3px; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+.num { font-variant-numeric: tabular-nums; }
+.only-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(var(--wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+/* ---- the bar ---- */
+/* Its contents keep the page's own left and right edges. */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--bar); display: flex; align-items: center; gap: 28px; padding: 0 max(var(--gutter), (100% - var(--wide)) / 2); }
+/* Its ground is a blur that thins out downward, so nothing passes under a hard edge. */
+.bar::before { content: ''; position: absolute; inset: 0 0 -28px 0; z-index: -1; backdrop-filter: blur(14px); background: linear-gradient(#000c, #0000); mask-image: linear-gradient(#000 55%, #0000); pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; letter-spacing: 0.01em; flex: none; }
+.brand svg { width: 22px; height: 22px; }
+.bar nav { display: flex; gap: 22px; margin-left: auto; }
+.bar nav > * { color: var(--text-2); font-weight: 500; font-size: 14px; padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.bar nav .off { color: var(--text-3); opacity: 0.6; cursor: default; }
+.bar nav a:hover { color: var(--text); }
+.bar nav a[aria-current] { color: var(--text); border-color: var(--text); }
+/* The account: Sign In, or the person's picture with their name, standing and Sign Out under it. */
+.acct { position: relative; flex: none; display: flex; }
+.signin { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--line); font-weight: 500; font-size: 13px; transition: background 0.2s, border-color 0.2s; }
+.signin svg { width: 15px; height: 15px; }
+.signin:hover { border-color: var(--text-2); background: var(--panel); }
+.signed .acct .signin { visibility: hidden; }
+.acct .me { width: 32px; height: 32px; border: 1px solid var(--line); overflow: hidden; background: var(--panel); transition: border-color 0.2s; }
+.acct .me:hover, .acct .me[aria-expanded='true'] { border-color: var(--text-2); }
+.acct .me img { width: 100%; height: 100%; object-fit: cover; }
+.acct .menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 50; min-width: 210px; padding: 6px; background: var(--panel); border: 1px solid var(--line); }
+.acct .who { display: grid; gap: 3px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.acct .who b { font-weight: 500; font-size: 14px; color: var(--text); }
+.acct .menu button { display: block; width: 100%; margin-top: 6px; padding: 9px 10px; text-align: left; font-size: 14px; color: var(--text-2); transition: background 0.2s, color 0.2s; }
+.acct .menu button:hover, .acct .menu button:focus-visible { background: #1b1d22; color: var(--text); }
+.bar .where { min-width: 0; flex: 1; color: var(--text-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 0.3s; }
+.reading .bar .where { opacity: 1; }
+.progress { position: fixed; inset: var(--bar) 0 auto 0; z-index: 41; height: 2px; background: var(--ignis); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 720px) {
+  .bar { gap: 14px; }
+  .bar nav { gap: 14px; }
+  .bar nav > * { font-size: 13px; }
+  .brand span { display: none; }
+  .signin { padding: 0; width: 32px; justify-content: center; }
+  .signin span { display: none; }
+  .reading .bar nav { display: none; }
+}
+
+/* ---- the moving ground behind a page (backdrop.js): drawn under everything, and it never takes the pointer ---- */
+.backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.backdrop.on { opacity: 1; }
+.backdrop canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Behind a page's title: it thins out downward before the list begins. */
+.backdrop.top { inset: 0 0 auto 0; height: min(78svh, 720px); mask-image: linear-gradient(#000 30%, #0000); }
+main > .backdrop ~ *, .backdrop.top ~ main, .tstage > .backdrop ~ * { position: relative; }
+
+/* ---- page heads ---- */
+.head { padding: calc(var(--bar) + 72px) 0 40px; }
+.head h1 { font: 300 clamp(40px, 6.4vw, 72px)/1.02 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 18px; color: var(--text-2); font-size: 14px; }
+.facts img { height: 14px; width: auto; }
+.facts .who { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.label { color: var(--text-3); font-size: 13px; font-weight: 500; }
+.section { padding: 56px 0 24px; }
+.section > h2 { font: 500 15px/1.2 var(--ui); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+
+/* ---- the ledger: one grid for every list of episodes, the same columns on every page ---- */
+.ledger { --cols: 96px 62px minmax(0, 1fr) 150px 190px 72px; }
+.ledger.series { --cols: 96px minmax(0, 1fr) 150px 110px 90px 84px; }
+.ledger.order { --cols: 32px minmax(0, 1fr) 72px 170px 64px; }
+.row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 20px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 14px; position: relative; transition: background 0.2s; }
+a.row:hover, a.row:focus-visible { background: var(--panel); color: var(--text); }
+.row.heads { min-height: 34px; color: var(--text-3); font-size: 13px; font-weight: 500; }
+.row .pic { width: 96px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); }
+.row .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+a.row:hover .pic img { transform: scale(1.06); }
+/* A name never wraps or shrinks: one too long for its place slides under an edge fade. */
+.name { white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
+.name > span { display: inline-block; }
+a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: translateX(var(--slide)); }
+.row .name { color: var(--text); font: 400 17px/1.25 var(--read); }
+.row .of { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
+.row .of img { height: 12px; width: auto; flex: none; }
+.row .end { text-align: right; }
+.row.side .name { font-style: italic; }
+.row.plain .name { color: var(--text-2); }
+.row .tag { color: var(--text-3); }
+.none { padding: 18px 0; color: var(--text-3); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.tabs button, .tabs a { color: var(--text-3); font-weight: 500; padding: 4px 0; border-bottom: 1px solid transparent; transition: color 0.2s; }
+.tabs button:hover, .tabs a:hover { color: var(--text); }
+.tabs button[aria-selected='true'], .tabs a[aria-current] { color: var(--text); border-color: var(--text); }
+.head .views { margin-top: 30px; font-size: 15px; }
+@media (max-width: 860px) {
+  .ledger, .ledger.series, .ledger.order { --cols: 84px minmax(0, 1fr); }
+  .ledger.order { --cols: 30px minmax(0, 1fr); }
+  .row { column-gap: 14px; row-gap: 2px; padding: 10px 0; }
+  .row.heads { display: none; }
+  .row .pic { width: 84px; grid-row: span 2; }
+  .row > :not(.pic):not(.name):not(.keep):not(.n) { display: none; }
+  .row .keep { grid-column: 2; font-size: 13px; }
+  .ledger.order .row .n { grid-row: span 2; }
+}
+
+/* ---- the two things to do with a series: Read, and Episodes ---- */
+.go { display: flex; gap: 10px; flex: none; }
+.go a { display: inline-flex; align-items: center; height: 40px; padding: 0 22px; border: 1px solid var(--line); font-weight: 500; font-size: 14px; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.go a:hover { border-color: var(--text-2); }
+.go .read { background: var(--text); border-color: var(--text); color: var(--black); }
+.go .read:hover { background: #fff; border-color: #fff; }
+
+/* ---- footer ---- */
+/* The four tabs as one row of buttons, set like the shelf's title row: the page you are on upright, the others in italics. */
+.foot { margin-top: 110px; padding: 0 0 40px; color: var(--text-3); font-size: 14px; container-type: inline-size; }
+.ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(14px, 2cqw, 28px); }
+.ways > * { position: relative; display: flex; align-items: baseline; gap: 14px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--text-2); transition: color 0.25s; }
+.ways > * > span { font: italic 400 clamp(26px, 3.9cqw, 48px)/1 var(--display); letter-spacing: -0.012em; white-space: nowrap; transition: transform 0.45s var(--ease); }
+.ways i { font-style: normal; font-size: 18px; color: var(--text-3); transition: transform 0.45s var(--ease), color 0.25s; }
+/* A bright line draws across the top of the one under the pointer. */
+.ways a::before { content: ''; position: absolute; inset: -1px 0 auto 0; height: 1px; background: var(--text); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--ease); }
+.ways a:hover, .ways a:focus-visible { color: var(--text); }
+.ways a:hover::before, .ways a:focus-visible::before, .ways a[aria-current]::before { transform: scaleX(1); }
+.ways a:hover > span { transform: translateX(10px); }
+.ways a:hover i { color: var(--text); transform: translateX(-4px); }
+.ways a[aria-current]:hover i { transform: translateY(-4px); }
+.ways a[aria-current] { color: var(--text); }
+.ways a[aria-current] > span { font-style: normal; }
+.ways .off { color: var(--text-3); opacity: 0.5; cursor: default; }
+.foot .small { display: flex; gap: 24px; padding-top: 30px; }
+.foot .small a:hover { color: var(--text); }
+.foot .right { margin-left: auto; }
+@container (max-width: 640px) {
+  .ways { grid-template-columns: 1fr; }
+  .ways > * { padding: 16px 0 18px; }
+  .ways > * > span { font-size: 38px; }
+}
+
+/* ---- the picture a page opens on (series, main line) ---- */
+.cover { position: relative; height: min(68svh, 640px); overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0006, #0000 30%, #0000 45%, #000 100%); }
+.cover + .head { margin-top: -190px; padding-top: 0; }
+/* What follows the picture stands over it, where the two overlap. */
+.cover ~ * { position: relative; }
+
+/* ---- page change: the clicked picture travels, the rest crosses through black ---- */
+::view-transition-old(root) { animation: 0.16s ease-in both leave; }
+::view-transition-new(root) { animation: 0.3s ease-out 0.12s both arrive; }
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  * { transition-duration: 0s !important; }
+}

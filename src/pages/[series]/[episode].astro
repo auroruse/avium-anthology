@@ -1,0 +1,125 @@
+---
+import { url } from '../../lib/base.mjs';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Foot from '../../components/Foot.astro';
+import { catalog, still, nation, code, href, of, span, count } from '../../lib/catalog.mjs';
+
+export async function getStaticPaths() {
+  const { episodes, series, orders } = await catalog();
+  const line = orders['main-line'].sequence;
+  return episodes.map((e) => {
+    const own = series[e.data.series].episodes, i = own.indexOf(e), j = line.indexOf(e);
+    // On the main line, Next follows the main line; otherwise it is the next episode of the series.
+    const next = (j >= 0 && line[j + 1]) || own[i + 1] || null;
+    const prev = (j > 0 && line[j - 1]) || own[i - 1] || null;
+    const [slug, ep] = e.id.split('/');
+    return { params: { series: slug, episode: ep }, props: { e, next, prev, name: series[e.data.series].name, names: Object.fromEntries(Object.values(series).map((s) => [s.id, s.name])) } };
+  });
+}
+const { e, next, prev, name, names } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const pic = still(d.banner), nextPic = next && still(next.data.banner);
+const tn = (id) => `still-${id.replace(/\W/g, '-')}`;
+const who = of(d).map(nation);
+---
+<Base title={`${d.title} (${name})`} image={pic?.src} reading>
+  <article class="ep" data-id={e.id} data-next={next ? href(next) : ''} data-prev={prev ? href(prev) : ''} data-where={[name, code(d), d.title].filter(Boolean).join('  ')} style={`--tint: ${pic?.color || '#20242c'}`} data-color={pic?.color || '#20242c'}>
+    <div class="shot" aria-hidden="true">
+      {pic && <img class="soft" src={pic.thumb} alt="" />}
+      {pic && <img class="sharp" src={pic.src} srcset={`${pic.mid} 800w, ${pic.src} ${pic.w}w`} sizes="100vw" alt="" width={pic.w} height={pic.h} transition:name={tn(e.id)} />}
+      <div class="glow"></div>
+    </div>
+    <header class="open wrap">
+      <p class="over"><a href={url(`/${d.series}/`)}>{name}</a>{code(d) && <span class="num">{code(d)}</span>}</p>
+      <h1>{d.title}</h1>
+      <p class="facts">
+        {who.map((n) => <a class="who" href={url(`/nations/${n.id}/`)}>{n.flag && <img src={n.flag} alt="" />}{n.name}</a>)}
+        {d.set_from && <span class="num">{span(d.set_from, d.set_to)}</span>}
+        <span class="num">{count(d.words)} words</span>
+      </p>
+    </header>
+    <div class="text" id="text"><Content /></div>
+    <nav class="turn" aria-label="Episode">
+      {prev ? <a href={href(prev)}>Previous</a> : <span></span>}
+      <span class="sizes"><button type="button" data-size="-1" aria-label="Smaller text">A</button><button type="button" data-size="1" aria-label="Larger text">A</button></span>
+      {next ? <a href={href(next)}>Next</a> : <span></span>}
+    </nav>
+    {next ? (
+      <a class="next" href={href(next)}>
+        <span class="frame">{nextPic && <img src={nextPic.src} srcset={`${nextPic.mid} 800w, ${nextPic.src} ${nextPic.w}w`} sizes="100vw" alt="" loading="lazy" transition:name={tn(next.id)} />}</span>
+        <span class="words"><span class="label">Next</span><span class="t">{next.data.title}</span><span class="label">{[names[next.data.series], code(next.data)].filter(Boolean).join('  ')}</span></span>
+      </a>
+    ) : <Foot />}
+  </article>
+</Base>
+<script>
+  import '../../scripts/reader.js';
+</script>
+<style is:global>
+  .ep { position: relative; }
+  .shot { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot .soft { filter: blur(36px) brightness(0.3) saturate(0.9); transform: scale(1.15); }
+  .shot .sharp { will-change: opacity, transform; }
+  /* Where nothing moves, the still stays with the opening and scrolls away with it. */
+  html:not(.motion) .shot { position: absolute; inset: 0 0 auto; height: 100svh; }
+  html:not(.motion) .shot .soft, html:not(.motion) .glow { display: none; }
+  /* The page's colour: a wash that crosses to each still's colour as it arrives. */
+  .glow { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--tint) 34%, #0000), #0000 70%), #0009; transition: --tint 1.2s var(--ease); }
+  .open { position: relative; z-index: 1; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(40px, 9svh, 96px); }
+  /* The shade under the title has no edge: it comes in above the title and is gone again below the opening. */
+  .open::before { content: ''; position: absolute; inset: 40% calc(50% - 50vw) -30svh; z-index: -1; background: linear-gradient(#0000, #000c 52%, #000a 68%, #0000); pointer-events: none; }
+  .open .over { display: flex; gap: 16px; align-items: baseline; font-weight: 500; font-size: 15px; }
+  .open .over span { color: var(--text-2); }
+  .open h1 { font: 300 clamp(40px, 7vw, 72px)/1.02 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; margin-top: 14px; max-width: 16ch; text-wrap: balance; }
+  .open h1 .ln { display: block; overflow: hidden; }
+
+  .text { position: relative; z-index: 1; width: min(var(--column), 100% - 2 * var(--gutter)); margin: 12svh auto 0; font: 400 var(--size)/1.7 var(--read); font-variation-settings: 'opsz' 14; }
+  .text p { margin: 0 0 1.05em; overflow-wrap: break-word; }
+  .text em { color: #dfe3ea; }
+  .text .line { margin-bottom: 0.9em; }
+  .text .line .who { display: block; font: 500 15px/1.3 var(--ui); color: var(--text-2); margin-bottom: 0.2em; }
+  .text .line.same { margin-top: -0.45em; }
+  .text .line.same .who { display: none; }
+  /* A scene opens under a line: the time small, the place large. */
+  .text .scene { display: flex; flex-direction: column-reverse; gap: 0.35em; font: 300 clamp(24px, 1.5em, 32px)/1.2 var(--read); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; color: var(--text); margin: 3.6em 0 1.3em; padding-top: 1em; border-top: 1px solid #ffffff24; scroll-margin-top: calc(var(--bar) + 24px); text-wrap: balance; }
+  .text .scene .time { font: 500 14px/1.4 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--text-2); }
+  .text .scene:first-child { margin-top: 0; }
+  .text .scene a { color: inherit; }
+  .text .beat { font: 300 clamp(30px, 5vw, 44px)/1.1 var(--read); font-variation-settings: 'opsz' 72; text-align: center; margin: 1.4em 0; }
+  .text .close { font: 500 15px/1.4 var(--ui); color: var(--text-3); text-align: center; margin: 4em 0 0; }
+  .text hr { border: 0; width: 44px; height: 1px; background: #ffffff55; margin: 3.4em auto; }
+  .text pre { font: 400 0.8em/1.6 var(--mono); background: #0b0c0ecc; border: 1px solid var(--line); padding: 1.3em 1.5em; margin: 1.8em 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .text code { font-family: var(--mono); font-size: 0.86em; }
+  .text blockquote { margin: 1.4em 0; padding-left: 1.2em; border-left: 1px solid #ffffff55; color: var(--text-2); }
+  .text a { color: var(--ignis); }
+  .text .cut { margin: 3.2em 0; }
+  .text .cut img { width: 100%; height: auto; }
+  /* A cut opens from the width of the text to the full screen as it crosses the centre. */
+  .motion .text .cut.wide { width: 100vw; margin-left: calc(50% - 50vw); display: flex; justify-content: center; }
+  .motion .text .cut.wide img { width: min(100vw, calc(88svh * var(--ar))); clip-path: inset(0 var(--clip, 0px)); will-change: clip-path; }
+  .text .cut.tall img { width: min(100%, calc(80svh * var(--ar))); margin-inline: auto; }
+
+  .turn { position: relative; z-index: 1; width: min(var(--column), 100% - 2 * var(--gutter)); margin: 4em auto 0; padding: 18px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--text-2); font-weight: 500; font-size: 14px; }
+  .turn > :last-child { text-align: right; }
+  .turn a:hover { color: var(--text); }
+  .sizes { display: flex; gap: 14px; align-items: baseline; }
+  .sizes button { color: var(--text-2); font: 400 15px var(--read); padding: 4px 6px; }
+  .sizes button:last-child { font-size: 21px; }
+  .sizes button:hover { color: var(--text); }
+
+  /* The episode ends on the next one's still; scrolling on opens it. */
+  .next { position: relative; z-index: 1; display: block; height: 170svh; margin-top: 12svh; }
+  .next .frame { position: sticky; top: 0; height: 100svh; display: block; overflow: hidden; clip-path: inset(var(--in-y, 22%) var(--in-x, 26%)); background: var(--panel); }
+  .next .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .next .frame::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, #0009, #0003 70%, #0000); }
+  .next .words { position: sticky; top: 0; height: 100svh; margin-top: -100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 0 var(--gutter); text-shadow: 0 1px 24px #000; }
+  .next .t { font: 300 clamp(32px, 5.4vw, 60px)/1.05 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; max-width: 18ch; text-wrap: balance; }
+  .next .label { color: var(--text); font-size: 14px; font-weight: 500; }
+  html:not(.motion) .next { height: auto; }
+  html:not(.motion) .next .frame, html:not(.motion) .next .words { position: relative; height: 70svh; margin-top: 0; }
+  html:not(.motion) .next .words { margin-top: -70svh; }
+  .ep .foot { position: relative; z-index: 1; }
+</style>

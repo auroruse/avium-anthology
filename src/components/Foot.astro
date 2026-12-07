@@ -1,0 +1,18 @@
+---
+// The footer: the four tabs as one row of buttons, then the small line.
+import { menu } from '../lib/menu.mjs';
+import { url } from '../lib/base.mjs';
+const { at = null } = Astro.props;
+---
+<footer class="foot wrap">
+  <nav class="ways" aria-label="Tabs">
+    {menu.map(([to, name]) => to
+      ? <a href={url(to)} aria-current={at === to ? 'page' : undefined}><span>{name}</span><i aria-hidden="true">{at === to ? '↑' : '→'}</i></a>
+      : <span class="off" aria-disabled="true"><span>{name}</span></span>)}
+  </nav>
+  <p class="small">
+    <span>Avium Anthology</span>
+    <a class="right" href="https://auroruse.github.io/the-talopedia/">The Talopedia</a>
+    <a href="https://auroruse.github.io/avium-map/">Avium Map</a>
+  </p>
+</footer>

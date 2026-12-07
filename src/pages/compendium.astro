@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import SeriesLedger from '../components/SeriesLedger.astro';
+import Views from '../components/Views.astro';
+import Foot from '../components/Foot.astro';
+import { catalog, shelved } from '../lib/catalog.mjs';
+const { all } = shelved(await catalog());
+---
+<Base title="Compendium" at="/compendium/">
+  <main>
+    <div class="backdrop top" data-backdrop="topography" aria-hidden="true"></div>
+    <header class="head wrap"><h1>Compendium</h1><Views at="/compendium/" /></header>
+    <section class="wrap"><SeriesLedger series={all} /></section>
+    <Foot at="/compendium/" />
+  </main>
+</Base>

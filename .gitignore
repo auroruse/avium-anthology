@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+# The import's list of Discord names, and working pictures
+import/accounts.json
+backgrounds-shortlist.png

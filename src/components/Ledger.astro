@@ -1,0 +1,23 @@
+---
+// Episodes as a ledger. The columns are the same wherever episodes are listed.
+import { still, nation, code, href, of, span, count } from '../lib/catalog.mjs';
+const { episodes, showSeries = false, seriesName = () => '' } = Astro.props;
+---
+{episodes.length ? (
+  <div class="ledger">
+    <div class="row heads"><span></span><span>{showSeries ? '' : 'No.'}</span><span>Title</span><span>Nation</span><span>Set</span><span class="end">Words</span></div>
+    {episodes.map((e) => {
+      const d = e.data, pic = still(d.banner);
+      return (
+        <a class="row" href={href(e)} data-season={d.season ?? ''}>
+          <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" transition:name={`still-${e.id.replace(/\W/g, '-')}`} />}</span>
+          <span class="num">{code(d)}</span>
+          <span class="name"><span>{showSeries && <span class="tag">{seriesName(d.series)}&ensp;</span>}{d.title}</span></span>
+          <span class="of">{of(d).slice(0, 1).map((id) => { const n = nation(id); return <>{n.flag && <img src={n.flag} alt="" />}{n.name}</>; })}</span>
+          <span class="num keep">{span(d.set_from, d.set_to)}</span>
+          <span class="num end">{count(d.words)}</span>
+        </a>
+      );
+    })}
+  </div>
+) : <p class="none">None</p>}

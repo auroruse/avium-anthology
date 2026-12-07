@@ -1,0 +1,16 @@
+# Avium Anthology
+
+The stories of the Avium Cinematic Universe: every episode from the Discord stories forum, by series and in reading order.
+
+https://auroruse.github.io/avium-anthology/
+
+Built with Astro. `DESIGN.md` is the design file: pages are built against it, and it changes first.
+
+    npm install
+    npm run dev
+
+Episodes are markdown in `src/content/episodes/`, one file each. A series is a record in `src/content/series/`, and the
+main line's reading order is `src/content/orders/main-line.yaml`.
+
+The moving grounds in `src/scripts/backdrops/` are from React Bits (reactbits.dev), copyright David Haz, under MIT with
+the Commons Clause: they are used here as part of this site and are not to be sold or redistributed on their own.

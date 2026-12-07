@@ -1,0 +1,47 @@
+# The main line of the Avium Cinematic Universe, in reading order (Kirin, 6 December 2026).
+# An entry is a series (optionally one season, or episodes from..to of a season), one episode
+# by its id, or a title with a kind for something not hosted here yet. `side` marks backstory
+# and side arcs; `note` is a word or two shown beside it.
+name: Main Line
+entries:
+  - { series: akane-shikinami-hoffmann, side: true, note: Outdated }
+  - { series: nch-fubuki, side: true }
+  - { series: mayu-kitta, side: true }
+  - { series: george-elwood, from: 1, to: 4, side: true }
+  - { series: archer-maine, side: true }
+  - { series: die-toteninsel, side: true }
+  - { series: arlbern-1926, side: true, note: Optional }
+  - { series: beyond-the-northern-wall, season: 1 }
+  - { series: station-to-station }
+  - { title: The Hyperborea Talks I, kind: Meeting }
+  - { episode: standalone/the-unknowing }
+  - { title: The Hyperborea Talks II, kind: Meeting }
+  - { series: majesty, from: 1, to: 5 }
+  - { series: in-my-beginning-is-my-end, side: true, note: Optional }
+  - { series: nichirin, season: 1 }
+  - { series: blue-moon }
+  - { series: george-elwood, from: 5, to: 10 }
+  - { series: e-s-u, season: 1 }
+  - { series: nichirin, season: 2 }
+  - { series: nichirin, season: 3, from: 1, to: 1 }
+  - { title: 1st Conference of Alemannian Nations, kind: Meeting }
+  - { series: nichirin, season: 3, from: 2, to: 6 }
+  - { series: beyond-the-northern-wall, season: 2 }
+  - { series: clair-de-lune, side: true, note: Optional }
+  - { series: the-engawa, from: 1, to: 1, side: true }
+  - { series: nichirin, season: 3, from: 7, to: 7 }
+  - { series: beyond-the-northern-wall, season: 3, side: true, note: Optional }
+  - { series: nichirin, season: 3, from: 8, to: 8 }
+  - { series: e-s-u, season: 2, from: 1, to: 4 }
+  - { title: Dry Season, kind: Meeting }
+  - { title: Operation Monsoon, kind: War Room }
+  - { title: Shamal, kind: Meeting }
+  - { series: mandatum-oculi-mundi, from: 1, to: 2 }
+  - { title: The Fall of MAJESTY, kind: War Room }
+  - { series: e-s-u, season: 2, from: 5, to: 6 }
+  - { series: the-engawa, from: 2, to: 2, side: true }
+  - { series: mandatum-oculi-mundi, from: 3, to: 10 }
+  - { series: e-s-u, season: 2, from: 7, to: 8 }
+  - { series: majesty, from: 6, to: 6 }
+  - { series: sundown, note: Ongoing }
+  - { series: e-s-u, season: 3, note: Ongoing }

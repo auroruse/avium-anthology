@@ -1,0 +1,45 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const episodes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/episodes' }),
+  schema: z.object({
+    title: z.string(),
+    series: z.string(),
+    season: z.number().optional(),
+    episode: z.number().optional(),
+    authors: z.array(z.string()).default([]),     // nations, as the Talopedia bylines them
+    nation: z.string().optional(),                // whose story it is, when not the writer's own nation
+    posted: z.string(),                           // the day it went up, YYYY-MM-DD
+    ic_dates: z.array(z.string()).default([]),    // every in-world date its scene headers name
+    set_from: z.string().optional(),              // when it is set, flashbacks and epilogues aside
+    set_to: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    banner: z.string().optional(),
+    cast: z.array(z.string()).default([]),        // speakers, in order of first line
+    words: z.number().default(0),
+    discord: z.string().optional(),               // the forum thread it was imported from
+  }),
+});
+
+const series = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/series' }),
+  schema: z.object({
+    name: z.string(),
+    cover: z.string().optional(),                 // the still on its book; the first episode's banner when absent
+  }),
+});
+
+const orders = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/orders' }),
+  schema: z.object({
+    name: z.string(),
+    entries: z.array(z.object({
+      series: z.string().optional(), season: z.number().optional(), from: z.number().optional(), to: z.number().optional(),
+      episode: z.string().optional(), title: z.string().optional(), kind: z.string().optional(),
+      side: z.boolean().default(false), note: z.string().optional(),
+    })),
+  }),
+});
+
+export const collections = { episodes, series, orders };

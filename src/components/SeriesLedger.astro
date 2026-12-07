@@ -1,0 +1,21 @@
+---
+// Series as a ledger: the fallback for the shelf, and the list on a nation's page.
+import { nation, years, count } from '../lib/catalog.mjs';
+import { url } from '../lib/base.mjs';
+const { series } = Astro.props;
+---
+{series.length ? (
+  <div class="ledger series">
+    <div class="row heads"><span></span><span>Series</span><span>Nation</span><span>Set</span><span class="end">Episodes</span><span class="end">Words</span></div>
+    {series.map((s) => { const n = nation(s.nation); return (
+      <a class="row" href={url(`/${s.id}/`)}>
+        <span class="pic">{s.cover && <img src={s.cover.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+        <span class="name"><span>{s.name}</span></span>
+        <span class="of">{n.flag && <img src={n.flag} alt="" />}{n.name}</span>
+        <span class="num keep">{years(s.from, s.to)}</span>
+        <span class="num end">{s.episodes.length}</span>
+        <span class="num end">{count(s.words)}</span>
+      </a>
+    ); })}
+  </div>
+) : <p class="none">None</p>}

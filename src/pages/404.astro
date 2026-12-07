@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foot from '../components/Foot.astro';
+import { url } from '../lib/base.mjs';
+---
+<Base title="Not found">
+  <main>
+    <header class="head wrap">
+      <h1>Not found</h1>
+      <p class="facts"><a class="who" href={url('/')}>Shelf</a><a class="who" href={url('/compendium/')}>Compendium</a></p>
+    </header>
+    <Foot />
+  </main>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foot from '../../components/Foot.astro';
+import Views from '../../components/Views.astro';
+import { url } from '../../lib/base.mjs';
+import { catalog, nation, of, count } from '../../lib/catalog.mjs';
+const { episodes, series } = await catalog();
+const rows = {};
+for (const e of episodes) for (const id of of(e.data)) { const r = (rows[id] ||= { id, episodes: 0, words: 0, series: new Set() }); r.episodes++; r.words += e.data.words; r.series.add(e.data.series); }
+const list = Object.values(rows).sort((a, b) => b.episodes - a.episodes);
+---
+<Base title="Nations" at="/compendium/">
+  <main>
+    <div class="backdrop top" data-backdrop="topography" aria-hidden="true"></div>
+    <header class="head wrap"><h1>Nations</h1><Views at="/nations/" /></header>
+    <section class="wrap">
+      <div class="ledger nations">
+        <div class="row heads"><span></span><span>Nation</span><span class="end">Series</span><span class="end">Episodes</span><span class="end">Words</span></div>
+        {list.map((r) => { const n = nation(r.id); return (
+          <a class="row" href={url(`/nations/${r.id}/`)}>
+            <span class="flag">{n.flag && <img src={n.flag} alt="" />}</span>
+            <span class="name"><span>{n.name}</span></span>
+            <span class="num end">{r.series.size}</span>
+            <span class="num end keep">{r.episodes}</span>
+            <span class="num end">{count(r.words)}</span>
+          </a>
+        ); })}
+      </div>
+    </section>
+    <Foot at="/compendium/" />
+  </main>
+</Base>
+<style>
+  .ledger.nations { --cols: 96px minmax(0, 1fr) 110px 110px 110px; }
+  .flag img { height: 28px; width: auto; }
+  @media (max-width: 860px) { .ledger.nations { --cols: 60px minmax(0, 1fr); } .ledger.nations .keep { text-align: left; } .flag { grid-row: span 2; } }
+</style>

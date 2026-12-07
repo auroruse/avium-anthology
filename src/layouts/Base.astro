@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource-variable/libre-caslon-condensed/wght.css';
+import '@fontsource-variable/libre-caslon-condensed/wght-italic.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { menu } from '../lib/menu.mjs';
+import { url } from '../lib/base.mjs';
+
+const { title, description = 'The stories of the Avium Cinematic Universe.', image = null, at = null, reading = false } = Astro.props;
+const pageTitle = title ? `${title} - Avium Anthology` : 'Avium Anthology';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site || Astro.url).href} />}
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <ClientRouter />
+    <script is:inline>try { if (localStorage.getItem('avium-session')) document.documentElement.classList.add('signed'); } catch (e) {}</script>
+  </head>
+  <body class:list={{ reading }}>
+    <header class="bar">
+      <a class="brand" href={url('/')} aria-label="Avium Anthology">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h4.4v20H1zM7.2 4.4h5.6V21H7.2z" fill="#dbe8ff"/><path d="m15 3.4 4.3-1.1L22 20l-4.3 1.1z" fill="#dbe8ff"/><path d="m18.9 20.8 3.1-.8-.8-3.1z" fill="#7fa8ff"/></svg>
+        <span>Avium Anthology</span>
+      </a>
+      {reading && <p class="where" id="where"></p>}
+      <nav>
+        {menu.map(([to, name]) => to ? <a href={url(to)} aria-current={at === to ? 'page' : undefined}>{name}</a> : <span class="off" aria-disabled="true">{name}</span>)}
+      </nav>
+      <div class="acct" id="acct">
+        <button class="signin" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Sign In</span></button>
+      </div>
+    </header>
+    {reading && <div class="progress" id="progress"></div>}
+    <slot />
+    <script>
+      import '../scripts/site.js';
+      import '../scripts/account.js';
+      import '../scripts/backdrop.js';
+    </script>
+  </body>
+</html>

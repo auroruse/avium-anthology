@@ -1,0 +1,53 @@
+{
+  "1433796063449448629": { "skip": true, "note": "[META] Content Warning Guidelines, not a story" },
+
+  "1515479961845104740": { "skip": true, "note": "On the Waves of the Resanskoy: a one-line teaser, never written" },
+  "1515477159022432296": { "skip": true, "note": "White Sun of the Desert: a one-line teaser, never written" },
+  "1486379573057949706": { "skip": true, "note": "Mother Seignid's Autopsy S1E1: marked WIP, ends on TBA" },
+  "1556001212925747200": { "skip": true, "note": "Eivorie, Experiment in Security: left out with the writer's other unfinished thread" },
+  "1561843625971687494": { "skip": true, "note": "Eivorie, The Equinox Conspiracy: stops mid-scene" },
+  "1490832847949402182": { "skip": true, "note": "Tarowean Express: stops before the story starts" },
+  "1497384067971285114": { "skip": true, "note": "Age of the Kings I: a prologue only" },
+
+  "1433167002427592728": { "series": "S is for Survival", "season": 1, "episode": 1, "ic_dates": ["1926-05"], "dated": "opens a day and a half before the Third Tripartite Conference (17 May 1926), then two weeks on" },
+  "1433888525933215875": { "series": "S is for Survival", "season": 1, "episode": 2, "title": "S is for Survival II" },
+
+  "1433191827103547432": { "series": "Binkowicz", "season": 1, "episode": 1, "title": "The Man Who Truly Hates", "ic_dates": ["1886", "1901", "1925"], "dated": "a life told in prose; the years it names" },
+  "1435302673401384960": { "series": "Binkowicz", "season": 1, "episode": 2, "title": "Inner Conflict" },
+
+  "1443705230586806405": { "series": "Station to Station", "season": 1, "episode": 1, "title": "May 2nd, 1927" },
+  "1444073827494527016": { "series": "Station to Station", "season": 1, "episode": 2, "title": "22nd of July, 1927" },
+
+  "1473172209479454862": { "series": "Wyndham Abbey", "season": 1, "episode": 1, "title": "Wyndham Abbey" },
+  "1473331211249389681": { "series": "Wyndham Abbey", "season": 1, "episode": 2, "title": "The Price of Betrayal" },
+  "1475823499292577963": { "series": "Wyndham Abbey", "season": 1, "episode": 3, "title": "What Must Be Done" },
+
+  "1482899812771827806": { "series": "GENOSA", "season": 1, "episode": 1, "title": "The World That Eats You Alive" },
+  "1483999330296926388": { "series": "GENOSA", "season": 1, "episode": 2, "title": "Justice For All" },
+  "1488629904986603610": { "series": "GENOSA", "season": 1, "episode": 3, "title": "The Letter" },
+  "1488634674539532308": { "series": "GENOSA", "season": 1, "episode": 3, "title": "What's on Your Mind Marcell?" },
+  "1495603893017772033": { "series": "GENOSA", "season": 1, "episode": 4, "title": "A World Without You" },
+  "1500309721066766506": { "series": "GENOSA", "season": 2, "episode": 1, "title": "Besieged in The Shadows" },
+  "1505553940027019305": { "series": "GENOSA", "season": 2, "episode": 2, "title": "What Keeps Human From Beast?" },
+  "1508862114641743982": { "series": "GENOSA", "season": 2, "episode": 3, "title": "The Damage a Man Can Do" },
+  "1513668895607881851": { "series": "GENOSA", "season": 2, "episode": 4, "title": "Double-Edged Blade" },
+  "1520627192105668609": { "series": "GENOSA", "season": 2, "episode": 5, "title": "Boy And The Priest", "ic_dates": ["1930-07-08"], "dated": "picks up at the grave where S2E4 ends, early on 8 July 1930" },
+
+  "1498654046217703444": { "series": "E.S.U", "season": 1, "episode": 12, "title": "This Must Be the Place" },
+  "1524926738922999858": { "series": "E.S.U", "season": 2, "episode": 5, "title": "Little Archer, A Slippery Fellow" },
+  "1532029782072754286": { "series": "E.S.U", "season": 2, "episode": 8, "title": "See You Space Cowboy..." },
+  "1533947245739774132": { "series": "MAJESTY", "season": 1, "episode": 6, "title": "Here's To You" },
+  "1546518658287669380": { "series": "MANDATUM OCULI MUNDI", "season": 1, "episode": 10, "title": "You Can (Not) Redo" },
+
+  "1485284010841084204": { "note": "NICHIRIN S2E4, Barefoot in the Park: undated on purpose. Leave it blank." },
+  "1507867831671197696": { "ic_dates": ["1930-10-07", "1930-10-08"], "dated": "Beyond the Northern Wall S3E2: headers give depths only; S3E1 opens 7 October, the squad sleeps at the end of this one" },
+  "1508171754428694688": { "ic_dates": ["1930-10-08", "1930-10-09"], "dated": "Beyond the Northern Wall S3E3: opens as the squad wakes; S3E5 surfaces on 10 October" },
+  "1508946306490433658": { "ic_dates": ["1930-10-09"], "dated": "Beyond the Northern Wall S3E4: between S3E3 and the 10 October surfacing" },
+  "1485639023006580747": { "ic_dates": ["1929-12-21"], "dated": "Hesam Pakdel S1E2: the evening S1E1 ends on" },
+  "1462580196065673440": { "ic_dates": ["1928-11"], "dated": "Resistance I: its opening line says November of 1928" },
+  "1465050682905334074": { "ic_dates": ["1928-12"], "dated": "Resistance II: a few weeks after the November 1928 gathering" },
+  "1500170246093541406": { "ic_dates": ["1930-07"], "dated": "Shneerson I: the Schillerstrasse telegram, between the 14 July 1930 demolition and Meyer reaching Eretz on the 18th (NICHIRIN S3E3, S3E4)" },
+  "1495073753384882258": { "ic_dates": ["1930"], "dated": "God and Shivon V: Shneerson newly in power, after the 21 March 1930 vote in IV and before July" },
+  "1454959801749737767": { "ic_dates": ["1928"], "dated": "ESTIMATE. God and Shivon I: a few days before II" },
+  "1457170354169581630": { "ic_dates": ["1928"], "dated": "ESTIMATE. God and Shivon II: the Elysian operation and the woman in white are MAJESTY S1E1 (8 June 1928), posted the same week" }
+}

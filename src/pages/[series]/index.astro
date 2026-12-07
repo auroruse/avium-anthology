@@ -1,0 +1,66 @@
+---
+import { url } from '../../lib/base.mjs';
+import Base from '../../layouts/Base.astro';
+import Ledger from '../../components/Ledger.astro';
+import Foot from '../../components/Foot.astro';
+import { catalog, nation, years, count, href } from '../../lib/catalog.mjs';
+
+export async function getStaticPaths() {
+  const { series } = await catalog();
+  return Object.values(series).map((s) => ({ params: { series: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const n = nation(s.nation);
+---
+<Base title={s.name} image={s.cover?.src}>
+  <main style={s.cover?.color ? `--tint: ${s.cover.color}` : undefined}>
+    {s.cover && <div class="cover"><img src={s.cover.src} alt="" width={s.cover.w} height={s.cover.h} transition:name={`cover-${s.id}`} /></div>}
+    <header class="head wrap">
+      <h1>{s.name}</h1>
+      <p class="facts">
+        {n.id && <a class="who" href={url(`/nations/${n.id}/`)}>{n.flag && <img src={n.flag} alt="" />}{n.name}</a>}
+        {s.from && <span class="num">{years(s.from, s.to)}</span>}
+        <span class="num">{s.episodes.length} {s.episodes.length === 1 ? 'episode' : 'episodes'}</span>
+        <span class="num">{count(s.words)} words</span>
+      </p>
+      <p class="go"><a class="read" href={href(s.episodes[0])} data-read={JSON.stringify(s.episodes.map((e) => [e.id, href(e)]))}>Read</a></p>
+    </header>
+    <section class="wrap" data-seasons>
+      {s.seasons.length > 1 && (
+        <div class="tabs" role="tablist">
+          {s.seasons.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-season={k}>Season {k}</button>)}
+        </div>
+      )}
+      <Ledger episodes={s.episodes} />
+    </section>
+    <Foot />
+  </main>
+</Base>
+<script>
+  // Season tabs show one season's rows at a time. Read goes to the first episode, or the one after the last finished here.
+  document.addEventListener('astro:page-load', () => {
+    for (const a of document.querySelectorAll('a[data-read]')) {
+      let at = {}, last = -1;
+      try { at = JSON.parse(localStorage.getItem('aa:at')) || {}; } catch { /* private window */ }
+      const all = JSON.parse(a.dataset.read);
+      all.forEach(([id], i) => { if (at[id] >= 0.97) last = i; });
+      a.href = (all[last + 1] || all[0])[1];
+    }
+    for (const box of document.querySelectorAll('[data-seasons]')) {
+      const tabs = [...box.querySelectorAll('[role=tab]')];
+      if (!tabs.length) continue;
+      const show = (k) => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.season === k)));
+        box.querySelectorAll('a.row').forEach((r) => { r.hidden = r.dataset.season !== k; });
+        window.lenis?.resize();
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.season)));
+      show(tabs[0].dataset.season);
+    }
+  });
+</script>
+<style>
+  a.row[hidden] { display: none; }
+  .head .go { margin-top: 26px; }
+  [data-seasons] { margin-top: 8px; }
+</style>
