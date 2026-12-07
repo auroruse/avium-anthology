@@ -9,7 +9,6 @@ ic_dates: ["1928-05-29"]
 set_from: "1928-05-29"
 set_to: "1928-05-29"
 tags: ["Certified Cinema", "Sensitive Content"]
-banner: "/media/nichirin/s1e02-three-meters/banner.webp"
 cast: ["Masashi Miyamoto", "Akane Shikinami-Hoffmann"]
 words: 2293
 discord: "1455362467487158384"
@@ -271,7 +270,7 @@ Akane Shikinami-Hoffmann: I'll have to fix that. Can't have an admiral who doesn
 
 Masashi Miyamoto: Get back to work.
 
-While Akane organized the closet, Masashi arranged her books on the shelf, creating a small section that was distinctly hers. The Teutonian texts alongside Makinami's Nichirian ones. The poetry beside the military theory.
+While Akane organized the closet, Masashi arranged her books on the shelf, creating a small section that was distinctly hers. The Nordmarker texts alongside Makinami's Nichirian ones. The poetry beside the military theory.
 
 He thought again about Keiko and what he'd lost when she died. The normalcy. With her had gone any illusion that he could have what normal people had. The Shogun couldn't have this. Couldn't have someone to share shelf space with, to organize closets for, to build a home alongside. The position required sacrifice, and he'd accepted that when his father died. But… watching Akane move through this space with such obvious joy, preparing it for someone's return, for a future together–
 

@@ -9,7 +9,6 @@ ic_dates: ["1914-01-03", "1914-01-05", "1914-01-06", "1914-01-15", "1914-01-21",
 set_from: "1914-01-03"
 set_to: "1914-05-08"
 tags: ["Certified Cinema", "PG-16", "Story of the Week"]
-banner: "/media/nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world/banner.webp"
 cast: ["Suiren Makinami឵", "Kenji Daigaku", "Suiren Makinami", "Haruto Sato", "Shinji Koyama", "Watanabe", "Isamu Hayashi", "Commander", "Lieutenant Commander"]
 words: 4253
 discord: "1448683576756273256"
@@ -447,7 +446,7 @@ He left Makinami alone with the bodies. These four bodies were harder to look at
 
 Makinami looked at Harada's body. The man who'd shot Nakamura, executed Suzuki, driven them all to this. Part of her had wanted him to last the longest, to be the last one processed. Some kind of justice, poetic closure, but bodies were bodies. Koyama had been right about that.
 
-Her eyes moved to Hamada. He had a photograph in his pocket; she could see the corner sticking out. It was of his wife and daughter in Nagimiya. She should take it. Send it home if they survived. Let the family have something.
+Her eyes moved to Hamada. He had a photograph in his pocket; she could see the corner sticking out. It was of his wife and daughter in Naginomiya. She should take it. Send it home if they survived. Let the family have something.
 
 Her hand didn't move.
 

@@ -1,0 +1,161 @@
+{
+  "batch": 8,
+  "episodes": [
+    {
+      "id": "meetings/daedalus-ii-the-conspiracy-of-the-ages",
+      "about": "In a hidden lodge-room inside Mt. Dolor, Archer Maine meets three numbered members of the secret 'New Order of the Ages'. He reports that the Nichirian operative Kujo's partner 'Commandant Shuten' is the dead Mayu Kitta, that the Nichirians speak of 'Seele', and the cabal orders its man Burgundy to build an informant network in Shinkeisei.",
+      "date_note": "Text gives 12 February 1934, 19:28, which sharpens '1934-02'. It mentions 'the insurgents put down so easily' and MAJESTY as something that must not happen again, so it is after Operation Knightfall and the MAJESTY story.",
+      "needs": [
+        { "what": "Daedalus I: the first meeting of this cabal and who the numbered members and Archer Maine ('Number 2') are", "from": "meetings/daedalus-i-an-invisible-war", "hard": true, "where": "'Number 4: I must say Number 2, your people have really outdone themselves with this place.'" },
+        { "what": "Who Mayu Kitta is and that he was believed dead; Sae Kujo as a Nichirian Kagemusha codename", "from": "unknown (Nichirin / Beyond the Northern Wall; I did not read them, my guess is BtNW series 2 or 3)", "hard": true, "where": "'The man is none other than Mayu Kitta back from the grave.'" },
+        { "what": "The Hyperborea expedition in which General Elwood travelled with the Nichirians", "from": "beyond-the-northern-wall/s2e02-brave-new-world", "hard": false, "where": "'thanks to General Elwood's cooperation with the Nichirians in their expedition deep into Hyperborea'" },
+        { "what": "MAJESTY, the PMC that was taken down, and the war that cost the organization", "from": "majesty/s1e06-heres-to-you", "hard": false, "where": "'We need to make sure something like MAJESTY never happens to this state again.'" },
+        { "what": "Prometheus (the project) and its 'viability'", "from": "clarity/s1e02-the-unbounding-of-prometheus", "hard": false, "where": "'reassesment of Prometheus viability'" },
+        { "what": "Burgundy and Silvereye intercepted in Szerencsehely by a Nichirian-linked operative", "from": "unknown", "hard": false, "where": "'the operative that intercepted Burgundy and Silvereye back in Szerencsehely'" }
+      ],
+      "gives_away": [
+        { "what": "Mayu Kitta is alive and operating as 'Commandant Shuten' alongside Sae Kujo, and Kujo is a codename", "of": "beyond-the-northern-wall (series 2-3) and nichirin; exact episode unknown to me" },
+        { "what": "Nichirin has a secret organization called Seele with influence at the highest levels of government; the cabal now targets it with a mole plan", "of": "nichirin" },
+        { "what": "Archer Maine is Number 2 of a secret order that runs a hidden Masonic-style complex under the Apalchens", "of": "archer-maine" }
+      ],
+      "sets_up": [
+        { "what": "The cabal's decision to infiltrate Nichirin: Burgundy builds an informant network in Shinkeisei, a mole is planted if possible, and 'if they refuse or show hostility' they move on", "used_by": "unknown" },
+        { "what": "A preserved body held in liquid nitrogen in Axiom and an autopsy by Händel to reassess Prometheus", "used_by": "unknown" }
+      ],
+      "after": "majesty/s1e06-heres-to-you",
+      "before": "die-toteninsel/s1e01-katabasis",
+      "place_why": "It leans on MAJESTY (May 1933) and Knightfall, and states the Kitta twist, so it belongs after them; February 1934 date puts it just before the 1934 E.S.U. season 3 run.",
+      "tier": "optional",
+      "why": "It is a cabal scene seen from the E.S.U. side; nothing in the main story is known to depend on it, though it spends the Kitta reveal."
+    },
+    {
+      "id": "meetings/recolottan-elysian-talks",
+      "about": "Foreign Minister Elias Gray and Defense Minister Arianne Malloran of the E.S.U. visit ruined Recolota City, where Secretary General Laurence Tremblay and Commissar Arthur MacNeil sign all three clauses of the Treaty of Mutual Assistance in exchange for aid against royalist remnants. Their army commissar Dubois is delayed by an ambush, so tactics wait until the next day.",
+      "date_note": "Text confirms 17 March 1934, 12 PM.",
+      "needs": [
+        { "what": "That the E.S.U. (Elysian State of Unity) is a state run by a Politburo of ministers, with Gray as Foreign Minister and Malloran as Defense Minister", "from": "e-s-u/s1e01-a-day-at-the-races", "hard": false, "where": "'Minister of Foreign Affairs Elias Gray / Minister of Defense Arianne Malloran'" },
+        { "what": "The Recolottan revolution and civil war that toppled the monarchy", "from": "unknown", "hard": false, "where": "'a slowly healing wound from an all too necessary revolution'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "The Treaty of Mutual Assistance (civil, free trade, mutual defence clauses) first shown and signed by a state, and the E.S.U. promise of a seat in the Internationale", "used_by": "meetings/the-greyholm-summit" },
+        { "what": "Recolotta is an E.S.U. treaty ally; Politburo II relies on this when it says 'appealing to our TMA allies'", "used_by": "meetings/the-politburo-ii" }
+      ],
+      "after": "meetings/daedalus-ii-the-conspiracy-of-the-ages",
+      "before": "die-toteninsel/s1e01-katabasis",
+      "place_why": "It is the earliest 1934 E.S.U. foreign-policy meeting and introduces the TMA before the 1935 meetings that use it.",
+      "tier": "optional",
+      "why": "It concerns a side nation (Recolotta) and only explains the TMA, which the later meetings re-explain."
+    },
+    {
+      "id": "meetings/government-meeting-delvin",
+      "about": "Hollosend's Prime Minister Westfeld polls his cabinet on whether to take a stance on the Eireland independence cause against Elvester. Thompson and Carter want peace and readiness, Golday wants recognition, Murphy and Ferris want caution; nothing is decided.",
+      "date_note": "Text confirms 10 October 1934.",
+      "needs": [
+        { "what": "That Eireland is rebelling against Elvester and that foreign states have already recognized it", "from": "unknown", "hard": true, "where": "'the speed with which they have recognized a small group of radicals as Eireland'" },
+        { "what": "That Hollosend itself broke from a larger power centuries ago and is a monarchy-aligned republic that watches Elvester's position in the Thule", "from": "meetings/1st-conference-of-alemannian-nations", "hard": false, "where": "'doing exactly what Hollosend did centuries ago'; 'Elvester's position in the Thule'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Hollosend's undecided stance on Eireland: a divided cabinet, no recognition yet", "used_by": "unknown" }
+      ],
+      "after": "sundown/s1e01-red-sorghum",
+      "before": "e-s-u/s3e03-walking-in-my-shoes",
+      "place_why": "It is dated 10 October 1934, between Sundown's first episode (26 September) and E.S.U. S3E03 (4 November), and opens the Eireland thread that Politburo II and Meeting of the Three continue.",
+      "tier": "optional",
+      "why": "It shows a side nation (Hollosend) debating Eireland and decides nothing."
+    },
+    {
+      "id": "war-room/the-kadmona-bank-shooting",
+      "about": "About fifteen masked men of the True Land of Zion raid the Kadmona bank on a day when the guards are short-handed, steal 100,000 dollars and flee across Shivon to Kemet, then by boat to the First Republic's colony in Southeast Aphirica. The thread ends 'TO BE CONTINUED' with the robbers tied to a mysterious organization plotting against the colonial government.",
+      "date_note": "Only '1935' is given; the text says 'unusually hot day' but names no month. The meetings.tsv date is an estimate. It is a fragment.",
+      "needs": [
+        { "what": "Who the True Land of Zion is and where Shivon, Kadmona and Kemet sit", "from": "unknown", "hard": false, "where": "'True Land of Zion' as the roller; 'arid countryside of Shivon'" },
+        { "what": "The First Republic's colony in Southeast Aphirica", "from": "unknown", "hard": false, "where": "'the First Republic's colony in Southeast Aphirica'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "A mysterious organization is about to act against the colonial government in Southeast Aphirica", "used_by": "unknown (the thread was never continued as far as this file shows)" }
+      ],
+      "after": "e-s-u/s3e09-once-in-a-lifetime",
+      "before": "e-s-u/s3e10-nightless-night",
+      "place_why": "Its date is only '1935', so it floats; it is unconnected to anything in the main line and can sit at the end of 1935.",
+      "tier": "optional",
+      "why": "It is an unfinished dice-played heist on a side nation with no stated link to the main story."
+    },
+    {
+      "id": "meetings/the-politburo-ii",
+      "about": "With Gray resigned and Malloran now Supreme Protector, the Politburo votes in Anton Torres as Defense Minister and Sandra Elwood (George Elwood's estranged little sister) as Foreign Minister. It also chooses to send humanitarian aid to the Eirish Republicans, approves a Elysia-Calveria rail upgrade, and hears that the people behind the 'Soldiers Without Borders' letter are still unknown.",
+      "date_note": "Text confirms 5 January 1935 (the 'set in' column agrees); it is the first Politburo after Gray's resignation, and the Soldiers Without Borders letter it discusses is the November 1934 meeting.",
+      "needs": [
+        { "what": "Gray's resignation and Arianne Malloran's rise to Supreme Protector", "from": "unknown (an E.S.U. season 3 episode around November 1934; probably e-s-u/s3e03-walking-in-my-shoes or s3e04-the-pretender, I did not read them)", "hard": true, "where": "'With Gray's resignation, and my ascension to the position of Supreme Protector'" },
+        { "what": "The Soldiers Without Borders letter and the mercenary group behind it", "from": "meetings/soldiers-defying-borders", "hard": true, "where": "'As soon as the Foreign Ministry picked up on the letter they sent'" },
+        { "what": "Operation Knightfall and the MAJESTY PMC that Elwood's people took down", "from": "war-room/operation-knightfall", "hard": false, "where": "'coordination with SOCOM to bring Operation KNIGHTFALL to a definitive end'; 'right after we take down a hostile PMC'" },
+        { "what": "Eireland's revolt against Elvester and the previous administration recognizing an Irish Republic", "from": "unknown", "hard": false, "where": "'The Unity State recognizes an Irish Republic free from Elvesterian control and ties'" },
+        { "what": "The first Politburo meeting, for how the room and its members work", "from": "meetings/the-politburo-i", "hard": false, "where": "'the meeting hall felt incomplete from the normal that it had been since the 20's'" }
+      ],
+      "gives_away": [
+        { "what": "Gray has left the Politburo and Malloran is Supreme Protector", "of": "e-s-u (season 3, the episode where it happens)" },
+        { "what": "George Elwood has a sister, Sandra, who joins as Foreign Minister", "of": "george-elwood" },
+        { "what": "Operation Knightfall ended definitively and MAJESTY's remaining operatives are in E.S.U. custody", "of": "war-room/operation-knightfall" }
+      ],
+      "sets_up": [
+        { "what": "The E.S.U. policy of regular humanitarian aid to Eirish Republicans, with retaliation only if deliveries are turned back", "used_by": "meetings/meeting-of-the-three" },
+        { "what": "Sandra Elwood as Foreign Minister and Jasmine Petrova as Finance Minister", "used_by": "meetings/the-greyholm-summit" },
+        { "what": "Anton Torres becomes Defense Minister and the Soldiers Without Borders are to be watched, not fought", "used_by": "unknown" }
+      ],
+      "after": "e-s-u/s3e04-the-pretender",
+      "before": "e-s-u/s3e05-psycho-killer",
+      "place_why": "It sits between the November 1934 E.S.U. episodes and the April 1935 one by date, and should come after meetings/soldiers-defying-borders if that meeting is placed.",
+      "tier": "recommended",
+      "why": "It is the room where the E.S.U. leadership change, the Eireland aid policy and the new Foreign Minister are settled, which the E.S.U. main series then takes as known."
+    },
+    {
+      "id": "meetings/the-greyholm-summit",
+      "about": "E.S.U. ministers Sandra Elwood and Jasmine Petrova meet the Zephran Empire (Greyholm), Antiqa and Varahmehr. They sign a TMA with free passage and free trade clauses, set up an oil-equipment-for-ore deal with the Empire, and agree a rotating annual trade commission with a joint commercial court, first to meet in Nourabad.",
+      "date_note": "Text confirms 7 January 1935 (two days after Politburo II, so Sandra Elwood is already travelling as Foreign Minister).",
+      "needs": [
+        { "what": "Sandra Elwood and Jasmine Petrova as E.S.U. Foreign and Finance Ministers", "from": "meetings/the-politburo-ii", "hard": false, "where": "'Sandra Elwood, Minister of Foreign Affairs. This is Jasmine Petrova, Minister of Finance.'" },
+        { "what": "The Treaty of Mutual Assistance and its three clauses", "from": "meetings/recolottan-elysian-talks", "hard": false, "where": "'A standard treaty package we like to offer to our friends'" },
+        { "what": "Varahmehr's Compact and its production-sharing oil model", "from": "meetings/the-plowshare-talks", "hard": false, "where": "'our Compact already lets them travel freely'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "A four-nation trade commission (Zephran Empire, E.S.U., Varahmehr, Antiqa) meeting yearly in rotating capitals, first at Nourabad in 1936, plus a court at Shushabad", "used_by": "unknown" },
+        { "what": "E.S.U. oil-equipment deal for Zephran fields, and Zephran as a TMA trade and passage partner", "used_by": "unknown" }
+      ],
+      "after": "meetings/the-politburo-ii",
+      "before": "e-s-u/s3e05-psycho-killer",
+      "place_why": "It follows Politburo II by two days and needs the same cast and treaty; no main story episode intervenes.",
+      "tier": "optional",
+      "why": "A trade summit between side nations (Zephran, Antiqa, Varahmehr) with the E.S.U. only as a guest; nothing in the main story is known to turn on it."
+    },
+    {
+      "id": "meetings/meeting-of-the-three",
+      "about": "In Harlenau, Sandra Elwood, Alemannian Federal Councillor von Elstenberg and Skjarnish Foreign Minister Kagg agree to keep pressing Elvester for an internationally observed Eireland independence referendum. An embargo is held back as a last resort, and the E.S.U. will send two liaison officers to coordinate policy.",
+      "date_note": "Text gives 16 July 1935 only through the file header, which matches the 'set in' column. It has the same date as e-s-u/s3e08, so it may be that episode's companion; I did not read s3e08.",
+      "needs": [
+        { "what": "The Eireland crisis and the E.S.U.'s decision to aid the Republicans while sanctioning Elvester", "from": "meetings/the-politburo-ii", "hard": true, "where": "'The Unity State has made its stance on the matter rather clear.' 'We've already levied sanctions on them.'" },
+        { "what": "Sandra Elwood and her feud with her brother George", "from": "meetings/the-politburo-ii", "hard": false, "where": "'It's what separates me from people like my brother.'" },
+        { "what": "Elvester as the region's largest naval power and the Great War grudges", "from": "unknown", "hard": false, "where": "'the region's largest naval power'; 'grudges with from the Great War'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "A three-way E.S.U., Alemannia, Skjarnland front on Eireland, with a conditional embargo plan and liaison officers", "used_by": "unknown" }
+      ],
+      "after": "e-s-u/s3e08-crosseyed-and-painless",
+      "before": "e-s-u/s3e09-once-in-a-lifetime",
+      "place_why": "It shares a date with E.S.U. S3E08 and falls between it and S3E09 (12 September 1935).",
+      "tier": "optional",
+      "why": "It shows one diplomatic step in the Eireland crisis and decides to continue the status quo, so the main story loses no plot without it."
+    }
+  ],
+  "notes": [
+    "The Greyholm Summit and Politburo II are two days apart (7 and 5 January 1935). Politburo II has Sandra Elwood's appointment only voted through and letters to be drafted afterward, yet she is travelling as Foreign Minister in Greyholm; the timing is tight but not contradictory.",
+    "Politburo II depends on meetings/soldiers-defying-borders (November 1934), which is not in my batch and which I did not open; if that meeting is placed in the order it should come before Politburo II.",
+    "The Kadmona Bank Shooting is an unfinished fragment (ends 'TO BE CONTINUED') and its '1935' date is an estimate; its place at the end of the 1935 E.S.U. run is arbitrary.",
+    "Daedalus II is dated February 1934 but its contents (Kitta alive, Kujo as codename, Seele) lean on the Hyperborea stories of 1930. I did not read those, so the exact episodes for the Kitta reveal are marked as unknown.",
+    "Meeting of the Three has the same in-world date (16 July 1935) as e-s-u/s3e08-crosseyed-and-painless; they may be the same scene from two angles, which I could not check.",
+    "Politburo II header lists attendees Rebecca Graves and Peter Händel who are not in the cast field and do not speak; Händel is later described as in a wheelchair."
+  ]
+}

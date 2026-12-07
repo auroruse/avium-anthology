@@ -142,7 +142,7 @@ Hollosendian Officer: Those'll be your two choices, choose wisely.
 
 *Miller, with all of his strength, pulled the pin off from its place, leaving it hanging and jingling from his left index finger. As loud as he could, he yelled:*
 
-Fredrick Miller: ** *FÜR WESTELYSIEN!* **
+Fredrick Miller: ***FÜR WESTELYSIEN!***
 
 *As soon as he did so, the men opened fire on him, the hail of bullets tearing through his flesh and bone, causing him to drop the grenade on the floor. In a matter of moments, the handle flew off the grenade.*
 *The last thing Miller saw with the last life he had in his body was the terrified expression on the Hollosendian officer's face.*

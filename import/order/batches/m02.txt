@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/niiyama-conference.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/nichirin-e-s-u-meeting.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/szerencsehely-genosa.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/3rd-tripartite-conference.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/beixing-peace-talks.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/luconia-shivon-summit.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-nationale-hotline.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/4th-quadripartite-conference.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-hyperborea-talks-i.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/e-s-u-teutonia-bruckenstein-conference.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-hyperborea-talks-ii.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/2nd-niiyama-conference.md

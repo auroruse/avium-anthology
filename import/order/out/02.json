@@ -1,0 +1,596 @@
+{
+  "batch": 2,
+  "episodes": [
+    {
+      "id": "nichirin/s2e01-air-on-the-g-string",
+      "about": "One day in Shinkeisei, 3 January 1929: Kitta, alive but brain-damaged and living unmasked in Room 14 of the palace, is visited by Rin, who has been transferred from Keter to the Imperial Archive. Makinami, five months sober and emptied out, phones Kitta; Masashi, Akane and Kanade each circle the same absence.",
+      "needs": [
+        {
+          "what": "Kitta faked his death in November 1926 after shooting himself in the head (Katsuragi's team pulled him off the bedroom floor); Makinami buried him and found his apartment on 16 November.",
+          "from": "clarity/s1e06-epitaph",
+          "hard": true,
+          "where": "Kitta's note about the bullet and brain damage; Makinami's 'the man she'd buried'; 'Dying was a very convenient way to avoid that conversation'"
+        },
+        {
+          "what": "Kitta shot seven Guandongese prisoners on a dock and Makinami confronted him with evidence of systematic prisoner executions; this was their last real conversation.",
+          "from": "clarity/s1e03-the-unrepentant",
+          "hard": true,
+          "where": "Kitta to Makinami on the phone: 'I'd shot seven prisoners on a dock'. The 1915 episode is a guess from its date (1915-07-31); a later Clarity episode may carry the confrontation."
+        },
+        {
+          "what": "Rin Shiragiku's work at Keter, the RS-09 bioluminescent colonies, Dr. Shinazugawa, Dr. Kimura's death, and Kitta serving there masked under the name Shuten.",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": true,
+          "where": "Rin to Kitta at his door ('Shuten-san'); the whole RS-09 survey thread and the white menpo with red teeth"
+        },
+        {
+          "what": "Makinami's sobriety since July 1928, her withdrawal, and the six months in the ice on the Fubuki.",
+          "from": "nichirin/s1e06-the-wounded-surgeon-plies-the-steel",
+          "hard": false,
+          "where": "'Five months sober', the chloral hydrate, 'The Fubuki had taken it, six months in the ice'. Exact S1 episode is a guess; Fubuki is in nch-fubuki."
+        },
+        {
+          "what": "Akane's training under Hauptmann Werner at Mürrental and the 'Ausnahme' line.",
+          "from": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+          "hard": false,
+          "where": "Akane translating 'Ausnahme' and remembering Werner. Series is right, episode is a guess."
+        },
+        {
+          "what": "Kitta was brought to Shinkeisei under SEELE care after the events of Nichirin S1's finale (about ten days before this episode); Masashi and Akane have just met him in the office.",
+          "from": "nichirin/s1e12-ode-und-leer-das-meer",
+          "hard": true,
+          "where": "'He'd been in Shinkeisei for ten days'; 'I'd mentioned it in the office, eight days ago, to her face'"
+        },
+        {
+          "what": "Masashi signed Okamura's execution order in December 1924 after she was acquitted, because Makinami told him it was right.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Masashi at the signing tray. Okamura appears in Akane/Clarity backstory; I could not tell which episode sets it out."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Kitta is alive, scarred, unmasked and in the palace by January 1929.",
+          "of": "clarity/s1e06-epitaph"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Rin Shiragiku, Keter and the RS-09 colonies",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Mayu Kitta (alive as 'Shuten')",
+          "with": "clarity",
+          "how": "central"
+        },
+        {
+          "name": "Kitta's last phone call with Akane, 15 November 1926",
+          "with": "clarity",
+          "how": "mentioned"
+        },
+        {
+          "name": "Kanade Tachibana as historian",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        },
+        {
+          "name": "Hauptmann Werner and Mürrental",
+          "with": "akane-shikinami-hoffmann",
+          "how": "mentioned"
+        },
+        {
+          "name": "The Fubuki",
+          "with": "nch-fubuki",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It carries almost no plot, but it is the only place that shows where Kitta, Rin, Makinami, Akane and Masashi stand emotionally at the start of Season 2, and Kitta's and Rin's later scenes lean on it."
+    },
+    {
+      "id": "nichirin/s2e02-the-end-of-midsummer",
+      "about": "30 November 1929: METI Minister Toda is summoned to a Tetsuhama tea house by yakuza boss Kiyonari Tsujimura and Sae Kujō, who warn that Katsuragi's financial surveillance is breaking the informal port economy. Toda promises only to review the scope; that night a freight is already damaged by replacement guards.",
+      "needs": [
+        {
+          "what": "Masashi's surveillance mandate, built to catch MAJESTY's agents and expanded by Katsuragi, which now sweeps up yakuza cash; Katsuragi's SEELE surveillance net.",
+          "from": "unknown",
+          "hard": true,
+          "where": "'Masashi's mandate. Built for MAJESTY, catching the plumbing instead.' The mandate itself (November 1928 directive) is only described later, in s2e05 and s2e12; no earlier episode I read sets it out."
+        },
+        {
+          "what": "Who MAJESTY is (the foreign network the surveillance was built against).",
+          "from": "majesty",
+          "hard": false,
+          "where": "Toda's aside about MAJESTY"
+        },
+        {
+          "what": "Who Makinami, Akane, Otonashi and Miyagi are, and that Makinami and Akane live together.",
+          "from": "nichirin/s1e01-june-fifth",
+          "hard": false,
+          "where": "The corridor exchange; Akane's hand on Makinami's wrist"
+        },
+        {
+          "what": "Tsujimura and Kujō may already be known from Beyond the Northern Wall (both are in that series' cast list); the episode introduces them as strangers to Toda.",
+          "from": "beyond-the-northern-wall",
+          "hard": false,
+          "where": "Tea house scene. I have not read BTNW, so this is a cast-list inference."
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Kiyonari Tsujimura",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        },
+        {
+          "name": "Sae Kujō",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        },
+        {
+          "name": "Laurin (metallurgy project METI is supplying) and Izumiya zaibatsu",
+          "with": "unknown",
+          "how": "mentioned"
+        },
+        {
+          "name": "Arlbernian diplomatic exchange, Alemannian SED liaison work",
+          "with": "akane-shikinami-hoffmann",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It sets up the yakuza, Kujō and Toda's meeting with Tsujimura, which is the direct cause of the Otonashi shooting and the Shiratsuki assault."
+    },
+    {
+      "id": "nichirin/s2e03-false-regeneration",
+      "about": "Akane, who as Chief Liaison Officer wrote bespoke interrogation questions to crack Detainee 94, Grigori Moronov, a man she once cut at the Satsuno camp, is called in by Katsuragi, who covers for her and warns her she is not so different from him. That night she tells Makinami how easily the old operational handwriting came back.",
+      "needs": [
+        {
+          "what": "Akane's White Army service in Rudania, the 1922 charge at Kolsk, Satsuno camp, and Voronovkin; Moronov is a character in her backstory.",
+          "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+          "hard": true,
+          "where": "Opening flashback; 'He cornered me in a supply depot at the Satsuno camp'"
+        },
+        {
+          "what": "Werner trained Akane to disappear (Mürrental, Alemannian intelligence training).",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "'Werner trained me to disappear.' Specific episode unknown."
+        },
+        {
+          "what": "The infiltration of 'the Thorne', the Icarus brand and Rosa Industries as logistics front, and why a Genosan-shipped detainee matters.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Moronov's debrief. Rosa Industries appears in majesty and e-s-u episodes (a grep hit, not a reading); the Thorne infiltration is not explained here."
+        },
+        {
+          "what": "Makinami's shaking hands and recovery; her own relapse into the thing that wrecked her.",
+          "from": "nichirin/s1e08-hurry-up-please-its-time-to-be-fine",
+          "hard": false,
+          "where": "'Two years ago, they'd shaken so badly she couldn't button her coat'. Episode is a guess."
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Grigori Moronov, Satsuno camp, Voronovkin, Kolsk 1922",
+          "with": "akane-shikinami-hoffmann",
+          "how": "central"
+        },
+        {
+          "name": "Icarus / Rosa Industries / the Thorne",
+          "with": "majesty",
+          "how": "mentioned"
+        },
+        {
+          "name": "SED (Alemannian liaison) and Yachimata",
+          "with": "nichirin",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It develops Akane and Katsuragi and the intelligence loop, but nothing in the plot of Season 2 depends on it."
+    },
+    {
+      "id": "nichirin/s2e04-barefoot-in-the-park",
+      "about": "A December day in the palace east wing: Kitta watches his daughter Tomoko from across the street at her ramen shop, then cross-checks tariff schedules. Masashi, Akane, Makinami and Rin pass through his room; Kanade asks him about the seven prisoners shot on the dock in 1915 and files his answer into the war record.",
+      "needs": [
+        {
+          "what": "Kitta faked his death in 1926 and Katsuragi wrote the heart-failure story for the funeral; Tomoko believes her father is dead.",
+          "from": "clarity/s1e06-epitaph",
+          "hard": true,
+          "where": "'The closed casket, folded flag, and the story about heart failure that Katsuragi had written'; he cannot go into the shop"
+        },
+        {
+          "what": "The seven Guandongese prisoners shot on the docks on 31 July 1915.",
+          "from": "clarity/s1e03-the-unrepentant",
+          "hard": true,
+          "where": "Kanade's interview; 'I shot them on the docks. July 31st.' Guess from the 1915-07-31 date."
+        },
+        {
+          "what": "Makinami's finding of systematic prisoner executions across three years of the campaign.",
+          "from": "clarity",
+          "hard": false,
+          "where": "'That was the last real conversation we had'"
+        },
+        {
+          "what": "Rin's RS-09 work and Kitta's former life as Shuten at Keter, plus her habit of telling him to eat.",
+          "from": "nichirin/s2e01-air-on-the-g-string",
+          "hard": false,
+          "where": "Rin's visit; the Keter logs"
+        },
+        {
+          "what": "Great War service at the Shizuku and 'the man who hurt me' (who the dock victims resembled).",
+          "from": "clarity/s1e02-the-unbounding-of-prometheus",
+          "hard": false,
+          "where": "'because they looked like the man who hurt me'. Guess at the source episode."
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Kitta's 1915 dock killings",
+          "with": "clarity",
+          "how": "central"
+        },
+        {
+          "name": "Keter drainage logs, Shinazugawa",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        },
+        {
+          "name": "Tomoko Kitta",
+          "with": "clarity",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It builds Kitta and plants Tomoko, who recognises him in the next episode, and Kanade's war-record project; no plot beyond that depends on it."
+    },
+    {
+      "id": "nichirin/s2e05-thanatos",
+      "about": "1 January 1930: Sae Kujō kills a stranger on a rooftop and shoots at Makinami and Akane's group from Shiomachi. Otonashi's head is destroyed and Makinami is hit in the shoulder; Kitta takes Otonashi's pistol and wounds the sniper's face. Tomoko sees him; Katsuragi tells Masashi the surveillance he authorised probably caused it.",
+      "needs": [
+        {
+          "what": "Toda's meeting with Tsujimura and Kujō and the warning that disrupting the port economy would have consequences.",
+          "from": "nichirin/s2e02-the-end-of-midsummer",
+          "hard": true,
+          "where": "Katsuragi: 'Minister Toda met with one of their principals three weeks ago'; Kujō's identity"
+        },
+        {
+          "what": "Kitta is alive and living in Room 14, with a damaged right hand.",
+          "from": "nichirin/s2e04-barefoot-in-the-park",
+          "hard": true,
+          "where": "Kitta passes the street; Tomoko recognises the hand"
+        },
+        {
+          "what": "Who Otonashi is (Masashi's nervous aide) and Kitta's old combat background at the Shizuku.",
+          "from": "nichirin/s2e01-air-on-the-g-string",
+          "hard": false,
+          "where": "Otonashi's last sentence; 'the Guandongese snipers worked the riverbank'"
+        },
+        {
+          "what": "The leash Masashi put on Katsuragi after the Kitta operation; 'Conway' and MAJESTY as the presumed enemy.",
+          "from": "majesty",
+          "hard": false,
+          "where": "'It isn't Conway. The tradecraft is wrong.'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Hideki Otonashi is killed on 1 January 1930.",
+          "of": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Cassandra Conway / MAJESTY",
+          "with": "majesty",
+          "how": "mentioned"
+        },
+        {
+          "name": "Tomoko Kitta (ramen shop)",
+          "with": "clarity",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Otonashi's death and the attempt on Makinami drive every remaining episode of Season 2."
+    },
+    {
+      "id": "nichirin/s2e06-borderline-case",
+      "about": "Overnight 1 to 2 January 1930: Katsuragi's daughter Kyouko, a loose investigator, reads the police gap about the rooftop body and finds the sniper's discarded coveralls in a bin. Katsuragi and Toda deduce from the knife and the tea-house meeting that Sae Kujō is the shooter; Kyouko leaves the bag on her father's kitchen counter.",
+      "needs": [
+        {
+          "what": "Toda's tea-house meeting with Tsujimura and Kujō, and the 'knife, rifle, extraction' details of the shooting.",
+          "from": "nichirin/s2e02-the-end-of-midsummer",
+          "hard": true,
+          "where": "Toda describes Kujō and the cup filled too full"
+        },
+        {
+          "what": "The shooting on Tenjin-dōri and the man who fell from the roof.",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "The whole episode is an investigation of it"
+        },
+        {
+          "what": "Katsuragi's Kagemusha agents and his role as SEELE director.",
+          "from": "nichirin/s1e01-june-fifth",
+          "hard": false,
+          "where": "'Two Kagemusha agents' in Toda's office"
+        }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It introduces Kyouko Katsuragi and names Kujō as the shooter, which sets up the Toda-Kyouko episode and the break between Kyouko and her father."
+    },
+    {
+      "id": "nichirin/s2e07-good-or-dont-be",
+      "about": "8 January 1930: Masashi absorbs how much invisible work Otonashi did, visits Makinami in hospital, hears Miyagi's blunt comfort, and signs Rin's requisition to return to Keter. He finds Otonashi's last memo, an apology note he never wrote, and turns toward the ramen shop Makinami told him to try.",
+      "needs": [
+        {
+          "what": "Otonashi's death on Tenjin-dōri and Makinami's wound.",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "The whole episode is the aftermath"
+        },
+        {
+          "what": "Makinami's list of the dead (Suzuki, Harada, Kitta's apartment) and her sobriety.",
+          "from": "nch-fubuki",
+          "hard": false,
+          "where": "'Same thought I had when Suzuki died. When Harada died.' Both are characters in Fubuki."
+        },
+        {
+          "what": "Rin's RS-09 work at Keter and Dr. Shinazugawa.",
+          "from": "nichirin/s2e04-barefoot-in-the-park",
+          "hard": false,
+          "where": "Rin's jar and Chishima cultures"
+        },
+        {
+          "what": "Toda's tariff-review calendar on the day of the shooting.",
+          "from": "nichirin/s2e02-the-end-of-midsummer",
+          "hard": false,
+          "where": "Otonashi's memo about 'Thursday tariff review'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Keter, Chishima cultures, Shinazugawa",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        },
+        {
+          "name": "Suzuki, Harada, Hamada (Makinami's list)",
+          "with": "nch-fubuki",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the grief beat for Otonashi and sets up Masashi's state before the Shiratsuki assault, but it moves almost no plot."
+    },
+    {
+      "id": "nichirin/s2e08-a-step-forward-into-terror",
+      "about": "10 to 11 January 1930: Toda audits the Mizushima Trading Compound in Tetsuhama and finds thirty-five phantom crates and a Kagemusha agent's ID; he and Kyouko Katsuragi break back in that night, flee over the roofs and fight their way out, and he gives her the manifest numbers for her father. Kujō reconstructs their escape.",
+      "needs": [
+        {
+          "what": "Kyouko's identity and her habit of leaving evidence on her father's counter.",
+          "from": "nichirin/s2e06-borderline-case",
+          "hard": true,
+          "where": "'The one whose kitchen counter I leave things on'"
+        },
+        {
+          "what": "The Tsujimura/Kujō arrangement and what the surveillance disrupted.",
+          "from": "nichirin/s2e02-the-end-of-midsummer",
+          "hard": true,
+          "where": "Toda angling past the guard 'as he had to angle past Sae Kujo'"
+        },
+        {
+          "what": "That Kujō is the shooter of Tenjin-dōri.",
+          "from": "nichirin/s2e06-borderline-case",
+          "hard": true,
+          "where": "Toda's line about 'the woman with the rifle, the dead agent'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It establishes the phantom-shipping evidence and Toda's alliance with Kyouko that the Shiratsuki folder in s2e10 depends on."
+    },
+    {
+      "id": "nichirin/s2e09-normal-blood",
+      "about": "31 January to 3 February 1930: Kanade sees Kujō leaving her building in Asagaya, then is chased by two men to the SEELE ward gate, where Uzume kills both with a blowpipe. Toda finds the Hokuriku Maru weight discrepancy at Mizuhara; Tsujimura changes the route; Makinami and Akane share a quiet morning.",
+      "needs": [
+        {
+          "what": "Toda's phantom-crate lead and his habit of reading the loading weights.",
+          "from": "nichirin/s2e08-a-step-forward-into-terror",
+          "hard": true,
+          "where": "Toda's three weeks thinking about 'thirty-five phantom crates'"
+        },
+        {
+          "what": "Kujō's face wound from Kitta's bullet, and who she is.",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "The scarred woman on the stairs; 'a thin, healing cut along her right cheek'"
+        },
+        {
+          "what": "Uzume and SEELE ward Shiratsuki, and Kanade as Chief Historian.",
+          "from": "nichirin/s1e01-june-fifth",
+          "hard": false,
+          "where": "Uzume's introduction at the gate. Exact S1 episode unknown."
+        }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It supplies the pier evidence Toda carries into SEELE and shows Tsujimura moving against Kanade."
+    },
+    {
+      "id": "nichirin/s2e10-komm-susser-tod",
+      "about": "6 February 1930: an armed team stormed SEELE headquarters in Shiratsuki after the directors were quietly withdrawn the night before. Toda, Kanade and Kyouko flee through the maintenance crawlspace; Toda holds the garden wall, hands the pier folder to Kyouko for Masashi, and is shot dead. Makinami and Akane survive hiding, and Katsuragi calls it an expected performance.",
+      "needs": [
+        {
+          "what": "Toda's pier designation and why it matters.",
+          "from": "nichirin/s2e09-normal-blood",
+          "hard": true,
+          "where": "'Page fourteen, column four' and the folder Toda refuses to leave"
+        },
+        {
+          "what": "Makinami's list of the dead and her habit of counting names; Akane's 'count me instead'.",
+          "from": "nch-fubuki",
+          "hard": true,
+          "where": "Hamada, Matayoshi, Koyama, Suzuki, Harada, 'the fourteen others', 'Kitta's apartment'"
+        },
+        {
+          "what": "Kyouko's rift with her father as a spy who hides evidence from him, and Uzume's ward.",
+          "from": "nichirin/s2e08-a-step-forward-into-terror",
+          "hard": false,
+          "where": "Kyouko's behaviour in the maintenance corridor"
+        },
+        {
+          "what": "Kitta's 'faked death' and the Niiyama Conference as earlier SEELE operations Katsuragi managed.",
+          "from": "nichirin/s1e12-ode-und-leer-das-meer",
+          "hard": false,
+          "where": "Katsuragi's phone call: 'the same temperature he'd used to describe Kitta's faked death and the Niiyama Conference's success'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Toda dies on 6 February 1930, killed in an assault on SEELE HQ.",
+          "of": "nichirin/s3e01-beautiful-world"
+        }
+      ],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Toda's death and the assault on SEELE are the season's central event and turn Katsuragi from an ally into a suspect."
+    },
+    {
+      "id": "nichirin/s2e11-splitting-of-the-breast",
+      "about": "10 February 1930: over coffee in Katsuragi's kitchen, Kyouko forces him to admit he armed Tsujimura's men through a Manshu cutout and withdrew his own staff to get SEELE a security budget, at the cost of eight dead. She leaves her key on the counter and says she will tell Kamiya.",
+      "needs": [
+        {
+          "what": "Shiratsuki assault, Toda's last words ('Masashi. Not Katsuragi. Masashi.'), and who died.",
+          "from": "nichirin/s2e10-komm-susser-tod",
+          "hard": true,
+          "where": "Kyouko: 'He gave me the folder'; Hamasaki's lunch box"
+        },
+        {
+          "what": "The Kyouko and Katsuragi counter-and-coffee ritual.",
+          "from": "nichirin/s2e06-borderline-case",
+          "hard": true,
+          "where": "'The coveralls in January and the receipt in February'"
+        },
+        {
+          "what": "Kamiya's review panel and subpoena authority over SEELE files.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Katsuragi on 'Kamiya's review panel'. The panel's creation after the Kitta operation is not in this batch; likely nichirin s1e12 or later Kakugi meetings."
+        }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It reveals that Katsuragi engineered the attack and ends his relationship with Kyouko, which sets up the trial in s2e12."
+    },
+    {
+      "id": "nichirin/s2e12-escape-to-the-beginning",
+      "about": "14 February to 1 March 1930: Makinami confirms Katsuragi did not consider cancelling her appointment and has him taken by Kagemusha. At trial, Katsuragi relies on the Shogun's mandate until Kamiya shows the weapons transfer predates it and wins a treason retrial; Katsuragi is convicted and jailed at Shiranui-tō, still quietly running his filing system.",
+      "needs": [
+        {
+          "what": "Katsuragi's confession to Kyouko and the weapons transfer from Manshu.",
+          "from": "nichirin/s2e11-splitting-of-the-breast",
+          "hard": true,
+          "where": "Kamiya's evidence 'established by Kyouko Katsuragi's testimony'"
+        },
+        {
+          "what": "Toda's death and last instructions.",
+          "from": "nichirin/s2e10-komm-susser-tod",
+          "hard": true,
+          "where": "Kamiya: 'His last recorded words were filing instructions. Page fourteen. Column four.'"
+        },
+        {
+          "what": "Masashi's November 1928 mandate and the January 1930 expansion ('Find them, whatever it costs').",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "Katsuragi's defence is built on those exact words"
+        },
+        {
+          "what": "The Okamura case as precedent for the Shogun overruling a court.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Masashi in the corridor. Okamura appears in the Akane and Clarity backstory."
+        },
+        {
+          "what": "The Akenau Conference of Alemannian nations that Akane and Kriemhilt are attending.",
+          "from": "nichirin/s3e01-beautiful-world",
+          "hard": false,
+          "where": "Makinami's briefing; the main-line order puts s3e01 right after this episode and the conference meeting after it"
+        },
+        {
+          "what": "Kamiya's earlier fury in two Kakugi sessions.",
+          "from": "unknown",
+          "hard": false,
+          "where": "'the grinding, furious man who'd paced through two Kakugi sessions'. Kakugi sessions are meetings not hosted here."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Katsuragi is convicted of treason and imprisoned at Shiranui-tō on 1 March 1930, with his network still running.",
+          "of": "beyond-the-northern-wall/s2e01-whats-past-is-prologue"
+        }
+      ],
+      "shares": [
+        {
+          "name": "MAJESTY and Conway",
+          "with": "majesty",
+          "how": "mentioned"
+        },
+        {
+          "name": "Akenau Conference (Akane and Kriemhilt)",
+          "with": "nichirin",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It resolves the Katsuragi arc and fixes who runs SEELE and the political order for the rest of the series."
+    }
+  ],
+  "series": [
+    {
+      "id": "nichirin",
+      "link": "main",
+      "why": "Season 2 is itself the main line and carries the Otonashi, Toda and Katsuragi events that every later Nichirin, Sundown and E.S.U. episode takes as given.",
+      "breaks": [
+        "nichirin/s2e01-air-on-the-g-string",
+        "nichirin/s2e04-barefoot-in-the-park",
+        "nichirin/s2e08-a-step-forward-into-terror",
+        "nichirin/s2e12-escape-to-the-beginning"
+      ],
+      "notes": [
+        "s2e01 is set 3 January 1929 and the next episode jumps to 30 November 1929; there is no Season 2 coverage of the gap, which other series (George Elwood S1 e10, E.S.U.) cover.",
+        "s2e04 has no in-world date in its header; text puts it in December 1929 (between s2e03 on 8 December and s2e05 on 1 January 1930).",
+        "Continuity slip: s2e12 has Makinami say Akane and Kriemhilt 'left for Akenau on the fifth', but s2e10 (6 February) has Akane with Makinami inside SEELE headquarters during the assault. Either the date in s2e12 is wrong or the departure is later than the fifth.",
+        "Sae Kujō is 'late thirties' in s2e02 and 'late twenties' in Toda's description in s2e06. Kyouko is also called 'twenty-three' in s2e12.",
+        "Titles shift: Makinami is 'Admiral' through s2e07 and 'Marshal-Admiral' in s2e11; Akane is 'Chief Liaison Officer' and later 'Senior Advisor'.",
+        "s2e08 has Kyouko ask Toda, 'Is this your first time on Avium?', a line that breaks the fourth wall; treat as an in-joke, not lore.",
+        "s2e09 leaves open what happened to the Hayashida family in apartment 3-A of Kanade's building (door ajar, no sound); no later answer in this batch."
+      ]
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 import '@fontsource-variable/literata/opsz.css';
 import '@fontsource-variable/literata/opsz-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
+// The reader's dyslexia-friendly face; the files are fetched only when a reader chooses it.
+import '@fontsource/opendyslexic/latin-400.css';
+import '@fontsource/opendyslexic/latin-400-italic.css';
+import '@fontsource/opendyslexic/latin-700.css';
+import '@fontsource/opendyslexic/latin-700-italic.css';
 import '@fontsource-variable/libre-caslon-condensed/wght.css';
 import '@fontsource-variable/libre-caslon-condensed/wght-italic.css';
 import '../styles/global.css';
@@ -30,10 +35,9 @@ const pageTitle = title ? `${title} - Avium Anthology` : 'Avium Anthology';
   <body class:list={{ reading }}>
     <header class="bar">
       <a class="brand" href={url('/')} aria-label="Avium Anthology">
-        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h4.4v20H1zM7.2 4.4h5.6V21H7.2z" fill="#dbe8ff"/><path d="m15 3.4 4.3-1.1L22 20l-4.3 1.1z" fill="#dbe8ff"/><path d="m18.9 20.8 3.1-.8-.8-3.1z" fill="#7fa8ff"/></svg>
-        <span>Avium Anthology</span>
+        <img src={url('/brand.webp')} alt="" width="1032" height="96" />
       </a>
-      {reading && <p class="where" id="where"></p>}
+      {reading && <button class="where" id="where" type="button" aria-expanded="false" aria-controls="scenes" aria-label="Scenes"></button>}
       <nav>
         {menu.map(([to, name]) => to ? <a href={url(to)} aria-current={at === to ? 'page' : undefined}>{name}</a> : <span class="off" aria-disabled="true">{name}</span>)}
       </nav>
@@ -42,6 +46,24 @@ const pageTitle = title ? `${title} - Avium Anthology` : 'Avium Anthology';
       </div>
     </header>
     {reading && <div class="progress" id="progress"></div>}
+    {reading && <div class="drop scenes" id="scenes" hidden></div>}
+    {reading && (
+      <aside class="rail" aria-label="Reading">
+        <button type="button" data-size="-1" aria-label="Smaller Text" title="Smaller Text">A</button>
+        <button type="button" data-size="1" aria-label="Larger Text" title="Larger Text">A</button>
+        <button class="tool" id="reading-open" type="button" aria-expanded="false" aria-controls="reading" aria-label="Reading" title="Reading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h9m4 0h3M2 14h3m4 0h9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </aside>
+    )}
+    {reading && (
+      <div class="drop" id="reading" hidden>
+        <div class="pick size" role="group" aria-label="Size" data-set="size"><span>Size</span><button type="button" data-size="-1">Smaller</button><button type="button" data-size="1">Larger</button></div>
+        {[['face', 'Typeface', ['Serif', 'Sans', 'Dyslexic']], ['lead', 'Spacing', ['Tight', 'Normal', 'Loose']], ['col', 'Width', ['Narrow', 'Normal', 'Wide']]].map(([key, label, names]) => (
+          <div class="pick" role="group" aria-label={label} data-set={key}><span>{label}</span>{names.map((n, i) => <button type="button" data-v={i} aria-pressed="false">{n}</button>)}</div>
+        ))}
+        <div class="pick" data-set="ruler"><span>Line Reader</span><button type="button" data-v="1" aria-pressed="false" role="switch">On</button></div>
+      </div>
+    )}
+    {reading && <div class="ruler" id="ruler" aria-hidden="true" hidden><i></i><i></i></div>}
     <slot />
     <script>
       import '../scripts/site.js';

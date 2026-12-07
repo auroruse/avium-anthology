@@ -1,3 +1,4 @@
 name: "Majesty"
-cloth: "#16171a"
-spine: { face: gothic, ink: "#d8b25a", caps: true, track: 0.04 }
+kind: main
+cloth: "#2a4bc6"
+spine: { face: grotesk, ink: "#0b0b0d", caps: true, track: 0.14 }

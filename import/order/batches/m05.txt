@@ -1,0 +1,11 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/varahmehr-the-southern-question.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/trial-of-the-directorate.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-interview.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/peacekeepers.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/a-cabin-in-the-woods.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/a-terrible-time-for-company.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/embers.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-politburo-i.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/seele-iii-dead-reckoning.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/kakugi-iii.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/war-room/operation-gotterdammerung.md

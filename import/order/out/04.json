@@ -1,0 +1,370 @@
+{
+  "batch": 4,
+  "episodes": [
+    {
+      "id": "nichirin/s4e01-nulla-poena-sine-lege",
+      "about": "Minister of Justice Kamiya prosecutes Admiral Kyougoku before a military tribunal for ordering the strike that destroyed the Hasmonean Temple at the end of Operation Monsoon, and has to concede no statute covers it. Kyougoku walks free, Takahashi leaves the gallery, and the Shogun tells Mio to print all of it.",
+      "needs": [
+        {
+          "what": "Operation Monsoon, the Nichirian war on Shivon (1-20 Dec 1930): destruction of the fleet, the strike on the Directorate Complex in Eretz that killed Mendel Shneerson, the Hasmonean Temple strike on 19 Dec and Shivon's surrender on the 20th",
+          "from": "Operation Monsoon (War Room, unhosted); Dry Season and Shamal (meetings, unhosted)",
+          "hard": true,
+          "where": "Kamiya's opening recital and Kyougoku's necessity argument"
+        },
+        {
+          "what": "Who Kyougoku, Kamiya, Makinami, Masashi and Mio are, and that the Shogun and Marshal-Admiral are in the gallery",
+          "from": "nichirin season 1-3",
+          "hard": false,
+          "where": "seating description and Makinami's one-line answers"
+        },
+        {
+          "what": "Who Shneerson was and what his Shivon did (the camps, forty thousand Nabataeans)",
+          "from": "shneerson",
+          "hard": false,
+          "where": "Kyougoku: 'Shneerson put forty thousand Nabataeans in the ground and I put one empty building on top of it'"
+        },
+        {
+          "what": "Gendo Takahashi as retired Marshal-General and a figure of weight; his silent exit is read as significant",
+          "from": "unknown (Takahashi first appears in earlier nichirin seasons; not checked which)",
+          "hard": false,
+          "where": "Takahashi rises, buttons coat and leaves; Makinami watches the door"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Death of Mendel Shneerson in the carrier strike on the Directorate Complex, Shivon's collapse and surrender on 20 Dec 1930",
+          "of": "shneerson, god-and-shivon (later-set outcome stated in the Nichirin telling)"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Mendel Shneerson and the Shivon war",
+          "with": "shneerson",
+          "how": "mentioned"
+        },
+        {
+          "name": "Hasmonean Temple / Order of Shivon",
+          "with": "god-and-shivon",
+          "how": "mentioned"
+        },
+        {
+          "name": "Operation Monsoon",
+          "with": "e-s-u",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the aftermath of the Shivon war and sets up the temple settlement and the protected-sites statute in the next episode, but the later SEELE plot does not depend on it beyond Kamiya's inability to prosecute."
+    },
+    {
+      "id": "nichirin/s4e02-kakugi-iv",
+      "about": "The cabinet debates ratifying the Shivon peace settlement, including 142 billion yen to rebuild the destroyed temple, and Saionji withdraws his objection once Kamiya's statute (council authorisation for deliberate strikes on religious sites, contact exemption) is agreed. Kriemhilt, back from Divia, sleeps through most of it under a file.",
+      "needs": [
+        {
+          "what": "Operation Monsoon, the Hasmonean Temple strike and the Kyougoku tribunal",
+          "from": "nichirin/s4e01-nulla-poena-sine-lege",
+          "hard": true,
+          "where": "the temple clause, 'suing our own navy', Kamiya's 'gap' and statute"
+        },
+        {
+          "what": "The Shivon war, Aram, the Shushtari volunteers from Varahmehr, Ymiria's reparations share",
+          "from": "Operation Monsoon (War Room); Dry Season, Shamal (meetings)",
+          "hard": true,
+          "where": "Kriemhilt's settlement terms and Miyagi's argument about Nourabad"
+        },
+        {
+          "what": "The Kakugi cabinet and its ministers (Saionji, Hibana, Shizuhata, Ogasawara, Miyagi, Akane as Chief Liaison Officer); earlier Kakugi sessions",
+          "from": "nichirin season 1-3 (Kakugi I-III)",
+          "hard": false,
+          "where": "the whole session; Kamiya looks at the chair where Toda used to sit"
+        },
+        {
+          "what": "Kishibe Toda has left the cabinet (coffee stain scrubbed from his chair)",
+          "from": "unknown (earlier nichirin season, not identified)",
+          "hard": false,
+          "where": "closing paragraph"
+        },
+        {
+          "what": "The 1930 World Cup, in which Nichirin was seventh seed, and Kriemhilt's two months at sea / ferry to Divia",
+          "from": "unknown",
+          "hard": false,
+          "where": "Ogasawara's toast; Kriemhilt's return"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Shivon war, settlement, Bachstadt tribunal, Ymiria and Varahmehr reparations",
+          "with": "god-and-shivon",
+          "how": "mentioned"
+        },
+        {
+          "name": "Cleared supply route under the Northern Wall",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        },
+        {
+          "name": "Hibana, Shizuhata, Ogasawara, Kamiya, Miyagi as cabinet",
+          "with": "the-engawa",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It closes the Shivon war politically and shows the cabinet and Kamiya's statute habit, but the SEELE story that follows does not need its content."
+    },
+    {
+      "id": "nichirin/s4e03-das-unheimliche",
+      "about": "Kujo, Mako and Agent Konaka infiltrate a supposedly decommissioned sanatorium (site Kelipah) in Kochorin and find it guarded by Kagemusha loyal to Takahashi, not SEELE's mandate. Konaka is killed by stray fire from Kyouko Katsuragi, Hideaki Katsuragi's daughter, and the team finds that a child-conditioning program, the one Mako was subjected to, was restarted with fourteen new children who have been moved out.",
+      "needs": [
+        {
+          "what": "SEELE's structure: three Pillars (Center Shinazugawa, Right Takahashi, left held by Katsuragi until his death), field callsigns (Keter, Gevurah), Kagemusha as SEELE's armed unit",
+          "from": "nichirin season 1-3 (SEELE introduced there; exact episode unknown) and Reference concept SEELE",
+          "hard": true,
+          "where": "Shinazugawa disowns the Kagemusha: 'Director Takahashi stationed them without my authorization'"
+        },
+        {
+          "what": "Kujo's history and scars, her mission with Mako, Conway's attempted suicide when Kujo took her in, 'Tachibana, the cave, Tsujimura'",
+          "from": "beyond-the-northern-wall season 1-3 and nichirin season 3",
+          "hard": true,
+          "where": "Kujo's speech to Mako in the cell: 'You know what Conway said to me?'"
+        },
+        {
+          "what": "Who Mako Murakumo is and that she is a damaged former child subject; her new scythe",
+          "from": "nichirin season 3",
+          "hard": true,
+          "where": "Mako recognises the building, finds her own drawer and cell with 215 days scratched on the wall"
+        },
+        {
+          "what": "Hideaki Katsuragi, the Spymaster, dead 1930; his daughter Kyouko, last seen with Mio in Tsukeno two years earlier",
+          "from": "nichirin season 2-3; clair-de-lune",
+          "hard": true,
+          "where": "Kyouko: 'My father designed whatever happened here'; Kujo recognises her from the doorway in Tsukeno"
+        },
+        {
+          "what": "Rudanian arctic coast operation six months earlier, where Kujo worked with these Kagemusha",
+          "from": "unknown",
+          "hard": false,
+          "where": "Kujo recognises the OP formation; 'I was on the ice with them six months ago'"
+        },
+        {
+          "what": "The post-trial document review that flagged Kelipah in the Katsuragi archives",
+          "from": "nichirin season 3 (trial of Katsuragi / SEELE; exact episode unknown)",
+          "hard": false,
+          "where": "Shinazugawa's briefing"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Cassandra Conway (attempted suicide when taken in by Kujo)",
+          "with": "majesty / e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Mio Amemiya",
+          "with": "clair-de-lune",
+          "how": "mentioned"
+        },
+        {
+          "name": "Kujo's past with Tachibana, the cave and Tsujimura",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It discovers the restarted program and sets Kujo, Mako and Kyouko against Takahashi, which drives the rest of season 4 (e04 onward)."
+    },
+    {
+      "id": "nichirin/s4e04-a-cruel-directors-thesis",
+      "about": "At Da'at, Dr Rin Shiragiku quietly registers how reliably Corporal Ochiai has taken over the met readings since Kitta left; in Shinkeisei, SEELE HQ is being emptied while Shinazugawa tries to take Hideaki's intake form to Justice, and Takahashi has Yachimata shoot her in the Central Dogma chamber. Kitta lets Kujo, Mako and Kyouko escape through a drain.",
+      "needs": [
+        {
+          "what": "The SEELE theatre leads (Uzume, Yachimata, Takemikazuchi, Futsunushi), the Central Dogma chamber, Pillars Shinazugawa and Takahashi; Prauvenberg as the 'bombing' and the five months a lead went without orders",
+          "from": "nichirin season 3-4 and Reference concept SEELE; Prauvenberg incident (episode unknown)",
+          "hard": true,
+          "where": "Takahashi's 'a body count'; 'the fourth had been cut out after the bombing in Prauvenburg'"
+        },
+        {
+          "what": "The restarted Kelipah program, Kyouko held in custody, Konaka's death",
+          "from": "nichirin/s4e03-das-unheimliche",
+          "hard": true,
+          "where": "Kyouko in the holding cell; Mako's distance from Kujo; 'Things didn't go so well last time'"
+        },
+        {
+          "what": "Takemikazuchi's 8-month absence north of Golzar since Operation Monsoon and Varahmehri surveying in Nabataean desert",
+          "from": "Operation Monsoon (War Room); nichirin season 3",
+          "hard": false,
+          "where": "Takemikazuchi's report"
+        },
+        {
+          "what": "Mayu Kitta, ex-Da'at met officer, SEELE security, Kujo's old colleague; Rin, Steiner and the Da'at expedition",
+          "from": "beyond-the-northern-wall",
+          "hard": true,
+          "where": "Rin's note 'Kitta was slower'; Kitta's escape instructions and 'Old man'"
+        },
+        {
+          "what": "The five names at the cave mouth under the Northern Wall",
+          "from": "beyond-the-northern-wall season 1-3",
+          "hard": false,
+          "where": "Rin's view of the Wall"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Da'at Research Station, Rin Shiragiku, Riley Steiner, Mayu Kitta",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        },
+        {
+          "name": "Hyperborea / Northern Wall",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Elysia (Kujo's earlier trip by cargo berth, Steiner as Elysian)",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Takemikazuchi's years in Shivon/Nabataean territory",
+          "with": "god-and-shivon",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Shinazugawa's death and Kujo's flight from SEELE are the hinge of season 4."
+    },
+    {
+      "id": "nichirin/s4e05-requiem-for-a-dream",
+      "about": "The Kakugi learns of Shinazugawa's death and questions Takahashi, who admits the order and shows Wartime Instrument 6174 (the 1917 prisoner unit, the Yagara). The law cannot touch him and the cabinet lets him go; Rin is recalled to FOB Keter, where Uzume tells her what SEELE is, the Tree of Life map of the Malkuth cave, and offers her Shinazugawa's directorship.",
+      "needs": [
+        {
+          "what": "Shinazugawa shot on 7 February by Yachimata on Takahashi's order; Kujo escaped with Mako and Kyouko",
+          "from": "nichirin/s4e04-a-cruel-directors-thesis",
+          "hard": true,
+          "where": "Akane's opening report; Takahashi: 'I did'"
+        },
+        {
+          "what": "The Kyougoku tribunal failing for lack of a statute, and Kamiya's habit of statutes",
+          "from": "nichirin/s4e01-nulla-poena-sine-lege",
+          "hard": true,
+          "where": "Takahashi: 'You tried on the nineteenth of January, 1931'; Kamiya's 'no statute reaches this'"
+        },
+        {
+          "what": "Hideaki Katsuragi, the Xing collapse of 1917, Guandong, the Prauvenberg lesson; Makinami's 1917 naval victory",
+          "from": "akane-shikinami-hoffmann; nch-fubuki; clarity; nichirin season 1-3",
+          "hard": false,
+          "where": "Makinami: 'I broke the Guandongese navy in the autumn of 17'"
+        },
+        {
+          "what": "The Da'at expedition, Malkuth cave and the buried emperors found in 1927, Tachibana as only reader of the inscriptions; the organism (RS-09 programme)",
+          "from": "beyond-the-northern-wall (seasons 1-3), Station to Station",
+          "hard": true,
+          "where": "Rin's drainage map, Uzume's Tree of Life reading, 'the ones the expedition found in the lower chamber in 1927'"
+        },
+        {
+          "what": "Kyougoku has resigned her commission on 5 February",
+          "from": "nichirin/s4e01-nulla-poena-sine-lege",
+          "hard": false,
+          "where": "Makinami's complaint about the Fifth Fleet"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "SEELE's origin (Instrument 6174, the Yagara, Hezhouan women prisoners), Uzume is Liang Weixi and a survivor of the 1917 unit, and the Tree of Life design behind Keter/Da'at/Malkuth",
+          "of": "beyond-the-northern-wall (reveals the secret behind the expedition sites told earlier but set earlier in 1927-1930)"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Rin Shiragiku, Corporal Ochiai, Steiner, Da'at, Malkuth, Keter, Tachibana",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Elysian nationals at Da'at under the joint protocol",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Prauvenberg bombing",
+          "with": "e-s-u",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It explains what SEELE is and makes Rin its new director, with the Kakugi deciding not to act against Takahashi."
+    },
+    {
+      "id": "nichirin/s4e06-proof-of-life",
+      "about": "Kujo, Mako and Kyouko hide in the tobacconist's cellar in Banshomon; Mako's call to Keter is logged as unverified and nobody answers, and Kujo watches Kitta leave SEELE HQ unharmed. On the 11th a standing work order for Kujo arrives, and Kyouko leaves with the files for Mio, while Kujo decides to report in her own way.",
+      "needs": [
+        {
+          "what": "Shinazugawa's death, the escape through the Kamikawa drain, Kitta's help, Kyouko's release blocked",
+          "from": "nichirin/s4e04-a-cruel-directors-thesis",
+          "hard": true,
+          "where": "the whole cellar situation and the radio call"
+        },
+        {
+          "what": "The Kelipah files and fourteen children (Kyouko's requisitions) and Mako's intake form",
+          "from": "nichirin/s4e03-das-unheimliche",
+          "hard": true,
+          "where": "Kyouko tracing the fourteen; Mako sets her intake form on the stone"
+        },
+        {
+          "what": "Gevurah as Kujo's field callsign and Keter as the relay",
+          "from": "nichirin/s4e03-das-unheimliche",
+          "hard": false,
+          "where": "'GEVURAH on the front'; 'Gevurah would have filled the field'"
+        },
+        {
+          "what": "Mio Amemiya, senior reporter at the Senpan Tribune, whom Kyouko will take the files to",
+          "from": "clair-de-lune; nichirin",
+          "hard": false,
+          "where": "Kyouko: 'Mio's building has a service stair'"
+        },
+        {
+          "what": "Takahashi's confession and release at the Kakugi (10 Feb), which happened while the three were in the cellar",
+          "from": "nichirin/s4e05-requiem-for-a-dream",
+          "hard": false,
+          "where": "Takahashi still holds the building; the work order carries Shinazugawa's requisition number"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Mio Amemiya",
+          "with": "clair-de-lune",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It carries Kujo's choice to return to SEELE and Kyouko's decision to go to the press, both used in the remaining season 4 episodes."
+    }
+  ],
+  "series": [
+    {
+      "id": "nichirin",
+      "link": "main",
+      "why": "It is the main line's central series; episodes 1-2 resolve the Shivon war and 3-6 start the SEELE/Takahashi collapse that the rest of season 4 plays out.",
+      "breaks": [
+        "nichirin/s4e02-kakugi-iv",
+        "nichirin/s4e06-proof-of-life"
+      ],
+      "notes": [
+        "s4e01 and s4e02 are set in Jan-Feb 1931 but s4e03 jumps to Jan 1933; the two years between are filled by other series (e.g. e-s-u s2e05-06 at 1931-06 and the-engawa s1e02 at 1932-06), which the author's main-line.yaml already places between s4e02 and s4e03 (Fall of MAJESTY War Room, e-s-u s2 5-6, the-engawa 2).",
+        "s4e04 and e-s-u s2e07 (Come Undone, set 1933-02-03) fall on the same date as the Da'at scene; s4e04 jumps to the 7th partway, and s4e06 is partly set 7-11 Feb, overlapping s4e05 (10 Feb), which was posted earlier than s4e06.",
+        "s4e04 contains an out-of-voice third-person paragraph about Riley Steiner in the wet lab (describes her humming and scream in a different register); looks like a pasted guest passage, not checked against the author.",
+        "s4e04's Central Dogma scene is a flashback (13:38), told after the 15:06 holding-level scene, ending on the gunshot; s4e05 later says the order was given at 15:19, which disagrees with 13:38+1h26m, so the shot happens at about 15:04 in s4e04 and about 15:19 in s4e05 (slight timing discrepancy).",
+        "Operation Monsoon, Dry Season, Shamal and the Fall of MAJESTY are unhosted meetings/war rooms; s4e01-02 depend on them but only through summary."
+      ]
+    }
+  ]
+}

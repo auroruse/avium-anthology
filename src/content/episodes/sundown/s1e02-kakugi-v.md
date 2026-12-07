@@ -15,7 +15,7 @@ words: 4515
 discord: "1563903476516266044"
 ---
 
-# Chamber of High Ordinance, Shiomachi, [Shinkeisei](https://auroruse.github.io/avium-map/#city=Shinkeisei), Nichirin
+# Chamber of High Ordinance, Shiomachi, Shinkeisei, Nichirin
 **13:00 | 29 June, 1935**
 
 Kiryū had come forty minutes early to see the room empty, but it was not. Kanade Tachibana, the Chief Historian, was already sitting four places down on the window side, as if she had come with the furniture: a closed folio under both hands, white hair pinned back, amber eyes on the courtyard. People said she could read a script that nobody else alive could read. She did not look round when he came in.

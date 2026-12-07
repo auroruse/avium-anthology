@@ -16,7 +16,7 @@ words: 1004
 discord: "1513668895607881851"
 ---
 
-# SZERENSCEHELY GEN, JAN 14TH 1929
+# SZERENCSEHELY, TURULIA, JAN 14TH 1929
 
 *Marc stepped outside to the front porch, shovel in hand. Marc winced as the sunlight hit his face; the brightness of the outside world now felt foreign and uninvited.*
 
@@ -44,7 +44,7 @@ Marc Angstrov: Hanna! You’re awake.
 
 Hanna Attila: Let's get you inside, Marc.
 
-*Marc gave no complaint, his throat now feeling dry as the adrenaline wore off. *
+*Marc gave no complaint, his throat now feeling dry as the adrenaline wore off.*
 
 *Hanna rests him on the dirty mattress she had once used herself, taking care to avoid any of the broken glass across the small room.*
 
@@ -110,4 +110,4 @@ Marc Angstrov: Hey, Mom.
 
 # ----- FIN -----
 
-GENOSA II, IV | Double-Edged Blade
+TURULIA II, IV | Double-Edged Blade

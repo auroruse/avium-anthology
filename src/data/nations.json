@@ -2,8 +2,14 @@
  "nichirin": {
   "name": "Nichirin"
  },
+ "alemannia": {
+  "name": "Alemannia"
+ },
  "elvester": {
   "name": "Elvester"
+ },
+ "karjania": {
+  "name": "Karjania"
  },
  "rudania": {
   "name": "Rudania"
@@ -22,6 +28,9 @@
  },
  "esu": {
   "name": "E.S.U."
+ },
+ "hollosend": {
+  "name": "Hollosend"
  },
  "salishia": {
   "name": "Salishia"

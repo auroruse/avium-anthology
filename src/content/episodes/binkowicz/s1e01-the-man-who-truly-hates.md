@@ -37,7 +37,7 @@ There, in isolation, he began to study the history of Shivon. Once, it had been 
 
 In those forgotten histories, Binkowicz found something that stirred him: an obsession with power, with legacy, and with the ghosts of empires long buried.
 
-A few months later, Binkowicz enlisted in the Shivomite Armed Forces. For four years, he served with obedience, following every order without hesitation. His superiors described him as disciplined—almost mechanical—but cold, distant, and withdrawn when spoken to.
+A few months later, Binkowicz enlisted in the Shivonite Armed Forces. For four years, he served with obedience, following every order without hesitation. His superiors described him as disciplined—almost mechanical—but cold, distant, and withdrawn when spoken to.
 
 His service came to an end after a training accident. A grenade misfired and detonated nearby, throwing him to the ground and leaving him half-deaf in one ear, with shrapnel scars that would never fade. Following his recovery, he was formally discharged—his military career over, but his detachment from humanity deeper than ever.
 

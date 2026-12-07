@@ -16,9 +16,7 @@ words: 1635
 discord: "1508862114641743982"
 ---
 
-# WARNING - THERE WILL BE GORE, READ AT UR OWN RISK
-
-# SZERENSCEHELY GEN, OCT 20TH 1925
+# SZERENCSEHELY, TURULIA, OCT 20TH 1925
 
 Sandra Angtrov: For you, Marc, my boy, I’d give up everything.
 
@@ -26,7 +24,7 @@ Sandra Angtrov: For you, Marc, my boy, I’d give up everything.
 
 Sandra Angtrov: I give you that motivation from my heart, and you just shake your head?
 
-*Sandra readies her backhand, gently swatting Marc in the back of the head. *
+*Sandra readies her backhand, gently swatting Marc in the back of the head.*
 
 Marc Angstrov: So, Mom, how should I keep myself going?
 
@@ -66,7 +64,7 @@ Sandra Angtrov: A young man in a suit, and when I look in those two eyes, all I 
 
 *It’s too loud in here. Too bright, the flimsy lightbulb above him felt brighter than ever. The floor feels closer than he remembers.*
 
-*His eyes shoot open, Marc desperately clinging to the sink, using it as an anchor to pull himself up. He winces, pain flaring in his joints with the memories of that night. His legs shake and struggle to find balance as he stumbles out of the bathroom, the fractured gaze of the mirror following him out. *
+*His eyes shoot open, Marc desperately clinging to the sink, using it as an anchor to pull himself up. He winces, pain flaring in his joints with the memories of that night. His legs shake and struggle to find balance as he stumbles out of the bathroom, the fractured gaze of the mirror following him out.*
 
 *He lands on the nearby couch, his impact sending out a pathetic wave of dirt from its corners. His body collapses, instantly molding to the cushions, the pain in his joints instantly beginning to ease.*
 
@@ -74,11 +72,11 @@ Sandra Angtrov: A young man in a suit, and when I look in those two eyes, all I 
 
 *He does not dare to move, waiting instead for his breathing to steady and for his limbs to finally relax. He glances over to Hanna, her body still and motionless on the mattress.*
 
-*Shutting his eyes and bracing, he twists himself to sit up and then manages to stand. Soon, making his way to the mattress, he leans down to place his two fingers on her neck. He receives small pulse vibrations going through her neck, good. *
+*Shutting his eyes and bracing, he twists himself to sit up and then manages to stand. Soon, making his way to the mattress, he leans down to place his two fingers on her neck. He receives small pulse vibrations going through her neck, good.*
 
-*Marc begins his walk back to the filthy couch, before his attention is focused outside. A rumble shakes the house's foundation. Marc watches through a small curtain as a lone police truck bumps down the dirt road leading to the farm. *
+*Marc begins his walk back to the filthy couch, before his attention is focused outside. A rumble shakes the house's foundation. Marc watches through a small curtain as a lone police truck bumps down the dirt road leading to the farm.*
 
-*His eyes instantly widening, he quickly glances around the room, his gaze flickering between potential hiding spots and Hanna. *
+*His eyes instantly widening, he quickly glances around the room, his gaze flickering between potential hiding spots and Hanna.*
 
 Marc Angstrov: Forgive me for this, Hanna.
 
@@ -120,7 +118,7 @@ Viktor Fete: Oh, my dear Alexa.
 
 *The agent’s head snapped around, eyes locking onto Marc. For a moment, neither moved. Then, in a blur, Marc lunged forward, desperate to close the distance before the man could reach for his gun.*
 
-*The agent’s hand darted to his holster, but Marc slammed into him, driving him back against the wall. The impact from the wall sent the man's gun flying to the ground. *
+*The agent’s hand darted to his holster, but Marc slammed into him, driving him back against the wall. The impact from the wall sent the man's gun flying to the ground.*
 
 *The struggle tipped them both to the ground, rolling dangerously close to the broken glass and splintered furniture. Marc pinned the agent beneath him, one arm pressed hard against the man’s neck, the other scrambling across the filthy floor.*
 
@@ -150,7 +148,7 @@ Viktor Fete: NO NO NO NO! GET OFF ME!
 
 *The jagged glass punched through the agent’s uniform, sinking deep into flesh. Blood welled up around Marc’s hand as the agent’s grip slackened, his body convulsing beneath the force of the blow.*
 
-*Marc’s eyes stared into the agents, watching as the agent desperately continued to flail his arms and legs, despite his growing weakness. Marc breathed shakily through his teeth, blood across his beaten body. *
+*Marc’s eyes stared into the agents, watching as the agent desperately continued to flail his arms and legs, despite his growing weakness. Marc breathed shakily through his teeth, blood across his beaten body.*
 
 *He grasped the shard already lodged in the man's flesh and began **twisting** and **rotating** it.*
 

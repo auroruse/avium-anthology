@@ -1,10 +1,92 @@
 {
+  "archer-maine": {
+    "src": "/covers/archer-maine.webp",
+    "cloth": "#2f5218",
+    "still": {
+      "src": "/covers/archer-maine-still.webp",
+      "w": 1600,
+      "h": 894,
+      "color": "#f8f8f8"
+    }
+  },
   "beyond-the-northern-wall": {
     "src": "/covers/beyond-the-northern-wall.webp",
-    "cloth": "#1b2839"
+    "cloth": "#1b2839",
+    "still": {
+      "src": "/covers/beyond-the-northern-wall-still.webp",
+      "w": 1600,
+      "h": 900,
+      "color": "#182838"
+    }
+  },
+  "clarity": {
+    "src": "/covers/clarity.webp",
+    "cloth": "#e12726",
+    "still": {
+      "src": "/covers/clarity-still.webp",
+      "w": 1342,
+      "h": 750,
+      "color": "#e82828"
+    }
+  },
+  "die-toteninsel": {
+    "src": "/covers/die-toteninsel.webp",
+    "cloth": "#8a0a11",
+    "still": {
+      "src": "/covers/die-toteninsel-still.webp",
+      "w": 1238,
+      "h": 692,
+      "color": "#980808"
+    }
+  },
+  "e-s-u": {
+    "src": "/covers/e-s-u.webp",
+    "cloth": "#030709",
+    "still": {
+      "src": "/covers/e-s-u-still.webp",
+      "w": 1342,
+      "h": 750,
+      "color": "#080808"
+    }
+  },
+  "george-elwood": {
+    "src": "/covers/george-elwood.webp",
+    "cloth": "#060c0e",
+    "still": {
+      "src": "/covers/george-elwood-still.webp",
+      "w": 1600,
+      "h": 894,
+      "color": "#080808"
+    }
+  },
+  "majesty": {
+    "src": "/covers/majesty.webp",
+    "cloth": "#181919",
+    "still": {
+      "src": "/covers/majesty-still.webp",
+      "w": 1600,
+      "h": 894,
+      "color": "#181818"
+    }
+  },
+  "nch-fubuki": {
+    "src": "/covers/nch-fubuki.webp",
+    "cloth": "#f5f5f5",
+    "still": {
+      "src": "/covers/nch-fubuki-still.webp",
+      "w": 1342,
+      "h": 750,
+      "color": "#f8f8f8"
+    }
   },
   "nichirin": {
     "src": "/covers/nichirin.webp",
-    "cloth": "#b11d3e"
+    "cloth": "#b11d3e",
+    "still": {
+      "src": "/covers/nichirin-still.webp",
+      "w": 1600,
+      "h": 894,
+      "color": "#880828"
+    }
   }
 }

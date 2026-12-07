@@ -123,7 +123,7 @@ Akane Shikinami-Hoffmann: That wasn't a yes.
 
 Behind them, Kriemhilt turned back to the gangplank.
 
-Kriemhilt von Bismarck: I predicted the Second Genosan War would last a week and it lasted nine days, which I maintain is a rounding error. I am now sailing to a conference that will end Mendel Shneerson's government, and I expect to be proven right faster this time, because Genosa had a navy and Shivon has fishing boats.
+Kriemhilt von Bismarck: I predicted the Second Turulian War would last a week and it lasted nine days, which I maintain is a rounding error. I am now sailing to a conference that will end Mendel Shneerson's government, and I expect to be proven right faster this time, because Turulia had a navy and Shivon has fishing boats.
 
 She stepped onto the gangplank. The ship moved beneath her foot, or she imagined it did.
 

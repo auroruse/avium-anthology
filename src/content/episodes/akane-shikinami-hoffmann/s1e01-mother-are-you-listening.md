@@ -80,17 +80,17 @@ She was the reason her mother was broken.
 
 Akane's paternal grandparents, Otto and Greta Hoffmann, were Bairather gentry. They took Akane in not out of duty. Pity, maybe.
 
-Akane learned quickly to obey, excel, and never complain. She learned to speak perfect High Teutonian with no Nichirian accent. She learned mathematics, history, and military strategy. She learned to shoot, to ride, and to fence. She learned that affection was earned through achievement, and even then, it was doled out *very* sparingly.
+Akane learned quickly to obey, excel, and never complain. She learned to speak perfect High Nordmarker with no Nichirian accent. She learned mathematics, history, and military strategy. She learned to shoot, to ride, and to fence. She learned that affection was earned through achievement, and even then, it was doled out *very* sparingly.
 
 She wrote letters to her parents every week, but they never wrote back. After a year, she stopped crying about it.
 
 At night, alone in her room, she would take out the few things her Nichirian grandmother had sent. There were letters written in elegant kanji, there was a silk handkerchief embroidered with cherry blossoms, and even a small book of Nichirian poetry. She couldn't read most of it, but she traced the characters with her fingers as if they were a secret language that might explain why she felt so empty.
 
-She was Arlbernian. She spoke High Teutonian. She lived in a Arlbernian house with Arlbernian grandparents in an Arlbernian empire. But when she looked in the mirror, she saw her mother's face staring back. Nichirian eyes. Nichirian cheekbones. A half-breed child who belonged in neither Arlbern nor Nichirin.
+She was Arlbernian. She spoke High Nordmarker. She lived in a Arlbernian house with Arlbernian grandparents in an Arlbernian empire. But when she looked in the mirror, she saw her mother's face staring back. Nichirian eyes. Nichirian cheekbones. A half-breed child who belonged in neither Arlbern nor Nichirin.
 
 ## Nürbrecht, Ymiria | Summer, 1914
 
-The Great War began down in Belgica. Akane stood at the gates of her grandparents' estate, watching young men march past. Farmers' sons and shopkeepers' boys, singing patriotic songs as they headed to the trains that would take them north to fight the Ishiskians, south to fight the Arvernois.
+The Great War began down in Belgica. Akane stood at the gates of her grandparents' estate, watching young men march past. Farmers' sons and shopkeepers' boys, singing patriotic songs as they headed to the trains that would take them north to fight the Rudanians, south to fight the Arvernois.
 
 Her grandfather stood beside her, ramrod straight despite his age.
 
@@ -133,7 +133,7 @@ Kyoko had volunteered as a nurse after Friedrich's death. Maybe it was some desp
 
 The telegram was brief:
 
-```
+```wire
 BEDAUERN ZU MELDEN – KYOKO SHIKINAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET
 ```
 

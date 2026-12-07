@@ -287,7 +287,7 @@ The Protectorate Palace.
 
 He kept his eyes on it for a moment, before tossing out his cigarette through the small crack he left between the top of the door and window. He then dug out a notebook and pencil from his trenchcoat, before opening a new page and writing down a header:
 
-```
+```hand
 Campaign plans.
 ```
 

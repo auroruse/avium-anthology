@@ -35,16 +35,18 @@ discord: "1502115420696608869"
 
 *Then he picked up his pen and began to read the technical annex a third time, this time with the pen in his hand, making no marks but holding it the way he held a pen when he was about to make a decision he had not yet articulated to himself.*
 
-> MINISTRY OF THE FEDERAL HEARTH
-> Vezārat-e Khedmat-e Mellī
-> Re: Qasr-e Tājir Federal Survey Base - Phase Two Construction
-> The Ministry hereby commissions Kār-e Mehr Industrial Supply to undertake Phase Two construction at the Qasr-e Tājir Federal Survey Base, comprising the following:
-> Expansion of accommodation block from thirty to seventy-five personnel capacity. Expansion of equipment storage facilities by a factor of three. Construction of a secondary perimeter extending the existing facility's footprint by approximately forty percent toward the southern boundary. Installation of additional water cisterns sufficient to support the expanded personnel capacity for a minimum of nine months without resupply. Construction of a hardened communications post with specifications appended in Annex C.
-> Confidentiality provisions of the original contract apply in full to all personnel, materials, and design specifications relating to this Phase Two construction. The contractor agrees that all information obtained in the course of the work shall not be disclosed to any party outside the contractor's senior management without explicit written authorisation from the Ministry.
-> Timeline: Twelve weeks from contract execution.
-> Compensation: As detailed in the financial annex.
-> Signed,
-> Office of the Federal Hearth 5 August 1930
+```document
+MINISTRY OF THE FEDERAL HEARTH
+Vezārat-e Khedmat-e Mellī
+Re: Qasr-e Tājir Federal Survey Base - Phase Two Construction
+The Ministry hereby commissions Kār-e Mehr Industrial Supply to undertake Phase Two construction at the Qasr-e Tājir Federal Survey Base, comprising the following:
+Expansion of accommodation block from thirty to seventy-five personnel capacity. Expansion of equipment storage facilities by a factor of three. Construction of a secondary perimeter extending the existing facility's footprint by approximately forty percent toward the southern boundary. Installation of additional water cisterns sufficient to support the expanded personnel capacity for a minimum of nine months without resupply. Construction of a hardened communications post with specifications appended in Annex C.
+Confidentiality provisions of the original contract apply in full to all personnel, materials, and design specifications relating to this Phase Two construction. The contractor agrees that all information obtained in the course of the work shall not be disclosed to any party outside the contractor's senior management without explicit written authorisation from the Ministry.
+Timeline: Twelve weeks from contract execution.
+Compensation: As detailed in the financial annex.
+Signed,
+Office of the Federal Hearth 5 August 1930
+```
 
 *He read the third paragraph for the fourth time.*
 
@@ -154,23 +156,27 @@ discord: "1502115420696608869"
 
 *The list was titled, at the top, in his careful hand:*
 
-*Conditions.*
+```hand
+Conditions.
+```
 
 *Beneath the title he wrote, slowly, with the particular precision of a man who had decided what he was doing without yet having articulated to himself why he was doing it:*
 
-*One. The Phase Two timeline is twelve weeks. Kār-e Mehr will deliver in fourteen.*
+```hand
+One. The Phase Two timeline is twelve weeks. Kār-e Mehr will deliver in fourteen.
 
-*Two. The personnel capacity expansion will be designed for seventy-five but constructed with structural and water capacity for one hundred. The Ministry will not be notified of this variance.*
+Two. The personnel capacity expansion will be designed for seventy-five but constructed with structural and water capacity for one hundred. The Ministry will not be notified of this variance.
 
-*Three. The hardened communications post specifications will be reviewed by Kār-e Mehr's senior structural engineer before construction begins. Any deficiencies in the federal specifications will be corrected without notifications to the Ministry.*
+Three. The hardened communications post specifications will be reviewed by Kār-e Mehr's senior structural engineer before construction begins. Any deficiencies in the federal specifications will be corrected without notifications to the Ministry.
 
-*Four. The southern boundary expansion will include a defensive perimeter that the Phase Two specifications do not require. The defensive perimeter will not be itemised in the construction reports.*
+Four. The southern boundary expansion will include a defensive perimeter that the Phase Two specifications do not require. The defensive perimeter will not be itemised in the construction reports.
 
-*Five. The work will be completed.*
+Five. The work will be completed.
 
-*Six. The confidentiality clause will be honored.*
+Six. The confidentiality clause will be honored.
 
-*Seven. None of the above will be discussed with any party - federal, commercial, domestic - outside of Kār-e Mehr's senior management.*
+Seven. None of the above will be discussed with any party - federal, commercial, domestic - outside of Kār-e Mehr's senior management.
+```
 
 *He stopped writing.*
 

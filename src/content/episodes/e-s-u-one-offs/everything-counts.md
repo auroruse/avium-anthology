@@ -14,7 +14,7 @@ discord: "1433873854442508441"
 
 # Metro Regima, October 28th 1920
 
-*Another thursday evening wasted. Secretary of State Elias Gray rubbed the ridge of his brow as he read through another set of briefings and reports. By decree of the administration, the USE was to recall a further set of ambassadors from embassies across the world. This time from Lusiberia, Karjania and Ishiski.*
+*Another thursday evening wasted. Secretary of State Elias Gray rubbed the ridge of his brow as he read through another set of briefings and reports. By decree of the administration, the USE was to recall a further set of ambassadors from embassies across the world. This time from Askurias, Karjania and Rudania.*
 
 *Ever since president Stone's latest adress to Congress, and the aftermath of the 'Capitol of Truth' speech, he'd been making more and more radical changes, to both domestic and foreign policy. Gray had watched him slowly turn the Republic he so cherished and had devoted his life to serving into his own personal plaything, consolidating more and more power to himself via connections to several companies on Beat Street as well as legal loopholes within the constitution.*
 
@@ -28,7 +28,7 @@ discord: "1433873854442508441"
 
 *The next morning, Gray settled in as usual. He got himself a cup of coffee, re-read those orders he'd received from the President, before he was interrupted by a sudden loud noise.*
 
-** *BANG, BANG, BANG!* **
+***BANG, BANG, BANG!***
 
 *Someone was slamming their fist at the door of his office.*
 
@@ -134,7 +134,7 @@ Elias Gray: H-Hollos-send...
 *He closed the room to the door, unbuttoned something with a click and loaded a magazine into something.*
 *Gray braced himself. This is how I'll go? Tortured in some dingy room and then shot like an animal in a slaughterhouse? All he'd done during his time as a politician to build the USE into something better, all the years he'd spent... for this? To be forgotten and branded as a traitor to his people by a self-absorbed dictator.*
 *He heard the slide being pulled backward, the hammer cocked back...*
-** *BANG!* **
+***BANG!***
 *A deafening gunshot rings out in the room. Yet somehow, Gray was still alive. He could smell burnt gunpowder and blood, but didn't feel like he'd been shot. Did the guard miss?*
 *He heard a body slump down onto the concrete floor. He was stunned for a moment trying to comprehend the situation with the limited senses he still had. He then heard boots marching on the floor, with at least 2 people walking in.*
 

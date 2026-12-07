@@ -9,7 +9,6 @@ ic_dates: ["1927-08-05", "1927-08-07", "1927-08-08"]
 set_from: "1927-08-05"
 set_to: "1927-08-08"
 tags: ["Certified Cinema", "Sensitive Content"]
-banner: "/media/beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe/banner.webp"
 cast: ["Akane Shikinami-Hoffmann", "Suiren Makinami", "Captain", "Kanade Tachibana", "Crew Member 1", "Crew Member", "Lieutenant McCaffrey", "Col. George Elwood", "Special Agent Langley"]
 words: 9155
 discord: "1444333800644677753"
@@ -22,8 +21,6 @@ Akane stood at the railing, clutching the approach vectors that she’d worked o
 The temperature had dropped another fifteen degrees as they closed the distance. Delicate ice crystals that caught the pale sunlight were forming on the ship's rigging now. The sound changed as they entered the coastal waters. Ice groaning against the hull, wind howling across open water, then sudden pockets of oppressive silence that made Akane's ears ring.
 
 The ship passed a seal colony first. The seals were hauled out on an ice shelf, at least twice the size of any seal Akane had seen in books. They needed the fat, she realized, as insulation against temperatures that would kill anything smaller. Some watched the ship with dark, wary eyes. Others slid into the water, graceful despite their size. Blood stained the ice in patches where something had fed. Carcasses torn open, ribs exposed, the kills recent enough that steam still rose from the remains.
-
-![](/media/beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe/image-2.webp)
 
 Then came a cliff of seabirds. The noise was deafening; thousands of birds screamed at once, defending their territory, calling for mates, and diving for fish in the dark water below. The cliffs were white with guano and black with bodies. Birds covered every available surface, packed so tight they looked like a single writhing mass. Their coloration was strange. Darker than species in Northern Valtheria, with iridescent patches that caught the light. Everything here had to adapt or die.
 
@@ -188,7 +185,7 @@ Akane Shikinami-Hoffmann: Yes, sir.
 
 Captain: It's not the same as working in a tent. It's exposed terrain, unpredictable ice, and potential hazards we haven't mapped yet.
 
-Akane almost rolled her eyes. What of her years in Ishiski?
+Akane almost rolled her eyes. What of her years in Rudania?
 
 Suiren Makinami: I'll keep her safe.
 
@@ -1103,7 +1100,7 @@ Akane lay there, staring at the back of Makinami's head, trying to compute what 
 Eventually, exhaustion won. She felt herself drifting.
 
 ## Unnamed Ice Cave, Hyperborea | 8 August 1927
-** *CLUNK!* **
+***CLUNK!***
 
 Akane jerked awake, heart hammering. Her hand shot to where her sidearm should be, but she wasn't wearing her holster. Beside her, Makinami sat up fast, blinking hard.
 
@@ -1209,7 +1206,7 @@ Col. George Elwood: Its you. How... Why...
 
 Special Agent Langley: You two know each other?
 
-Col. George Elwood: No. Familiar with her file though. Albernian spy once assigned to Ishiski.
+Col. George Elwood: No. Familiar with her file though. Arlbernian spy once assigned to Rudania.
 
 Akane's expression didn't change, but her mind was racing. That information wasn't public. How did the E.S.U. have access to Arlbernian intelligence files?
 

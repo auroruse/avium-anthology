@@ -17,7 +17,6 @@ discord: "1465050682905334074"
 
 *It has been a few weeks since the gathering. More and more people have joined the organization, and now the membership is at around 520. They have managed to purchase the warehouse with the combination of their savings.*
 
-
 *However, work has gotten more and more stressful. Currently, Kirchner, Ahmad, Sayeed, and an old friend who is a former general of Shivon but was exiled because of his beliefs, Guyan Malachi, are walking down the street of Prauvenberg at night, planning to go to a bar and enjoy a well-earned night of entertainment.*
 
 Birtha Kirshner: This seems like a pretty lively night. It’s a good thing we managed to reserve some spots in the bar for ourselves.
@@ -124,7 +123,7 @@ Ahmad Tabril: COME ON! GIVE ME SOME!!!
 
 *The two men were battered and exhausted, but their morale remained high. Birtha and Guyan helped carry the unconscious men upstairs to the cots to rest, following the bartender’s instructions. Together, they cleaned up the broken furniture and scattered debris and replaced them with the extras, preparing the bar to reopen for new customers.*
 
-**# 2:04 A.M ** ---------------------------------------------------------------------------------------
+# 2:04 A.M
 
 *They ordered more beer and a small snack, trying to lift their spirits after the chaos. Gradually, more well-behaved customers filtered in, placing their orders and chatting, completely unaware of the brawl that had erupted just an hour earlier.*
 
@@ -234,7 +233,7 @@ Sayeed Bakari: Don't you dare talk to my wife like that. Ahmad?
 
 *Ahmad glares at the Agent.*
 
-Ahmad Tabril: "Say goodbye to your fucking balls.*
+Ahmad Tabril: Say goodbye to your fucking balls.
 
 *Ahmad fires at the agent, hitting him directly in the groin. In pain, the agent retaliates, shooting Ahmad twice in the shin. Sayeed takes a shot as well, hitting the agent square in the chest. The agent’s assistant recovers, firing at Sayeed and hitting him in the arm. Guyan draws his two pistols and fires at the agent, striking him three times in the back and staggering him. But the assistant quickly turns and shoots Guyan in the neck.*
 

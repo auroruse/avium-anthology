@@ -1,1 +1,2 @@
-name: "One-offs"
+name: "Standalones"
+kind: standalone

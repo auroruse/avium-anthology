@@ -13,7 +13,7 @@ words: 2517
 discord: "1475220683830202480"
 ---
 
-# Site "Volch'ye Logovo", 120km west of Yadrosk, Vostokiya. June 5th, 1929.
+# Site "Volch'ye Logovo", 120km west of Yadrosk, Rudania. June 5th, 1929.
 
 *Kurotowa sat alone in a dimly lit chamber, around a round table that exceeded the real size it needed to be by around 3 times.*
 
@@ -109,19 +109,19 @@ Cassandra Conway: Everyone's accounted for, you may begin.
 
 *Kurotowa swallowed something that felt like it'd jammed itself into his throat. He quickly gathered the scattered papers of his from across the table into one coherent pile before standing up and clearing his throat.*
 
-Special Agent Kurotowa: As granted to me by my authority as vice-director, and the authority vested in me by director Conway, I've cut a deal with Genosa regarding a very particular operation they want done for them.
+Special Agent Kurotowa: As granted to me by my authority as vice-director, and the authority vested in me by director Conway, I've cut a deal with Turulia regarding a very particular operation they want done for them.
 
-Special Agent Kurotowa: Following consultation from some of our own people, we swiftly came to an agreement regarding MAJESTY's involvement with this operation. We are to send an appropriate detachment via Genosa into the Thorne in preparation for a future military operation into the region.
+Special Agent Kurotowa: Following consultation from some of our own people, we swiftly came to an agreement regarding MAJESTY's involvement with this operation. We are to send an appropriate detachment via Turulia into Slytlia in preparation for a future military operation into the region.
 
 *Kurotowa presses on a few buttons on the table in front of him, which light up a set of lamps inside the small Evrian nation on one of the large maps painted on the back wall.*
 
-Special Agent Kurotowa: This contract would see the Thorne reclassified from Stage 1 to 2, with some 800 operatives required. Tasks would include terrorizing the locals for a bit, disrupting infrastructure, and cracking down on businesses. The Genosan government has specifically requested we target Genosan communities close to the border between the two nations to give them an excuse to invade.
+Special Agent Kurotowa: This contract would see Slytlia reclassified from Stage 1 to 2, with some 800 operatives required. Tasks would include terrorizing the locals for a bit, disrupting infrastructure, and cracking down on businesses. The Turulian government has specifically requested we target Turulian communities close to the border between the two nations to give them an excuse to invade.
 
-Special Agent Kurotowa: Finally, Genosa has also requested our aid during the initial stages of the invasion. Our operatives are to spread out to major infrastructural choke points and delay the enemy advance by disabling roads, railways, phone lines, electrical lines, etc. Once completed, our operatives will have permission to extract.
+Special Agent Kurotowa: Finally, Turulia has also requested our aid during the initial stages of the invasion. Our operatives are to spread out to major infrastructural choke points and delay the enemy advance by disabling roads, railways, phone lines, electrical lines, etc. Once completed, our operatives will have permission to extract.
 
 Klaus Grimm: What's the payment look like?
 
-Special Agent Kurotowa: Besides our usual insurance, they're offering 2 destroyers and a submarine as payment. We'll also be supplied equipment used by the Thorne to infiltrate their ranks better, give off the idea that their governments started to crack down on a minority of theirs.
+Special Agent Kurotowa: Besides our usual insurance, they're offering 2 destroyers and a submarine as payment. We'll also be supplied equipment used by Slytlia to infiltrate their ranks better, give off the idea that their governments started to crack down on a minority of theirs.
 
 Nicholas A. Andersen: Hmmm... access to their shipyards would've been better... Still, this is an acceptable outcome.
 
@@ -129,19 +129,19 @@ Larry Foulke: What's the director's take on all this?
 
 *Conway silently ponders, gaze fixed on the shiny onyx surface of the table, before she taps her pen on its surface once.*
 
-Cassandra Conway: A very good deal indeed. We'll have to negotiate with Vostokiya if we want to expand our naval capabilities however...
+Cassandra Conway: A very good deal indeed. We'll have to negotiate with Rudania if we want to expand our naval capabilities however...
 
-Cassandra Conway: But I see a further opportunity involved here. The Thorne, if not completely annexed, will likely be overrun without immediate international support and be forced to surrender. That kind of climate is perfect for fermenting an aura of hate and rage. Something WE should take full advantage of.
+Cassandra Conway: But I see a further opportunity involved here. Slytlia, if not completely annexed, will likely be overrun without immediate international support and be forced to surrender. That kind of climate is perfect for fermenting an aura of hate and rage. Something WE should take full advantage of.
 
 *The war room remains silent, with the other few members exchanging throwaway glances as they ponder the implications of such a proposal.*
 
-Nicholas A. Andersen: But wouldn't Genosa sell us out to the Unity State immediately if they saw a Gestaltist uprising next door that shares our ideals?
+Nicholas A. Andersen: But wouldn't Turulia sell us out to the Unity State immediately if they saw a Gestaltist uprising next door that shares our ideals?
 
-Cassandra Conway: Genosa don't know anything about us. They likely assume that we're just a bunch of traitors turned soldiers of fortune. Besides, its not like we have to make it apparent that we're behind it.
+Cassandra Conway: Turulia don't know anything about us. They likely assume that we're just a bunch of traitors turned soldiers of fortune. Besides, its not like we have to make it apparent that we're behind it.
 
 Klaus Grimm: What are you suggesting?
 
-Cassandra Conway: Simple, use our enemies' desperation against them. We'll make it seem like the Thorne's experiencing a regular Gestaltist revolution. The Unity State will instantly want to befriend them and get them to join them in their little global quest of world peace. We get an entire nation under our thumb, a point of infiltration into Elysia, and likely more contracts from Genosa. Overall, its nothing but a win-win situation for us.
+Cassandra Conway: Simple, use our enemies' desperation against them. We'll make it seem like Slytlia's experiencing a regular Gestaltist revolution. The Unity State will instantly want to befriend them and get them to join them in their little global quest of world peace. We get an entire nation under our thumb, a point of infiltration into Elysia, and likely more contracts from Turulia. Overall, its nothing but a win-win situation for us.
 
 *The room was dead silent, there wasn't anything to vote on after all. This wasn't some democratic council, but a think-tank for Conway to leech ideas off from.*
 
@@ -165,7 +165,7 @@ Nicholas A. Andersen: Ma'am, with all due respect, I don't think we currently po
 
 Cassandra Conway: All in due time Andersen. For now, our priorities lie in eastern Evria.
 
-Special Agent Kurotowa: Right... I've already began requisitioning transport from Rosa to covertly deploy our troops into the Thorne. We'll stage our operatives in Genosa until we get the go-ahead from Genosan high command.
+Special Agent Kurotowa: Right... I've already began requisitioning transport from Rosa to covertly deploy our troops into Slytlia. We'll stage our operatives in Turulia until we get the go-ahead from Turulian high command.
 
 Cassandra Conway: I assume then you gentlemen know how to proceed, yes?
 
@@ -200,7 +200,7 @@ Cassandra Conway: Come on, janitor told us to leave as soon as we finish.
 *Kurotowa grabbed what he'd brought with him, stopping when he felt something flat and plastic in his pocket when stashing away his pen.*
 
 *He pulled it out and looked at the faces of the two young agents staring back at him.*
-*An idealist at the wrong place, and a devoted servant in the wrong time. He remembered the day after the infiltration into Albernian intelligence. He'd been banged up pretty bad, Langley even more so.*
+*An idealist at the wrong place, and a devoted servant in the wrong time. He remembered the day after the infiltration into Arlbernian intelligence. He'd been banged up pretty bad, Langley even more so.*
 
 *He'd been taking care of her for some time, watching over her recovery. Then suddenly, she grabbed his hand.*
 *She asked him to promise her to watch over her after coming home for as long as she had breath running through her. In turn, she promised to do so for him.*

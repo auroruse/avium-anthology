@@ -121,7 +121,9 @@ The Woman: It means Sheikh Jābir ibn Khalid needs to decide whether it means an
 
 *He read what he had written that morning.*
 
-*Something is out there. Not geological.*
+```hand
+Something is out there. Not geological.
+```
 
 *He thought about crossing it out.*
 
@@ -135,7 +137,9 @@ The Woman: It means Sheikh Jābir ibn Khalid needs to decide whether it means an
 
 *He wrote one more line beneath the first:*
 
-*We are being watched. I cannot say how I know this. I know it.*
+```hand
+We are being watched. I cannot say how I know this. I know it.
+```
 
 *He closed the notebook.*
 

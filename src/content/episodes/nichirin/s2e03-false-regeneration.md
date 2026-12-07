@@ -49,7 +49,7 @@ The results came back in a sealed SED pouch with a second document attached: a n
 
 He'd cracked, but not completely. He was too old and too stubborn to collapse entirely, but her calibration questions had done what they were designed to do. By the fourth question, he knew someone on the other end of the channel had been at Satsuno. By the sixth, he was cooperating because the alternative was being known without controlling the narrative of how.
 
-Moronov gave staging locations and communication dead drops used during the infiltration of the Thorne. The name "Icarus" was confirmed as internal branding and Rosa Industries as the logistics front; he'd been transported on a Rosa-chartered vessel from a Genosan port. A vague, useless physical description of his handler.
+Moronov gave staging locations and communication dead drops used during the infiltration of Slytlia. The name "Icarus" was confirmed as internal branding and Rosa Industries as the logistics front; he'd been transported on a Rosa-chartered vessel from a Turulian port. A vague, useless physical description of his handler.
 
 Akane compiled the summary and cross-referenced it against existing SEELE holdings, including it in the regular liaison briefing package for Katsuragi.
 

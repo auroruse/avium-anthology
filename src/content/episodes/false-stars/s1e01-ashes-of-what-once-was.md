@@ -15,9 +15,9 @@ words: 542
 discord: "1439464795760885800"
 ---
 
-**| 1923 OCT 22, KASSA GEN |**
+**| 1923 OCT 22, KASSA, TURULIA |**
 
-The sun shined brightly over the city of Kassa. A boy of mixed ethnicities, his mother Lusiberian; his father Genosan. His mother told him that his father was off on a great venture, failing to mention the warfront.
+The sun shined brightly over the city of Kassa. A boy of mixed ethnicities, his mother Askurian; his father Turulian. His mother told him that his father was off on a great venture, failing to mention the warfront.
 
 His mother feared the day the war reached home territory. The husband/father had assured her before he left of the monarchies strength, and that Kassa and their child would remain safe. She eventually stopped receiving letters, a logistics error possibly. But more likely the dark truth which she hoped was not true, but seemed inevitable. The boy, János remained unaware of the war, the dark truth at which his fathers life was nothing but another number on the statistics.
 
@@ -27,7 +27,7 @@ Regardless, he remained at their shack for usual days. Helping his mother wash c
 
 ***
 
-**| 1923 OCT 23, KASSA GEN |**
+**| 1923 OCT 23, KASSA, TURULIA |**
 
 **| 2:42 AM |**
 

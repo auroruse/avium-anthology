@@ -1,3 +1,4 @@
 name: "The Southern Question"
+kind: side
 cloth: "#c9a961"
 spine: { face: literata, ink: "#2a2015" }

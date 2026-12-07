@@ -1,0 +1,279 @@
+{
+  "batch": 14,
+  "episodes": [
+    {
+      "id": "blue-moon/s1e01-ring-a-ding-ding",
+      "about": "On 27 July 1928 the jazz duo Blue Moon open their Shinkeisei concert, and a white-haired VIP, Kanade Tachibana, is brought backstage to meet them. After she leaves, Sebastian phones a man called George, who identifies her as a senior shogunal advisor and chief historian of the Imperial archive, and it is clear the tour is an Elysian intelligence operation.",
+      "needs": [
+        { "what": "Who Kanade Tachibana is (Nichirin's Chief Historian, a close advisor to the Shogun) and that she is the 'friend' who is sick; her Hyperborea history is only hinted at ('things that have already happened')", "from": "beyond-the-northern-wall", "hard": false, "where": "Kanade's backstage conversation and the phone call naming her" },
+        { "what": "That 'George' on the phone is Colonel George Elwood of the Elysian Military Intelligence Service (MIS); the episode never names him beyond 'George here', and E.S.U.-side readers learn it from the next episode", "from": "george-elwood/s1e04-the-man-who-sold-the-world", "hard": false, "where": "The 'Unknown Voice: George here' call at the end" },
+        { "what": "That the sick friend is Suiren Makinami, who is unwell after her July 1928 collapse", "from": "nichirin/s1e01-june-fifth", "hard": false, "where": "Kanade: 'Need to deliver medicine to a friend'; Seb gives her two tickets and a get-well note" }
+      ],
+      "gives_away": [
+        { "what": "Names the book NIGHTLESS NIGHT by Daniel J. McCaffrey, with the birch-tree cover; the same title is used much later for an E.S.U. season 3 finale set in 1936. Whether the two are connected is not stated here.", "of": "e-s-u/s3e10-nightless-night" }
+      ],
+      "shares": [
+        { "name": "Kanade Tachibana", "with": "nichirin", "how": "appears" },
+        { "name": "Daniel J. McCaffrey (the author of the book Amber recommends)", "with": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "how": "mentioned" },
+        { "name": "George Elwood (as the voice on the phone)", "with": "george-elwood", "how": "appears" },
+        { "name": "Hokkyokusei Theater, Shinkeisei concert", "with": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It sets up the spy tour that Katsuragi confronts in the next episode and that Elwood and Masashi refer to in George Elwood 10, but the plot of the main line does not stall without it."
+    },
+    {
+      "id": "blue-moon/s1e02-fly-me-to-selene",
+      "about": "At the Kazehana stadium on 11 August 1928 Kanade, a visibly ill Makinami and an Elysian engineer named Kaji Yanagawa meet the duo backstage; Kanade starts to suspect them. After the guests leave, Kaji reveals he is their handler, and Hideaki Katsuragi walks in, tells them he knows they report to Colonel Elwood of the MIS, and allows them to finish the tour only because of Elwood's personal ties to the Shogunate.",
+      "needs": [
+        { "what": "Makinami's state: she has lost weight since June, is off drink and cigarettes, recovering from a hospital stay; the reader needs Nichirin S1 for why", "from": "nichirin/s1e01-june-fifth", "hard": true, "where": "Makinami's opening scene with Kanade; the refused drinks; 'The sea's never calm'" },
+        { "what": "Makinami and Akane, a couple who live together; Akane waits down the road, reading", "from": "nichirin", "hard": false, "where": "Kanade: 'Where's Akane?' 'Close.'; Akane at the lamppost" },
+        { "what": "Elwood's shared past with Kanade and Makinami in Hyperborea (Katsuragi: 'built on shared experience that you are not privy to'; Kaji: 'He's personally fought with these people once')", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": true, "where": "Katsuragi's explanation of why the Shogun will not escalate" },
+        { "what": "Makinami's rank and history: Marshal-Admiral, rose after 'a lot of people above me died on the same day'; the sea imagery hints at the 1913 Fubuki story", "from": "nch-fubuki", "hard": false, "where": "Makinami's answers about enlistment and the sea" },
+        { "what": "Archer Maine as Supreme Protector, his wife Emilie (Henderson's sister) killed because of the marriage, his Karjanian-side family, the civil war", "from": "archer-maine", "hard": false, "where": "Sebastian and Amber talk about 'old Archie' and Emilie" },
+        { "what": "Katsuragi is the head of a secret Nichirian intelligence service", "from": "nichirin", "hard": false, "where": "'I run an organization you've probably never heard of'" }
+      ],
+      "gives_away": [
+        { "what": "Emilie's murder 'for simply being married to the man' and that Henderson is Archer Maine's brother-in-law; Maine is 'cold and distant', changed his surname, and split with his father", "of": "archer-maine" }
+      ],
+      "shares": [
+        { "name": "Suiren Makinami", "with": "nichirin", "how": "central" },
+        { "name": "Kanade Tachibana", "with": "nichirin", "how": "central" },
+        { "name": "Akane Shikinami-Hoffmann", "with": "nichirin", "how": "appears" },
+        { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "central" },
+        { "name": "Archer Maine, Emilie Henderson", "with": "archer-maine", "how": "mentioned" },
+        { "name": "George Elwood and the MIS", "with": "george-elwood", "how": "mentioned" },
+        { "name": "Hyperborea expedition", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is where Nichirin learns Elysia has been spying and where Katsuragi's offer to Elwood is set, which George Elwood 10 and the Elvester follow-up rely on; plot-wise it can be summarised."
+    },
+    {
+      "id": "blue-moon/s1e03-dunmaris-by-night",
+      "about": "On 12 June 1929 Blue Moon play Dunmaris in Elvester and meet Emperor Emeric II, a fan, after the concert. Sergeant Thomas Rook of an Elvesterian secret service then knocks out the VIP Baron Whitmer, tells the two that the Emperor knows they are spies, threatens their lives if they report it, and Sebastian calls off every VIP ticket in the remaining Pentapartite dates and resolves to confront Archer Maine.",
+      "needs": [
+        { "what": "That Blue Moon are Elysian MIS spies working on VIPs, and that Nichirin has already caught them", "from": "blue-moon/s1e02-fly-me-to-selene", "hard": true, "where": "Rook: 'two of his favourite musicians were spies'; Sebastian: 'Nichirin... Not by choice'" },
+        { "what": "Rook, Rowan, Baron Whitmer, the assassination attempt on the Emperor and 'what happened last month' (a May 1929 Elvester event); the text does not explain them", "from": "wyndham-abbey", "hard": true, "where": "Sebastian: 'This related to what happened last month?'; the whole Whitmer sequence; Rook: 'Rowan's gonna kill me'" },
+        { "what": "The Emperor's assassination attempt 'less than 6 months' earlier (guess: the 1929 Elvester story)", "from": "standalone/1812-hrs", "hard": false, "where": "Narration at the Emperor's arrival" },
+        { "what": "That Archer Maine is the Supreme Protector and the duo's handler chain runs through him", "from": "archer-maine", "hard": false, "where": "'Archer Maine can eat my polished ass'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Emperor Emeric II", "with": "standalone/1812-hrs", "how": "appears" },
+        { "name": "Sergeant Thomas Rook, Ernest Rowan, Baron Jeremiah Whitmer", "with": "wyndham-abbey", "how": "appears" },
+        { "name": "Rook and Rowan", "with": "e-s-u", "how": "mentioned" },
+        { "name": "Archer Maine and the Pentapartite", "with": "archer-maine", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It ends the Blue Moon arc and shows Elvester is also watching, but nothing in the Nichirin/Elwood line depends on it, and it is set months after the episodes read around it."
+    },
+    {
+      "id": "george-elwood/s1e01-im-afraid-of-elysians",
+      "about": "In April 1916, 1st Lt. George Elwood leads the four-man Recon Group 288 on skis into Hollosend to mine a rail line. They shelter in an abandoned farmhouse and Elwood, who has not slept in a day, is made to rest.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [
+        { "name": "Great War between the Unity State of Elysia and Hollosend", "with": "archer-maine", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "It is the first chapter of a self-contained 1916 flashback about Elwood's squad, which later episodes quote but do not need."
+    },
+    {
+      "id": "george-elwood/s1e02-starman",
+      "about": "On 8 April 1916 Halligan discovers Elwood has been overdosing on the issued amphetamines and confiscates them. The group sets charges on a railway, and Graver, tangled in the fuse, lights two sticks of dynamite to stop the train with his own body.",
+      "needs": [
+        { "what": "Continuation of the farmhouse setup", "from": "george-elwood/s1e01-im-afraid-of-elysians", "hard": false, "where": "Whole episode (same series; listed only because the cliffhanger needs it)" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A flashback mission; Graver's line about 'the kind of mindset that leads kids to their deaths' is quoted in later episodes, but the quote lands without the scene."
+    },
+    {
+      "id": "george-elwood/s1e03-blackstar",
+      "about": "The charges go off. Halligan, wounded, stays behind and is killed; Miller returns to the farmhouse and blows himself up with a grenade, shouting 'Für Westelysien'. Elwood escapes alone to Elysian lines, the Remington-Wesley treaty ends the war on 11 April, and all three men are dead.",
+      "needs": [
+        { "what": "The squad members and the mission", "from": "george-elwood/s1e02-starman", "hard": false, "where": "Whole episode (same series)" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Remington-Wesley treaty ending the Great War for Elysia", "with": "archer-maine", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It establishes the loss behind the guilt, the hip flask, and the Halligan and Graver lines Elwood hears in George Elwood 8 and 10."
+    },
+    {
+      "id": "george-elwood/s1e04-the-man-who-sold-the-world",
+      "about": "In August 1916 Captain Elwood is stuck in a desk job in Nexus until General Myron Lowry, who oversaw ranger operations, transfers him to the Military Intelligence Service and promotes him to Major. His first assignment is to rank captured Albernian field agents for signs of Evrian infiltration into Elysian politics.",
+      "needs": [
+        { "what": "The deaths of Recon Group 288, and the Hollosend raid, as the reason for his promotion and guilt", "from": "george-elwood/s1e03-blackstar", "hard": false, "where": "Photo of Group 288; Lowry praising 'heroic sacrifice'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Military Intelligence Service (MIS) origin", "with": "blue-moon", "how": "central" },
+        { "name": "Albernian intelligence and Evrian infiltration", "with": "arlbern-1926", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows how Elwood entered the MIS that runs Blue Moon and drives his later work; short and easy to read."
+    },
+    {
+      "id": "george-elwood/s1e05-neighborhood-threat",
+      "about": "On 9 September 1928 Colonel Elwood, who has been working a case about those who know of the cave in Hyperborea, is attacked in his Nexus apartment by an assassin working for 'Daedalus'. He shoots him, ties him up, spots a Civil War Guard tattoo on his wrist, and phones Supreme Protector Archer Maine, who goes silent when Elwood asks for an audit of old Guard officers.",
+      "needs": [
+        { "what": "Hyperborea: what the cave is and why those who know of it are being hunted", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": true, "where": "'those with knowledge of that damn cave in Hyperborea'" },
+        { "what": "Who Conway is and what her negotiations with Tachibana were; who 'Daedalus' is as a name for the enemy (Nichirin and Elysia only)", "from": "station-to-station", "hard": true, "where": "The letter from Tachibana; 'Daedalus' in the dialogue with the operative" },
+        { "what": "Gen. Arianne Malloran as Archer's officer to audit the Guard", "from": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out", "hard": false, "where": "'Tell Malloran to order an audit'" },
+        { "what": "Archer Maine, the Civil War, and the Elysian Guard", "from": "archer-maine", "hard": false, "where": "The phone call; the tattoo" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Archer Maine", "with": "archer-maine", "how": "appears" },
+        { "name": "Kanade Tachibana (letter)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Daedalus / Conway / Hyperborea", "with": "station-to-station", "how": "central" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It starts the investigation that leads to Majesty in the next episode, but is set between Nichirin S1 episodes and can be summarised."
+    },
+    {
+      "id": "george-elwood/s1e06-anyway-anyhow-anywhere",
+      "about": "On 16 September 1928 Elwood is taken to Rivet prison to question the assassin. He breaks the man's knee and thumbnail, learns that the organisation calls itself Majesty and is led by a woman named Conway whose reported death was a cover-up, and the prisoner drowns himself in his own blood.",
+      "needs": [
+        { "what": "Elwood's interrogation of Vice-Admiral Beckett with a hammer in the Hyperborea cave; his guilt about it drives the scene", "from": "beyond-the-northern-wall/s1e04-here-sighs-and-laments", "hard": true, "where": "'that dimly lit room under the rock of Hyperborea, the hammer, the Vice-Admiral'; 'He swears he could see Beckett'" },
+        { "what": "Conway, believed burned to death by Majesty", "from": "station-to-station", "hard": true, "where": "Elwood: 'Conway's dead. She was burned to death by Majesty.'" },
+        { "what": "The Stone regime, the Civil War, Elias Gray, Gestaltism, Archer's pardon of former officials", "from": "archer-maine", "hard": false, "where": "Opening description of Rivet; Kane Moore; Elias Gray's eye" }
+      ],
+      "gives_away": [
+        { "what": "Majesty's Director is Conway and her reported death was staged with another woman's body; also Majesty's creed (militant Gestaltists who call themselves 'Rational')", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Majesty", "with": "majesty", "how": "central" },
+        { "name": "Cassandra Conway", "with": "station-to-station", "how": "mentioned" },
+        { "name": "Gabriel Snipes, Archer Maine", "with": "archer-maine", "how": "appears" },
+        { "name": "Vice-Admiral Beckett", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It names Majesty and its Director and shows how far Elwood's guilt runs, which the war-room and Majesty storylines depend on."
+    },
+    {
+      "id": "george-elwood/s1e07-who-will-love-aladdin-sane",
+      "about": "On 23 November 1928 a car bomb outside the Elysian embassy in Shinkeisei nearly kills Elwood. Makinami, picking up a prescription, sits with him in hospital; he asks her to take his service pistol away and to find a home for his dog Olli, which goes to Kanade.",
+      "needs": [
+        { "what": "Makinami's state: drinking, chloral hydrate prescription, 'four months clean', the cannibalism-and-mutiny past hinted at", "from": "nichirin/s1e01-june-fifth", "hard": true, "where": "Pharmacy scene; the bottle; 'I'm four months clean'" },
+        { "what": "The Hyperborea expedition: Elwood climbing into a bomber, the 'underground temple full of eight-hundred-year-old corpses'", "from": "beyond-the-northern-wall", "hard": true, "where": "Makinami: 'Last time I saw you, you were climbing into a bomber'" },
+        { "what": "Special Agent Langley and Lt. McCaffrey, and the 20-chit bet about her and Akane", "from": "station-to-station", "hard": false, "where": "Elwood on McCaffrey's bet" },
+        { "what": "Makinami and Akane are a couple; Admiral Miyagi, Chief of Staff Otonashi", "from": "nichirin/s1e01-june-fifth", "hard": false, "where": "'Akane called distracting and Miyagi called unprofessional'; 'I'm into ladies'" },
+        { "what": "Majesty or Daedalus as the likely bombers", "from": "george-elwood/s1e06-anyway-anyhow-anywhere", "hard": false, "where": "'They're getting more brave with their strikes'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Suiren Makinami", "with": "nichirin", "how": "central" },
+        { "name": "Kanade Tachibana, Akane, Miyagi, Otonashi", "with": "nichirin", "how": "mentioned" },
+        { "name": "Archer Maine, Gabriel Snipes", "with": "archer-maine", "how": "mentioned" },
+        { "name": "McCaffrey, Langley", "with": "station-to-station", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It carries the Makinami and Elwood friendship that runs to George Elwood 10, but is set in November 1928, between Nichirin S1 episodes the main line places before it."
+    },
+    {
+      "id": "george-elwood/s1e08-the-return-of-the-thin-white-duke",
+      "about": "On 5 January 1929 Elwood, still in his hospital room, keeps the bandages on, remembers lines from Graver, Halligan, Malloran and Conway, and concludes that Makinami's kindness may be politics and that only the Shadow understands him. It ends on a Kalevala epigraph.",
+      "needs": [
+        { "what": "Elwood's role in the Stone regime's arrests and crackdowns and his defection", "from": "archer-maine", "hard": false, "where": "'A defector, a man responsible for organizing the crackdowns and arrests'" },
+        { "what": "Graver's and Halligan's deaths", "from": "george-elwood/s1e03-blackstar", "hard": true, "where": "Quoted lines of Graver and Halligan" },
+        { "what": "The car bomb and the hospital stay", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": true, "where": "Bandages, cane, Makinami at his bedside" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Conway and Malloran (voices in memory)", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A short interior piece about Elwood's mind with no plot beyond what episodes 7 and 10 already show."
+    },
+    {
+      "id": "george-elwood/s1e09-they-were-green-but-nobodys-home",
+      "about": "On 20 January 1929 Dr. Holden and Special Agent DuPond give Elwood the Ford-Hauer empathy test on Snipes's orders; he lies on the drug question. DuPond says Shivon has obtained classified Elysian files, so Elwood is recalled to run the MIS, and he is given a new uniform with a Purple Heart he does not want.",
+      "needs": [
+        { "what": "The car bomb and the three months in Shinkeisei Central Hospital", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": true, "where": "Purple Heart for 'nearly dying in a car bombing'" },
+        { "what": "Daedalus/Majesty and the reason Shivon's involvement matters", "from": "george-elwood/s1e06-anyway-anyhow-anywhere", "hard": true, "where": "DuPond: 'proof enough that Shivon had come into possession of classified Elysian government documents'" },
+        { "what": "His past with Conway and Stone ('the woman who used him as a puppet', the blue Gestalt book with the eye)", "from": "archer-maine", "hard": false, "where": "Opening: the unmarked blue book" },
+        { "what": "Order of Shivon, whose telegram of 4 January prompted the recall", "from": "god-and-shivon", "hard": false, "where": "DuPond: 'the Order of Shivon' telegram" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Order of Shivon and their archives", "with": "god-and-shivon", "how": "mentioned" },
+        { "name": "Ford-Hauer test", "with": "e-s-u/s1e10-we-call-it-ford-hauer-for-short", "how": "central" },
+        { "name": "Special Agent DuPond", "with": "e-s-u", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It restores Elwood to the MIS and brings Shivon into the story, but the next episode restates most of the plot."
+    },
+    {
+      "id": "george-elwood/s1e10-how-many-times-does-an-angel-fall",
+      "about": "On 20 January 1929 Elwood, recalled to service, visits Akane, Kanade and Makinami before flying home. Makinami pulls his gun on him and forces him to say he will go on living, and Masashi tells him with polite menace that Nichirin knows about the Blue Moon tour.",
+      "needs": [
+        { "what": "Blue Moon's spy tour and Katsuragi's confrontation of the duo, which Kanade and Masashi hint at ('your operatives were better at pretending to be musicians'; 'an Elysian duo at Hokkyokusei Theater')", "from": "blue-moon/s1e02-fly-me-to-selene", "hard": true, "where": "Kanade's parting line; Masashi: 'We simply prefer to know which one is walking through the door'; the line about Katsuragi and Sebastian" },
+        { "what": "Elwood's Hyperborea past with the three women, the cave, and Langley's burial", "from": "beyond-the-northern-wall", "hard": true, "where": "Akane: 'His voice had been different in the caves'; Elwood on Langley's knife" },
+        { "what": "Makinami's cannibalism, the death of her captain, the 'fourteen years' of her inner voice, and nearly strangling Akane 'six months ago' (guess: July 1928)", "from": "nch-fubuki", "hard": true, "where": "Makinami's speech listing her sins" },
+        { "what": "Makinami's 1928 collapse and recovery; the shamisen and her stable hands", "from": "nichirin/s1e08-hurry-up-please-its-time-to-be-fine", "hard": false, "where": "The shamisen string; 'Six months ago, they wouldn't have been'" },
+        { "what": "The car bomb, Olli, the pistol", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": true, "where": "Gun and dog handover" },
+        { "what": "Shivon and Majesty as the reason Elwood is recalled", "from": "george-elwood/s1e09-they-were-green-but-nobodys-home", "hard": false, "where": "Phone call to Akane" },
+        { "what": "Elwood's Stone-era guilt: marching people to camps", "from": "archer-maine", "hard": false, "where": "Elwood's confession in Makinami's apartment" }
+      ],
+      "gives_away": [
+        { "what": "Details of Makinami's past (killing her captain, eating her crew at 19) and of the near-strangling of Akane", "of": "nch-fubuki" }
+      ],
+      "shares": [
+        { "name": "Akane Shikinami-Hoffmann, Kanade Tachibana, Suiren Makinami, Masashi Miyamoto, Rin Shiragiku", "with": "nichirin", "how": "appears" },
+        { "name": "Hideaki Katsuragi, Hideki Otonashi, Miyagi", "with": "nichirin", "how": "mentioned" },
+        { "name": "Blue Moon tour", "with": "blue-moon", "how": "central" },
+        { "name": "Order of Shivon and Evria", "with": "god-and-shivon", "how": "mentioned" },
+        { "name": "Langley", "with": "station-to-station", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It closes Elwood's arc in Nichirin and is a high point for Makinami, but it pays off earlier episodes rather than moving the Majesty plot."
+    }
+  ],
+  "series": [
+    {
+      "id": "blue-moon",
+      "link": "main",
+      "why": "It shows the Elysian MIS spying on Nichirin's shogunal advisors, the cause of Katsuragi's pressure and Masashi's remark to Elwood in George Elwood 10, and extends to Elvester's secret service.",
+      "breaks": ["blue-moon/s1e02-fly-me-to-selene"],
+      "notes": [
+        "Episode 3 is set in June 1929, ten months after episode 2, and is read in the main line before George Elwood 7 to 10 (November 1928 to January 1929), so it steps ahead in time. It also depends on Rudania's Wyndham Abbey story (May to June 1929), which sits outside the main line.",
+        "Episodes 1 and 2 are co-written by E.S.U. and Nichirin; episode 3 by E.S.U. and Rudania. Elwood is only 'George' on the phone in episode 1; his name arrives in episode 2.",
+        "In episode 2 the line that Elwood personally knows these people relies on Hyperborea, and the 'since June' for Makinami's illness is Nichirin S1.",
+        "Episode 3 says the Emperor survived an assassination attempt 'less than 6 months' earlier and refers to 'what happened last month'. I could not find which story supplies these; Wyndham Abbey (Rudania) and Standalones/1812 HRS are likeliest, and this is a guess."
+      ]
+    },
+    {
+      "id": "george-elwood",
+      "link": "main",
+      "why": "It follows Elwood, Elysia's intelligence chief and Nichirin's most important foreign contact, from his 1916 trauma to his recall to Nexus in January 1929 after the Hyperborea mission.",
+      "breaks": [
+        "george-elwood/s1e04-the-man-who-sold-the-world",
+        "george-elwood/s1e06-anyway-anyhow-anywhere",
+        "george-elwood/s1e10-how-many-times-does-an-angel-fall"
+      ],
+      "notes": [
+        "Episodes 1 to 4 are a 1916 flashback posted as the series opener; the main line already splits them from 5 to 10 and reads them early, which suits them. Episode 3 spends Halligan's, Graver's and Miller's deaths, which episodes 7, 8 and 10 quote.",
+        "Episode 5 treats Conway as alive and negotiating with Tachibana; episode 6, a week later, has Elwood say Conway is dead and the prisoner claim the death was a cover-up. When she 'died' is not stated here and Station to Station or Majesty must supply it.",
+        "Episode 7 (23 November 1928) is posted after Nichirin S1 episodes set in December 1928, but the main line places all of Nichirin S1 first; Makinami's 'four months clean' and Akane/Makinami relationship are therefore already known to readers following the line.",
+        "Episode 9 introduces the Ford-Hauer test, which the later E.S.U. story 'We Call It Ford-Hauer for Short' (undated) revisits.",
+        "Episodes 7 and 10 contain Nichirin-written material (the author list includes nichirin); the Makinami/Akane/Kanade scenes are written in the Nichirin register."
+      ]
+    }
+  ]
+}

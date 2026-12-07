@@ -77,7 +77,7 @@ Ayaka Kyougoku: Beaten.
 
 Kenzō Kamiya: Beaten.
 
-Ayaka Kyougoku: Their navy was on the bottom of two harbors, their head of state was in the bottom of a building, and their last offensive died in the open outside Deyre-Zor. My pilots spent the afternoon making sure it stayed dead. I've seen beaten three times in my career, Minister. That was it.
+Ayaka Kyougoku: Their navy was on the bottom of two harbors, their head of state was in the bottom of a building, and their last offensive died in the open outside Deyrë Zor. My pilots spent the afternoon making sure it stayed dead. I've seen beaten three times in my career, Minister. That was it.
 
 Kenzō Kamiya: Then the war was over.
 

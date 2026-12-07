@@ -1,3 +1,4 @@
 name: "VARAHMEHR"
+kind: side
 cloth: "#16656a"
 spine: { face: cardo, ink: "#e2c276", caps: true, track: 0.12, place: middle }

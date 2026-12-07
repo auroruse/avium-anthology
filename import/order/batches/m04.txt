@@ -1,0 +1,15 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/nichirian-polabiny-technical-consultations.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/e-s-u-sidanya-summit.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/seele-ii-the-four-headed-dragon.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/shivon-varahmehr-summit.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/tugend-general-army-rosa-industries.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/war-room/operation-midnight-lightning.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/ambition.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/shivo-genosan-summit.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/an-encounter-in-the-desert.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/out-for-blood.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/binkowiczs-interrogation.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/kakugi-i.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/kakugi-ii.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/1st-conference-of-alemannian-nations.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/meetings/the-first-radagorsk-conference.md

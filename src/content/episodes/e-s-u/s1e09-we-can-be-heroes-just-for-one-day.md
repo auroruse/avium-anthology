@@ -1,5 +1,5 @@
 ---
-title: "We can be Heroes, Just for One Day"
+title: "We Can Be Heroes, Just for One Day"
 series: "e-s-u"
 season: 1
 episode: 9
@@ -38,7 +38,7 @@ Gabriel Snipes: Just allergies, usually it's minor but n- n- ACHOO!
 
 Arianne Malloran: You do you then…
 
-*She went and sat down at her usual spot, placing down an empty sheet of paper and pen onto the table, quickly writing down the current date. She leaned back on the tall backrest of her chair, shifting her gaze between the sniffling Snipes and the rest of the empty chairs. Sitting in the room alone with Snipes, she noticed she was automatically balling up her hands into fists. She did her best to try and calm herself down, taking deep breaths, counting down from 10. The same practices the doctors had told her to try. *
+*She went and sat down at her usual spot, placing down an empty sheet of paper and pen onto the table, quickly writing down the current date. She leaned back on the tall backrest of her chair, shifting her gaze between the sniffling Snipes and the rest of the empty chairs. Sitting in the room alone with Snipes, she noticed she was automatically balling up her hands into fists. She did her best to try and calm herself down, taking deep breaths, counting down from 10. The same practices the doctors had told her to try.*
 
 *Her fear was eased after the faint sound of a squeaky wheel and heels against marble echo from down the hall. Soon after, Händel and Graves rolled through the doors of the room, Händel’s warbly voice echoing across the room as it always did.*
 

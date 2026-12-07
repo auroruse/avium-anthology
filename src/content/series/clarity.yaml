@@ -1,0 +1,4 @@
+name: "Clarity"
+kind: backstory
+cloth: "#df2725"
+spine: { face: gothic, ink: "#0c0c0c", caps: true, track: 0.16 }

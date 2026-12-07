@@ -18,10 +18,10 @@ const n = nation(s.nation);
     <header class="head wrap">
       <h1>{s.name}</h1>
       <p class="facts">
-        {n.id && <a class="who" href={url(`/nations/${n.id}/`)}>{n.flag && <img src={n.flag} alt="" />}{n.name}</a>}
+        {n.id && <span class="who">{n.flag && <img src={n.flag} alt="" />}{n.name}</span>}
         {s.from && <span class="num">{years(s.from, s.to)}</span>}
-        <span class="num">{s.episodes.length} {s.episodes.length === 1 ? 'episode' : 'episodes'}</span>
-        <span class="num">{count(s.words)} words</span>
+        <span class="num">{s.episodes.length} {s.episodes.length === 1 ? 'EPISODE' : 'EPISODES'}</span>
+        <span class="num">{count(s.words)} WORDS</span>
       </p>
       <p class="go"><a class="read" href={href(s.episodes[0])} data-read={JSON.stringify(s.episodes.map((e) => [e.id, href(e)]))}>Read</a></p>
     </header>
@@ -31,7 +31,7 @@ const n = nation(s.nation);
           {s.seasons.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-season={k}>Season {k}</button>)}
         </div>
       )}
-      <Ledger episodes={s.episodes} />
+      <Ledger episodes={s.episodes} grouped={s.id === 'meetings'} />
     </section>
     <Foot />
   </main>

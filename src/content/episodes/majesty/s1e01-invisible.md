@@ -46,7 +46,7 @@ Special Agent Kurotowa: Welcome home Director!
 
 Maiden in White: Has anything of note occured while I was away?
 
-Special Agent Kurotowa: No ma'am, the base construction has been proceeding ahead of schedule. And our agents tell us the Shivonian government has been most co-operative with us when it comes to supplying our labour pool.
+Special Agent Kurotowa: No ma'am, the base construction has been proceeding ahead of schedule. And our agents tell us the Shivonite government has been most co-operative with us when it comes to supplying our labour pool.
 
 Maiden in White: I must commend you for your foresight in the matter. Using the Nabateans in building this place. Very forward thinking.
 
@@ -76,7 +76,7 @@ Special Agent Kurotowa: The staff showers are two tents down. I suggest visiting
 
 *The usually calm and neutral Conway cracked a small smile, first time Kurotowa could ever remember seeing her do that.*
 
-Special Agent Kurotowa: What about your visit to Ishiski?
+Special Agent Kurotowa: What about your visit to Rudania?
 
 Agent Conway: We have ourselves a bonafide new customer. The prospect to get at Nichirin was far too much for them to pass up on. Have the financial department draft up an estimate of how much an assault on Malkuth would cost in terms of material.
 

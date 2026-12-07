@@ -43,8 +43,8 @@ Lieutenant McCaffrey: I’ll try not to. Have a good one.
 
 *The archive. Rows and rows of filing cabinets filled with info and dossiers on a bunch of people around the world. Makes you think who the oldest dossier of them all was made for. Of course, the whole shebang was locked up tight behind an electrified set of iron bars, with a magnetically sealed door smack dab in the middle. Bunch of unfortunate bugs littered the floor around the bars. Certainly one way to keep them away from chewing the paper inside.*
 
-*The door to the storage room creaked open, with a light layer of dust taking flight and forcing itself into my nostrils. Seems no one’s bothered to clean here for a while. *
-*There’s a bunch of cages lining the walls, all with different items stored inside. Some have old furniture and equipment no longer in use, some have boxes belonging to former employees, and some have old flagpoles with the banners of the USE still hanging from them. *
+*The door to the storage room creaked open, with a light layer of dust taking flight and forcing itself into my nostrils. Seems no one’s bothered to clean here for a while.*
+*There’s a bunch of cages lining the walls, all with different items stored inside. Some have old furniture and equipment no longer in use, some have boxes belonging to former employees, and some have old flagpoles with the banners of the USE still hanging from them.*
 
 *Finally, I found mine. 197. I open the door and stash the lock in my pocket. There’s just one more box of stuff left. There’s a bunch of papers inside, most of them useless reports, old calendars and meeting minutes, but at the bottom, stashed inside a leather portfolio, was what I was looking for. I open the thing and check the front page to make sure no one’s tampered with it.*
 *“Night Springs”. Written entirely during my time in the MIS. That smell of aged paper wafts through and up my nose. Nothing better.*
@@ -63,7 +63,7 @@ Lieutenant McCaffrey: Hello? Anyone there?
 *I wipe my face clean, only to see a massive icy glacier extending far into the distance in front of me.*
 
 *I could hear the snow and ice crackling for miles. The sunlight reflecting off the white sheets almost like a mirror. Behind me stood an imposing cliff-face, its gaping maw waiting patiently for me to enter. I carefully ventured inside, wedging myself between rocks to get myself inside. What little light still got inside reflected off the ice covered walls, creating an ambient blue sheen on every surface. It was looking at the surface of the water from below the waves.*
-*Venturing deeper, I could feel the temperature rise steadily. Not enough for me to take my coat off, but still noticeably enough for sweat and moisture to start forming on my brow. *
+*Venturing deeper, I could feel the temperature rise steadily. Not enough for me to take my coat off, but still noticeably enough for sweat and moisture to start forming on my brow.*
 
 *Deeper still, I could hear something. Speech. It was faint, but it was still people talking. Sounded familiar too, like they were people I know. I carefully quickened my pace, running down the pathways in darkness, until I emerged into a large chamber.*
 *The chamber. I could discern a figure standing in front of a large wooden building, flashlight in hand. I quickly pace over to them and tap them on the shoulder.*
@@ -74,7 +74,7 @@ Cloaked Figure: Same as you are McCaffrey. Don’t keep the others waiting.
 
 *She kept her face away from me, but her voice… There was something familiar with it. I couldn’t really say what though. An ambient growl echoed across the chamber. Like the ground itself was shifting underneath. I had to go deeper inside and see what was going on.*
 
-*Before I could do anything though, the woman bolted inside, feet scraping on the icy rock beneath her. I immediately ran after her, clutching the leather portfolio in my arms as I did so, the floorboards creaking underneath every step. Out of the corner of my eye, I could see a small group of people, huddled close to each other, their mouths moving, but no sound coming out. I ignored it, sprinting after the woman and into a large central chamber. *
+*Before I could do anything though, the woman bolted inside, feet scraping on the icy rock beneath her. I immediately ran after her, clutching the leather portfolio in my arms as I did so, the floorboards creaking underneath every step. Out of the corner of my eye, I could see a small group of people, huddled close to each other, their mouths moving, but no sound coming out. I ignored it, sprinting after the woman and into a large central chamber.*
 
 *Inside, rows upon rows of corpses, dressed in ceremonial garb and frozen in place, were observing the center altar. The figure was standing there, hovering her hand over the finely engraved stone slabs. With a sudden motion, as if without expending any effort at all, the altar swung from its place and through another door, disappearing into the darkness that surrounded the temple. The figure turned to face towards me, extending a hand out, beckoning to approach. I hesitantly walked over to her, feeling a sense of dread set in as I did so. Her face was still obscured mostly, only the tip of her nose and mouth visible. The flesh around it was rotten, drained of color, and looked like it’d been burrowed through multiple times by insects. From the corner of my eye, I could see the severed heads of the corpses littering the chamber follow my movements. I couldn’t turn to look at them for some reason. It felt… wrong to try and do so.*
 
@@ -222,7 +222,7 @@ Kanade?: Hang on for… Difficult than what it seems…
 
 Suiren?: We don’t have much time…hurry and get out of here.
 
-*Just as I take a step closer, they all seem to dissipate into thin air, like they weren’t even there. And again, I feel like there was something… familiar with their visage. Especially the one with the glasses. *
+*Just as I take a step closer, they all seem to dissipate into thin air, like they weren’t even there. And again, I feel like there was something… familiar with their visage. Especially the one with the glasses.*
 
 *I turn to look towards the main chamber. Where there were supposed to be rows and rows of bodies, there was nothing but trails of blood left. Trailing with bizarre patterns and symbols to the center of the room.*
 

@@ -225,7 +225,9 @@ The cellar, the route through the Kamikawa drain, the grating unbolted since the
 
 Inside was a work order.
 
-`Report Shiratsuki 0700, 13 February. Standing assignment resumes. Equipment draw on arrival.`
+```document
+Report Shiratsuki 0700, 13 February. Standing assignment resumes. Equipment draw on arrival.
+```
 
 Requisition authority in the block at the bottom, a six-digit number that belonged to Yui Shinazugawa. Four days in this cellar, and what had come through that door was a form.
 

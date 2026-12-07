@@ -9,7 +9,6 @@ ic_dates: ["1928-07-18"]
 set_from: "1928-07-18"
 set_to: "1928-07-18"
 tags: ["Certified Cinema", "Story of the Week"]
-banner: "/media/nichirin/s1e05-teach-us-to-care-and-not-to-care/banner.webp"
 cast: ["Akane Shikinami-Hoffmann", "Suiren Makinami", "Operator", "Senior Medic", "Doctor", "Kanade Tachibana", "Nariyoshi Miyagi", "Hideki Otonashi"]
 words: 3028
 discord: "1457523327597019146"
@@ -357,7 +356,7 @@ At four, a courier arrived with a sealed envelope bearing the Shogun's personal 
 
 Below that, a postscript:
 
-*I'm on a train to Nagimiya. The burial will proceed as planned. You were right to call for help.*
+*I'm on a train to Naginomiya. The burial will proceed as planned. You were right to call for help.*
 
 At least someone understood.
 

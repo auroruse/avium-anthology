@@ -95,14 +95,16 @@ Behruz Sepehr: Thank you.
 
 *He read it slowly.*
 
-> Director Sepehr,
-> It is my unhappy duty to inform you that Mansoor Karimi, who has been advising the Hava-ye Mellī programme in an informal capacity since its establishment, passed away suddenly on 21 August in Nourabad. The cause was a sudden illness that struck him in the federal quarter shortly before noon. The federation has lost a senior advisor whose contributions across thirty-four years of service shaped a great many of its institutions, including, in his quieter way, the programme you direct.
-> I write to you personally because Mansoor spoke of you with respect and because the work you are doing matters to a great many people, some of whom you may never meet. I want you to know that his confidence in you was complete and that his absence does not diminish the foundation he helped you build. The programme is yours to carry now. He understood that it always was. He was proud, in the way he was proud of very few things, of the work you have done this past year.
-> Arrangements for his funeral will be handled by his family in the manner he requested. The federation will mark his passing privately, in the manner that befits a man whose work was conducted away from public attention. There will not be a public ceremony. 
-> If there is anything I can do for you in the coming weeks, please do not hesitate to write.
-> With my deepest regret,
-> Senior Advisor
-> Office of the Federal Hearth
+```hand
+Director Sepehr,
+It is my unhappy duty to inform you that Mansoor Karimi, who has been advising the Hava-ye Mellī programme in an informal capacity since its establishment, passed away suddenly on 21 August in Nourabad. The cause was a sudden illness that struck him in the federal quarter shortly before noon. The federation has lost a senior advisor whose contributions across thirty-four years of service shaped a great many of its institutions, including, in his quieter way, the programme you direct.
+I write to you personally because Mansoor spoke of you with respect and because the work you are doing matters to a great many people, some of whom you may never meet. I want you to know that his confidence in you was complete and that his absence does not diminish the foundation he helped you build. The programme is yours to carry now. He understood that it always was. He was proud, in the way he was proud of very few things, of the work you have done this past year.
+Arrangements for his funeral will be handled by his family in the manner he requested. The federation will mark his passing privately, in the manner that befits a man whose work was conducted away from public attention. There will not be a public ceremony. 
+If there is anything I can do for you in the coming weeks, please do not hesitate to write.
+With my deepest regret,
+Senior Advisor
+Office of the Federal Hearth
+```
 
 ![](/media/varahmehr/s1e06-roya/image-2.webp)
 

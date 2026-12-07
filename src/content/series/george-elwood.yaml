@@ -1,3 +1,4 @@
 name: "George Elwood"
-cloth: "#6b6a3f"
-spine: { face: caslon, ink: "#efe4c8" }
+kind: main
+cloth: "#071421"
+spine: { face: cardo, ink: "#dcdcd4", caps: true, track: 0.1 }

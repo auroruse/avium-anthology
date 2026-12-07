@@ -9,7 +9,6 @@ ic_dates: ["1928-05-08", "1928-05-09"]
 set_from: "1928-05-08"
 set_to: "1928-05-09"
 tags: []
-banner: "/media/in-my-beginning-is-my-end/s1e01-east-coker/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 1288
 discord: "1453502193926668361"
@@ -145,4 +144,4 @@ Suiren Makinami: Okay. Good.
 
 She walked away into the rain. Akane watched until she disappeared, then stood there longer still, umbrella dripping.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1453744002342977586/1453744002342977586)
+## TO BE CONTINUED

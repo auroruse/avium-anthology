@@ -20,7 +20,7 @@ discord: "1477748119117627566"
 *The midday sun gleamed through the open window of Elwood’s room, the rays casting warm streaks across his bed.*
 
 *He was sitting up and reading a blue covered book with an eye engraved on the cover with gilded coloring. There were no identifying marks outside of it besides the eye, no writer, no title, only the eye.*
-*Nearly 2 years ago, he’d been gifted this book by the man he worked for, and the woman who used him as a puppet and pawn. He must’ve read it hundreds of times by now. It was the only item of his of any entertainment value. *
+*Nearly 2 years ago, he’d been gifted this book by the man he worked for, and the woman who used him as a puppet and pawn. He must’ve read it hundreds of times by now. It was the only item of his of any entertainment value.*
 
 *It was theory. Theory for keeping a watchful eye on a large populace. Theory for keeping dissenters away from places where they could cause any harm to the State. Theory for molding men into workers, and one man into God. Into the Gestalt.*
 
@@ -58,7 +58,7 @@ George Elwood: So, do you want to do it here or did you have someplace else in m
 
 Dr. Emmerich Holden: We’ve arranged for a private room with the hospital administration. Please, follow us.
 
-*Elwood falls in step with the two as they begin traversing the hospital’s corridors. His right leg still hadn’t fully healed to what it once was, leading him to bend it as little as possible, at times dragging his feet a little. Soon, they enter a simple room on the 4th floor with a desk and 3 chairs. *
+*Elwood falls in step with the two as they begin traversing the hospital’s corridors. His right leg still hadn’t fully healed to what it once was, leading him to bend it as little as possible, at times dragging his feet a little. Soon, they enter a simple room on the 4th floor with a desk and 3 chairs.*
 
 Dr. Emmerich Holden: Please be seated on the opposite end. We’ll have to do some setup so please get comfortable.
 
@@ -80,7 +80,7 @@ George Elwood: I would ask them what caused it, and confront whoever caused it.
 
 *No change again. Reasonable questions with reasonable answers. Holden continued to jot down the results on two separate forms in front of him.*
 
-Special Agent DuPond: “You see an oversized book with pictures of exotic animals on the cover. The title is "Big-Game Hunting in Southeast Aphricia" Curious, you flip it open. There's a picture of a man standing with his foot on a dead Cape buffalo. You find yourself fascinated. You keep paging through it, seeing picture after picture of animals laid to waste. Each more gruesome than the last.”
+Special Agent DuPond: “You see an oversized book with pictures of exotic animals on the cover. The title is "Big-Game Hunting in Southeast Aphirica" Curious, you flip it open. There's a picture of a man standing with his foot on a dead Cape buffalo. You find yourself fascinated. You keep paging through it, seeing picture after picture of animals laid to waste. Each more gruesome than the last.”
 
 *Elwood didn’t respond. This was clearly to purely see his physical response. Out of the corner of his eye, he could see no change on the paper. DuPond side-eyes Holden for a moment before continuing again.*
 
@@ -107,7 +107,7 @@ George Elwood: No.
 
 Special Agent DuPond: You're crying. Why is that?
 
-*Again, Elwood hesitates. This should be such an easy question to answer, but he can’t find any reason for him to cry anymore. Would he cry losing a family member? No, definitely not anymore. Losing a friend? If he had any, maybe. *
+*Again, Elwood hesitates. This should be such an easy question to answer, but he can’t find any reason for him to cry anymore. Would he cry losing a family member? No, definitely not anymore. Losing a friend? If he had any, maybe.*
 
 *The only reason he’d have reason to cry anymore was fearing that these thoughts of his were speaking the truth. That the Shadow was right.*
 
@@ -143,7 +143,7 @@ George Elwood: Right… Back to the grindstone.
 
 Special Agent DuPond: Package on your bed’s a gift from back home by the way. Should open it. I’ll have to go and drop off the doctor at the embassy, but afterwards I’ll be here to pick you up.
 
-*Elwood took the package into his hands, weighing it and feeling its contents in his hands. It was relatively light for its size, and gave way to pressure slightly. He unfurled the twine and tore open the package. Inside was a brand new uniform for him. Olive green shirt and coat, khaki tie and pants, as well as a new officer’s cap. It was much less ceremonial and fancy than his last one. *
+*Elwood took the package into his hands, weighing it and feeling its contents in his hands. It was relatively light for its size, and gave way to pressure slightly. He unfurled the twine and tore open the package. Inside was a brand new uniform for him. Olive green shirt and coat, khaki tie and pants, as well as a new officer’s cap. It was much less ceremonial and fancy than his last one.*
 
 *Examining the coat, he noticed that three ribbons had been placed above the left pocket in a neat row. He personally never put his medals on display, he didn’t believe surviving wars was anything that should be flaunted around like that. Yet here they were. Civil War Victory Medal, Army Good Conduct Medal, and most peculiarly, a Purple Heart.*
 

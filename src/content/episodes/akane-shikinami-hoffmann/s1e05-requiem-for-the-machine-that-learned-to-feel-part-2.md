@@ -60,7 +60,7 @@ Akane Shikinami-Hoffmann: You know what Werner said to me during training? 'You'
 
 Masashi Miyamoto: I think you're interpreting it wrong.
 
-Akane Shikinami-Hoffmann: No, it was an assessment and he was right. I don't know who I am when I'm not being useful to someone. I'm an inostranka in Ishiski, Ishiskian in Arlbernia, Arlbernian in Nichirin, Nichirian nowhere. I'm whatever people need me to be because if I'm not something, I'm nothing.
+Akane Shikinami-Hoffmann: No, it was an assessment and he was right. I don't know who I am when I'm not being useful to someone. I'm an inostranka in Rudania, Rudanian in Arlbernia, Arlbernian in Nichirin, Nichirian nowhere. I'm whatever people need me to be because if I'm not something, I'm nothing.
 
 She was breathing irregularly now, the mask fully cracked.
 
@@ -116,7 +116,7 @@ Two people who understood loss too intimately.
 
 ### EARLY MAY
 
-Masashi Miyamoto: Tell me about Ishiski.
+Masashi Miyamoto: Tell me about Rudania.
 
 Masashi found Akane on break in the zen garden that Keiko used to walk. The air was warmer, spring turning to early summer.
 

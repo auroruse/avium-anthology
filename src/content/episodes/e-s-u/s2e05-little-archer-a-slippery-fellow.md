@@ -1,5 +1,5 @@
 ---
-title: "Little Archer, A Slippery Fellow"
+title: "Little Archer, a Slippery Fellow"
 series: "e-s-u"
 season: 2
 episode: 5
@@ -27,7 +27,7 @@ Max: -# Mrow.
 
 *He'd forgotten to refill his food bowl before going to bed.*
 
-*He paces over to the windowsill, jumping atop it and observing the sleeping giant as his tail swished between the multiple vases filled with flowers that sat next to the window. As he covered more of the incoming light, Snipes turned back to lay on his back.
+*He paces over to the windowsill, jumping atop it and observing the sleeping giant as his tail swished between the multiple vases filled with flowers that sat next to the window. As he covered more of the incoming light, Snipes turned back to lay on his back.*
 
 *The cat sprang itself into a smaller space, getting himself ready for what was to come next. It sprang from its place and directly onto this creature's belly.*
 
@@ -306,7 +306,9 @@ Arianne Malloran: Hi, this is General-of-the-Army Arianne Malloran. I need you t
 Voice on Phone: << Just a moment, thank you. >>
 
 *While waiting to be connected, she hastily wrote under the crossed over sentence:*
-*"RESERVE PHYSICIAN'S VISIT FOR A.M"*
+```hand
+RESERVE PHYSICIAN'S VISIT FOR A.M
+```
 *and jotted a check mark next to it.*
 
 # TO BE CONTINUED

@@ -240,7 +240,7 @@ Archer Maine: The bastard's drunk.
 
 Archer Maine: Get up.
 
-Vincent Stone: Whuh, whuzzat? I don't got time... *hic* for you. I'm the fuckin' *hic*, president of Elyshia...
+Vincent Stone: Whuh, whuzzat? I don't got time... *hic* for you. I'm the fuckin' *hic*, president of Elysia...
 
 Archer Maine: I said, GET UP!
 
@@ -274,7 +274,7 @@ Archer Maine: This one's for taking away Konrad...
 
 Vincent Stone: Burn... *hack*... in hell...
 
-Archer Maine: ** *And this is for Emilie.* **
+Archer Maine: ***And this is for Emilie.***
 
 *Archer then starts unloading into Stone's chest. Round after round tearing through flesh and bone as the president convulses from each hit. Eventually, the only sound in the room is the clicking of the empty pistol, and the final gurgles of President Vincent Stone.*
 

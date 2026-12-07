@@ -1,0 +1,262 @@
+{
+  "batch": 6,
+  "episodes": [
+    {
+      "id": "meetings/majesty-i-eyes-on-the-prize",
+      "about": "At MAJESTY's Rudanian base, Director Cassandra Conway makes Captain Farooq Ibn Raihan the fifth member of the Majestic Council (Head of Ground Operations), orders Kurotowa to find the names behind the Nichirian assassinations, and lays out the endgame of Operation Gotterdammerung, a Golden Coast revolt ending in the kidnapping of a senior Shogunal adviser. She leaves mid-meeting sick, and Foulke and Andersen quietly conclude she is pregnant.",
+      "date_note": "Set 1 August 1930, 17:43, as the column says. Conway says Kurotowa is still on a liaison mission in Ponurvia and will be back in a week or two. The text ends 'TO BE CONTINUED'; MAJESTY II is the continuation.",
+      "needs": [
+        { "what": "Who MAJESTY is, its Majestic Council, Conway, Kurotowa, Foulke, Andersen, and the dismissal of Grimm and the departure from the old base in 1929", "from": "majesty/s1e05-goodnight-emilie", "hard": true, "where": "'The seat for our Head of Ground Operations has been remaining vacant ever since the dismissal of Grimm last year'" },
+        { "what": "The Nichirian assassinations and the arrest of the intelligence director that Andersen calls 'two major political assassinations ... and their intelligence director behind bars'", "from": "nichirin/s2e12-escape-to-the-beginning", "hard": false, "where": "'Quite the eventful year its been for the Shogunate'" },
+        { "what": "Arianne Malloran as a politburo member who sympathised with MAJESTY ('that avenue has dried up')", "from": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out", "hard": false, "where": "'Malloran was always sympathetic towards the kind of ideals we uphold'" },
+        { "what": "That MAJESTY started the Genosa-Thorne war of 1929", "from": "majesty/s1e04-friends-of-mine", "hard": false, "where": "'Remember the scuffle between Genosa and the Thorne last year? ... We got it started.'" }
+      ],
+      "gives_away": [
+        { "what": "That Conway is pregnant (the father is left unsaid, with suspicion pointing at Kurotowa)", "of": "majesty/s1e06-heres-to-you" },
+        { "what": "That MAJESTY engineered the Golden Coast revolt and plans to seize a Shogunal adviser at the resulting Pentapartite meeting", "of": "war-room/operation-gotterdammerung" }
+      ],
+      "sets_up": [
+        { "what": "Operation Gotterdammerung: instructors already inside the Golden Coast, core phase waiting on a deal with Ponurvia", "used_by": "war-room/operation-gotterdammerung" },
+        { "what": "Farooq Ibn Raihan joins the Majestic Council", "used_by": "majesty/s1e06-heres-to-you" },
+        { "what": "Kurotowa is to be sent into Nichirin's yakuza underworld to find names", "used_by": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues" },
+        { "what": "Conway's view that the Unity State is the problem only while Archer Maine is Supreme Protector, and that the Internationale is a non-issue", "used_by": "meetings/majesty-ii-when-heavens-divide" }
+      ],
+      "after": "nichirin/s3e05-like-spinning-plates",
+      "before": "war-room/operation-erbsunde",
+      "place_why": "Set in early August 1930 and needs only the 1929 Majesty episodes; put it ahead of Erbsunde and MAJESTY II, which continue the same thread, and keep it in the stretch before nichirin/s3e06.",
+      "tier": "recommended",
+      "why": "It is the room where MAJESTY's Golden Coast plan and Conway's condition are set up, but the main story does not depend on it."
+    },
+    {
+      "id": "war-room/operation-erbsunde",
+      "about": "The Alemannian Bund (Arlbern's Army Groups A and B, Ymiria's Army Groups A to C, with Nichirian carrier support) invades Genosa and the dice play out the fall of Pozsony, the stalled and then successful assault on Szerencsehely and the capture of the Genosan leader Gyula Jr. as he flees toward Gothidonia. Genosan bombing of the Bund's airfields is mostly beaten off.",
+      "date_note": "Set 'September 1930'. The war lasted nine days (Kriemhilt, nichirin/s3e08); the peace talks on 27 September mention a bombing three days earlier, so the war ran roughly 15 to 24 September. The Taishaku arrives on the third turn here, but Dry Season says it was 'still docked in Klagenhafen from the Genosan deployment'.",
+      "needs": [
+        { "what": "Why Genosa is a target: the Gyula regime, the Treaty of Dambova and the earlier Invasion of the Thorne", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": false, "where": "Arlbern annexing Fehervaros and Sombathar; Genosa's border fortifications and 'Core Territory' modifiers" },
+        { "what": "What the Alemannian Bund is (the Arlbern, Ymiria, Nordmark association) and that Nichirin fights alongside it", "from": "meetings/1st-conference-of-alemannian-nations", "hard": false, "where": "'Alemannian Bund' flag hoisted over Jolet Castle; 'Bund forces'" }
+      ],
+      "gives_away": [
+        { "what": "The Second Genosan War is lost by Genosa in days: Pozsony and Szerencsehely fall and Gyula Jr. is captured", "of": "nichirin/s3e06-how-to-disappear-completely" }
+      ],
+      "sets_up": [
+        { "what": "Genosa's defeat and the capture of Gyula Jr., the basis of the peace terms", "used_by": "meetings/the-second-genosan-war-peace-talks" },
+        { "what": "The Bund-Nichirin joint operation that Wagner and Leopold later cite as proof the armies can act as one", "used_by": "meetings/2nd-conference-of-alemannian-nations" },
+        { "what": "Gyula Jr. is out of the way, freeing the Bund to turn to Shivon", "used_by": "meetings/dry-season" }
+      ],
+      "after": "meetings/majesty-i-eyes-on-the-prize",
+      "before": "meetings/the-exchange-of-igo-scetsak",
+      "place_why": "The war must come before its peace talks, and nichirin/s3e06 and s3e08 already treat it as over.",
+      "tier": "recommended",
+      "why": "The main story refers to the nine-day war as done and does not retell it, but a newcomer loses only colour, not plot, by skipping the dice."
+    },
+    {
+      "id": "meetings/the-exchange-of-igo-scetsak",
+      "about": "A Sidanyan Interior Agency captain, Iso Stronski, receives the hooded and unconscious traitor Igo Scetsak from a Genosan officer, Malvor, at the border while Sidanyan troops stand ready to attack the south. The two soldiers exchange a courteous farewell.",
+      "date_note": "Set 'September 1930', consistent with the war: Sidanyan troops are lined up along the Genosan border 'save for Berumistad'. No day is given.",
+      "needs": [
+        { "what": "Who Igo Scetsak is and why Sidanya wants him as a traitor", "from": "meetings/e-s-u-sidanya-summit", "hard": false, "where": "'returning this dog to us, comrade'; Igo also appears in Kakugi I and III, Peacekeepers and the First Radagorsk Conference" },
+        { "what": "That Genosa is at war with the Bund and Sidanya has taken a hostile line to it", "from": "war-room/operation-erbsunde", "hard": false, "where": "'I know your nation wages war, my nation opposes yours'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Igo Scetsak back in Sidanyan hands for trial in Groscown", "used_by": "unknown" }
+      ],
+      "after": "war-room/operation-erbsunde",
+      "before": "meetings/majesty-ii-when-heavens-divide",
+      "place_why": "It happens during the Genosan war, so it sits just after Erbsunde.",
+      "tier": "optional",
+      "why": "A 274-word hand-over scene about a Sidanyan side story that touches the main line only at the edge of the Genosan war."
+    },
+    {
+      "id": "meetings/majesty-ii-when-heavens-divide",
+      "about": "In a Molotovska restaurant, Conway meets Rudania's Commissar of Internal Security Alexey Gromov. She proposes routing Rudanian payments through a MAJESTY-staffed design agency to hide the money trail from Elysian intelligence, and floats an unofficial idea of tying the E.S.U. to the Internationale through a huge military investment fund.",
+      "date_note": "24 September 1930, as given. Conway says Genosa is 'currently in progress of being trampled', which fits the last days of Erbsunde.",
+      "needs": [
+        { "what": "Who Conway and MAJESTY (the 'Agentsvo') are and that they are based in Rudania", "from": "majesty/s1e05-goodnight-emilie", "hard": true, "where": "'the Agentsvo would prefer if our funding were not to run out'" },
+        { "what": "Rudania, the Internationale, and the Order (Shivon) as the 'world's two greatest enemies'", "from": "meetings/majesty-i-eyes-on-the-prize", "hard": false, "where": "'The world's two greatest enemies at this time are the Order and Genosa'" },
+        { "what": "Archer Maine as head of the Unity State (E.S.U.) and its stance on controversial acts", "from": "archer-maine/s1e02-the-unknown-soldier", "hard": false, "where": "'as long as the E.S.U has a certain Archer Maine in charge'" }
+      ],
+      "gives_away": [
+        { "what": "That Orlov's successor will be Drevnikov or Chernov, with Gromov saying he keeps his post whoever wins", "of": "e-s-u/s2e04-you-know-my-name" }
+      ],
+      "sets_up": [
+        { "what": "A MAJESTY design agency fronting Rudanian funding", "used_by": "unknown" },
+        { "what": "Conway's idea of an E.S.U. military and R&D slush fund to bind it to the Internationale", "used_by": "unknown" },
+        { "what": "Rudania has only 38 people who know MAJESTY exists", "used_by": "unknown" }
+      ],
+      "after": "meetings/the-exchange-of-igo-scetsak",
+      "before": "meetings/the-second-genosan-war-peace-talks",
+      "place_why": "It continues MAJESTY I, refers to Genosa being overrun, and predates the 27 September peace talks.",
+      "tier": "recommended",
+      "why": "It shows what MAJESTY wants from Rudania and the E.S.U. but no main-story episode retells or depends on it."
+    },
+    {
+      "id": "meetings/the-second-genosan-war-peace-talks",
+      "about": "In a railway carriage at Fehervaros, Alexander von Bismarck and Kriemhilt von Bismarck, for the Bund and the Pentapartite, dictate terms to the Genosan delegate Jozsef Imre. Reparations go from the proposed 4 billion to 10 billion over fifteen years, the army is capped at 220,000, Genosa gets back Fehervaros and Sombathar, a Nitravian state is created, and a Bund-approved interim government oversees rebuilding for one to three years.",
+      "date_note": "27 September 1930, as given. The text says the army limit will 'increase from 300k to 220k', plainly a slip for 'decrease'.",
+      "needs": [
+        { "what": "The Second Genosan War and the capture of Gyula Jr. at the Gothidonian border", "from": "war-room/operation-erbsunde", "hard": true, "where": "'Your last head of state was pulled from a truck at the Gothidonian border'; 'nine days'; 'lost over Szerencsehely'" },
+        { "what": "The Treaty of Dambova and the Invasion of the Thorne reparations", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": false, "where": "'on top of the still existing reparations of the Treaty of Dambova'" },
+        { "what": "Who Kriemhilt von Bismarck is and why a Nichirian official speaks for the Pentapartite", "from": "nichirin/s3e01-beautiful-world", "hard": false, "where": "'Pentapartite Advisor Kriemhilt von Bismarck (YMR/NCH)'" }
+      ],
+      "gives_away": [
+        { "what": "The Genosan government after Gyula Jr. is a Bund-supervised interim government, a template reused for Shivon", "of": "meetings/shamal" }
+      ],
+      "sets_up": [
+        { "what": "The Bund-run interim government model and the 'Bund destroyed the Gyula dictatorship' claim Kriemhilt uses against Parkside", "used_by": "meetings/shamal" },
+        { "what": "Kriemhilt and Alexander von Bismarck as the Bund-Nichirin pairing", "used_by": "meetings/fifth-pentapartite-conference" },
+        { "what": "The war is over and Gyula Jr. 'resolved', freeing the Bund for Shivon", "used_by": "meetings/dry-season" }
+      ],
+      "after": "meetings/majesty-ii-when-heavens-divide",
+      "before": "nichirin/s3e06-how-to-disappear-completely",
+      "place_why": "It closes the war, and nichirin/s3e06 already mentions newspaper coverage of the peace talks.",
+      "tier": "recommended",
+      "why": "It is the settlement of the Genosan war that Nichirin's story takes as known, and the first room for Kriemhilt, but no later plot hangs on its terms."
+    },
+    {
+      "id": "meetings/dry-season",
+      "about": "At Bachstadt in the Ymirian colony of Divia, Kriemhilt von Bismarck for Nichirin presses Ymiria's Sven Ullrichs and Varahmehr's Arsalan Ershadi to join a coalition to topple Shneerson's Shivon. Both agree: the Bund stages 350,000 men in Divia, Varahmehr contributes volunteers, fuel and refuge, the exiled SDF under Baruch supplies legitimacy, and Nichirin's Fifth Fleet and the Taishaku provide the navy.",
+      "date_note": "9 November 1930, as given. nichirin/s3e08 (dated 13 October) already has Kriemhilt 'sailing to a conference that will end Mendel Shneerson's government', so the voyage precedes this meeting by weeks.",
+      "needs": [
+        { "what": "The Shneerson regime's persecution of the Nabataean people and its labour camps, and Nichirian sanctions", "from": "shneerson/s1e02-blood-and-iron", "hard": true, "where": "'a small man ... who has decided that the fastest way to feel large is to exterminate the people he finds inconvenient'; 'labor camps'" },
+        { "what": "The Genosan war and Gyula Jr. just finished", "from": "meetings/the-second-genosan-war-peace-talks", "hard": false, "where": "'the state of Genosa ruled by Gyula Jr. ... that problem has now been resolved'" },
+        { "what": "Varahmehr's federation, its Compact and its Shushtari community", "from": "varahmehr/s1e01-thirty-three-to-twenty-four", "hard": false, "where": "'our Compact', 'Article Nine', 'Seven percent Shushtari'" },
+        { "what": "Baruch and the SDF in exile in Varahmehr", "from": "god-and-shivon/s1e05-the-man-in-the-ring", "hard": false, "where": "'we are currently housing the SDF'" }
+      ],
+      "gives_away": [
+        { "what": "That Shneerson's regime will be overthrown by force", "of": "shneerson/s1e02-blood-and-iron" }
+      ],
+      "sets_up": [
+        { "what": "The coalition for the Shivon campaign: Divia as staging ground, 350,000 Ymirian troops, Varahmehri volunteer corps, Nichirian Fifth Fleet", "used_by": "war-room/operation-monsoon" },
+        { "what": "Varahmehr's promise that it will no longer be quiet", "used_by": "meetings/shamal" }
+      ],
+      "after": "varahmehr/s1e09-sayeh",
+      "before": "war-room/operation-monsoon",
+      "place_why": "It is the planning meeting for Monsoon and sits where the main line already has it.",
+      "tier": "recommended",
+      "why": "It shows how the Shivon coalition was agreed, which gives the later Kamiya trial and Kyougoku scenes their setting, though no plot is lost without it."
+    },
+    {
+      "id": "war-room/operation-monsoon",
+      "about": "The Nichirian Fifth Fleet, Ymiria's Divian colonial army and a Varahmehri volunteer corps attack Shivon on 1 December 1930. Carrier air raids destroy the navy and airfields, Deyre Zor and Aram are taken, Mendel Shneerson is killed when the Directorate Complex at Eretz is levelled, the Hasmonean Temple is destroyed, and Shivon surrenders.",
+      "date_note": "Set 1 December 1930, the start date. nichirin/s4e01 puts Shneerson's death on 11 December, the Temple strike on the evening of 19 December and the surrender on the 20th; the war room has the Temple fall after Shneerson's death and just before the surrender, which fits. The war room tally has Shivon's air force at 1,163 of 1,928 early on, against Kamiya's 'reduced by three quarters' in s4e01.",
+      "needs": [
+        { "what": "The coalition and its roles, agreed at Bachstadt", "from": "meetings/dry-season", "hard": false, "where": "Kolonialarmee Divia, Sepah-e Davtalab (Varahmehr volunteers), Fifth Fleet" },
+        { "what": "Mendel Shneerson and the Shivonite Order as the enemy", "from": "shneerson/s1e01-the-storm-approaches", "hard": false, "where": "'Mendel Shneerson, Supreme Director of Shivon'; 'Moshe Cohen'" }
+      ],
+      "gives_away": [
+        { "what": "Shneerson is killed and the Hasmonean Temple destroyed by Nichirian aircraft", "of": "nichirin/s4e01-nulla-poena-sine-lege" },
+        { "what": "The Shivonite surrender", "of": "downfall/s1e01-a-new-end" }
+      ],
+      "sets_up": [
+        { "what": "The destruction of the Hasmonean Temple, which Kyougoku is tried for", "used_by": "nichirin/s4e01-nulla-poena-sine-lege" },
+        { "what": "Shneerson's death and the surrender that open the settlement talks", "used_by": "meetings/shamal" },
+        { "what": "Shivon crushed from the air and sea, the coalition's template for the Bund and Nichirin as a pair", "used_by": "meetings/fifth-pentapartite-conference" }
+      ],
+      "after": "meetings/dry-season",
+      "before": "meetings/shamal",
+      "place_why": "It is the war the Bachstadt meeting plans and the Shamal settlement ends.",
+      "tier": "recommended",
+      "why": "nichirin/s4e01 recounts its key events in testimony, so a newcomer can follow the main story without the dice, though the main line currently lists it as required."
+    },
+    {
+      "id": "meetings/shamal",
+      "about": "At Bachstadt, the coalition (Kriemhilt for Nichirin, Ullrichs for Ymiria, Ershadi for Varahmehr) dictates the settlement to Shivon's provisional leader Ruben Gelbart. Terms are reparations, a tribunal for the Order's camp builders, supervised elections with every exile party, return of the displaced, joint reconstruction of the Hasmonean Temple under Hasmonean direction, a neutral interim government, and long oversight of Shivon's Southeastern Aphirican colony. Kriemhilt falls asleep mid-sentence.",
+      "date_note": "12 January 1931, as given. It falls a week before the Kyougoku trial in nichirin/s4e01 (19 January); Kriemhilt says Kyougoku is in Shinkeisei 'answering questions' about the Temple.",
+      "needs": [
+        { "what": "The Shivon campaign, Shneerson's death and the Temple's destruction", "from": "war-room/operation-monsoon", "hard": true, "where": "'Shneerson has been killed, the Directorate is no more, and worst of all, our holiest site has been decimated'" },
+        { "what": "The coalition's agreement and the participants", "from": "meetings/dry-season", "hard": false, "where": "'for the second time in two months'; Ershadi's promise that Varahmehr 'will not be quiet'" },
+        { "what": "The Genosan interim government that Ullrichs cites as the model", "from": "meetings/the-second-genosan-war-peace-talks", "hard": false, "where": "'As the Bund did in Genosa'" }
+      ],
+      "gives_away": [
+        { "what": "Admiral Kyougoku is being prosecuted for the Temple strike", "of": "nichirin/s4e01-nulla-poena-sine-lege" }
+      ],
+      "sets_up": [
+        { "what": "Nichirin pays for the Temple's reconstruction; Shizuhata has already reallocated the funds", "used_by": "unknown" },
+        { "what": "A tribunal for the Order's officers and supervised elections", "used_by": "unknown" },
+        { "what": "Bund and Varahmehr oversight of Shivon's Southeastern Aphirican colony over 10 to 20 years", "used_by": "unknown" }
+      ],
+      "after": "war-room/operation-monsoon",
+      "before": "downfall/s1e01-a-new-end",
+      "place_why": "It is the settlement that ends the Shivon war and comes a week before the trial of Kyougoku.",
+      "tier": "recommended",
+      "why": "It fixes the terms Shivon lives under afterwards and shows Kriemhilt at full register, but s4e01 does not need it."
+    },
+    {
+      "id": "meetings/fifth-pentapartite-conference",
+      "about": "At Veynach, Kriemhilt von Bismarck, now High Commissioner of the Aureate Co-Prosperity Sphere (the Korin), presents the Shogunate's decree turning its territories into self-governing constituent states. Elvester's Lord Parkside attacks it, the Shogun's meeting with Archer Maine and the Bund's drift, then walks out. Kriemhilt and Leon von Bach of the Bund agree to keep Pentapartite provisions between Nichirin and the Bund alone.",
+      "date_note": "1 March 1931, as given. Kriemhilt says she has worked on the framework 'for a year' and that Nichirin and the Bund 'destroyed the Shneerson dictatorship', which fits the January settlement.",
+      "needs": [
+        { "what": "That the Bund and Nichirin ousted Gyula Jr. and Shneerson without Elvester", "from": "war-room/operation-monsoon", "hard": false, "where": "'The Bund destroyed the Gyula dictatorship ... then Nichirin and the Bund destroyed the Shneerson dictatorship'" },
+        { "what": "MAJESTY and the Henekuro Revolt in the Golden Coast", "from": "war-room/operation-gotterdammerung", "hard": false, "where": "'MAJESTY lit the match in Henekuro'; 'What happened in the Golden Coast'" },
+        { "what": "The Shogun's meeting with Archer Maine over Hyperborea", "from": "beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace", "hard": false, "where": "'Nichirin and the Elysian State of Unity share operational interests in Hyperborea'" },
+        { "what": "The Niiyama Agreements with Guandong, five years earlier", "from": "meetings/niiyama-conference", "hard": false, "where": "'We signed the Niiyama Agreements with Guandong five years ago'" }
+      ],
+      "gives_away": [
+        { "what": "Elvester and Arvernois leave and the Pentapartite breaks up", "of": "meetings/2nd-conference-of-alemannian-nations" }
+      ],
+      "sets_up": [
+        { "what": "The Aureate Co-Prosperity Sphere (Korin) framework and Kriemhilt's new title of High Commissioner", "used_by": "sundown/s1e01-red-sorghum" },
+        { "what": "The collapse of the Pentapartite and the Bund-Nichirin pact", "used_by": "meetings/2nd-conference-of-alemannian-nations" },
+        { "what": "Elvester's break with Nichirin, with King Emeric II no longer trusting the Shogun", "used_by": "unknown" }
+      ],
+      "after": "nichirin/s4e02-kakugi-iv",
+      "before": "meetings/2nd-conference-of-alemannian-nations",
+      "place_why": "It comes in March 1931 after the Kakugi IV session and leads directly into the Alemannian conference.",
+      "tier": "recommended",
+      "why": "It is where the Pentapartite ends and the Korin is born, which later Nichirian episodes treat as given, though they explain enough to follow."
+    },
+    {
+      "id": "meetings/2nd-conference-of-alemannian-nations",
+      "about": "At the Palace of Akenau, Ymiria's King Klaus II, Arlbern's Archduke Leopold IV and Nordmark's Chancellor Wagner agree to unite into one federal state, the Alemannian Confederation, with a Helvetican-style council, equal seats in the state chamber and a unified general staff in Franmark. Kriemhilt names it and drafts the communique over Wagner's resentment; a third conference is set for June.",
+      "date_note": "5 April 1931, as given. Thirteen months after the First Conference (15 February 1930 in meetings.tsv) is a stretch, which may mean it was in March 1930; the text itself says 'around a year ago'.",
+      "needs": [
+        { "what": "The First Conference of Alemannian Nations, where the Bund was created", "from": "meetings/1st-conference-of-alemannian-nations", "hard": true, "where": "'thirteen months after the first time'; 'I named the Bund in twenty seconds'" },
+        { "what": "The collapse of the Pentapartite", "from": "meetings/fifth-pentapartite-conference", "hard": true, "where": "'no Pentapartite observer with him this time, because there was no Pentapartite to observe for'" },
+        { "what": "Operations Erbsunde and Monsoon as proof of joint command", "from": "war-room/operation-erbsunde", "hard": false, "where": "'Erbsunde and Monsoon already proved that your armies can function as a single system'" }
+      ],
+      "gives_away": [
+        { "what": "The three Alemannian nations merge into the Alemannian Confederation with a Franmark capital", "of": "meetings/meeting-of-the-three" }
+      ],
+      "sets_up": [
+        { "what": "The Alemannian Confederation, its name, structure and unified general staff", "used_by": "the-engawa/s1e02-the-body-keeps-the-score" },
+        { "what": "A third conference in June 1931 to review the charter", "used_by": "unknown" },
+        { "what": "Wagner's resentment of Kriemhilt as a foreign official authoring Alemannian documents", "used_by": "unknown" }
+      ],
+      "after": "meetings/fifth-pentapartite-conference",
+      "before": "meetings/shogunate-delegation-to-perovska-aktau-and-kyakhta",
+      "place_why": "It follows the Pentapartite's collapse, which is its stated reason, and precedes the May delegation.",
+      "tier": "recommended",
+      "why": "It founds the Confederation that the later Engawa episode and the Alemannian side of the story take as known, but the main Nichirin plot does not turn on it."
+    },
+    {
+      "id": "meetings/shogunate-delegation-to-perovska-aktau-and-kyakhta",
+      "about": "Marshal-Admiral Suiren Makinami visits Perovska, the White rump state of the Rudanian civil war. At Aktau, Lt. General Melkumov and Minister Akseneev offer a naval base and air academy and then propose a Shogunate-built chemical weapons facility with a southern frontier as a proving ground; she says this must go to Shinkeisei and the conversation did not happen. At Kyakhta Governor-General Skobelev concludes Nichirian recognition, basing and embassies.",
+      "date_note": "Set 'May 1931'. Skobelev is titled Maj. General in the description and Governor-General in the dialogue; Makinami and Perovska are the only Nichirin leads present.",
+      "needs": [
+        { "what": "Makinami, her aide Soma and Kyougoku as Nichirian admirals, and the Guandong campaign", "from": "nichirin/s1e12-ode-und-leer-das-meer", "hard": false, "where": "'the maneuvers and air campaign in Guandong'; 'Kyougoku. Ha!'" },
+        { "what": "The Rudanian civil war that left Perovska as the White remnant", "from": "e-s-u-one-offs/the-unknowing", "hard": false, "where": "'the Red scourge'; 'the civil war has taken its toll'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Nichirian recognition of Perovska, a naval base at Aktau, an air academy and an attache program", "used_by": "meetings/soldiers-defying-borders" },
+        { "what": "A secret chemical weapons facility in Perovska's heartland, deniable by both governments", "used_by": "unknown" }
+      ],
+      "after": "meetings/2nd-conference-of-alemannian-nations",
+      "before": "war-room/operation-knightfall",
+      "place_why": "Its date is May 1931, after the Alemannian conference, and it sits before the 1932 section opens.",
+      "tier": "optional",
+      "why": "It concerns a side nation and a secret Perovskan deal the main story does not pick up, with Makinami's presence the only link."
+    }
+  ],
+  "notes": [
+    "Main-line.yaml currently lists operation-monsoon as required. nichirin/s4e01 retells Monsoon's outcome (Shneerson killed on the 11th, Temple struck on the 19th, surrender on the 20th) in testimony, so I rate it recommended; the person ordering these may prefer to keep it required because it is the event the trial is about.",
+    "Dates in the text and the main story differ slightly: nichirin/s3e08 is dated 13 October 1930 yet has Kriemhilt already sailing to the conference that is Dry Season on 9 November, and nichirin/s3e06 (dated 3 October) mentions the peace talks held on 27 September. Placing Majesty I, Erbsunde, Igo, Majesty II and the peace talks directly before s3e06 fits the story's own references even though the main line's nearby entries are not strictly in date order.",
+    "Operation Gotterdammerung (war-room, 1930-08) is not in my batch but is the Golden Coast operation that MAJESTY I sets up and that the Fifth Pentapartite Conference refers to as the Henekuro Revolt; it should be placed after MAJESTY I.",
+    "The Second Genosan War: Peace Talks has a typo ('increase from 300k to 220k'), and the war room's Taishaku arrives mid-war while Dry Season says it was 'docked in Klagenhafen from the Genosan deployment', which agree.",
+    "meetings.tsv lists the 1st Conference of Alemannian Nations at 1930-02-15, but the 2nd Conference says 'thirteen months after the first time', which would put it at March 1930, and also says 'around a year ago'. The mismatch is minor, and the 1st conference is already in main-line.yaml.",
+    "Operation Monsoon's forces block has a malformed row ('Mortars: 2,600Engineers = 46,200') for the Divian Theater, and the war room contains an out-of-character joke line ('Wallahi bro') and a tenor gif link; neither affects the plot.",
+    "Shogunate Delegation to Perovska has no 'banner' or header block, a fragmentary format, but is a complete scene; MAJESTY I ends with 'TO BE CONTINUED' and is continued only partly by MAJESTY II (Conway and Gromov), so there may be a missing third part.",
+    "Shamal and Fifth Pentapartite both give Kriemhilt different offices (Minister of Colonial Affairs in Nov 1930 and Jan 1931, High Commissioner of the Korin by 1 March 1931), which fits the Korin decree being issued between them."
+  ]
+}

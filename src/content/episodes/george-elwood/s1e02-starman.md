@@ -259,7 +259,9 @@ George Elwood: It's not working!
 
 *He pulled out a small paintbrush and a container of black paint, scribbling onto the container's surface in big, black and bold letters:*
 
-**MERRY CHRISTMAS FROM SGT. GRAVER**
+```label
+MERRY CHRISTMAS FROM SGT. GRAVER
+```
 
 *He chuckled a little at his handiwork, before carefully examining the fuse lines were secured properly, and that the dynamite hadn't gone loose from where it'd been tied down. He finally stood up, before turning around to start backtracking to where Elwood had set up the detonator.*
 

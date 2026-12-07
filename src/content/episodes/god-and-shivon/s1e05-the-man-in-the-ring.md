@@ -1,5 +1,5 @@
 ---
-title: "The Man in the Ring."
+title: "The Man in the Ring"
 series: "god-and-shivon"
 season: 1
 episode: 5
@@ -19,7 +19,7 @@ discord: "1495073753384882258"
 
 *The city is bustling with businesses and traffic. Desert mountains can be seen in the far distance, and the Great Hasmonean Temple sits atop a hill, the holiest place in all of the Hasmonean world. In the High Directorate Tower, Shneerson stands on his balcony, a cigar in his mouth and his hands in his trench coat. The heat doesn’t bother him, and he admires the view of the holy city.*
 
-*His office is adorned with decorations: golden plates, a menorah on the desk, and a copper statuette of the Nazerene on the cross that he bought as a souvenir back when he lived in Genosa for two years. Papers are scattered all over his oak table, clearly disorganized. On the wall, a map of Shivon is pinned with nails, showing cities, towns, roads, and landmarks.*
+*His office is adorned with decorations: golden plates, a menorah on the desk, and a copper statuette of the Nazerene on the cross that he bought as a souvenir back when he lived in Turulia for two years. Papers are scattered all over his oak table, clearly disorganized. On the wall, a map of Shivon is pinned with nails, showing cities, towns, roads, and landmarks.*
 
 *Shneerson goes back inside once the sun rises high enough to heat the land more drastically. He runs his hand over the oak table, admiring the texture, then throws out his cigar and lights a new one shortly after. He coughs, years of smoking clearly leaving their mark on his health. He sits in his leather work chair and begins writing in his diary.*
 

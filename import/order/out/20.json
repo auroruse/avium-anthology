@@ -1,0 +1,365 @@
+{
+  "batch": 20,
+  "episodes": [
+    {
+      "id": "gruppa-krovi/s1e01-a-star-called-ignis",
+      "about": "23 June 1934, Kōrihama: a MAJESTY remnant led by Guinevere beats Commodore Nicholas Andersen for the company's hidden money until Goro Kurotowa, backed by Larry Foulke on the radio, kills the guards, frees him and blows up the warehouse stock of M12 explosives. Andersen's Elysian passport is left among the burning crates.",
+      "needs": [
+        { "what": "What MAJESTY was, that Cassandra Conway built and ran it, and that she is dead", "from": "majesty", "hard": true, "where": "Andersen: 'But... Conway's dead...' / 'She WAS the architecture'; Guinevere: 'the architecture she built marches on'" },
+        { "what": "That Andersen is a former MAJESTY Commodore who ran from the organisation, and who Kurotowa and Foulke ('Pixy') are to him", "from": "majesty", "hard": true, "where": "Guinevere: 'Thought you could run out on us?' / 'traitor'; Kurotowa: 'Commodore, it's me'. Andersen is in the e-s-u-one-offs cast list but not majesty's, so the exact source episode is unknown" },
+        { "what": "That 'M12' stencilling marks MAJESTY's branch in Elysia, and that the company has front companies, caches and bank accounts left over after its fall", "from": "The Fall of MAJESTY (war room)", "hard": false, "where": "Kurotowa reads 'M12' on the nitroglycerin crate; Guinevere asks for the 'company's remaining assets'" },
+        { "what": "That Kurotowa was thought dead and has spent 'the past year' clearing a bounty off himself and Foulke", "from": "unknown", "hard": false, "where": "Foulke: 'Considering the past year...' / 'all the work you put into getting it off of us'. The source is not named in the text" }
+      ],
+      "gives_away": [
+        { "what": "Conway is dead and MAJESTY did not end with her: a stay-behind group still runs on her 'architecture' in 1934", "of": "majesty" },
+        { "what": "Goro Kurotowa and Larry Foulke survived the end of MAJESTY, and Andersen survived too and was hunted afterwards (exact episode unknown; likely majesty s1e06 and The Fall of MAJESTY)", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Goro Kurotowa", "with": "majesty", "how": "central" },
+        { "name": "Larry Foulke (Pixy)", "with": "majesty", "how": "appears" },
+        { "name": "Nicholas A. Andersen", "with": "e-s-u-one-offs", "how": "appears" },
+        { "name": "Cassandra Conway", "with": "majesty", "how": "mentioned" },
+        { "name": "MAJESTY / M12", "with": "majesty", "how": "central" },
+        { "name": "Kōrihama, Nichirin (the action takes place in its industrial zone)", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It is the first look at what the MAJESTY survivors did after the main line's MAJESTY story ended, and adds no plot a newcomer needs."
+    },
+    {
+      "id": "gruppa-krovi/s1e02-summer-is-ending",
+      "about": "20 August 1934: Kurotowa tracks Farooq Ibn Raihan's Nabatean militants to a cave base in the Shivonian desert, overhears his plan for a decades-long campaign against Shivon, is caught, and talks Farooq down by admitting he made a deal that let MAJESTY's survivors escape. Farooq agrees to hear his offer.",
+      "needs": [
+        { "what": "Who Kurotowa is and that Farooq believes him dead and a traitor who 'sold us all out'", "from": "majesty", "hard": true, "where": "Farooq: 'he's supposed to be dead' / 'You sold out?'; Kurotowa: 'I hashed out a deal'. The deal itself is not described here; the Fall of MAJESTY is the likeliest source (guess)" },
+        { "what": "Shivon's persecution of the Nabateans, the grievance behind Farooq's plan to drive 'the last of their kind into the sea'", "from": "resistance", "hard": false, "where": "Farooq: 'for every Nabatean life they snuffed out, 3 hasmonite mongrels will be taken'; Kurotowa: 'responding to genocide with more genocide'. The text explains it only in outline" },
+        { "what": "Andersen's rescue in Kōrihama", "from": "gruppa-krovi/s1e01-a-star-called-ignis", "hard": false, "where": "Kurotowa: 'They beat Andersen within an inch of his life... when I dragged him out of the warehouse'" }
+      ],
+      "gives_away": [
+        { "what": "Kurotowa survived the end of MAJESTY because he made a private deal (Farooq calls it selling out MAJESTY)", "of": "The Fall of MAJESTY (war room)" }
+      ],
+      "shares": [
+        { "name": "Shivon, the Nabatean Desert, Hasmonean Shivon and the Nabatean cause (Farooq's base)", "with": "resistance", "how": "central" },
+        { "name": "Shivon's treatment of Nabateans (camps, 'genocide')", "with": "s-is-for-survival", "how": "mentioned" },
+        { "name": "Varahmehr (Varamehr), whose possible intervention in Shivon Farooq dismisses", "with": "the-southern-question", "how": "mentioned" },
+        { "name": "Nichirin ('You from the Nichirians?')", "with": "nichirin", "how": "mentioned" },
+        { "name": "Farooq Ibn Raihan, Kurotowa, MAJESTY's 'M12' crates", "with": "majesty", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It widens the world to Shivon's Nabatean resistance but touches the main line only through Kurotowa's survival."
+    },
+    {
+      "id": "gruppa-krovi/s1e03-the-star",
+      "about": "3 September 1934, on a jungle island off the Ponurvian coast: Kurotowa tells Foulke, Andersen and Farooq that unknown loyalists of the dead Conway are hunting MAJESTY's survivors. He decides to build a legitimate mercenary firm for people abandoned by their nations, called Militaires Sans Frontières, Soldiers Without Borders.",
+      "needs": [
+        { "what": "That Conway was executed on 11 May 1933 and what MAJESTY was", "from": "majesty/s1e06-heres-to-you", "hard": true, "where": "Farooq: 'What, Conway escaped?'; Kurotowa: 'Our people in Elysia confirmed she was executed on the 11th of May last year.' The date is the same as that episode's in-world date, so the identification is my inference" },
+        { "what": "Andersen's rescue and Farooq's recruitment", "from": "gruppa-krovi/s1e02-summer-is-ending", "hard": false, "where": "Farooq arrives dirty and complaining as Kurotowa's guest; Andersen, still hurt, sits in the room" }
+      ],
+      "gives_away": [
+        { "what": "Conway's execution on 11 May 1933 in Elysia, stated flatly", "of": "majesty/s1e06-heres-to-you" },
+        { "what": "That someone with a MAJESTY connection and loyalty to Conway still survives, running an operation the survivors were not told of", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Cassandra Conway (execution date)", "with": "majesty", "how": "mentioned" },
+        { "name": "Goro Kurotowa, Larry Foulke, Nicholas Andersen (the survivors' new organisation)", "with": "majesty", "how": "central" },
+        { "name": "Elysia (people in Elysia confirm Conway's death)", "with": "majesty", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It names the mercenary firm the survivors found and sets up an unnamed enemy, which no episode in this batch resolves, and it is not needed to follow the main line."
+    },
+    {
+      "id": "resistance/s1e01-binkowicz-its-time-to-go",
+      "about": "November 1928, Prauvenberg, Arlbern: exiled Shivonians and Nabateans fill a rented warehouse as singer Birtha Kirshner debuts a protest song against Binkowicz, backed by her husband Sayeed and Ahmad Tabril. The crowd cheers and the group decides to wait for what comes next.",
+      "needs": [
+        { "what": "Who Binkowicz is and what his regime has done in Shivon (the ethnic cleansing of Nabateans, camps in the desert)", "from": "binkowicz", "hard": false, "where": "Birtha: 'a dictatorship ruled by a cruel man named Joseph Binkowicz'; Sayeed's family is 'locked away in some camp in the middle of the desert'. The dictator is named Thomas in the binkowicz and god-and-shivon cast lists and Joseph here" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Binkowicz, the dictator of Shivon", "with": "binkowicz", "how": "central" },
+        { "name": "Shivon's regime and the Nabatean camps", "with": "s-is-for-survival", "how": "mentioned" },
+        { "name": "Arlbern (Prauvenberg), host of the exiles", "with": "arlbern-1926", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A self-contained Shivon exile story with no main-line character or event."
+    },
+    {
+      "id": "resistance/s1e02-afterthought",
+      "about": "A few weeks later the group's membership has reached about 520 and they buy the warehouse. A night at a bar turns into a brawl, then into a shootout with two agents of Binkowicz's KUA who try to buy information on the resistance. Guyan Malachi and many bystanders die and Birtha, Sayeed and Ahmad are badly wounded.",
+      "needs": [
+        { "what": "Birtha's group and the song concert that made them known to Binkowicz", "from": "resistance/s1e01-binkowicz-its-time-to-go", "hard": false, "where": "KUA Agent: 'Binkowicz heard about your little event a few weeks ago... He actually liked your song'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Binkowicz and his intelligence service (KUA, acronym not explained)", "with": "binkowicz", "how": "mentioned" },
+        { "name": "Nabataean persecution in Shivon", "with": "gruppa-krovi", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A cliffhanger side story about the Shivon resistance with no main-line characters."
+    },
+    {
+      "id": "turulia/s1e01-the-world-that-eats-you-alive",
+      "about": "17 November 1929, Szerencsehely, Genosa: General Bartek Kaminiski tells Defence Minister Jozsef Benedek the state needs a scapegoat for the army's heavy losses. Benedek will stand trial, and if he cooperates his family will be spared.",
+      "needs": [
+        { "what": "That General Tomas Gyula, the former dictator whose portrait hangs in the office, is dead, and that a bloody military failure caused the grief and anger", "from": "turulia-one-offs/the-gods-old-and-new", "hard": false, "where": "'the late general, Tomas Gyula'; 'the angry population... lost sons, fathers'. Gyula's actual death is not shown in this batch; the source is unknown" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Genosa's internal politics do not touch the main line."
+    },
+    {
+      "id": "turulia/s1e02-justice-for-all",
+      "about": "17 December 1929: Marcell Gyula, Tomas Gyula's son, arrests Benedek on charges of treason and corruption and parades him before a hostile crowd. Kaminiski visits his cell and urges him to confess to avoid worse and says he will protect Benedek's wife, and Benedek signs.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It finishes Benedek's story and sits entirely inside Genosan politics."
+    },
+    {
+      "id": "turulia/s1e03-the-letter",
+      "about": "A short letter dated 3 November 1929 from 'The Maiden in White' to 'General' Kaminiski, accusing him of breaking a signed agreement between 'Icarus' and Genosa after a stalled offensive into the Thorne. It says Gyula 'already paid the price' and warns Kaminiski he may be next.",
+      "needs": [
+        { "what": "Who 'the Maiden in White' and 'Icarus' are and what agreement was signed with Genosa", "from": "unknown", "hard": false, "where": "The Maiden in White is in the majesty cast list, but the text does not link the two; it is the only possible connection I found. 'The Thorne' (place of the stalled offensive) is also unexplained" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "The Maiden in White (same name in the majesty cast list; identity not confirmed from this text)", "with": "majesty", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A 155-word letter that hints at an outside power behind Gyula's death, and it matters only to Genosa's story."
+    },
+    {
+      "id": "turulia/s1e03-whats-on-your-mind-marcell",
+      "about": "1 February 1930: Marcell Gyula, blood on his coat after a raid on a compound of 'anarchists', reads the Maiden in White's letter again and rages at his father's portrait. He vows to 'show the world'.",
+      "needs": [
+        { "what": "The contents of the Maiden in White's letter, including 'Gyula already paid the price'", "from": "turulia/s1e03-the-letter", "hard": false, "where": "Marcell unfolds a frayed sheet and fixates on the line about Gyula" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "The Maiden in White (writer of the letter)", "with": "majesty", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It shows Marcell Gyula's motive and is a Genosa-only episode."
+    },
+    {
+      "id": "turulia/s1e04-a-world-without-you",
+      "about": "May 1930: rioters and defecting soldiers overwhelm the capital while General Kaminiski stalls on signing a state of emergency decree. As the crowd breaks into the castle, he drops his cigar and throws himself from the balcony.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It ends Kaminiski's government but stays inside Genosa."
+    },
+    {
+      "id": "turulia/s2e01-besieged-in-the-shadows",
+      "about": "3 July 1930: Marc Angstrov, a farmer's son, meets his ex-partner Hanna Attila at a secret Genosan communist meeting. Soldiers shoot the speaker and then the audience, and Hanna pulls Marc down as he faints.",
+      "needs": [
+        { "what": "That Kaminiski's government has fallen and the state now hunts communists, and the vocabulary of 'traitors to the state'", "from": "turulia/s1e04-a-world-without-you", "hard": false, "where": "Marc is afraid even to be there; soldiers kick the doors down. The new regime is never named in these episodes" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A self-contained Genosa horror story with new characters and no link to the main line."
+    },
+    {
+      "id": "turulia/s2e02-what-keeps-human-from-beast",
+      "about": "Marc wakes on 6 July 1930 in a mass grave of the massacre victims, finds Hanna alive and wheels her to an abandoned farmhouse. A flashback shows his mother Sandra praising him in 1925, and the episode ends with his own filthy face in a broken mirror.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "It continues the Marc and Hanna story and has no link to the main line."
+    },
+    {
+      "id": "turulia/s2e03-the-damage-a-man-can-do",
+      "about": "On 7 July 1930 a Secret Service agent, Viktor Fete, finds the farmhouse. Marc ambushes and kills him with a glass shard, and Hanna wakes in time to see it. A repeated flashback shows Marc's mother in 1925 telling him to avoid murder.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Part of the Genosa story and contains graphic violence."
+    },
+    {
+      "id": "turulia/s2e04-double-edged-blade",
+      "about": "Hanna bandages Marc and they flee in the dead agent's truck, Marc throwing out the photo of Fete's daughter. He takes Hanna to his house and kneels at his mother's grave in the garden; a January 1929 flashback shows him burying her.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A continuation of the Marc and Hanna storyline with no main-line link."
+    },
+    {
+      "id": "turulia/s2e05-boy-and-the-priest",
+      "about": "8 July 1930: Marc, haunted by hallucinated rain and screaming, goes to a church service where the pastor preaches on fire and ash and ends on 'the most beautiful thoughts are always inside the darkest'. He walks out smiling.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "The last episode of this run of the Genosa story and sits outside the main line."
+    },
+    {
+      "id": "turulia-one-offs/the-gods-old-and-new",
+      "about": "6 April 1929: General Gyula, dictator of Genosa, visits the neglected grave of a man named Endre Ildiko Miklos with his deputy Jozsef Benedek, and says that when he dies there will be a line of mourners. A prelude to the Turulia series.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A short vignette of Genosa's old dictator, with no link to the main line."
+    },
+    {
+      "id": "turulia-one-offs/lost-in-the-storm",
+      "about": "In 1929 Istvan Fekete, drunk in a Genosan bar, criticises General Gyula's war economy. The bartender knocks him out and has soldiers take him away, saying 'Long live Genosa'.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A short Genosan vignette that leads straight into The Devil Behind the Door."
+    },
+    {
+      "id": "turulia-one-offs/the-devil-behind-the-door",
+      "about": "In 1929 the Genosan secret police torture Istvan Fekete, once the right-hand man of the old monarch, and shoot his adult daughter Emma in front of him until he admits to terrorism. He is exiled, with memories of Emma as a child.",
+      "needs": [
+        { "what": "How Istvan came to be arrested", "from": "turulia-one-offs/lost-in-the-storm", "hard": false, "where": "Kalovski mentions treason and 'anti-Gyula propaganda'" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A Genosa vignette with graphic violence and no main-line link."
+    },
+    {
+      "id": "wyndham-abbey/s1e01-wyndham-abbey",
+      "about": "3 May 1929: Director-General Ernest Rowan gathers Commodore Wesley, Sergeant Thomas Rook and others in a derelict abbey to found a secret agency with licence to kill, to find the people behind the 3 April bombings in Dunmaris. Their first lead is Freddie Carrow of the Ministry of Industry.",
+      "needs": [
+        { "what": "The 3 April 1929 bombings in Dunmaris and the suspicious documents Wesley noticed on the day", "from": "standalone/1812-hrs", "hard": false, "where": "Rowan: 'On the day of the attack, Commodore Wesley noticed 10 seperate suspicious documents'. Guess: that episode is set 2 April 1929 and has Wesley and Emperor Emeric II in the cast; I did not read it" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Commodore Ian Wesley", "with": "standalone", "how": "central" },
+        { "name": "Commodore Wesley, Director-General Rowan and Sergeant Thomas Rook (as cast-list matches)", "with": "e-s-u", "how": "appears" },
+        { "name": "Sergeant Thomas Rook", "with": "blue-moon", "how": "appears" },
+        { "name": "The 'K2' codeword", "with": "a-thousand-cuts", "how": "mentioned" },
+        { "name": "The Emperor (Emeric II), who commissions the agency", "with": "blue-moon", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It founds the intelligence agency whose people the cast lists put in Blue Moon and E.S.U. (I did not read those), but the episode runs fine alone."
+    },
+    {
+      "id": "wyndham-abbey/s1e02-the-price-of-betrayal",
+      "about": "22 to 24 May 1929: Rook abducts Freddie Carrow, who took 5000 crowns to forge a signature for the bombers, and breaks him at gunpoint into naming twelve conspirators. He then kills him with a syringe, staged as a natural death, and gets his next target, Baron Jeremiah Whitmer.",
+      "needs": [
+        { "what": "The April 3rd bombings and the conspiracy behind them", "from": "wyndham-abbey/s1e01-wyndham-abbey", "hard": false, "where": "Rook: 'the people behind the April 3rd bombings'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Baron Jeremiah Whitmer (named as the next target)", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Sergeant Thomas Rook", "with": "blue-moon", "how": "central" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A grim interrogation and murder that names the next target and adds no main-line plot."
+    },
+    {
+      "id": "wyndham-abbey/s1e03-what-must-be-done",
+      "about": "13 June 1929: after Rook is reprimanded for a botched public operation, he breaks Baron Whitmer with threats against his family, then he is shot. Rowan learns the conspiracy includes Testuderan aristocrats and the High Command votes to accept a cooperation offer from the SIS.",
+      "needs": [
+        { "what": "The 'covert operation in full view of foreign civilians who happen to be spies' that Rook botched, probably Whitmer's abduction in Dunmaris the night before", "from": "blue-moon/s1e03-dunmaris-by-night", "hard": false, "where": "Rowan: 'Foreign civilians who happen to be spies'. Guess from dates and cast lists: that episode is set 12 June 1929 and has Rook and Whitmer in its cast; I did not read it" },
+        { "what": "Who the SIS are and what telegram they sent offering help", "from": "unknown", "hard": false, "where": "'this telegram'; 'the resources of the SIS' (SIS Agent appears in the e-s-u cast list)" }
+      ],
+      "gives_away": [
+        { "what": "Baron Whitmer is captured, broken and executed on 13 June 1929, and a conspiracy of Testuderan aristocrats is behind the bombings", "of": "blue-moon/s1e03-dunmaris-by-night" }
+      ],
+      "shares": [
+        { "name": "Baron Jeremiah Whitmer", "with": "blue-moon", "how": "central" },
+        { "name": "The foreign civilians who were spies", "with": "blue-moon", "how": "mentioned" },
+        { "name": "The SIS cooperation offer", "with": "e-s-u", "how": "mentioned" },
+        { "name": "Commodore Wesley, Rowan, Rook", "with": "e-s-u", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "If, as the cast lists suggest, Blue Moon s1e03 shows the event whose aftermath is seen here, this is its other side."
+    }
+  ],
+  "series": [
+    {
+      "id": "gruppa-krovi",
+      "link": "weak",
+      "why": "A three-episode epilogue in 1934 to the MAJESTY story, following Kurotowa, Foulke and Andersen, but it is not in the hand-made main line and advances none of its plots.",
+      "breaks": ["gruppa-krovi/s1e01-a-star-called-ignis", "gruppa-krovi/s1e02-summer-is-ending"],
+      "notes": [
+        "It is set after Conway's execution (11 May 1933) and spoils majesty s1e06 and the Fall of MAJESTY, so read it after them.",
+        "It spoils that Kurotowa survived and made a deal; the hand-made order does not include it at all.",
+        "Episode 1 ends on a to-be-continued, episode 3 on 'The Best is Yet to Come'. The unknown group of Conway loyalists set up in s1e03 is not resolved in this batch.",
+        "Ep. 1 is set in Kōrihama, Nichirin, but no Nichirin character appears.",
+        "Ep. 2 leans on Shivon's persecution of Nabateans; read the resistance series for that background if wanted."
+      ]
+    },
+    {
+      "id": "resistance",
+      "link": "weak",
+      "why": "An exile-resistance story against Binkowicz's Shivon with no main-line character; it supplies background for the Nabatean grievance in gruppa-krovi s1e02.",
+      "breaks": ["resistance/s1e01-binkowicz-its-time-to-go"],
+      "notes": [
+        "Episode 2 ends 'TO BE CONTINUED' with Guyan likely dead and the three leads wounded; the series has only two hosted episodes, so it is unresolved.",
+        "The dictator is called Joseph Binkowicz in the text of episode 1 and Thomas Binkowicz in the binkowicz and god-and-shivon cast lists; one of them is inconsistent.",
+        "The singer is spelled Kirshner in the cast list and Kirchner once in the text of s1e02.",
+        "Set in Arlbern in 1928, so it is a Shivon story told from outside Shivon. KUA is not spelled out."
+      ]
+    },
+    {
+      "id": "turulia",
+      "link": "none",
+      "why": "A self-contained story of Genosa's collapse into a surveillance state, 1929-30; the only possible outside link is the Maiden in White's letter, whose author also appears in the majesty cast list.",
+      "breaks": ["turulia/s1e02-justice-for-all", "turulia/s1e04-a-world-without-you"],
+      "notes": [
+        "Two files share s1e03: 'The Letter' is set 3 Nov 1929 (before s1e01, 17 Nov), 'What's on Your Mind Marcell?' is set 1 Feb 1930. Story order is Letter, s1e01, s1e02, Marcell, s1e04.",
+        "s2e01 to s2e05 are one unbroken run (3 to 8 July 1930) and should be read together; s2e02 and s2e03 both open on the same 1925 scene with a repeated line.",
+        "Gyula is alive in the one-offs (April 1929) and dead by 3 Nov 1929; his death is not shown in this batch.",
+        "Typos and naming mistakes: s1e02 has Kaminiski say 'Good luck Bartek' and 'Kaminiski signs' where Benedek is meant; the capital is spelled Szerenscehely, Szerencschely and Szcerenschely; Kaminiski is also spelled Kaminski; footer labels in s2e04 and s2e05 are inconsistent ('GENOSA II, IV' twice).",
+        "Marc's sister with tuberculosis in s2e01 is never mentioned again in s2e02 to s2e05.",
+        "Who governs Genosa after Kaminiski's suicide is never named in this batch."
+      ]
+    },
+    {
+      "id": "turulia-one-offs",
+      "link": "none",
+      "why": "Three 1929 Genosa vignettes that set up Gyula's regime and its secret police, with no main-line character.",
+      "breaks": ["turulia-one-offs/the-gods-old-and-new", "turulia-one-offs/lost-in-the-storm"],
+      "notes": [
+        "Lost in the Storm leads directly into The Devil Behind the Door, so read them together; the first is a prelude to the turulia series, set before it.",
+        "Istvan is also written 'Ketete' once and the monarch 'Meklos' once, for Fekete and Miklos.",
+        "The Devil Behind the Door has a doubled speaker tag ('Kalovski: Kalovski:') and graphic violence."
+      ]
+    },
+    {
+      "id": "wyndham-abbey",
+      "link": "strong",
+      "why": "Founding story of the covert agency whose members (Wesley, Rowan, Rook) and targets (Whitmer) the cast lists put in Blue Moon and E.S.U., two main-line series; I did not read those.",
+      "breaks": ["wyndham-abbey/s1e01-wyndham-abbey", "wyndham-abbey/s1e02-the-price-of-betrayal"],
+      "notes": [
+        "Best interleaving, if the cast lists are right: s1e01 and s1e02 (3 and 22 May 1929), then blue-moon s1e03 (12 June), then wyndham-abbey s1e03 (13 June).",
+        "The frontmatter says nation 'elvester' while the authors field says 'rudania', and the text says Empire, Dunmaris, Brantish and Crowns; whoever orders it should confirm.",
+        "The April 3rd bombings are covered by standalone/1812-hrs (set 2 April 1929) and perhaps e-s-u s1e04 (also set 2 April 1929); both unread, and so is a-thousand-cuts/k2 (set 12 Sep 1929), where the K2 codeword probably returns.",
+        "s1e03 introduces Testuderan aristocrats (Tatiana Ordóñez, Umberto Gálvez, Sofía Ruiz) as part of the conspiracy and a foreign front the series does not follow up in this batch.",
+        "Torture and executions in s1e02 and s1e03."
+      ]
+    }
+  ]
+}

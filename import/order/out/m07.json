@@ -1,0 +1,192 @@
+{
+  "batch": 7,
+  "episodes": [
+    {
+      "id": "meetings/point-of-no-return-1931",
+      "about": "At the Chamber of High Ordinance in Shiomachi, Shogun Masashi Miyamoto shows Supreme Protector Archer Maine a chemical supply trail (the compound Nausol) that points to MAJESTY's headquarters near Yadrosk in western Rudania. Nichirin refuses to commit forces openly and offers the deniable Kagemusha unit instead; Elysia will send a reconnaissance submarine; Maine collapses with a heart attack at the end.",
+      "date_note": "Text confirms 13:00, 22 June 1931. Two episodes in index.tsv carry the same or adjacent date (e-s-u/s2e05-little-archer-a-slippery-fellow, 1931-06-22; e-s-u/s2e06-in-the-countrys-distress, 1931-06-26) and probably cover the same days from the Elysian side; I have not read them.",
+      "needs": [
+        { "what": "What MAJESTY is: the terrorist organisation of ex-Elysian service members, led by Conway, which Elysia has hunted for years", "from": "majesty/s1e01-invisible", "hard": true, "where": "Archer: 'the most infamous terror-group in world-history'; Elwood: 'knowledge only people in the highest echelons of the Unity State or MAJESTY are in possession of'" },
+        { "what": "Who Orlov and the Internationale are: Rudania's leader is Archer's friend and sponsor, and the Internationale is the socialist bloc Elysia leads", "from": "unknown", "hard": true, "where": "'my friend Orlov, being involved'; 'a founding member of the Internationale'; 'Gestaltism within socialist circles'" },
+        { "what": "That Nichirin and Elysia have co-operated in Hyperborea, where Elwood knew the Nichirian commander 'Shuten'", "from": "beyond-the-northern-wall/s1e04-here-sighs-and-laments", "hard": false, "where": "Makinami: 'You've worked with our commander in Hyperborea. Goes by Shuten.'" },
+        { "what": "Elwood's backstory (blown up outside an embassy, new face, his dog, the surgeon) and Makinami's history with him", "from": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "hard": false, "where": "Makinami: 'You got blown up outside an embassy and came back with a new face'; the dog and 'Robyn' exchange" },
+        { "what": "The earlier Elysian leak: Nichirin's stolen files and Conway's break from Elysian intelligence", "from": "unknown", "hard": false, "where": "Elwood: 'keep their hands off OUR stolen files'; Masashi: 'Conway spent three years making sure this meeting would never happen'" }
+      ],
+      "gives_away": [
+        { "what": "'Shuten', the Nichirian commander from Hyperborea, officially dead five years, is alive and now commands the Kagemusha (the man Knightfall calls the Commandant and Elwood nearly names Kitta). The text itself never gives his real name.", "of": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust" },
+        { "what": "MAJESTY's headquarters is in western Rudania with Rudanian complicity, and Nichirin got there first through a source it will not name", "of": "majesty/s1e06-heres-to-you" },
+        { "what": "Archer Maine survives a heart attack in Nichirin in June 1931 and the 'Simon Protocol' (Snipes and Gray take charge) is triggered", "of": "e-s-u/s2e05-little-archer-a-slippery-fellow" }
+      ],
+      "sets_up": [
+        { "what": "Decision to send an Elysian recon submarine under cover of a Hyperborea resupply convoy to find the compound; Malloran stays in Nichirin to coordinate", "used_by": "war-room/operation-knightfall" },
+        { "what": "Nichirin will give only deniable help (the Kagemusha, intelligence, logistics), never an open fleet; it will hold the Valtherian theatre if Rudania escalates", "used_by": "meetings/point-of-no-return-1932" },
+        { "what": "Gray is already sent to Rudania to prepare a general meeting of the Internationale, to be called once MAJESTY's presence is confirmed", "used_by": "meetings/point-of-no-return-confrontation" },
+        { "what": "Akane quietly pockets a folded sheet from the desk in Malloran's quarters; nothing in this text explains it", "used_by": "unknown" },
+        { "what": "Archer's delirious words 'Emili... Äit...' (his late wife, and something in Routan that Akane may understand)", "used_by": "unknown" }
+      ],
+      "after": "nichirin/s4e02-kakugi-iv",
+      "before": "meetings/point-of-no-return-1932",
+      "place_why": "It opens the Knightfall run and needs only the 1930 to early 1931 material above it, though Fifth Pentapartite (1931-03), 2nd Alemannian Conference (1931-04) and the Shogunate delegation (1931-05) may be placed between it and Kakugi IV.",
+      "tier": "recommended",
+      "why": "It is the room where Nichirin joins the hunt and where the Kagemusha and Maine's collapse come from, but Knightfall can be followed without it."
+    },
+    {
+      "id": "meetings/point-of-no-return-1932",
+      "about": "Ten months after the first meeting, the same eight sit at the Chamber of High Ordinance with reconnaissance photographs of the MAJESTY compound and settle the plan: a coastal assault timed with Gray's confrontation of the Internationale, with two Kagemusha teams by submarine to seal the submarine pens and communications first. Elwood insists on going with the Rangers.",
+      "date_note": "Text confirms 15:00, 22 April 1932. Makinami says the recon photographs have been available 'since last July' and 'nine months of confirmed targets', which sits oddly with the recon submarine being sent after 22 June 1931 (about ten months).",
+      "needs": [
+        { "what": "The 1931 meeting: the Nausol evidence, the recon submarine, Maine's collapse and the Kagemusha offer", "from": "meetings/point-of-no-return-1931", "hard": true, "where": "Makinami: 'Last time you were in that seat, we were holding you down for a needle'; 'Your recon submarine reached this coast undetected last year'" },
+        { "what": "Who Conway is: Elysian intelligence officer turned MAJESTY director, who killed an Elysian agent abroad", "from": "majesty/s1e01-invisible", "hard": true, "where": "Makinami: 'Conway held Elysian citizenship, defected from an Elysian intelligence service, and murdered an Elysian agent on foreign soil'" },
+        { "what": "Orlov and the Rudanian revolution as Archer's personal betrayal", "from": "unknown", "hard": false, "where": "Archer: 'HE LET THEM IN LIKE THEY WERE HOUSE GUESTS!'; Makinami: 'angry at Orlov is a queue'" },
+        { "what": "Who 'Langley' was (a dead Elysian whom Akane says Elwood's plan would have mirrored)", "from": "unknown", "hard": false, "where": "Akane, last line: 'Langley would have gone too.'" }
+      ],
+      "gives_away": [
+        { "what": "The attack on MAJESTY's compound is planned for the exact hour Gray exposes Rudania at the Internationale; Elwood will lead the Rangers in person", "of": "war-room/operation-knightfall" },
+        { "what": "The Commandant (the Kagemusha leader) has no file in Rudania; Elwood does", "of": "war-room/operation-knightfall" }
+      ],
+      "sets_up": [
+        { "what": "Operation Knightfall: naval assault, two Kagemusha teams on the pens and comms, carrier group held over the horizon, held at T-1 hour readiness", "used_by": "war-room/operation-knightfall" },
+        { "what": "Invitation to the Internationale meeting is primed to send on this meeting's confirmation; Masashi orders knowledge of the Kagemusha kept 'at this table'", "used_by": "meetings/point-of-no-return-confrontation" },
+        { "what": "Elwood going personally into the compound", "used_by": "war-room/operation-knightfall" }
+      ],
+      "after": "meetings/point-of-no-return-1931",
+      "before": "meetings/point-of-no-return-confrontation",
+      "place_why": "It is the planning session that turns the 1931 evidence into the Knightfall plan and must follow it.",
+      "tier": "recommended",
+      "why": "It is the room where the plan, timing and Nichirin's role are argued, but Knightfall states its own premise and loses no plot without it."
+    },
+    {
+      "id": "meetings/point-of-no-return-confrontation",
+      "about": "At the Internationale's Hall of Assembly in Nexus, Foreign Minister Gray shows slides of the Rudanian compound and the stolen USS DeBeers submarine. Delegates vote 4 to 1 to expel Rudania, accept a commercial pact with the Shogunate to cover the lost trade, and the Thorne's President Alardescu announces he is reviewing his membership.",
+      "date_note": "Text confirms 15:00, 6 June 1932, the same day Operation Knightfall is under way (Gray says the strike force has begun and at the end a radio man relays to Gray about Elwood).",
+      "needs": [
+        { "what": "The plan to expose Rudania at the moment of the assault and the Shogunate's role in finding the base", "from": "meetings/point-of-no-return-1932", "hard": false, "where": "Gray: 'Following a tip from our co-investigators within the Miyamoto Shogunate'; 'a strike force... have begun an operation'" },
+        { "what": "That Rosa Industries and Icarus, the Genosan-war firm, were MAJESTY fronts", "from": "meetings/rosa-industries-and-subsidiaries-genosa", "hard": true, "where": "Alardescu: 'have you come across the name Icarus? Or a company called Rosa Industries?'; Gray: 'Icarus to simply have been an alias'" },
+        { "what": "The Genosan Wars, in which the Thorne was invaded and Alemannia helped put Genosa down 'the second time round'", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": false, "where": "Alardescu: 'the organisation that manufactured a war against my country'" },
+        { "what": "What the Internationale is and who its members are (Elysia, Sidanya, Karjania, Cahaya, the Thorne, Rudania)", "from": "unknown", "hard": true, "where": "'the second meeting of the Internationale'; the buttons vote" },
+        { "what": "Sidanya's recent civil war and the coming trial of its former leadership", "from": "meetings/e-s-u-sidanya-summit", "hard": false, "where": "Ingrad: 'the trial of the traitor leadership will be held in October'" }
+      ],
+      "gives_away": [
+        { "what": "Rudania is expelled from the Internationale on 6 June 1932 (4 for, 1 against), the Thorne signals it may leave, and Nichirin becomes the bloc's trade partner", "of": "e-s-u/s2e07-come-undone" },
+        { "what": "The MAJESTY base is the organisation's headquarters and was under assault at that hour", "of": "war-room/operation-knightfall" }
+      ],
+      "sets_up": [
+        { "what": "Rudania's expulsion from the Internationale, with Elysia as the bloc's de facto leader", "used_by": "meetings/alemannian-elysian-summit" },
+        { "what": "Commercial pact between the Internationale and the Shogunate to replace Rudanian imports, with Nichirian firms bound by host-state rules", "used_by": "meetings/alemannian-elysian-summit" },
+        { "what": "The Thorne reviewing its membership; Sidanya fears a Rudanian attack across its border", "used_by": "unknown" },
+        { "what": "A Nichirian woman in the press gallery watching Gray, never identified here", "used_by": "unknown" }
+      ],
+      "after": "meetings/point-of-no-return-1932",
+      "before": "war-room/operation-knightfall",
+      "place_why": "Gray's briefing and the vote are the political frame for the assault that happens the same hour, so it reads best just ahead of Knightfall.",
+      "tier": "required",
+      "why": "It records Rudania's expulsion from the Internationale and the Shogunate pact, which later stories treat as settled."
+    },
+    {
+      "id": "war-room/operation-knightfall",
+      "about": "Elysian Rangers under Colonel Elwood and Nichirian Kagemusha under the Commandant (Kitta) and Sae Kujo assault MAJESTY's compound on the Rudanian coast. Kujo cuts communications and fights Director Cassandra Conway, who is beaten and then tries to kill herself; the base surrenders and Elwood announces it over the intercom.",
+      "date_note": "Text confirms 6 June 1932; the opening sequence of rolls (the recon submarine finding the base) happens earlier and is undated. The rolls spell the Elysian side 'Elysian State of Poo', apparently a joke.",
+      "needs": [
+        { "what": "The plan, the Kagemusha, and why Elysia and Nichirin attack together", "from": "meetings/point-of-no-return-1932", "hard": true, "where": "Elwood: 'Aquilan party has just landed'; the Kagemusha teams on the pens and comms" },
+        { "what": "What MAJESTY is and who Conway, Kurotowa and Otonashi are", "from": "majesty/s1e01-invisible", "hard": true, "where": "Conway: 'You're the one that killed Otonashi... The one we sent Kurotowa to find?'" },
+        { "what": "That Kurotowa, MAJESTY's Vice-Director, unknowingly leaked the Rudanian location to Elysia and has since died", "from": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues", "hard": true, "where": "Opening narration: 'information tipped off unknowingly... by Vice-Director Goro Kurotowa'" },
+        { "what": "Sae Kujo's history (Tenjin-dori, killing Otonashi, her scars, Makinami as her handler, SEELE minding Kitta)", "from": "unknown", "hard": true, "where": "Kujo: 'Tenjin-dori. It was a pistol, wasn't it?'; Kitta: 'SEELE made you come to make sure I don't do anything out of the ordinary'" },
+        { "what": "Kitta, the Commandant, is officially dead; Elwood nearly says his name", "from": "meetings/point-of-no-return-1931", "hard": false, "where": "Elwood: 'Ki- Commandant'" },
+        { "what": "The Internationale confrontation happening in parallel", "from": "meetings/point-of-no-return-confrontation", "hard": false, "where": "Buzzard (Malloran) and the carrier fleet standing off" }
+      ],
+      "gives_away": [
+        { "what": "Cassandra Conway is captured alive after a failed suicide attempt, raving about someone called Michael and a 'CC-01, terminated for treason'; MAJESTY's headquarters is destroyed and the garrison surrenders", "of": "majesty/s1e06-heres-to-you" },
+        { "what": "Kitta (the Commandant) is alive and fights as Nichirin's field commander; Kujo and Kitta are both marked by SEELE's oversight of him", "of": "nichirin/s4e03-das-unheimliche" },
+        { "what": "Kujo spares Conway, breaks emotionally, and says 'Mako... I understand now'", "of": "nichirin/s4e03-das-unheimliche" },
+        { "what": "Andersen, the old man with sideburns, escapes with the khaki-clad beret man through a hidden door", "of": "majesty/s1e06-heres-to-you" },
+        { "what": "Goro Kurotowa is dead and MAJESTY killed Otonashi", "of": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues" }
+      ],
+      "sets_up": [
+        { "what": "Conway in Elysian custody and what Elysia does with her; her unfinished lines about Michael and the 'hound answering to the master above'", "used_by": "majesty/s1e06-heres-to-you" },
+        { "what": "Kujo's change after the fight and her question to Kitta (what Conway 'did' to her)", "used_by": "unknown" },
+        { "what": "Elwood nearly executes Conway but the pistol is empty", "used_by": "unknown" },
+        { "what": "Andersen and the khaki beret man still at large", "used_by": "unknown" }
+      ],
+      "after": "meetings/point-of-no-return-confrontation",
+      "before": "e-s-u/s2e05-little-archer-a-slippery-fellow",
+      "place_why": "It is the operation the preceding three meetings plan and announce, running at the same hour as the Internationale vote.",
+      "tier": "required",
+      "why": "It ends MAJESTY's base and takes Conway alive, which the later Elysian and Nichirian stories treat as known."
+    },
+    {
+      "id": "meetings/alemannian-elysian-summit",
+      "about": "At the Protectorate Palace in Nexus, Maine, Malloran and Finance Minister Petrova meet Alemannian Foreign Minister von Elstenberg, who accepts the full Treaty of Mutual Assistance (trade, civic and defence clauses) and a larger trade flow into Internationale states after Rudania's expulsion. They sign by candlelight in a power cut.",
+      "date_note": "Text confirms 13:00, 15 August 1932. Malloran is introduced as Minister of Defense here but General-of-the-Army elsewhere.",
+      "needs": [
+        { "what": "Rudania's expulsion from the Internationale two months earlier and why", "from": "meetings/point-of-no-return-confrontation", "hard": true, "where": "Petrova: 'Rudania was ejected from the Internationale two months ago'; Malloran: 'Their willingness to host known criminals and terrorists'" },
+        { "what": "The Alemannian Confederation, absorbing Nordmark, and Alemannia's relationship with Elysia", "from": "meetings/2nd-conference-of-alemannian-nations", "hard": false, "where": "Archer: 'the TMA signed with Nordmark is now defunct since its assimilation into the Confederation'" },
+        { "what": "That Nichirin already trades with the Internationale on the host-state rules condition", "from": "meetings/point-of-no-return-confrontation", "hard": false, "where": "Petrova: 'We've made the same demand to our partners in Nichirin ages ago'" }
+      ],
+      "gives_away": [
+        { "what": "Elysia and the Alemannian Confederation sign the full Treaty of Mutual Assistance including a defence clause, in August 1932", "of": "unknown" }
+      ],
+      "sets_up": [
+        { "what": "Elysian-Alemannian full alliance (trade, civic and defence) against a Rudania seen as the main threat to Evria", "used_by": "unknown" },
+        { "what": "Plan to raise Alemannian trade volume into Internationale members, with Alemannian firms bound by host rules", "used_by": "unknown" }
+      ],
+      "after": "the-engawa/s1e02-the-body-keeps-the-score",
+      "before": "nichirin/s4e03-das-unheimliche",
+      "place_why": "It follows the Knightfall aftermath and the June 1932 expulsion and falls before the January 1933 episodes of Nichirin season 4.",
+      "tier": "optional",
+      "why": "It records a treaty between Elysia and a side nation and touches the main story only as an aftermath of the Rudania expulsion."
+    },
+    {
+      "id": "meetings/the-first-concord-of-nabataea",
+      "about": "Varahmehr's Foreign Minister Arsalan Ershadi travels to Eretz and agrees with Shivon's President Noah Baruch to found a Council of Free Nabataean States. They settle on economic union, mutual defence against outside attack, non-recognition of governments taking power by force with refuge for those fleeing them, one state one vote, a rotating chair and an amendment clause. Ershadi refuses a joint interventionist clause and a permanent co-chairmanship.",
+      "date_note": "Text confirms 11:30, 25 April 1933. Ershadi says Varahmehr spent 'fifty-one years' not speaking to the world; The Plowshare Talks says the federation's founding compact is 'fifty-five years' old.",
+      "needs": [
+        { "what": "Operation Monsoon, which freed Shivon and left Eretz in ruins, and the eleven-day Varahmehri line outside Aram", "from": "war-room/operation-monsoon", "hard": true, "where": "Ershadi: 'after Operation Monsoon, the city still lying in ruins'; 'Ten thousand Varahmehris held a line outside Aram for eleven days'" },
+        { "what": "Shivon's rebuilt republic, its first free elections and the Temple rebuilding", "from": "meetings/shamal", "hard": false, "where": "Baruch: 'it was your nation that pressed the others to lend their support in rebuilding our temple'" },
+        { "what": "The Varahmehri federation's Compact, Majles and the absorbed Shushtari and Nabataean communities", "from": "varahmehr/s1e09-sayeh", "hard": false, "where": "Ershadi: 'My Compact does not let a minister commit the federation to war by treaty'; 'You are right about the Shushtari'" }
+      ],
+      "gives_away": [
+        { "what": "Shivon is a functioning elected republic under Baruch and Varahmehr is a democracy with a Majles, after the Monsoon war; Ershadi's decisions here reflect the outcome of The Southern Question", "of": "the-southern-question/s1e12-return-to-ashes" }
+      ],
+      "sets_up": [
+        { "what": "Founding of the Council of Free Nabataean States (CFNS): one state one vote, rotating chair, amendable charter, seat to be agreed (Golzar suggested)", "used_by": "unknown" },
+        { "what": "Ershadi's rule that Varahmehr will not arrive with drafted structures or recommendations to Shivon, quoted two months later", "used_by": "meetings/the-plowshare-talks" },
+        { "what": "Baruch to issue the invitation to the Council's third member", "used_by": "unknown" }
+      ],
+      "after": "e-s-u/s2e08-see-you-space-cowboy",
+      "before": "majesty/s1e06-heres-to-you",
+      "place_why": "It falls between the February 1933 Nichirin finale and the May 1933 Majesty episode and has no link to either.",
+      "tier": "optional",
+      "why": "It concerns two side nations founding a regional bloc, which stands apart from the Nichirin and Elysian main story."
+    },
+    {
+      "id": "meetings/the-plowshare-talks",
+      "about": "In Nourabad, Varahmehri ministers Ershadi and Maryam Froozan negotiate with Elysia's Elias Gray and Education Minister Rebecca Graves over the trial of Elysia's Plowshare literacy programme: mobile libraries, interpreters, who chooses the villages, no tear gas or foreign weapons, and consent from the Nabataean councils. Ershadi declines to recommend the programme to Shivon but promises to report honestly on the result.",
+      "date_note": "Text confirms 12:45, 17 June 1933. Ershadi refers to meeting Baruch in Eretz 'two months ago', consistent with 25 April.",
+      "needs": [
+        { "what": "The Eretz meeting at which Ershadi said Varahmehr would not push structures onto Shivon", "from": "meetings/the-first-concord-of-nabataea", "hard": false, "where": "Ershadi: 'Two months ago I sat in a room in Eretz and told President Baruch...'" },
+        { "what": "Elysian-Shivonian recent history (the Pentapartite era and Operation Monsoon)", "from": "war-room/operation-monsoon", "hard": false, "where": "Graves: 'Especially considering the... recent history we have with them.'" },
+        { "what": "Varahmehr's new coalition government and its literacy crisis (six percent)", "from": "varahmehr/s1e09-sayeh", "hard": false, "where": "Ershadi: 'The current government took office three weeks ago'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Trial of the Plowshare programme in fourteen Varahmehri villages, with twenty Golestan interpreters and no foreign arms or riot agents", "used_by": "unknown" },
+        { "what": "Plan to market the programme to Shivon only on the strength of its results", "used_by": "unknown" },
+        { "what": "Froozan's unspoken page sixty-four of the trial plan", "used_by": "unknown" }
+      ],
+      "after": "majesty/s1e06-heres-to-you",
+      "before": "",
+      "place_why": "It is dated 17 June 1933, the latest of the meetings in this batch, after the May 1933 Majesty episode and the Nabataean concord.",
+      "tier": "optional",
+      "why": "It is an education-aid negotiation between Elysia and Varahmehr that nothing in the main story leans on."
+    }
+  ],
+  "notes": [
+    "The first four entries form one run: PONR 1931 (22 June 1931), PONR 1932 (22 April 1932), Confrontation (6 June 1932 at Nexus) and the war room Knightfall (same day). In reading order the Confrontation should come before Knightfall since it announces the strike. Posting order was the reverse, Knightfall before the Confrontation.",
+    "main-line.yaml currently places Knightfall after the '1932 Onward' section heading and before e-s-u/s2e05 and s2e06, which are dated 22 and 26 June 1931 in index.tsv. Those two Elysian episodes seem to cover the same days as PONR 1931 (Maine's collapse and its aftermath), so they may be misdated or misplaced; I did not read them.",
+    "PONR 1931 gives away that 'Shuten' of Hyperborea, officially dead, is alive; that identity (Mayu Kitta) is only hinted by Elwood's slip 'Ki-' in Knightfall, so anyone reading Beyond the Northern Wall first should not be told.",
+    "The index.tsv 'set in' for the Confrontation is only '1932-06'; the header shows 6 June.",
+    "Alemannian-Elysian Summit: Malloran is 'Minister of Defense' here but 'General-of-the-Army' in the PONR meetings; the Federal Council and the Nordmark/Confederation background are not explained in the text.",
+    "In Concord, Ershadi cites 'fifty-one years' and in Plowshare, 'fifty-five years' for the same Varahmehri history, a minor inconsistency.",
+    "In the Confrontation, an unnamed young Nichirian woman in a black tank top watches Gray from the press gallery; nothing in the text names her and she is probably a hook for a Nichirin storyline."
+  ]
+}

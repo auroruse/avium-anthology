@@ -95,23 +95,23 @@ Masashi sat alone in the conference room.
 Masashi Miyamoto: I'm talking to a very useful ghost.
 
 ## Shinkeisei, Nichirin | Spring, 1926
-### THE NIIYAMA CONFERENCE
+### THE TŌHARA CONFERENCE
 
 The meeting with President Sun was very, very tense. It all smacked of ulterior motives to Akane, but she thought it ended well.
 
-Akane had translated flawlessly, as always. Masashi questioned Sun about Aleksandriyan influence. Sun had deflected, explained, and made promises.
+Akane had translated flawlessly, as always. Masashi questioned Sun about Radagorskan influence. Sun had deflected, explained, and made promises.
 
 And then, unexpectedly, Akane spoke. Not as a translator, but as herself.
 
 Masashi looked at her, surprised. In all their meetings, she'd never inserted herself into negotiations.
 
-Akane Shikinami-Hoffmann: Mr. President, I'm practically Ishiskian. Lived a sixth of my life in Spatrya, under the system that you say you've distanced yourself from. I fled that system with my colleagues because I saw what it becomes when ideology is prioritized over humanity.
+Akane Shikinami-Hoffmann: Mr. President, I'm practically Rudanian. Lived a sixth of my life in Spatrya, under the system that you say you've distanced yourself from. I fled that system with my colleagues because I saw what it becomes when ideology is prioritized over humanity.
 
 The blank mask was cracking.
 
 Akane Shikinami-Hoffmann: I used to work for the White Army. I have and will dedicate my life to opposing communists. And I'm sitting at this table because the Shogun trusts me despite my origins.
 
-Akane Shikinami-Hoffmann: So when you say Jiuhe practices a different kind of socialism, when you say you're not aligned with Aleksandriya's authoritarianism, I want to believe you. I need to believe that what you're building is genuinely different. Because if it's not, if this is just another variation of the same system that destroyed a huge part of my life and effectively forced me into exile, then this agreement will just be buying time before the inevitable.
+Akane Shikinami-Hoffmann: So when you say Guandong practices a different kind of socialism, when you say you're not aligned with Radagorsk's authoritarianism, I want to believe you. I need to believe that what you're building is genuinely different. Because if it's not, if this is just another variation of the same system that destroyed a huge part of my life and effectively forced me into exile, then this agreement will just be buying time before the inevitable.
 
 Sun answered her questions. It sounded too good to be true, but Akane listened, and slowly, the hardness in her expression softened.
 
@@ -159,7 +159,7 @@ Suiren Makinami: Be careful.
 
 Akane Shikinami-Hoffmann: Careful of what?
 
-Suiren Makinami: Different kind of hell here, same danger. Just ‘cause it’s not Ishiski doesn’t mean it’s safe. You know the drill.
+Suiren Makinami: Different kind of hell here, same danger. Just ‘cause it’s not Rudania doesn’t mean it’s safe. You know the drill.
 
 Akane studied the Admiral.
 

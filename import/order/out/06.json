@@ -1,0 +1,330 @@
+{
+  "batch": 6,
+  "episodes": [
+    {
+      "id": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+      "about": "Akane Shikinami-Hoffmann joins a Nichirian expedition to Hyperborea (July 1927); Admiral Makinami, who survived the 1913 NCH Fubuki disaster, insists on coming as security advisor. The expedition finds the frozen Fubuki wreck, and Makinami confesses to Akane that the surviving crew ate their dead and that she killed the captain.",
+      "needs": [
+        {
+          "what": "Who Akane Shikinami-Hoffmann is (Senior Shogunal Advisor, Arlbernian-born ex-spy, studied the Zohar) and the Arlbern trip with Makinami that is called 'unexpected' and that the airplane scene refers back to",
+          "from": "arlbern-1926",
+          "hard": false,
+          "where": "Akane's thoughts in the opening scene ('The Arlbern trip had been unexpected'); Makinami's 'This isn't Arlbern'; the head-on-shoulder callback 'like how it was in the Arlbern-bound airplane'"
+        },
+        {
+          "what": "The 1913 loss of the NCH Fubuki in Hyperborea and what Makinami did on it (second-in-command, killed Captain Harada, cannibalism). Episode reveals most of it itself, but the series assumes the wreck is a known wound",
+          "from": "nch-fubuki",
+          "hard": false,
+          "where": "Masashi's 'In 1913. On the Fubuki'; Makinami's cargo-hold confession; the roll call of crew names"
+        },
+        {
+          "what": "Makinami's established personality: flask, deflecting jokes, rank of Admiral and Foreign Affairs post; Masashi Miyamoto as the Shogun and Kanade Tachibana as a cryptic advisor who writes notes and does not speak",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "Whole episode; Kanade's notepad scenes aboard the Koyo Maru"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "The full truth of the Fubuki: cannibalism among the survivors, Makinami's murder of Captain Harada (stabbed seven times), 18 dead, a crewman Sato who walked off into the ice. Spends the reveal of the Fubuki backstory told elsewhere",
+          "of": "nch-fubuki"
+        }
+      ],
+      "shares": [
+        {
+          "name": "NCH Fubuki (1913 wreck, Captain Harada, crew)",
+          "with": "nch-fubuki",
+          "how": "central"
+        },
+        {
+          "name": "Akane Shikinami-Hoffmann and the Arlbern trip",
+          "with": "arlbern-1926",
+          "how": "mentioned"
+        },
+        {
+          "name": "Akane Shikinami-Hoffmann",
+          "with": "akane-shikinami-hoffmann",
+          "how": "central"
+        },
+        {
+          "name": "Kanade Tachibana and Masashi Miyamoto (main-line Nichirin characters)",
+          "with": "nichirin",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Opens the Hyperborea arc and is the origin of the Makinami trauma and the Akane-Makinami bond that the main line keeps drawing on."
+    },
+    {
+      "id": "beyond-the-northern-wall/s1e02-in-the-room-the-women-come-and-go",
+      "about": "The morning after the Fubuki, a drunk Makinami ends up in Akane's bunk; both wake mortified and avoid each other, and Akane loses herself in chart work for the cartographer Hashimoto. Makinami hugs her in the mess hall to thank her; the two end the episode hiding from each other.",
+      "needs": [
+        {
+          "what": "The Fubuki confession and Makinami's breakdown, which this episode is the same-night aftermath of",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": true,
+          "where": "Opening scene (Akane haunted by 'the bodies. Makinami's face when she'd said that she ate them'); Makinami's hangover and blank memory"
+        },
+        {
+          "what": "Akane's schooling (Murrental cartography courses) and her habit of defining herself by being useful",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "Hashimoto scene; closing paragraph on being 'necessary'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A comic-romantic breather of two characters sharing a bed and avoiding each other; it advances the relationship but no plot, and the next episode re-states what matters."
+    },
+    {
+      "id": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe",
+      "about": "The expedition lands on Hyperborea; Kanade leads a party toward a cave from eight-hundred-year-old maps, a blizzard kills six crew, and Akane, Makinami and Kanade shelter in a bioluminescent cave. In the morning an Elysian recon team under Colonel George Elwood surprises them; Elwood recognises Akane from an Arlbernian spy file and has a Fubuki crew manifest, and Kanade returns covered in centuries-old blood from a sacrifice site.",
+      "needs": [
+        {
+          "what": "Akane's past as an Arlbernian spy assigned to Ishiski, now Senior Shogunal Advisor; the scene hinges on Elwood knowing her file",
+          "from": "akane-shikinami-hoffmann",
+          "hard": true,
+          "where": "Elwood: 'Familiar with her file though. Albernian spy once assigned to Ishiski.'"
+        },
+        {
+          "what": "What the Fubuki wreck is and that Makinami was on it; Akane protects Makinami from learning that the E.S.U. entered the wreck and holds the crew manifest",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": true,
+          "where": "Elwood's 'Is she the same Makinami as the one listed in this document?' and 'NCH Fubuki Crew Manifest'; Makinami's joke about eating Akane"
+        },
+        {
+          "what": "Who Elwood, Langley and McCaffrey are: E.S.U. Military Intelligence, Elwood a former ranger, drinks with the Supreme Protector (Maine), veterans of the Elysian civil war (the 'USE' of the war-time administration)",
+          "from": "george-elwood",
+          "hard": false,
+          "where": "Elwood's 'Colonel Elwood, Military Intelligence Service'; later 'USE was a lot of things...'"
+        },
+        {
+          "what": "Kanade's role and secretiveness; the Shogun's trust in her",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": false,
+          "where": "Kanade's notes and the 'dark sorceress' jokes"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Colonel George Elwood, Special Agent Langley, Lt McCaffrey (E.S.U. Military Intelligence recon team)",
+          "with": "george-elwood",
+          "how": "appears"
+        },
+        {
+          "name": "The E.S.U. (Elysian State of Unity) and its Hyperborea presence",
+          "with": "e-s-u",
+          "how": "appears"
+        },
+        {
+          "name": "Akane's Arlbernian spy past in Ishiski",
+          "with": "akane-shikinami-hoffmann",
+          "how": "mentioned"
+        },
+        {
+          "name": "Fubuki crew manifest",
+          "with": "nch-fubuki",
+          "how": "mentioned"
+        },
+        {
+          "name": "Hyperborea expedition seen from the E.S.U. side",
+          "with": "station-to-station",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Introduces the cave, the E.S.U. team that later becomes a diplomatic problem, and Kanade's secret; every later Hyperborea and Malkuth plot starts here."
+    },
+    {
+      "id": "beyond-the-northern-wall/s1e04-here-sighs-and-laments",
+      "about": "The group enters the cavern and finds a ninth-century Nichirian temple holding thousands of beheaded Tohantan prisoners; a Hyperborean bear mauls McCaffrey, Akane shoots out its eyes, and Makinami kills it with a knife in a flashback-fuelled frenzy. The next day a Nichirian rescue team arrives and the Elysians leave by bomber after Elwood hands Akane the papers taken from the Fubuki.",
+      "needs": [
+        {
+          "what": "The cave, the blizzard, the Elysian team and the Fubuki manifest from the previous episode",
+          "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe",
+          "hard": true,
+          "where": "Whole episode; Elwood's 'Her name was included as one of the onboard officers, along with the ship's Captain, Yoshimitsu Harada'"
+        },
+        {
+          "what": "That Makinami killed Captain Harada by stabbing him in the throat on the Fubuki, which is why the bear kill is a re-enactment",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": true,
+          "where": "Makinami's italicised flashbacks ('Captain Harada. His throat.') and 'Just like Harada'"
+        },
+        {
+          "what": "Nichirian expansion into Tohanto in the eighth/ninth century; Tohantan people; Amaterasu as the faith Makinami prays to",
+          "from": "unknown",
+          "hard": false,
+          "where": "Kanade's explanation of the Tohantans; Makinami's prayer"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Elwood, Langley, McCaffrey and Elwood's tie to Supreme Protector Maine",
+          "with": "george-elwood",
+          "how": "appears"
+        },
+        {
+          "name": "E.S.U. recon in Hyperborea; Elysian bomber extraction",
+          "with": "e-s-u",
+          "how": "appears"
+        },
+        {
+          "name": "Fubuki, Harada",
+          "with": "nch-fubuki",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Reveals the Tohantan massacre site, the first sight of what the Shogunate later seals, and the E.S.U. witnesses who drive the diplomatic fallout."
+    },
+    {
+      "id": "beyond-the-northern-wall/s1e05-they-shall-not-die-again",
+      "about": "A professional archaeological team returns to the cave and opens a hidden chamber beneath the temple altar: eleven preserved pre-Shogunate emperors laid out as the Kabbalistic Tree of Life, with glowing crystals. Kanade reveals she descends from Emperor Musubime through rape of a Tohantan woman and handed the secret to the Shogun so the victims are on record; Masashi seals the site, and four months later a sergeant sees the headless dead rise at the temple.",
+      "needs": [
+        {
+          "what": "The cave, temple, Tohantan dead, the bear, and the E.S.U. witnesses; Makinami's quip about the bear, the 'Elysian blood', Kanade's blood-soaked excursions",
+          "from": "beyond-the-northern-wall/s1e04-here-sighs-and-laments",
+          "hard": true,
+          "where": "Return to the temple; Makinami to the guard 'With a pocket knife'; the E.S.U. complication in the tent and the palace"
+        },
+        {
+          "what": "Akane's study of the Zohar and Nabataean/Kabbalistic text, which lets her recognise the Tree of Life and Da'ath",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "Akane recognises the eleven platforms 'immediately' and counts the Sephirot"
+        },
+        {
+          "what": "Hideki Otonashi as the Shogunate's flustered liaison, and the imperial history of the Nisekotei period and the Hayakawa clan",
+          "from": "unknown",
+          "hard": false,
+          "where": "Otonashi's scenes; Masashi's remark on political implications and legitimacy"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Elwood, Langley, McCaffrey as witnesses who must be handled diplomatically",
+          "with": "george-elwood",
+          "how": "mentioned"
+        },
+        {
+          "name": "The E.S.U. as a diplomatic problem over the site",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Imperial Site-H-041 'Malkuth', its guards and the sealed temple",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "The central revelation of the season (the imperial dead, Kanade's lineage, the sealed site Malkuth) that the later seasons and the diplomatic plot rest on."
+    },
+    {
+      "id": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+      "about": "On 18 January 1928 Makinami tortures and kills the Hezhouan assassin who shot Agent Langley in Shinkeisei; he names 'Daedalus' and says they were told not to speak of a cave in the north. Masashi swears to send the Kagemusha to Hyperborea and write to Maine; the group inspects the crystals and imperial bodies in the Imperial Archives, and Kanade pours her ancestor's victim's ashes on Musubime's face.",
+      "needs": [
+        {
+          "what": "Langley's assassination at the Shinkeisei port, mid-handover of a note to Akane (an address for a back channel to Supreme Protector Maine), and the Hezhouan dart killer. Episode only recounts it",
+          "from": "e-s-u-one-offs/the-unknowing",
+          "hard": true,
+          "where": "Masashi: 'A Hezhouan contractor walks into Shinkeisei with poison darts... kills her while she's mid-sentence'; Akane: 'The note Langley gave you'"
+        },
+        {
+          "what": "The temple, the eleven emperors in Tree-of-Life arrangement, Kanade's descent from Musubime, the crystals ('divine light made solid')",
+          "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again",
+          "hard": true,
+          "where": "The Archive tour; Kanade's ash scene over Musubime's case; Masashi naming Keter to Da'ath"
+        },
+        {
+          "what": "Makinami's Fubuki trauma coming back as she cuts (Fubuki butchering memory)",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": false,
+          "where": "Interrogation flashbacks to the Fubuki hold"
+        },
+        {
+          "what": "Who Maine and Conway are in the E.S.U. (Supreme Protector; Conway a rival with reach inside intelligence)",
+          "from": "archer-maine",
+          "hard": false,
+          "where": "Masashi: 'I'm writing to Maine directly'; 'Bypassing Conway'"
+        },
+        {
+          "what": "Who Mayu Kitta is (voice in Makinami's head giving torture advice, 'Precision matters') ",
+          "from": "unknown",
+          "hard": false,
+          "where": "Mayu Kitta's italic-less interjections during the interrogation"
+        },
+        {
+          "what": "Hezhou (Hezhouan) as a nation and the shou dao / lingchi tradition",
+          "from": "unknown",
+          "hard": false,
+          "where": "Opening of the interrogation"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Langley's death by poison dart, spent before the reader may have seen how it happened",
+          "of": "e-s-u-one-offs/the-unknowing"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Special Agent Langley's death and her note to Akane",
+          "with": "e-s-u-one-offs",
+          "how": "central"
+        },
+        {
+          "name": "Supreme Protector Archer Maine and Conway; the planned letter to Maine",
+          "with": "archer-maine",
+          "how": "mentioned"
+        },
+        {
+          "name": "E.S.U. as the suspected sponsor; 'Daedalus' with a Western Evrian accent",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Daedalus",
+          "with": "unknown",
+          "how": "mentioned"
+        },
+        {
+          "name": "Mayu Kitta",
+          "with": "nichirin",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Sets up the Malkuth cover-up, the Daedalus threat and the Nichirin-E.S.U. rupture that follow, and shows Makinami's trauma turning into violence."
+    }
+  ],
+  "series": [
+    {
+      "id": "beyond-the-northern-wall",
+      "link": "main",
+      "why": "Season 1 is the Nichirin-side story of the Hyperborea expedition and the Malkuth site, which sets the E.S.U.-Nichirin conflict, the Daedalus thread and Makinami's and Kanade's histories.",
+      "breaks": [
+        "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+        "beyond-the-northern-wall/s1e05-they-shall-not-die-again"
+      ],
+      "notes": [
+        "S1E6 (set 18 Jan 1928) cannot be understood before e-s-u-one-offs/the-unknowing (17 Jan 1928), which shows Langley's death; the hand-made main line puts the whole of Beyond the Northern Wall S1 before Station to Station and The Unknowing, so E6 would be read before its cause. Suggest holding E6 until after The Unknowing.",
+        "S1E3 to S1E5 and Station to Station S1E3 to E5 are set in the same days (3 to 22 Aug 1927): the E.S.U. side of the Hyperborea expedition is likely in Station to Station / George Elwood, not checked by this reader.",
+        "S1E2 is a romantic comedy interlude with no plot consequence; skippable.",
+        "The Elwood scenes in S1E3 to E4 use a different house style (italic third-person action beats, written by the E.S.U. co-author).",
+        "Dates: S1E1 text says the Fubuki sank 'sixteen years ago' (1911) and elsewhere 'fourteen years' and '1913'; the figures disagree inside the same episode."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+ "batch": 1,
+ "episodes": [
+  {
+   "id": "nichirin/s1e01-june-fifth",
+   "about": "Makinami returns from an inspection in Satsuno to the apartment she now shares with Akane, and they say I love you for the first time. They also discuss Agent Conway's murder and fear they are on a list of people who know about Hyperborea.",
+   "needs": [
+    {
+     "what": "Agent Conway was found dead, chained to an anchor in Nexus Harbor, and someone seems to be killing people who know about Hyperborea/Malkuth",
+     "from": "unknown (an earlier Elwood/Majesty-era episode; george-elwood or majesty/s1e01-invisible are guesses)",
+     "hard": true,
+     "where": "Makinami reports Elwood's letter about Conway; Akane asks if they are next on the list"
+    },
+    {
+     "what": "What happened in the Hyperborean cave (Malkuth, the corpses, the Elysians who know about it)",
+     "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+     "hard": true,
+     "where": "'Malkuth situation', 'everyone who was in the cave'"
+    },
+    {
+     "what": "Makinami and Akane became a couple shortly before; Akane's grandmother's letter and the doll box",
+     "from": "akane-shikinami-hoffmann",
+     "hard": false,
+     "where": "'the photograph from her grandmother', 'cried herself unconscious over her grandmother's letter'"
+    },
+    {
+     "what": "Kanade Tachibana's earlier hostility toward Elwood at a January meeting",
+     "from": "unknown (a Jan 1928 episode, possibly e-s-u-one-offs/the-unknowing or beyond-the-northern-wall/s1e06)",
+     "hard": false,
+     "where": "Akane asks whether Makinami told Elwood about 'the January meeting'"
+    },
+    {
+     "what": "Makinami's guilt and nightmares over the Fubuki crew",
+     "from": "nch-fubuki",
+     "hard": false,
+     "where": "Makinami as survivor, Voronovkin's protectiveness of Akane, and Akane's White Army past are glanced at"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Agent Conway has been murdered (body found in Nexus Harbor, 1928). I could not find which series first reveals it; I am guessing Majesty or George Elwood",
+     "of": "unknown"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Colonel George Elwood",
+     "with": "george-elwood",
+     "how": "mentioned"
+    },
+    {
+     "name": "Agent Conway",
+     "with": "station-to-station",
+     "how": "mentioned"
+    },
+    {
+     "name": "Hyperborea / Malkuth cave",
+     "with": "beyond-the-northern-wall",
+     "how": "central"
+    },
+    {
+     "name": "Semen Voronovkin and Akane's White Army past",
+     "with": "akane-shikinami-hoffmann",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Sets up the Makinami/Akane relationship the season rests on and the Conway threat; nothing in the plot is lost if skipped, but the later stakes land harder."
+  },
+  {
+   "id": "nichirin/s1e02-three-meters",
+   "about": "On 29 May Masashi, in a bad disguise, helps Akane move her things across the hall into Makinami's apartment, and goes home to the empty palace feeling alone. It is a flashback to the week before episode 1.",
+   "needs": [
+    {
+     "what": "Akane and Makinami are newly together; Akane keeps the shattered doll Hana in a box",
+     "from": "akane-shikinami-hoffmann",
+     "hard": false,
+     "where": "the wooden box on the shelf, 'You still have that doll?'"
+    },
+    {
+     "what": "Masashi's sister Keiko is dead and his father Masanori died, leaving him Shogun",
+     "from": "unknown (Nichirin backstory not hosted; guess: earlier Nichirin lore)",
+     "hard": false,
+     "where": "'He thought again about Keiko'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Doll Hana",
+     "with": "akane-shikinami-hoffmann",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "A warm domestic prelude with no plot. It adds Masashi's loneliness and Akane and Makinami's happiness before the fall, but nothing later depends on it."
+  },
+  {
+   "id": "nichirin/s1e03-at-the-still-point",
+   "about": "Kanade, changed since Malkuth, tells Makinami and Akane that Daedalus is eliminating everyone who knows about Malkuth, and explains that she has stopped waiting for history to validate her family. The three agree to try being friends.",
+   "needs": [
+    {
+     "what": "What happened in Malkuth: the emperors' corpses, Kanade's family's thousand-year vigil, Kanade standing in the cave with the archaeologist",
+     "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again",
+     "hard": true,
+     "where": "'I realized that I'd been living like the corpses'; 'Nobody, officially' in the lower chamber"
+    },
+    {
+     "what": "Daedalus and Elwood's request to formalize intelligence coordination",
+     "from": "unknown (Elwood/Majesty-era episodes)",
+     "hard": false,
+     "where": "Elwood's letter about Conway and the Daedalus investigation"
+    },
+    {
+     "what": "SEELE and the Shogun's decision to move the emperors' bodies to Tohanto",
+     "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+     "hard": false,
+     "where": "'moving the bodies from Malkuth to Tohanto'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Col. George Elwood",
+     "with": "george-elwood",
+     "how": "mentioned"
+    },
+    {
+     "name": "Malkuth cave",
+     "with": "beyond-the-northern-wall",
+     "how": "central"
+    },
+    {
+     "name": "Daedalus",
+     "with": "unknown",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Explains why Kanade is a different person from here on, which the ramen lunches and the Shuten reveal both lean on."
+  },
+  {
+   "id": "nichirin/s1e04-time-for-you-and-time-for-me",
+   "about": "Makinami, Kanade and Akane have an awkward first lunch at a ramen shop, where Makinami realises the owner is General Kitta's daughter Tomoko. Kanade explains what she saw on the Fubuki and in Hyperborea.",
+   "needs": [
+    {
+     "what": "Kitta's suicide on 16 Nov 1926, which Makinami discovered, and the twenty-one names she carries",
+     "from": "clarity/s1e06-epitaph",
+     "hard": true,
+     "where": "Makinami recalls finding what was left of his head painted on the wall behind his bed and his note"
+    },
+    {
+     "what": "The Fubuki expedition: Kanade's remark that Makinami would not come back the same; the ship's bar; the crew deaths",
+     "from": "nch-fubuki",
+     "hard": false,
+     "where": "'The Fubuki was either going to break you completely or kill you'"
+    },
+    {
+     "what": "The Hyperborean bear attack, the colonel (Elwood) and Langley with firearms, Kanade disappearing, the ammunition",
+     "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+     "hard": true,
+     "where": "Akane's questions about the bear and Kanade's blood-covered returns"
+    },
+    {
+     "what": "Kitta and Makinami played chess in 1924 and he showed her Tomoko's photograph",
+     "from": "unknown (not hosted; Kitta lore)",
+     "hard": false,
+     "where": "Makinami's memory of the photograph"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Mayu Kitta (dead; his daughter Tomoko)",
+     "with": "clarity",
+     "how": "central"
+    },
+    {
+     "name": "Fubuki crew, Hyperborean bear",
+     "with": "nch-fubuki / beyond-the-northern-wall",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Plants Tomoko Kitta and Kitta's hands and habits, the payoff of episode 12, and shows the Makinami-Kanade-Akane friendship that carries the season."
+  },
+  {
+   "id": "nichirin/s1e05-teach-us-to-care-and-not-to-care",
+   "about": "Makinami collapses vomiting blood; Akane takes her to hospital where she is diagnosed with acute alcoholic hepatitis and told to stop drinking or die within a year. Akane admits she enabled it; Kanade, Miyagi and Otonashi visit.",
+   "needs": [
+    {
+     "what": "Makinami's survivor's guilt: the Fubuki crew (Nakamura, Suzuki, Tanaka, Sato) and the 'beast that ate them' line",
+     "from": "nch-fubuki",
+     "hard": true,
+     "where": "Makinami names the crew in the ambulance and says 'the beast that ate them and kept living'"
+    },
+    {
+     "what": "Kitta's suicide in Nov 1926 as the grief behind the drinking (implicit)",
+     "from": "clarity",
+     "hard": false,
+     "where": "'the names... Every single one'"
+    },
+    {
+     "what": "Burial of the Malkuth emperors, which the Shogun is attending in Nagimiya",
+     "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+     "hard": false,
+     "where": "Masashi's note: 'The burial will proceed as planned'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Fubuki crew names",
+     "with": "nch-fubuki",
+     "how": "mentioned"
+    },
+    {
+     "name": "Hyperborean bear",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "The turning point of the season: Makinami's alcoholism and Akane's complicity drive episodes 6 to 12."
+  },
+  {
+   "id": "nichirin/s1e06-the-wounded-surgeon-plies-the-steel",
+   "about": "Two days into withdrawal, Makinami has run out of chloral hydrate and hallucinates, taking Akane for Captain Harada from the Fubuki and strangling her until she touches Makinami's face and she breaks free.",
+   "needs": [
+    {
+     "what": "The Fubuki massacre of January 1914: Captain Harada killed Nakamura, destroyed Tanaka's face with an axe, and the crew were shot one by one",
+     "from": "nch-fubuki",
+     "hard": true,
+     "where": "Makinami's hallucination: 'Harada', the axe, Nakamura on the floor, Tanaka's face; 'Fourteen years ago was now'"
+    },
+    {
+     "what": "Makinami's alcoholism and hospitalisation, and that Harada's hands on her shoulders are the trigger",
+     "from": "nichirin/s1e05-teach-us-to-care-and-not-to-care",
+     "hard": true,
+     "where": "'Forty-eight hours since her last drink'; the chloral hydrate prescription"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Captain Harada, Nakamura, Tanaka, Suzuki, Sato",
+     "with": "nch-fubuki",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "Makinami strangles Akane. Episodes 7 and 8 and the rest of the season's relationship plot rest on it."
+  },
+  {
+   "id": "nichirin/s1e07-the-houses-are-all-gone-under-the-sea",
+   "about": "Akane, voiceless and bruised, gets a prescription, reports to Masashi in writing, and returns home. Makinami wakes, is horrified, and orders her to leave. Akane stays and gives her the pill.",
+   "needs": [
+    {
+     "what": "The strangling and the withdrawal psychosis",
+     "from": "nichirin/s1e06-the-wounded-surgeon-plies-the-steel",
+     "hard": true,
+     "where": "The whole episode is its aftermath"
+    },
+    {
+     "what": "Tomoko Kitta's ramen shop, the owner who offers Akane shelter",
+     "from": "nichirin/s1e04-time-for-you-and-time-for-me",
+     "hard": false,
+     "where": "Tomoko meets Akane at her shop and does not recognise her as the diner of 13 June"
+    },
+    {
+     "what": "SEELE, which Masashi is meeting that afternoon",
+     "from": "unknown (SEELE concept; meetings not hosted)",
+     "hard": false,
+     "where": "'I'm meeting with Seele this afternoon. You know what it's about.'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Tomoko Kitta",
+     "with": "clarity",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "Resolves the strangling scene and sets the terms of Makinami's recovery."
+  },
+  {
+   "id": "nichirin/s1e08-hurry-up-please-its-time-to-be-fine",
+   "about": "A week sober, Makinami overcompensates by serving Akane. Kanade brings word that Blue Moon (Henderson and Gripen) may be Elysian operatives and asks Makinami to attend their Kazehana concert; Makinami and Akane argue about her returning to work.",
+   "needs": [
+    {
+     "what": "Blue Moon's Hokkyokusei concert on 27 July, where Kanade met Henderson and Gripen backstage",
+     "from": "blue-moon/s1e01-ring-a-ding-ding",
+     "hard": true,
+     "where": "'I attended the Blue Moon concert at Hokkyokusei last night'"
+    },
+    {
+     "what": "The strangling and the week since",
+     "from": "nichirin/s1e07-the-houses-are-all-gone-under-the-sea",
+     "hard": true,
+     "where": "Akane's yellow-green bruises; 'Seven days, no incidents'"
+    },
+    {
+     "what": "Kanade's suspicion about Elysian infiltration",
+     "from": "unknown",
+     "hard": false,
+     "where": "Masashi thinks Kanade is 'seeing ghosts in the machinery'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Sebastian Henderson, Amber Gripen",
+     "with": "blue-moon",
+     "how": "central"
+    },
+    {
+     "name": "Kazehana concert, 11 August",
+     "with": "blue-moon/s1e02-fly-me-to-selene",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "Introduces Blue Moon as a suspected Elysian operation, the thread that connects Nichirin to E.S.U. in the main line, and closes the recovery arc."
+  },
+  {
+   "id": "nichirin/s1e09-the-hollow-men",
+   "about": "Five months later, Masashi inspects Forward Operating Base Keter in Hyperborea, meets the masked commander Shuten whose voice and hands strike him as familiar, and meets Dr Rin Shiragiku. Katsuragi will not reveal Shuten's identity.",
+   "needs": [
+    {
+     "what": "Hyperborea: the Malkuth cave, the emperors' remains, the Sephirot arrangement, Kanade scattering ash on Musubime's mask",
+     "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again",
+     "hard": true,
+     "where": "'Eighteen months ago, Kanade had stood here, shaking. The ash she scattered on Musubime's mask'"
+    },
+    {
+     "what": "The embassy car bomb and Elwood's survival; Majesty and Conway as the bomber's organisation",
+     "from": "george-elwood/s1e07-who-will-love-aladdin-sane",
+     "hard": true,
+     "where": "'The Elysians asked us to attribute the embassy incident to a methane buildup'; Elwood 'recovering quietly'"
+    },
+    {
+     "what": "The June 1928 SEELE session where Masashi authorised Keter ('generous limits', 'three silhouettes')",
+     "from": "unknown (a SEELE meeting of June 1928, possibly the Hyperborea Talks entries in main-line.yaml)",
+     "hard": true,
+     "where": "'because he'd thrown a tantrum in a room with three silhouettes'; Katsuragi's phrase 'generous limits'"
+    },
+    {
+     "what": "SEELE's structure and Katsuragi as director of Kagemusha",
+     "from": "unknown (SEELE concept file)",
+     "hard": false,
+     "where": "Katsuragi and the Kagemusha cover-identity rule"
+    },
+    {
+     "what": "Akane and Makinami at home with tamagoyaki lessons and Makinami's recovery",
+     "from": "nichirin/s1e08-hurry-up-please-its-time-to-be-fine",
+     "hard": false,
+     "where": "Akane's letter"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Elwood survived the Shinkeisei embassy bombing and the Elysians had the incident blamed on methane",
+     "of": "george-elwood/s1e07-who-will-love-aladdin-sane"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Colonel Elwood, Archer Maine, Cassandra Conway / Majesty",
+     "with": "george-elwood / archer-maine / majesty",
+     "how": "mentioned"
+    },
+    {
+     "name": "Hyperborea, Malkuth",
+     "with": "beyond-the-northern-wall",
+     "how": "central"
+    },
+    {
+     "name": "Kagemusha, SEELE",
+     "with": "e-s-u",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "Introduces Shuten and Keter; episodes 11 and 12 pay it off."
+  },
+  {
+   "id": "nichirin/s1e10-humankind-cannot-bear-very-much-reality",
+   "about": "Shinazugawa and Rin find that the Malkuth drainage channels were built to farm the bioluminescence. General Takahashi warns Katsuragi in his flat that he is expanding SEELE's intelligence footprint without the council, and at a SEELE session Katsuragi is made to promise oversight.",
+   "needs": [
+    {
+     "what": "Keter, the Malkuth research team, the bioluminescent colonies",
+     "from": "nichirin/s1e09-the-hollow-men",
+     "hard": true,
+     "where": "Shinazugawa and Rin in the cave; 'I'll get you what you need'"
+    },
+    {
+     "what": "The Shogun's November SEELE mandate expanding surveillance after the embassy bombing",
+     "from": "unknown (a SEELE meeting of 25 November 1928)",
+     "hard": true,
+     "where": "'Since November, you have expanded SEELE's intelligence footprint'"
+    },
+    {
+     "what": "SEELE as a three-seat council founded by Masashi's father Masanori",
+     "from": "unknown (SEELE concept file)",
+     "hard": true,
+     "where": "'Masanori built SEELE as a triangle for a reason'"
+    },
+    {
+     "what": "The embassy bombing and Elysian official killed near the Palace, and Conway's organisation",
+     "from": "george-elwood/s1e07-who-will-love-aladdin-sane",
+     "hard": false,
+     "where": "'someone killed an Elysian government official three blocks from the Imperial Palace. It nearly happened again with Elwood.'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Malkuth and Hyperborea",
+     "with": "beyond-the-northern-wall",
+     "how": "central"
+    },
+    {
+     "name": "Majesty / Conway",
+     "with": "majesty",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Shows how Katsuragi built an unsupervised apparatus, which makes his concealment of Shuten in episode 12 credible. The Malkuth drainage finding is a side thread."
+  },
+  {
+   "id": "nichirin/s1e11-what-the-thunder-said",
+   "about": "Shuten briefs Masashi's office on the three Wall passes and a hidden Elysian base (Foxtrot) on the Hyperborean coast. Makinami and Masashi both sense they know him and Masashi works out that Shuten's service began in November 1926.",
+   "needs": [
+    {
+     "what": "Keter, Shuten and the 'generous limits' mandate",
+     "from": "nichirin/s1e09-the-hollow-men",
+     "hard": true,
+     "where": "Masashi's pressing of Katsuragi about Shuten's past"
+    },
+    {
+     "what": "Makinami's sobriety and the Hyperborea expedition she led",
+     "from": "nichirin/s1e08-hurry-up-please-its-time-to-be-fine",
+     "hard": false,
+     "where": "'six months sober', 'I found that site'"
+    },
+    {
+     "what": "Kitta's suicide in November 1926",
+     "from": "clarity/s1e06-epitaph",
+     "hard": true,
+     "where": "The last line: 'Two years ago was late 1926. November 1926.'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Elysian forward base 'Foxtrot' in Hyperborea",
+     "with": "beyond-the-northern-wall",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "The detective set-up for the Kitta reveal, and introduces the Elysian base as a new threat."
+  },
+  {
+   "id": "nichirin/s1e12-ode-und-leer-das-meer",
+   "about": "Kanade traces Shuten's tactics to General Kitta's doctrine; Makinami recognises Kitta's maimed hands. Masashi unmasks him in his office: Katsuragi faked his death and recruited him. Masashi ends Katsuragi's free hand.",
+   "needs": [
+    {
+     "what": "Kitta's suicide and funeral, found by Makinami on 16 Nov 1926, the phone call from Akane the night before",
+     "from": "clarity/s1e04-introspection",
+     "hard": true,
+     "where": "Makinami: 'I saw the wall behind his bed'; Akane: 'He called me the night before'"
+    },
+    {
+     "what": "Kitta's torture by Zhang Wei in Mizuhara and the Yin Mountains campaign",
+     "from": "clarity/s1e01-the-impermanent",
+     "hard": false,
+     "where": "'Zhang Wei's work, in a basement in Southern Mizuhara'; 1918 campaign"
+    },
+    {
+     "what": "Shuten, Keter, Katsuragi's secrecy",
+     "from": "nichirin/s1e09-the-hollow-men",
+     "hard": true,
+     "where": "The unmasking"
+    },
+    {
+     "what": "Niiyama Conferences and the Guandongese cooperation protocols",
+     "from": "unknown (Nichirin-Xing/Guandong peace; not hosted)",
+     "hard": false,
+     "where": "Katsuragi's justification"
+    },
+    {
+     "what": "Makinami's history of drinking after Kitta's death and Akane's two years of guilt",
+     "from": "nichirin/s1e05-teach-us-to-care-and-not-to-care",
+     "hard": false,
+     "where": "'The one that made me start drinking again'"
+    },
+    {
+     "what": "Tomoko Kitta's ramen shop",
+     "from": "nichirin/s1e04-time-for-you-and-time-for-me",
+     "hard": false,
+     "where": "Kitta's daughter is alive; not mentioned in this episode, so the reader's knowledge of her adds dramatic irony only"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "General Mayu Kitta did not die in November 1926 but lives as Shuten",
+     "of": "clarity/s1e06-epitaph"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Mayu Kitta",
+     "with": "clarity",
+     "how": "central"
+    },
+    {
+     "name": "Cassandra Conway",
+     "with": "majesty",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "Season finale: Kitta's survival, Katsuragi's methods, and the end of his unchecked authority. Later Nichirin seasons rely on it."
+  }
+ ],
+ "series": [
+  {
+   "id": "nichirin",
+   "link": "main",
+   "why": "Nichirin is a main-line series and season 1 follows Makinami, Akane, Masashi and Katsuragi from the aftermath of Hyperborea to the discovery that Kitta is alive.",
+   "breaks": [
+    "nichirin/s1e03-at-the-still-point",
+    "nichirin/s1e04-time-for-you-and-time-for-me",
+    "nichirin/s1e08-hurry-up-please-its-time-to-be-fine",
+    "nichirin/s1e10-humankind-cannot-bear-very-much-reality"
+   ],
+   "notes": [
+    "Posting order differs from story order: s1e02 (29 May) was posted after s1e01 (5 June) and is a flashback to the week before it; s1e06 and s1e07 were posted before s1e08 and all three fall within 20 to 28 July.",
+    "There is a five-month gap between s1e08 (28 July 1928) and s1e09 (5 December 1928). Blue Moon s1e01 and s1e02 (27 July, 11 August), George Elwood s1e05 to s1e07 and Archer Maine fill it; s1e08 sets up Blue Moon and s1e09 sets up the embassy bombing in George Elwood s1e07. The main-line order puts Blue Moon and George Elwood s1e05 to s1e10 after the whole of Nichirin S1, so a reader meets the embassy-bomb references in s1e09 and s1e10 before the episode that shows it.",
+    "s1e12 spends the secret of Clarity (Kitta's death, 1926), and s1e04 plants Tomoko Kitta in a way that only pays off in s1e12. The 'Akane Shikinami-Hoffmann' backstory marked Outdated in main-line.yaml is the series s1e01 and s1e02 lean on for the doll and Voronovkin.",
+    "s1e11 says Makinami has been sober six months 'as of last week', but s1e05 is 18 July and s1e11 is 22 December, about five months. Looks like a slip in the text, not a separate timeline.",
+    "s1e01 and s1e09 to s1e12 name Conway both as a dead 'Agent Conway' (body in Nexus Harbor) and as 'Cassandra Conway' still building something. I could not tell from this batch whether they are one person or whether the body was faked; the orderer should check station-to-station, majesty and e-s-u.",
+    "Episodes 9 to 12 depend on SEELE sessions (June 1928, 25 November 1928) that are not hosted as episodes; the main-line has Hyperborea Talks entries earlier in the list that may be the June one."
+   ]
+  }
+ ]
+}

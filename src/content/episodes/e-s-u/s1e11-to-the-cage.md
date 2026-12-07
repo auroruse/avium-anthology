@@ -21,7 +21,7 @@ discord: "1497554857488551946"
 
 *He’d been cooped up in his office the entire day, going through various files regarding prominent figures known to be a part of MAJESTY. 2 years this investigation had gone on and the most they had was what they could already surmise without sending platoons of men to die in the desert.*
 
-*He carefully raised the mug to his lips and took a hearty sip. The warmth of the Earl Gray radiated across his body like sunlight. *
+*He carefully raised the mug to his lips and took a hearty sip. The warmth of the Earl Gray radiated across his body like sunlight.*
 
 *He laid the mug down next to the 3 others he’d already emptied today, going over the document he’d been staring at in frustration for the past hour or so one more time. Attached with a paper clip to the corner of the page was a mugshot of the woman who might as well have been the manifestation of the devil on Avium.*
 *She, or someone who worked with her, had covered her tracks well. Most, if not all of her activities pre-civil war had been crossed over, with pages upon pages of material on her reduced to a finely curated collection of black bars. The only thing one could reasonably speculate on was her activities post-war, and the few photographs of her that’d been recovered from the archives.*

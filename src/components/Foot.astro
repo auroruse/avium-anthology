@@ -1,5 +1,5 @@
 ---
-// The footer: the four tabs as one row of buttons, then the small line.
+// The footer: the four tabs as one row of buttons, then the notice on writing and pictures, and the three sister sites as their own icons (public/sites, copied from each site's favicon), as tall as the notice.
 import { menu } from '../lib/menu.mjs';
 import { url } from '../lib/base.mjs';
 const { at = null } = Astro.props;
@@ -10,9 +10,11 @@ const { at = null } = Astro.props;
       ? <a href={url(to)} aria-current={at === to ? 'page' : undefined}><span>{name}</span><i aria-hidden="true">{at === to ? '↑' : '→'}</i></a>
       : <span class="off" aria-disabled="true"><span>{name}</span></span>)}
   </nav>
-  <p class="small">
-    <span>Avium Anthology</span>
-    <a class="right" href="https://auroruse.github.io/the-talopedia/">The Talopedia</a>
-    <a href="https://auroruse.github.io/avium-map/">Avium Map</a>
-  </p>
+  <div class="small">
+    <p>Under the NationStates Artificial Intelligence Act and RA#6, The Human Standard Act, LLM-generated prose is prohibited. AI-generated visualizers may appear, falling under supplementary images.</p>
+    <nav aria-label="Sister sites">
+      {[['the-talopedia', 'talopedia', 'The Talopedia'], ['avium-map', 'map', 'Avium Maps'], ['avium-football-engine', 'engine', 'Avium Football Engine']].map(([site, icon, name]) =>
+        <a href={`https://auroruse.github.io/${site}/`} aria-label={name} title={name}><img src={url(`/sites/${icon}.svg`)} alt="" width="32" height="32" /></a>)}
+    </nav>
+  </div>
 </footer>

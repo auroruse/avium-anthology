@@ -14,7 +14,7 @@ words: 1561
 discord: "1433190413610782900"
 ---
 
-## Yaqanis, Ishiski | Summer, 1922
+## Yaqanis, Rudania | Summer, 1922
 
 Artillery fire shook ice from the eaves. Akane woke to the sound of shells screaming overhead, the supply shed rattling like it might come apart. One of the nurses, Katya, grabbed her arm hard enough to bruise.
 
@@ -63,7 +63,7 @@ Semen Voronovkin: I mean survive, jackass. The war is lost. We all know it. But 
 
 No one volunteered.
 
-## Kolsk, Ishiski | Summer, 1922
+## Kolsk, Rudania | Summer, 1922
 
 They dug trenches and strung barbed wire. Ammo was rationed down to 10 bullets per rifle.
 
@@ -129,7 +129,7 @@ Semen Voronovkin: We move in two days. Light loads. Leave the wounded who can't 
 
 Everyone knew what "leave the wounded" meant. Akane processed the orders mechanically, her mind blank. Inside, something was breaking, but she couldn't afford to acknowledge it.
 
-## Spatrya, Ishiski | Autumn, 1922
+## Spatrya, Rudania | Autumn, 1922
 
 The journey took six weeks of mud and snow, and watching men drop dead. Akane wrote reports that grew shorter and more clinical because there was nothing left to say except "We're dying slowly."
 
@@ -137,7 +137,7 @@ The White Army was a funeral procession.
 
 Katya died in week three to pneumonia. She was delirious at the end, calling for her mother, just like the soldier Akane had held in Kolsk. Akane sat with her in a freezing tent while Katya's breathing grew shallower and shallower until it stopped. She closed Katya's eyes and went back to translating supply manifests. Once again, she'd forgotten how to cry.
 
-## Okotsk, Ishiski | Winter, 1922
+## Okotsk, Rudania | Winter, 1922
 
 What was left of them reached Okotsk in early winter. Maybe two thousand men out of the five thousand who'd left Kolsk.
 
@@ -153,7 +153,7 @@ The men still didn't trust her. Half-Nichirian, half-Arlbernian? Working for a s
 
 Akane really didn't care what they thought.
 
-## Okotsk, Ishiski | Autumn, 1923
+## Okotsk, Rudania | Autumn, 1923
 
 In November, Yuriko Okamura finally relented. Asylum was granted for White Army forces, with all eligible individuals being spared reprisals and afforded the opportunity to reorganize under Bakufu protection.
 

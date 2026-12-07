@@ -1,5 +1,5 @@
 ---
-title: "Here's To You"
+title: "Here's to You"
 series: "majesty"
 season: 1
 episode: 6

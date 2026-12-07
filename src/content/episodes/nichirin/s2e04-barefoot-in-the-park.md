@@ -1,5 +1,5 @@
 ---
-title: "Barefoot In The Park"
+title: "Barefoot in the Park"
 series: "nichirin"
 season: 2
 episode: 4
@@ -52,7 +52,7 @@ Masashi Miyamoto: Okay.
 
 He stood there a moment longer, hand on the frame, the silence filling with whatever he'd actually come to say and couldn't find. Then he nodded once and left. His footsteps faded down the east wing corridor, a sound Kitta had memorized in a previous life, when the day had shape.
 
-At ten-forty, Akane brought the second batch herself. Arlbernian shipping data — SED tonnage figures for Genosan reparation transfers, cross-check against port authority records, Thursday deadline. She opened the folder to the relevant page, told him what she needed, and was about to turn and leave when she paused.
+At ten-forty, Akane brought the second batch herself. Arlbernian shipping data — SED tonnage figures for Turulian reparation transfers, cross-check against port authority records, Thursday deadline. She opened the folder to the relevant page, told him what she needed, and was about to turn and leave when she paused.
 
 Akane Shikinami-Hoffmann: The pot in the kitchen should still be warm.
 

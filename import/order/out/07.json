@@ -1,0 +1,147 @@
+{
+  "batch": 7,
+  "episodes": [
+    {
+      "id": "beyond-the-northern-wall/s2e01-whats-past-is-prologue",
+      "about": "Kitta scouts Route Alpha, sees a mammoth, a rhinoceros and a herd of six-legged ushiroshika, then leads Kanade and Rin back to Keter while they brief each other on the arriving Alemannian and Elysian parties. Two pale shapes watch Keter from the ridge.",
+      "needs": [
+        { "what": "Mayu Kitta was believed dead and now serves as Commandant 'Shuten', a Kagemusha operative; Kanade identified him from his 1928 reconnaissance file (Yin Mountains 1918 doctrine). Kanade narrates 'Then he died. Then he didn't.'", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": true, "where": "Kanade/Kitta conversation in the straight section of the pass; 'You identified me from tactical geometry'" },
+        { "what": "The 1927-28 Keter/Malkuth expeditions: the 1928 reconnaissance of Route Alpha, Masashi 'coming back from Keter' in December, Keter as a station guarding something under the ice, the Malkuth organisms", "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice", "hard": true, "where": "Kitta remembering the pass from 1928; Kanade citing the December reconnaissance file; Rin's reference to 'Keter' and 'Malkuth'" },
+        { "what": "Elwood's team found the Fubuki wreck at Malkuth, marked it a graveyard site and gave Akane the crew manifests; McCaffrey was mauled by a bear and lit a cigarette afterwards; Elwood 'came here once and chose to come back'", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": false, "where": "Kanade and Rin discussing Elwood's team on the walk back (episode in S1 is a guess: the series cast lists Elwood, McCaffrey and Akane, the exact episode is unconfirmed)" },
+        { "what": "Who Akane Shikinami-Hoffmann is and her Alemannian background; Kriemhilt as an Alemannian who 'rearranges the room'", "from": "akane-shikinami-hoffmann", "hard": false, "where": "Rin: 'Have you worked with Alemannians? Not counting Akane'" },
+        { "what": "Rin worked for Kitta as a lab assistant holding his trays without knowing his name, and he knew nothing of her; Rin now knows who he is; his hand tremor (Keter) is worsening", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": false, "where": "Rin: 'Your hands are worse... Four degrees off from Keter'. Which S1 episode shows this is a guess" }
+      ],
+      "gives_away": [
+        { "what": "Kitta is alive and is Commandant Shuten of the Kagemusha (the 'dead man' of the 1928 files)", "of": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust" }
+      ],
+      "shares": [
+        { "name": "George Elwood and Daniel McCaffrey (Elysian party, Fubuki wreck crew manifests)", "with": "george-elwood", "how": "mentioned" },
+        { "name": "Akane Shikinami-Hoffmann (received Fubuki crew manifests from Elwood)", "with": "akane-shikinami-hoffmann", "how": "mentioned" },
+        { "name": "Fubuki wreck at Malkuth", "with": "nch-fubuki", "how": "mentioned" },
+        { "name": "Kriemhilt (Alemannian)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Masashi Miyamoto, Makinami, Katsuragi (named as people who learned or relayed Kitta's survival)", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It assembles the expedition and its stakes, but most of it is atmosphere and introductions; the next episode re-introduces everyone at the pier, so a newcomer loses little plot by skipping it."
+    },
+    {
+      "id": "beyond-the-northern-wall/s2e02-brave-new-world",
+      "about": "The Alemannian and Elysian parties land at Keter; the nine-person expedition sets off on 5 July, learns to walk off-beat after a giant ice worm erupts, photographs one with a cup-and-rock lure, watches vault birds kill a mammoth calf, and ends with stalkers circling camp.",
+      "needs": [
+        { "what": "Elwood was 'put in the ground the first time': a motorcade blew up behind Kanade two years ago, he was reconstructed by surgeons and now has a prosthetic face and a jade-green prosthetic eye", "from": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "hard": true, "where": "Kanade at the pier: 'I was two streets away when they put you in the ground the first time'; 'it had been two years since she'd walked out and his motorcade had gone up behind her'. Exact episode is a guess within the Elwood series (S1 e5-10 are set 1928-29)" },
+        { "what": "McCaffrey is a former Elysian officer turned writer, mauled by a bear in Hyperborea, who knew Kanade; Elwood and McCaffrey were at Malkuth/Hyperborea before ('Never thought I'd be back in this place again')", "from": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "hard": false, "where": "pier introductions; 'continent that tried to eat you'" },
+        { "what": "Kitta is Shuten, a Kagemusha operative, formerly thought dead; Kanade vouches 'with my life'. Elwood's deja vu about him only means something if the reader knows who Kitta is", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": true, "where": "Elwood and Kanade at the first rest point: 'So Shuten's likely a codename'" },
+        { "what": "Minister von Bismarck, the Akenauer Bund, its flag designed during 'Wagner's opening address', and the Ymirian Expeditionary Corps (Alemannian politics)", "from": "unknown", "hard": false, "where": "von Königsbrück's credentials and Kanade's remark about the Rinderroulade. Probably an Alemannian conference/Nichirin scene; I could not locate which" },
+        { "what": "Keter, Shinazugawa's telegram, Malkuth, Route Alpha and the priestly eighth-century route; the Hyperborean fauna and Ignis light", "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice", "hard": false, "where": "briefing scene" },
+        { "what": "Elwood and Rin both visited the Shogun at the Palace of the Solar Halo on the same day", "from": "unknown", "hard": false, "where": "Elwood: 'We happened to be visiting the Shogun at the same time'" }
+      ],
+      "gives_away": [
+        { "what": "Elwood survived a bombing that disfigured him and now wears a reconstructed face (spent here as a pier-side reveal)", "of": "george-elwood/s1e10-how-many-times-does-an-angel-fall" }
+      ],
+      "shares": [
+        { "name": "George Elwood, Daniel McCaffrey and 'Williams' (1st Lt Avery Williams, 22nd Ranger Regiment)", "with": "george-elwood", "how": "appears" },
+        { "name": "Daniel McCaffrey", "with": "e-s-u-one-offs", "how": "appears" },
+        { "name": "Adelheid von Königsbrück, Levin Lützelburg, Knut Altheim; Minister von Bismarck; Akenauer Bund", "with": "nichirin", "how": "appears" },
+        { "name": "Minister von Bismarck's letter of introduction", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It launches the expedition, introduces the full cast and the ice worm rule that governs the rest of the season, and sets up the Elwood/Kitta thread."
+    },
+    {
+      "id": "beyond-the-northern-wall/s2e03-be-not-afeard",
+      "about": "Two glacial stalkers hit the camp and are killed (Williams visibly enjoys the kill); the column pushes on, Altheim leads them over a crevasse field, and Kanade falls through a bridge and cuts her own rope. Rin begs to go back; Kitta forbids it, then the next episode lets her.",
+      "needs": [
+        { "what": "Elwood's wartime past: Hollosend, Annesburg, behind enemy lines, a train, a squad he lost in 1916; Kanade's death triggers a flashback and he nearly collapses", "from": "george-elwood/s1e04-the-man-who-sold-the-world", "hard": false, "where": "Elwood hearing 'Where's Ms. Tachibana?' - 'almost twenty years back. Hollosend, Annesburg... And then, the train'. Which episode of 1916 supplies it is a guess" },
+        { "what": "Kitta is Shuten, a hand injury (Zhang Wei, 1915) that seizes in cold; the two-handed authority he holds", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": false, "where": "Kitta's right hand locking during the stalker fight" },
+        { "what": "Rin has treated Shuten as 'a surface to put things on' (her lab at Keter); the weight of her break with that role", "from": "beyond-the-northern-wall/s2e01-whats-past-is-prologue", "hard": false, "where": "Rin's speech at the crevasse. Same series, earlier season, within this batch's earlier episode" },
+        { "what": "The priestly scrolls Kanade carries are the only map of the interior", "from": "beyond-the-northern-wall/s2e01-whats-past-is-prologue", "hard": false, "where": "Rin: 'The scrolls are in that crevasse'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Elwood's trauma at Hollosend/Annesburg and the train (1916)", "with": "george-elwood", "how": "mentioned" },
+        { "name": "Williams, McCaffrey, Elwood", "with": "george-elwood", "how": "appears" },
+        { "name": "Adelheid von Königsbrück, Levin Lützelburg, Knut Altheim", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "Kanade's fall and Rin's reaction are the season's central event, and the Lützelburg/Williams rift and Altheim's leadership begin here."
+    },
+    {
+      "id": "beyond-the-northern-wall/s2e04-lasciate-ogne-speranza",
+      "about": "Altheim lowers Rin into the crevasse where she follows blood into a cave and finds Kanade eaten by a stalker, then wakes: it was a nightmare. The rest is Kanade's actual fall, her flight through the buried priestly temple past the blind descendants of the priests, and her exit onto the interior plateau.",
+      "needs": [
+        { "what": "Kanade cuts the rope and falls into the crevasse; Rin's insistence on going back; Altheim agreeing to help", "from": "beyond-the-northern-wall/s2e03-be-not-afeard", "hard": true, "where": "opening lines ('Kitta looked at the crevasse. He looked at Rin.')" },
+        { "what": "Malkuth organisms (blue-green bioluminescent coating on rock) and the RS-09 hypothesis", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": false, "where": "'A faint blue-green coating similar to the Malkuth organisms'. Which S1 episode introduces it is a guess" },
+        { "what": "Old Tohantan script and the eighth-century priests who crossed the Northern Wall", "from": "beyond-the-northern-wall/s2e01-whats-past-is-prologue", "hard": false, "where": "Kanade recognising Imperial Nichirian temple architecture" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the season's set piece and gives the descendants of the priests, but the next two episodes recount the cave's contents, so a reader who skips it still gets the plot."
+    },
+    {
+      "id": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro",
+      "about": "The party crosses the interior, finds Kanade alive at the cave mouth, and Rin sets her shoulder; across three weeks they pass warm lakes, a dire wolf pack that herds them, red algae ice, a killed slumber bear, and a frozen ancient forest, and reach a habitable geothermal caldera.",
+      "needs": [
+        { "what": "Kanade cut the rope, fell, and survived the cave; the cave descendants she describes to Rin", "from": "beyond-the-northern-wall/s2e04-lasciate-ogne-speranza", "hard": true, "where": "the scene at the cave mouth and Kanade's account to Rin by the fire" },
+        { "what": "Kitta's past: Mizuhara, the Shizuku river, July 1915, seven bound men whose bodies floated downriver, 'the Wall of the Shizuku', the 1926 incident; he sought a place without archives", "from": "nichirin", "hard": false, "where": "Kitta's reflection on the clear ice. The source episode for the 1915 Mizuhara massacre is unknown; likely Nichirin S1 or Kitta backstory" },
+        { "what": "Kimura's death at the Palace (of the Solar Halo) and Rin's observation of mourning", "from": "unknown", "hard": false, "where": "Rin: 'At the Palace, after Kimura died'. Sachiko Kimura is in the BNW cast list; the death is in S1 or a Nichirin episode" },
+        { "what": "Elwood's 1916 trek of about 40 km alone in hostile territory, hoping his squad survived", "from": "george-elwood/s1e02-starman", "hard": false, "where": "Elwood's rant to McCaffrey. Exact episode is a guess (S1 e1-4 are set April-August 1916)" },
+        { "what": "McCaffrey's novel and his crush on Kanade (the 'Stern' hallucination says 'You know she's taken')", "from": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "hard": false, "where": "Stern/McCaffrey scene before the bear shot. 'Stern' is also in the BNW cast list, who exactly Stern is I could not confirm" },
+        { "what": "RS-09 colonies as the funding justification for the expedition", "from": "unknown", "hard": false, "where": "Rin's notebook entry 'RS-09: absent... Original hypothesis unsupported'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "George Elwood (1916 trek, prosthetic face), Daniel McCaffrey (writer, his book), 'Williams'", "with": "george-elwood", "how": "appears" },
+        { "name": "Kimura's death at the Palace of the Solar Halo", "with": "nichirin", "how": "mentioned" },
+        { "name": "Mizuhara massacre, 1915, and Kitta as 'the Wall of the Shizuku'", "with": "nichirin", "how": "mentioned" },
+        { "name": "Adelheid von Königsbrück, Levin Lützelburg, Knut Altheim", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It reveals Kanade's survival, finds the interior and the caldera that becomes the station, and carries the Rin/Kanade bond and Kitta's backstory."
+    },
+    {
+      "id": "beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace",
+      "about": "At the caldera Kitta raises Keter by radio and Shinazugawa authorises a two-person camp for Kitta and Rin; the other seven walk out through a corridor in the wolf pack after farewells, and on 10 August Kanade tells Shinazugawa the cave route to the interior is occupied and will need a military operation.",
+      "needs": [
+        { "what": "Kanade's survival, the cave descendants, the caldera as a viable permanent site, and the nine-person party", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": true, "where": "Kitta's radio report and Kanade's report to Shinazugawa" },
+        { "what": "Kitta's hand was broken by Zhang Wei in 1915 and is failing", "from": "nichirin", "hard": false, "where": "'The hand Zhang Wei had broke in 1915 was finishing its work'. Source episode unknown" },
+        { "what": "Who 'the Shogun' and 'Masashi' (Miyamoto) are, and that Shinazugawa reports to the Shogun", "from": "nichirin", "hard": false, "where": "Shinazugawa: 'I'll take it to the Shogun'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Elwood, McCaffrey and Williams departing the expedition", "with": "george-elwood", "how": "appears" },
+        { "name": "Adelheid von Königsbrück, Levin Lützelburg, Knut Altheim", "with": "nichirin", "how": "appears" },
+        { "name": "The Shogun (receives Kanade's report on the cave route)", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It closes the expedition, establishes the interior camp, and plants the military operation through the cave route that the following season has to answer."
+    }
+  ],
+  "series": [
+    {
+      "id": "beyond-the-northern-wall",
+      "link": "main",
+      "why": "Season 2 (this batch) is the 1930 expedition across the Northern Wall to the Hyperborean interior, and the main-line order places it as a whole season after Nichirin S3.",
+      "breaks": [
+        "beyond-the-northern-wall/s2e01-whats-past-is-prologue",
+        "beyond-the-northern-wall/s2e03-be-not-afeard",
+        "beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace"
+      ],
+      "notes": [
+        "S2e04 opens as a nightmare sequence: Rin dreams of finding Kanade eaten, wakes in the shelter, and then the episode switches to Kanade's real fall. A reader who stops after S2e03 gets a cliffhanger of Kanade's presumed death; S2e04 resolves it only on its second half and S2e05 on page one.",
+        "S2e05 spans 8 to 20 July and S2e06 runs 1 to 10 August, a gap of eleven days, so the radio call is Shinazugawa's first contact in twenty-seven days.",
+        "The mid-July events (red ice, slumber bear) are told after the lakes (13 July) in order; nothing out of order within the batch.",
+        "The cave descendants of the priests, the ice worms and the caldera as a permanent station are plot threads later seasons presumably resolve (I did not read S3, so this is a guess). S2e06 closes on a promised military operation through the cave route.",
+        "Several scenes lean on Elwood/McCaffrey/Williams material that sits in the George Elwood and E.S.U. one-off series, and on Alemannian politics (von Bismarck, the Akenauer Bund, Wagner's opening address) from Nichirin; I could not identify those episodes from the text.",
+        "The ESU-authored episodes (s2e02, s2e03, s2e05, s2e06) use italic narration for the Elysian characters and a different prose register from the Nichirin-authored ones; Williams' name appears in quotation marks in the cast list.",
+        "e-s-u-one-offs/wish-you-were-here-hot-air-for-a-cool-breeze is set 17 August 1930, a week after S2e06, but I have not read it, so whether it follows the expedition's return is a guess worth checking."
+      ]
+    }
+  ]
+}

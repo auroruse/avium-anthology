@@ -1,0 +1,251 @@
+{
+  "batch": 2,
+  "episodes": [
+    {
+      "id": "meetings/niiyama-conference",
+      "about": "Shogun Masashi Miyamoto and Jiuhe's President Sun Jianhe meet in the border city of Niiyama and agree to mutual recognition, a non-aggression pact and pilot joint border patrols; Sun's offer to buy back the autonomous prefectures is refused by Makinami.",
+      "date_note": "Text agrees with 1926-03-10. The 2nd Niiyama Conference (March 1928) says 'two years since first conference', which confirms it.",
+      "needs": [
+        { "what": "Akane Shikinami-Hoffmann's history: raised in Ishiski (Spatrya), fled with colleagues, now a White Army intelligence officer. Her questioning of Sun only has weight if you know it.", "from": "akane-shikinami-hoffmann/s1e06-schwanengesang", "hard": false, "where": "Akane: 'Lived a sixth of my life in Spatrya... I fled that system with my colleagues'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Nichirin-Jiuhe recognition, non-aggression pact, pilot joint border patrols, easier civilian passage and an agreed review in two years", "used_by": "meetings/2nd-niiyama-conference" },
+        { "what": "Sun's hint that Hezhou might side with Nichirin against the Ishiskian Federation, and Nichirin's funding of the Ishiskian White Army, as the standing frame for Jiuhe-Nichirin-Ishiski relations", "used_by": "unknown" },
+        { "what": "Makinami's private guilt: she ordered the artillery barrage that killed Sun's brother. Sun does not know.", "used_by": "unknown" }
+      ],
+      "after": "e-s-u-one-offs/people-are-people",
+      "before": "meetings/nichirin-e-s-u-meeting",
+      "place_why": "Earliest of the 1926 meetings (10 March) and it leans on the Akane backstory, so it goes at the end of the Before the Main Story block.",
+      "tier": "optional",
+      "why": "It sets the Jiuhe-Nichirin baseline but the Hyperborea and Nichirin stories do not retell or depend on it."
+    },
+    {
+      "id": "meetings/nichirin-e-s-u-meeting",
+      "about": "Nichirin's foreign minister Miyagi, Takahashi Corporation, the Imperial Bank and Makinami settle terms with E.S.U. Foreign Minister Elias Gray for four Nichirian industrial facilities and a bank branch in Elysia. Gray warns that Hollosend and the Elyrian Doctrine may go to war with the Unity State.",
+      "date_note": "Matches 1926-03-20. 'Civil war ended 4 years ago' fits 1922.",
+      "needs": [
+        { "what": "That the Unity State is a post-civil-war leftist government (the Revolution against the old USE) and that Nichirin's conglomerates are anti-communist.", "from": "archer-maine/s1e02-the-unknown-soldier", "hard": false, "where": "Gray: 'overlook the ideology of our government... left-leaning governments'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Nichirian conglomerate investment in the E.S.U. (Takahashi plants in Foundry and New Sheth, a precision-instruments plant in Aquila, metallurgy in Pulzind, Imperial Bank branch in Nexus) on a 10-year lease at 3 percent of net profit", "used_by": "meetings/3rd-tripartite-conference" },
+        { "what": "Hollosend and the Elyrian Doctrine as a coalition threat to the Unity State", "used_by": "meetings/3rd-tripartite-conference" }
+      ],
+      "after": "meetings/niiyama-conference",
+      "before": "meetings/szerencsehely-genosa",
+      "place_why": "Dated 20 March 1926, ten days after Niiyama, and the Tripartite Conference two months later refers to the investment.",
+      "tier": "recommended",
+      "why": "It explains why Nichirin will not join an anti-E.S.U. coalition and where the Nichirin-E.S.U. tie in the main story begins."
+    },
+    {
+      "id": "meetings/szerencsehely-genosa",
+      "about": "Shivon's envoy Mike Hazko and Genosa's Bartek Kaminiski agree an economic alliance and mutual aid and announce a military faction, the Supre-Nationale. Hazko says Binkowicz will move the next day to expel Jiuhese oil operations from Shivon.",
+      "date_note": "Text says 'on the 3rd' and 'tomorrow', which supports 1926-05-03 and puts the Jiuhese oil seizure at 4 May.",
+      "needs": [],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Founding of the Supre-Nationale (Shivon, Genosa, later Narvask) as a bloc", "used_by": "meetings/4th-quadripartite-conference" },
+        { "what": "Shivon's move against Jiuhese oil rights", "used_by": "meetings/3rd-tripartite-conference" }
+      ],
+      "after": "meetings/nichirin-e-s-u-meeting",
+      "before": "meetings/3rd-tripartite-conference",
+      "place_why": "Dated 3 May 1926, the event the Tripartite Conference of 17 May reacts to.",
+      "tier": "optional",
+      "why": "A short origin scene for the Supre-Nationale on a side nation's thread; the bloc's war on the Thorne is told elsewhere."
+    },
+    {
+      "id": "meetings/3rd-tripartite-conference",
+      "about": "Makinami and Akane host Arlbern (von Bach) and Ponurvia (von Zeite). They agree Arlbern's port at Silemani can stage a Jiuhese intervention in Shivon if talks fail, none of the three will join Hollosend's anti-E.S.U. coalition, and Arverne is invited to make it a quadripartite.",
+      "date_note": "Matches 1926-05-17. Binkowicz is already in power and has begun expelling Jiuhe.",
+      "needs": [
+        { "what": "Shivon's coup under Binkowicz and Jiuhe's oil investment there", "from": "meetings/szerencsehely-genosa", "hard": false, "where": "Makinami: 'this new Binkowicz character has seized power and is essentially kicking them out'" },
+        { "what": "Nichirin's capital investment in the E.S.U.", "from": "meetings/nichirin-e-s-u-meeting", "hard": false, "where": "Makinami: 'The Shogunate just invested a rather substantial amount of capital into the ESU'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Nichirin, Arlbern and Ponurvia refuse the anti-E.S.U. coalition; Arverne is invited, producing the Quadripartite", "used_by": "meetings/4th-quadripartite-conference" },
+        { "what": "Arlbern's colony of Nabataea as a border with Shivon, with Binkowicz's expulsion of Nabataeans", "used_by": "unknown" },
+        { "what": "Ponurvia's split between its Imperial House and a pro-war civilian/military faction", "used_by": "meetings/4th-quadripartite-conference" }
+      ],
+      "after": "meetings/szerencsehely-genosa",
+      "before": "meetings/beixing-peace-talks",
+      "place_why": "Dated 17 May 1926, and it precedes the peace talks that avoid the Jiuhese intervention it discusses.",
+      "tier": "optional",
+      "why": "It founds the alliance later called the Quadripartite, but the main story only needs the alliance as a given."
+    },
+    {
+      "id": "meetings/beixing-peace-talks",
+      "about": "Binkowicz travels to Beixing and Sun Jianhe settles the Shivon dispute: Shivon repays 150 billion yuan by 1930 at 3 percent, Jiuhese firms lose free access to Shivon's oil, Jiuhe sells cheap food and buys oil at a discount.",
+      "date_note": "Matches 1926-05-28. The thread spells the name Binkowsky and the poster corrects it in-text.",
+      "needs": [
+        { "what": "Why Shivon and Jiuhe are at odds: the coup and the oil seizure", "from": "meetings/szerencsehely-genosa", "hard": true, "where": "Sun: 'the money in aid that has been sent to the previous Shivonian government'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Shivon owes Jiuhe a debt due by 1930; a plausible, unverified link to the 1930 Shivon crises", "used_by": "unknown" },
+        { "what": "Shivon sells discounted oil to Jiuhe and imports Jiuhese food", "used_by": "unknown" }
+      ],
+      "after": "meetings/3rd-tripartite-conference",
+      "before": "meetings/luconia-shivon-summit",
+      "place_why": "Dated 28 May 1926, resolving the crisis the Tripartite Conference debated, three days before the Luconia summit.",
+      "tier": "optional",
+      "why": "A Shivon-Jiuhe settlement on a side nation's thread; the main story does not lean on its terms."
+    },
+    {
+      "id": "meetings/luconia-shivon-summit",
+      "about": "Luconia's Salazar de Guzman gives Binkowicz 150 billion in aid, 50,000 R-17 rifles and 100 EDU-50 howitzers, in return for factory rights in Shivon, reduced tariffs and embassies. Luconia asks for no repayment.",
+      "date_note": "Matches 1926-05-31. The aid figure matches the debt Shivon agreed to repay Jiuhe three days earlier; the text does not link them.",
+      "needs": [
+        { "what": "Shivon's isolation and need for reconstruction money after the coup", "from": "meetings/beixing-peace-talks", "hard": false, "where": "Binkowicz: 'the National Reconstruction Plan Shivon has implemented following the political riots'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Luconia as Shivon's patron and arms supplier", "used_by": "unknown" }
+      ],
+      "after": "meetings/beixing-peace-talks",
+      "before": "meetings/the-nationale-hotline",
+      "place_why": "Dated 31 May 1926, three days after the Beixing settlement.",
+      "tier": "optional",
+      "why": "A side-nation aid deal that no main-line story needs."
+    },
+    {
+      "id": "meetings/the-nationale-hotline",
+      "about": "A fragment of three messages: the Order of Shivon proposes joint military exercises to the Supre-Nationale, and Narvask accepts and promises troops.",
+      "date_note": "Set in only as 1926-11. Nothing in the text confirms the month; the Supre-Nationale already exists, so it is after May 1926.",
+      "needs": [
+        { "what": "That the Supre-Nationale is a Shivon-Genosa-Narvask bloc", "from": "meetings/szerencsehely-genosa", "hard": true, "where": "'As a member of the Supre-Nationale, I propose that we initiate joint military exercises'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Narvask joins the Supre-Nationale military exercises", "used_by": "meetings/4th-quadripartite-conference" }
+      ],
+      "after": "meetings/luconia-shivon-summit",
+      "before": "meetings/4th-quadripartite-conference",
+      "place_why": "It continues the Supre-Nationale thread and the bloc is at war in the next dated entry.",
+      "tier": "optional",
+      "why": "A 127-word exchange of messages with no scene and no decision beyond an exercise."
+    },
+    {
+      "id": "meetings/4th-quadripartite-conference",
+      "about": "In Mizuhara, Akane (chairing after Makinami is called away) and the Arlbernian and Ponurvian delegations, with an E.S.U. observer, respond to the Supre-Nationale's war on the Thorne. Arlbern will supply and coordinate aid and Elvester's application to join is accepted.",
+      "date_note": "Matches 1927-12-28; the text says the war began 'this morning' after an orphanage attack on 27 December.",
+      "needs": [
+        { "what": "What the Supre-Nationale is and who belongs to it", "from": "meetings/szerencsehely-genosa", "hard": false, "where": "'the Thorne is at war with two Supre-Nationale member states: Narvask, and Genosa'" },
+        { "what": "The Hyperborea discovery that Nichirin is trying to keep the E.S.U. cooperative about", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": false, "where": "'The Hyperborea situation. Of course.'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Elvester's admission, making the alliance five members (the Pentapartite)", "used_by": "meetings/fifth-pentapartite-conference" },
+        { "what": "Arlbern as central coordination point for aid to the Thorne", "used_by": "meetings/2nd-niiyama-conference" },
+        { "what": "A telegram from the Elysians to Masashi that pulls Makinami out of the room; it leads to the Elysian-Nichirian talks of 3 January", "used_by": "meetings/the-hyperborea-talks-i" }
+      ],
+      "after": "e-s-u-one-offs/black-celebration-july-26th-1927",
+      "before": "meetings/the-hyperborea-talks-i",
+      "place_why": "Dated 28 December 1927, after the Hyperborea expedition stories and a few days before the Hyperborea talks it points to.",
+      "tier": "recommended",
+      "why": "It shows the Thorne war and the alliance's reaction from inside the room, and records the Pentapartite's founding step, without losing plot if skipped."
+    },
+    {
+      "id": "meetings/the-hyperborea-talks-i",
+      "about": "At the Elysian embassy in Shinkeisei, Agent Conway and Special Agent Kurotowa press Kanade Tachibana and Miyagi for the Shogunate's full file on the Hyperborea temple. Tachibana admits only that a lower chamber exists and refuses; Conway privately plans a mole and a dossier on Tachibana.",
+      "date_note": "Matches 1928-01-03. Hyperborea II confirms 'the January 3rd meeting'.",
+      "needs": [
+        { "what": "The Hyperborea expedition: the temple, the bear attack, the Nichirian extraction of Makinami and Akane, and Langley's documentation", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": true, "where": "Conway: 'the recon team led by Colonel Elwood... four people who've bared witness to the things inside that cave'" },
+        { "what": "The Elysian side of the expedition (Langley, Elwood, Maine, Conway)", "from": "station-to-station/s1e05-lazarus", "hard": true, "where": "'Special Agent Langley, Colonel Elwood, Supreme Protector Maine, and myself'" },
+        { "what": "The wreck of the Fubuki", "from": "nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world", "hard": false, "where": "Langley's notes run 'from the wreck of the Fubuki to the cave itself'" }
+      ],
+      "gives_away": [
+        { "what": "That the temple has a lower chamber beneath the altar and that Nichirin holds records on it back to the 1100s", "of": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka" }
+      ],
+      "sets_up": [
+        { "what": "Conway's plan to plant an E.S.U. mole in the Shogunate and file on Tachibana, and her mention of Daedalus as deniable cover", "used_by": "meetings/the-hyperborea-talks-ii" },
+        { "what": "Elysia keeps Langley's documents as leverage", "used_by": "meetings/the-hyperborea-talks-ii" },
+        { "what": "Tachibana as the only person besides the Shogun with access to the site files", "used_by": "unknown" }
+      ],
+      "after": "meetings/4th-quadripartite-conference",
+      "before": "meetings/e-s-u-teutonia-bruckenstein-conference",
+      "place_why": "Dated 3 January 1928, it needs the expedition stories and precedes Langley's death and the second talks.",
+      "tier": "recommended",
+      "why": "It is the room where the Hyperborea secret turns into an Elysia-Nichirin standoff, but the stories carry the events themselves."
+    },
+    {
+      "id": "meetings/e-s-u-teutonia-bruckenstein-conference",
+      "about": "Supreme Protector Archer Maine visits Teutonia's new Evriacentrist president Erich Gustov. They agree a trade pact with Elysian survey teams taking 15 to 20 percent of resources found, and Maine shows him the carved skull of Vincent Stone as a warning about power.",
+      "date_note": "Matches 1928-01-07. It names the 'outbreak of war in Evria', which began 28 December 1927.",
+      "needs": [
+        { "what": "Who Archer Maine is and what happened in the revolution (the burn scars, the Unity State's founding)", "from": "archer-maine/s1e01-under-the-north-star", "hard": true, "where": "'He lowers his collar slightly, showing the burn scars on his neck'" },
+        { "what": "Vincent Stone's fall and execution in Nexus in 1922", "from": "archer-maine/s1e02-the-unknown-soldier", "hard": false, "where": "'He was captured and taken to the central park of Nexus in '22'" }
+      ],
+      "gives_away": [
+        { "what": "How Vincent Stone, last president of the USE, died: captured by Revolutionary Guard Thram men, killed in Nexus's central park in 1922, his skull given to the national museum", "of": "archer-maine/s1e02-the-unknown-soldier" }
+      ],
+      "sets_up": [
+        { "what": "E.S.U.-Teutonia trade pact and an end to Teutonian embargo talk in the Bundestag", "used_by": "unknown" },
+        { "what": "Teutonia under Gustov as a power with which Elysia works, before it joins Ishiski against Narvask", "used_by": "meetings/2nd-niiyama-conference" }
+      ],
+      "after": "meetings/the-hyperborea-talks-i",
+      "before": "e-s-u-one-offs/the-unknowing",
+      "place_why": "Dated 7 January 1928, four days after Hyperborea I and ten days before the first Langley-related stories.",
+      "tier": "optional",
+      "why": "It develops Maine and Elysian diplomacy with a side nation without moving the Hyperborea story."
+    },
+    {
+      "id": "meetings/the-hyperborea-talks-ii",
+      "about": "Maine and Colonel Elwood meet Masashi and Makinami in Shinkeisei over Langley's murder. Makinami reveals the Jiuhean assassin said 'Daedalus sends its regards'; Elysia hands over every Hyperborea document, and learns Conway has been kidnapped.",
+      "date_note": "Matches 1928-02-03. The text puts Langley's death after the 3 January talks and before this date.",
+      "needs": [
+        { "what": "Langley's murder and Akane witnessing it, which this scene treats as known", "from": "e-s-u-one-offs/the-unknowing", "hard": true, "where": "Makinami: 'Watched someone die three feet from her face'. The id is a guess from date and authors; the text does not name the episode." },
+        { "what": "The first Hyperborea talks, since Makinami quotes Tachibana from them", "from": "meetings/the-hyperborea-talks-i", "hard": true, "where": "'Did Conway not brief you on Miss Tachibana's antics during the January 3rd meeting'" }
+      ],
+      "gives_away": [
+        { "what": "That Daedalus is a rogue organisation hunting people connected to Hyperborea and operating with Elysian resources", "of": "meetings/daedalus-i-an-invisible-war" },
+        { "what": "That Lt. Daniel McCaffrey came back from the cave with brain damage", "of": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness" }
+      ],
+      "sets_up": [
+        { "what": "Conway kidnapped, blood in her office. Her fate is not given.", "used_by": "unknown" },
+        { "what": "Daedalus named, with the Jiuhean assassin hired by Western Evrian men in Jiaozhou", "used_by": "meetings/daedalus-i-an-invisible-war" },
+        { "what": "Elysia hands the Hyperborea files to the Shogunate; the covert contact in a Kanagawa electronics shop", "used_by": "unknown" },
+        { "what": "Elysian-Nichirian trust is damaged: the bakufu will not disclose more about the site", "used_by": "unknown" }
+      ],
+      "after": "e-s-u-one-offs/99-red-balloons",
+      "before": "horace-cobbler/operational-losses",
+      "place_why": "Dated 3 February 1928, after the Langley stories it presupposes and before the March meetings.",
+      "tier": "required",
+      "why": "It introduces Daedalus, kidnaps Conway and moves the Hyperborea files to Nichirin; these are things later stories treat as known."
+    },
+    {
+      "id": "meetings/2nd-niiyama-conference",
+      "about": "At the Shinmei Hotel Miyagi, Akane and Makinami review the 1926 provisions with Sun: border patrols expand, non-aggression holds, the economic framework gets three sectors and a commission, and Nichirin and the Avium Cooperation Pact agree to notify each other over aid to Teutonian-held Narvask.",
+      "date_note": "tsv gives 1928-03. The text says two years since the first conference, so March 1928 holds. It also mentions the Langley assassination, the Thorne war and Ishiski invading Narvask with Teutonia, so it is after February 1928.",
+      "needs": [
+        { "what": "The first Niiyama conference and its four provisions", "from": "meetings/niiyama-conference", "hard": true, "where": "Miyagi: 'review of first conference provisions... border patrols, non-aggression pact, economic cooperation, civilian passage'" },
+        { "what": "The Thorne war and Ishiski's betrayal of the Supre-Nationale to take Narvask with Teutonia", "from": "meetings/4th-quadripartite-conference", "hard": false, "where": "Miyagi: 'Ishiski betray own allies, invade Narvask alongside Teutonia'" },
+        { "what": "The Langley assassination near the palace", "from": "e-s-u-one-offs/the-unknowing", "hard": false, "where": "Sun: 'the recent assassination near your capital'. Id guessed." }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Mizuhara Pentapartite named as Nichirin, Ponurvia, Arlbern, Arverne and Elvester", "used_by": "meetings/fifth-pentapartite-conference" },
+        { "what": "Jiuhe's planned Hezhou-wide rail network and possible link to the Trans-Spatryan Railway; a liaison channel between the Avium Cooperation Pact and the Pentapartite", "used_by": "unknown" },
+        { "what": "Third Niiyama Conference to be held in Beixing around 1930", "used_by": "unknown" }
+      ],
+      "after": "meetings/the-hyperborea-talks-ii",
+      "before": "horace-cobbler/operational-losses",
+      "place_why": "March 1928, after the February talks whose assassination it refers to.",
+      "tier": "optional",
+      "why": "A periodic review of Nichirin-Jiuhe relations; useful context for the Pentapartite but nothing in the main story depends on it."
+    }
+  ],
+  "notes": [
+    "The six 1926 meetings (Niiyama, Nichirin-E.S.U., Szerencsehely, 3rd Tripartite, Beixing, Luconia) and the Nationale Hotline predate everything in the Hyperborea section. I placed them as one run at the end of 'Before the Main Story' after people-are-people, so that Akane's backstory and the Archer Maine episodes come first. They are in date order and each names the one before it in 'after'.",
+    "Two meetings are a pair with the stories: the Hyperborea Talks I (3 Jan 1928) and II (3 Feb 1928). Talks II is only readable after Langley's death. I could not identify which story contains it. e-s-u-one-offs/the-unknowing (17 Jan 1928, esu+nichirin) is my guess from date and authors, and beyond-the-northern-wall/s1e06 (18 Jan 1928) is the alternative; whoever orders these should check.",
+    "In Talks II Makinami says she cut off the assassin's ear and fingers in interrogation. That scene is not in this batch; it may be in the-unknowing or in beyond-the-northern-wall/s1e06.",
+    "Brückenstein (7 Jan) sits between Talks I and The Unknowing by date, but it has no plot link to either.",
+    "Binkowicz is spelled 'Binkowsky' throughout Beixing Peace Talks and in two speaker tags in the Luconia summit. The Beixing author corrects it once in the text. The same man.",
+    "Ponurvia's delegation changes between 3rd Tripartite (Heinrich von Zeite) and 4th Quadripartite (Georg Wassenburg, with a 'Teodor' watching him). The 3rd Tripartite text has Ponurvia's palace taking over telegraphs and a plan to re-educate dissidents, which probably explains the change but the text does not say.",
+    "3rd Tripartite names the alliance a 'Tripartite' (Nichirin, Arlbern, Ponurvia); the 4th Quadripartite follows after Arverne is added; by the 2nd Niiyama it is called the Pentapartite after Elvester joins. The 4th Quad text says Elvester joining would make it 'five-member', consistent with this.",
+    "The 2nd Niiyama text refers to a 'Koshin incident' (seven dead from a dropped canteen) and the 'Avium Cooperation Pact' as Jiuhe's alliance. Neither is explained in this batch.",
+    "The Nationale Hotline is a fragment of correspondence, not a scene. The 'Narvask' answer is addressed to Genosa while the proposal came from the Order of Shivon. Its 1926-11 date is an estimate from the thread being posted on 5 Nov 2025.",
+    "Hyperborea Talks I and II are both already in main-line.yaml marked required. I judge I as recommended and II as required. If Talks I stays required it is on the strength of the standoff it creates, not on any plot it adds that the stories do not tell."
+  ]
+}

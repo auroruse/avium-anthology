@@ -16,7 +16,7 @@ words: 950
 discord: "1495603893017772033"
 ---
 
-# SZERENCSCHELY GEN, MAY 11TH 1930
+# SZERENCSEHELY, TURULIA, MAY 11TH 1930
 
 The capital strained under the weight of the crowd.
 
@@ -34,7 +34,7 @@ Unnamed Advisor: The decree of the state of emergency, sir General?
 
 Unnamed Advisor: There are thousands of nationalists marching on the capital, unless you sign, we are unable to open fire.
 
-*The words stuck themselves deep into Kaminiski's core, they'd be safe now, but the aftermath. Would the begrudged further their work, split us further? *
+*The words stuck themselves deep into Kaminiski's core, they'd be safe now, but the aftermath. Would the begrudged further their work, split us further?*
 
 Unnamed Advisor: Further delay is impossible.
 
@@ -42,11 +42,11 @@ Unnamed Advisor: Further delay is impossible.
 
 Bartek Kaminiski: Leave me alone.
 
-*The advisor swiftly salutes the general before leaving the room, Kaminiski starts rubbing his forehead once the click of the doors are heard. Kaminiski looks to his right at his fireplace, no longer holding flames, but merely embers. He walks to his balcony, his nose infiltrated by the smoke that now clouds the city. Next, the distant squabble between the rioters and soldiers, getting ever closer. He'd glance up to the moon, its everlasting glow giving him momentary comfort and relief. *
+*The advisor swiftly salutes the general before leaving the room, Kaminiski starts rubbing his forehead once the click of the doors are heard. Kaminiski looks to his right at his fireplace, no longer holding flames, but merely embers. He walks to his balcony, his nose infiltrated by the smoke that now clouds the city. Next, the distant squabble between the rioters and soldiers, getting ever closer. He'd glance up to the moon, its everlasting glow giving him momentary comfort and relief.*
 
 # MAY 8TH, 1930
 
-*Kaminiski sits in his private car, the train shaking him gently as it makes it's way to Szerenscehely. Officer Katikov pulls out the seat across from Kaminiski, sitting down. Katikov glances at the newspaper sprawled out infront of Kaminiski, describing the recent Szerenscehely nationalist rally.*
+*Kaminiski sits in his private car, the train shaking him gently as it makes it's way to Szerencsehely. Officer Katikov pulls out the seat across from Kaminiski, sitting down. Katikov glances at the newspaper sprawled out infront of Kaminiski, describing the recent Szerencsehely nationalist rally.*
 
 Bartek Kaminiski: Officer, should we be worried?
 
@@ -106,8 +106,8 @@ Bartek Kaminiski: Leave using the emergency exit, your dismissed.
 
 *The sky is rather lovely at this moment.*
 
-*He'd look down to the ground, *
-*a far distance, *
+*He'd look down to the ground,*
+*a far distance,*
 *a great fall.*
 
 *As he hears the frantic chanting and cheering from the crowd amassing in the castle and mere inches from his door...*

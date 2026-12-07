@@ -1,5 +1,5 @@
 ---
-title: "When The Lilacs Bloom"
+title: "When the Lilacs Bloom"
 series: "e-s-u"
 season: 3
 episode: 1
@@ -155,7 +155,7 @@ Archer Maine: Having a voice of reason is why you've been a reliable advisor Eli
 
 Elias Gray: I'm turning 60 next year for God's sake. I've got grandkids now as well to worry about.
 
-Elias Gray: I know things are calmer now, but I can't take the same kind of risks I did back when we started out. Recolotta was still a warzone when we visited. What if we'd been hit? What would my daughter have to tell her kids when they can't see their grandpa for the final time?
+Elias Gray: I know things are calmer now, but I can't take the same kind of risks I did back when we started out. What would my daughter have to tell her kids when they can't see their grandpa for the final time?
 
 Elias Gray: I know we're both nearing the edge. You should understand just as well as I do why I'm doing this.
 

@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e01-a-day-at-the-races.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e02-thats-life.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e04-heaven-knows-im-miserable-now.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e05-hides-the-face-lies-the-snake.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e06-sweetest-perfection.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e07-road-to-nowhere.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e08-naked-eyes.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e09-we-can-be-heroes-just-for-one-day.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e10-we-call-it-ford-hauer-for-short.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e11-to-the-cage.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s1e12-this-must-be-the-place.md

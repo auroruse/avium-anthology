@@ -113,7 +113,9 @@ Hesam Pakdel: Please do.
 
 *He wrote one line at the bottom of his notes - not a conclusion, not an accusation, just an observation rendered in the precise language of a man who counted bolts for a living:*
 
-*This base was not built for six months.*
+```hand
+This base was not built for six months.
+```
 
 *He looked at the line for a moment.*
 

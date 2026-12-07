@@ -1,5 +1,5 @@
 ---
-title: "From Now on, a Couple Pennies to My Name"
+title: "From Now On, a Couple Pennies to My Name"
 series: "e-s-u"
 season: 1
 episode: 3
@@ -132,7 +132,9 @@ Burgundy: Damn shame it had to end like this for you, damn shame.
 
 *He flipped to the first page, with that ever familiar phrase staring back at him.*
 
+```label
 WRITTEN BY DAEDALUS
+```
 
 *He stashed it in his coat along with his pistol, taking one last look at his apartment before quietly exiting through the front door.*
 
@@ -181,7 +183,7 @@ Number 4: And have we been exposed yet?
 
 Archer Maine: No evidence indicates we have.
 
-Archer Maine: With MAJESTY's operations in Genosa bringing further attention in their direction, any mention of Daedalus in intelligence circles will have all eyes off us.
+Archer Maine: With MAJESTY's operations in Turulia bringing further attention in their direction, any mention of Daedalus in intelligence circles will have all eyes off us.
 
 *A second silence set over the chamber, the tension was thick enough that you couldn't even put a knife through it.*
 

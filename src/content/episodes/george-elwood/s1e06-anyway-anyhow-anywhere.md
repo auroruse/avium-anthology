@@ -27,7 +27,6 @@ discord: "1462269369718669362"
 
 *Today, its halls are much emptier, with only the echoes of the screams of the past echoing throughout. The only prisoners remaining are former partisans and the last few remaining die-hard supporters of Stone's government. Rumours always persist about what's going on in the emptied wings of the facility, ranging from radical medical experimentation to "conditioning" chambers for those unable to accept the New Order of Elysia.*
 
-
 *At least, that's what Elwood had heard.*
 
 *He'd been lucky enough to never have visited the place, only living off of the stories and rumours that circled the place like vultures. Only confirmable fact he had about the place was that Elias Gray had gotten his eye scooped out inside its walls.*
@@ -126,7 +125,7 @@ George Elwood: You will answer the questions I have prepared for you. If you coo
 
 George Elwood: Firstly, what is the real name of your organization?
 
-Mysterious Operative: Does it matter? You'll lie to the Nichirinians either way...
+Mysterious Operative: Does it matter? You'll lie to the Nichirians either way...
 
 *Elwood stares expectantly at the man, who exhales and speaks up:*
 

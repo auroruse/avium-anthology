@@ -9,7 +9,6 @@ ic_dates: ["1928-06-11"]
 set_from: "1928-06-11"
 set_to: "1928-06-11"
 tags: ["Certified Cinema", "Sensitive Content"]
-banner: "/media/nichirin/s1e03-at-the-still-point/banner.webp"
 cast: ["Nariyoshi Miyagi", "Kanade Tachibana", "Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 2321
 discord: "1455653840593617130"

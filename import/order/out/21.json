@@ -1,0 +1,490 @@
+{
+ "batch": 21,
+ "episodes": [
+  {
+   "id": "a-thousand-cuts/k2",
+   "about": "On 12 September 1929 a hooded conspirator known as the Handler convenes a secret cell of Elvesteran nobles and officers beneath a cellar. He reviews the loss of 62 agents, the stalled Phase 2 (explosives and money), orders Elwood killed before he leaves Elvester, and explains his aim of bleeding the Empire to death, a thousand cuts at a time.",
+   "needs": [
+    {
+     "what": "Baron Jeremiah Whitmer was captured/removed; the cell 'lost Whitmer' and his Golden Coast contacts",
+     "from": "wyndham-abbey/s1e03-what-must-be-done",
+     "hard": true,
+     "where": "Winston: 'since we lost Whitmer... Whitmer could have told this agency about Phase 2'"
+    },
+    {
+     "what": "Elvester's Emperor Emeric II; an SIS delegation including Col. George Elwood is visiting Elvester (inferred from the Handler's orders; I did not trace the Elwood episode that sets this)",
+     "from": "unknown",
+     "hard": false,
+     "where": "Webster on the 'separate agency'; Handler's order to 'kill George Elwood' and tail the SIS delegation"
+    },
+    {
+     "what": "K-2 is the unregistered ministry code on the forged transfer documents used in the April 1929 palace bombing",
+     "from": "standalone/1812-hrs",
+     "hard": false,
+     "where": "The title and cell name 'K2' only land if one has seen the K-2 forged-memo trail; the cell's 'Phase 1' is presumably that attack (my inference, not stated)"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Whitmer is out of the picture and was likely taken by Elvesteran intelligence; Phase 2 of the plot is unstated but explosive-based",
+     "of": "wyndham-abbey"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Baron Jeremiah Whitmer",
+     "with": "wyndham-abbey",
+     "how": "mentioned"
+    },
+    {
+     "name": "George Elwood (marked for assassination)",
+     "with": "george-elwood",
+     "how": "mentioned"
+    },
+    {
+     "name": "Emperor Emeric II",
+     "with": "blue-moon",
+     "how": "mentioned"
+    },
+    {
+     "name": "K-2 conspiracy / Phase 1 attack",
+     "with": "standalone/1812-hrs",
+     "how": "central"
+    },
+    {
+     "name": "Vice Admiral Garvey Harris (Rear Admiral Harris in 1812 HRS)",
+     "with": "standalone/1812-hrs",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Introduces the Handler, the hidden antagonist behind the Elvester plots that touch Elwood, SIS and the Emperor, but it adds no plot the main line needs."
+  },
+  {
+   "id": "binkowicz/s1e01-the-man-who-truly-hates",
+   "about": "A summary biography of Thomas Binkowicz from his 1886 birth in New Jerusalem to the murder of his abusive mob-boss father (1901), army service, banking, founding of the religious-nationalist SNWP, and his coup in the 1925 Shivonite civil war.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Thomas Binkowicz / Shivon",
+     "with": "god-and-shivon",
+     "how": "central"
+    },
+    {
+     "name": "Thomas Binkowicz / Shivon",
+     "with": "resistance",
+     "how": "central"
+    },
+    {
+     "name": "Shivon, Binkowicz",
+     "with": "majesty",
+     "how": "mentioned"
+    },
+    {
+     "name": "Shivon, Binkowicz",
+     "with": "e-s-u",
+     "how": "mentioned"
+    },
+    {
+     "name": "Prosperous Coast standoff of 1925",
+     "with": "unknown",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "recommended",
+   "why": "Gives the origin of the Shivonite dictator who recurs in the Majesty, E.S.U. and Nichirin Monsoon material; no plot is lost without it."
+  },
+  {
+   "id": "binkowicz/s1e02-inner-conflict",
+   "about": "Binkowicz, now ruler, spends a morning in his New Jerusalem office, cancels two ministry meetings and brushes off his assistant Anissa Shistava's warning about burning bridges.",
+   "needs": [
+    {
+     "what": "Binkowicz is Shivon's dictator and the 1925 coup",
+     "from": "binkowicz/s1e01-the-man-who-truly-hates",
+     "hard": false,
+     "where": "'The Governor's the only one worth talking to'; the office and temple setting"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A short character vignette with no plot consequence for the main line."
+  },
+  {
+   "id": "downfall/s1e01-a-new-end",
+   "about": "In December 1930 a working-class Shivonite Hasmonean family in Gonen (Avraham Shimon, his wife, sons and father) has an ordinary day, then is woken at 4 AM by an air raid and shelters while the radio announces war. The raiders carry the red meatball of the Miyamoto Shogunate.",
+   "needs": [
+    {
+     "what": "The Shogunate's opening strike on Shivon is Operation Monsoon (Nichirin S4E01 gives the date as 1 December 1930, strikes on airfields and the anchorages at Eshkarot and Gonen)",
+     "from": "nichirin/s4e01-nulla-poena-sine-lege",
+     "hard": true,
+     "where": "The 4 AM raid and the closing line about 'the beginning of the end of the Order'"
+    },
+    {
+     "what": "Shneerson is Shivon's leader and his daily radio address",
+     "from": "shneerson/s1e01-the-storm-approaches",
+     "hard": false,
+     "where": "The hollow Shneerson broadcast that evening"
+    },
+    {
+     "what": "Shivon's persecution of Nabataeans and the Order",
+     "from": "s-is-for-survival",
+     "hard": false,
+     "where": "Only a passing mention of the Nazarene minority; otherwise self-contained"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Operation Monsoon opens with the 1 December 1930 strike on Shivon",
+     "of": "Operation Monsoon (War Room, main line)"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Operation Monsoon (Miyamoto Shogunate bombing of Gonen)",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Mendel Shneerson's radio address",
+     "with": "shneerson",
+     "how": "mentioned"
+    },
+    {
+     "name": "Second Genosan War / Great War referenced as past",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Gives the civilian view of Operation Monsoon, the opening of the Shivon war in Nichirin S4; skipping it loses no plot."
+  },
+  {
+   "id": "false-stars/s1e01-ashes-of-what-once-was",
+   "about": "In Kassa on 22-23 October 1923, young János is sheltered in a hatch by his mother as an air raid hits; she stays outside and the hatch stays shut as he blacks out.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Kassa / Turulian civil war (Genosan-Lusiberian family)",
+     "with": "turulia",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "A self-contained civil-war vignette from Turulia that does not touch the main line."
+  },
+  {
+   "id": "false-stars/s1e02-if-i-can-make-it-home-this-winter",
+   "about": "A father conscripted by the monarchy in September 1923 endures the Dobrezliem trenches in November 1924, retreats, then learns by letter his wife Nóra has died. He writes her an unsent letter about the 'false stars' that took her.",
+   "needs": [
+    {
+     "what": "The father and wife are János's parents; the wife's death is the raid seen from the boy's side",
+     "from": "false-stars/s1e01-ashes-of-what-once-was",
+     "hard": true,
+     "where": "The photograph of his wife and the letter naming Nóra; in-series, so same-series knowledge"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Turulian monarchy v. nationalists war",
+     "with": "turulia",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Turulian civil-war backstory that bears on the main line only as setting."
+  },
+  {
+   "id": "horace-cobbler/operational-losses",
+   "about": "In March 1928 Major General Horace Cobbler visits the Great War memorial outside Dunmaris and remembers the November 1914 troopship, where his battalion's commander told him not to get attached to his men.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Horace Cobbler",
+     "with": "a-thousand-cuts",
+     "how": "central"
+    },
+    {
+     "name": "Dunmaris / Great War veterans of Elvester",
+     "with": "standalone/1812-hrs",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "Backstory for a minor Elvesteran general who later sits in the Handler's cell; nothing in it is needed to follow the main line."
+  },
+  {
+   "id": "s-is-for-survival/s1e01-s-is-for-survival",
+   "about": "In May 1926 Anastasia and her daughter Milana flee through the Shivonite desert past mass graves, are captured by a patrol and sent to Nabataean Camp Three, where the commandant tells them to work or die.",
+   "needs": [
+    {
+     "what": "Binkowicz's order to kill all Nabataeans and the Order",
+     "from": "binkowicz/s1e01-the-man-who-truly-hates",
+     "hard": false,
+     "where": "'The speech by Thomas, ordering the death of all Nabataeans'"
+    },
+    {
+     "what": "The 3rd Tripartite Conference",
+     "from": "unknown",
+     "hard": false,
+     "where": "Title card '1.5 days before the 3rd Tripartite Conference'; not explained here"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Shivonite Order, Binkowicz",
+     "with": "binkowicz",
+     "how": "mentioned"
+    },
+    {
+     "name": "Arlbernian colony as refuge",
+     "with": "arlbern-1926",
+     "how": "mentioned"
+    },
+    {
+     "name": "Nabataean persecution",
+     "with": "god-and-shivon",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A Shivonite genocide side story; it explains the dictatorship's cruelty but not any main-line plot."
+  },
+  {
+   "id": "s-is-for-survival/s1e02-s-is-for-survival-ii",
+   "about": "A week and a half into Camp Three, Anastasia's mine hits oil, the camp's work is halted and the discovery classified, and an old man warns her of an imminent revolt.",
+   "needs": [
+    {
+     "what": "The family's capture and Camp Three",
+     "from": "s-is-for-survival/s1e01-s-is-for-survival",
+     "hard": true,
+     "where": "Anastasia and Milana's circumstances"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Side-story continuation; the oil find is only loosely connected to the main line, and I see no cross-reference."
+  },
+  {
+   "id": "s-is-for-survival/s1e03-fighting-for-liberty",
+   "about": "Omar Tolzi leads a Nabataean uprising that takes the camp with smuggled weapons; Binkowicz, unfazed in Eretz, orders the camp sealed and bombed and sends Mr. Krul to hunt the traitor.",
+   "needs": [
+    {
+     "what": "The camp and the Nabataean prisoners; Anastasia and Milana do not appear",
+     "from": "s-is-for-survival/s1e02-s-is-for-survival-ii",
+     "hard": false,
+     "where": "The revolt rumoured in S1E02 is the one carried out here (probably the same camp, my inference)"
+    },
+    {
+     "what": "Binkowicz as Supreme Director; Krul as his security man",
+     "from": "god-and-shivon",
+     "hard": false,
+     "where": "'I'll be sending Mr. Krul on that case'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Thomas Binkowicz",
+     "with": "god-and-shivon",
+     "how": "appears"
+    },
+    {
+     "name": "Joseph Krul",
+     "with": "god-and-shivon",
+     "how": "mentioned"
+    },
+    {
+     "name": "Nabataean resistance",
+     "with": "resistance",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Shows Binkowicz's response to the Nabataean revolt; the resistance side is covered by the Resistance series."
+  },
+  {
+   "id": "standalone/1812-hrs",
+   "about": "On 2 April 1929 Commodore Ian Wesley of Naval Intelligence traces forged documents stamped K-2 and realises a coordinated bombing is coming. He warns Emperor Emeric II seconds before a truck bomb hits the Imperial Palace, a second bomb destroys the House of Peers, and bombs go off across Dunmaris; Emeric survives.",
+   "needs": [
+    {
+     "what": "Elvester's Emperor Emeric II, Dunmaris, the Elvesteran ministries",
+     "from": "unknown",
+     "hard": false,
+     "where": "Opening scene; the story is self-explaining"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Emperor Emeric II",
+     "with": "blue-moon",
+     "how": "appears"
+    },
+    {
+     "name": "Commodore Ian Wesley",
+     "with": "wyndham-abbey",
+     "how": "central"
+    },
+    {
+     "name": "Earl Stanley Montford",
+     "with": "wyndham-abbey",
+     "how": "appears"
+    },
+    {
+     "name": "K-2 plot / Handler's conspiracy",
+     "with": "a-thousand-cuts",
+     "how": "central"
+    },
+    {
+     "name": "Rear Admiral Harris",
+     "with": "a-thousand-cuts",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "recommended",
+   "why": "The inciting attack on the Elvesteran throne behind Blue Moon, Wyndham Abbey and the Handler's cell; it can be read first."
+  },
+  {
+   "id": "standalone/exodus",
+   "about": "In April, two Perovskan frontier warlords (Annenkov and Semyonov), left to fight Kushirmat's nomads, quarrel on the Kaskad-Gol and then jointly storm the city of Primorye.",
+   "needs": [
+    {
+     "what": "Perovska, the Rudanian Civil War and its spillover; the 'Atamanshchina'",
+     "from": "unknown",
+     "hard": false,
+     "where": "E01-E02 lean on this without explaining it; I found no other episode that sets it up"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Rudanian Civil War (spillover into Perovska)",
+     "with": "unknown",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "A Perovskan frontier war piece, undated in the file, with no connection to the main line that I could find."
+  },
+  {
+   "id": "what-the-snow-preserves/grigori-orlov",
+   "about": "Spatryan peasant Grigori Orlov is born in 1886, grows up as eldest of five and is left to hold his siblings together when his mother dies giving birth to his youngest sister Anya in 1897.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "Backstory of a Rudanian character with no crossings visible in this piece; it stands apart from the main line."
+  }
+ ],
+ "series": [
+  {
+   "id": "a-thousand-cuts",
+   "link": "weak",
+   "why": "The Handler's cell plots to kill Elwood and to burn Elvester's Empire, so it brackets the Elvester arc Blue Moon and Wyndham Abbey follow.",
+   "breaks": [],
+   "notes": [
+    "Set 12 Sep 1929 and names Whitmer as already lost, so it sits after Wyndham Abbey S1E03 (13 June 1929). Its K2 title refers to the K-2 code of the 1812 HRS standalone."
+   ]
+  },
+  {
+   "id": "binkowicz",
+   "link": "weak",
+   "why": "Background for the Shivonite dictator who appears in Majesty, God and Shivon, and Nichirin S4.",
+   "breaks": [
+    "binkowicz/s1e01-the-man-who-truly-hates",
+    "binkowicz/s1e02-inner-conflict"
+   ],
+   "notes": [
+    "S1E02 has no in-world date; S1E01 gives 1925 as the coup year, and S1E02 duplicates a paragraph (two identical newspaper lines)."
+   ]
+  },
+  {
+   "id": "downfall",
+   "link": "strong",
+   "why": "Civilian-side account of the 1 December 1930 Monsoon strike on Shivon that opens Nichirin S4.",
+   "breaks": [
+    "downfall/s1e01-a-new-end"
+   ],
+   "notes": [
+    "Ends 'TO BE CONTINUED'; only one episode is hosted. Planes are attributed to the 'Miyamoto Shogunate' here but Nichirin S4E01 credits the Fifth Fleet, so name-wise they are the same attacker (my inference)."
+   ]
+  },
+  {
+   "id": "false-stars",
+   "link": "none",
+   "why": "Turulian civil-war family tragedy of 1923-24, separate from the main line.",
+   "breaks": [
+    "false-stars/s1e01-ashes-of-what-once-was",
+    "false-stars/s1e02-if-i-can-make-it-home-this-winter"
+   ],
+   "notes": [
+    "S1E02 opens in 1923 and is tagged 'End of Part II', so the two episodes are one piece told from two sides; S1E02 is set a year after S1E01 despite the epilogue-style framing."
+   ]
+  },
+  {
+   "id": "horace-cobbler",
+   "link": "weak",
+   "why": "Backstory for Cobbler, who later joins the Handler's cell in A Thousand Cuts.",
+   "breaks": [
+    "horace-cobbler/operational-losses"
+   ],
+   "notes": [
+    "Mentions an upcoming election in March 1928; no other episode confirms it. Posted before K2 although both are rudania pieces."
+   ]
+  },
+  {
+   "id": "s-is-for-survival",
+   "link": "weak",
+   "why": "Nabataean camp survival and uprising under Binkowicz; shows the regime later fought in Operation Monsoon.",
+   "breaks": [
+    "s-is-for-survival/s1e02-s-is-for-survival-ii"
+   ],
+   "notes": [
+    "S1E03 has no in-world date and was posted five months after S1E02. Anastasia and Milana are not in it. Resistance series covers the later Nabataean resistance."
+   ]
+  },
+  {
+   "id": "standalone",
+   "link": "weak",
+   "why": "1812 HRS is the Elvester palace bombing that sets up Blue Moon and Wyndham Abbey; Exodus is a separate Perovskan piece.",
+   "breaks": [
+    "standalone/1812-hrs",
+    "standalone/exodus"
+   ],
+   "notes": [
+    "Two unrelated authors share this series id: 1812 HRS (rudania, Elvester) and Exodus (perovska). 1812 HRS is dated 2 April 1929, well before its Feb 2026 posting; Exodus has no in-world date."
+   ]
+  },
+  {
+   "id": "what-the-snow-preserves",
+   "link": "none",
+   "why": "Rudanian family backstory with no visible tie to the main line.",
+   "breaks": [
+    "what-the-snow-preserves/grigori-orlov"
+   ],
+   "notes": [
+    "Rudania is also the nation in the Rudanian Civil War mentioned in Exodus; I could not confirm Grigori's later role."
+   ]
+  }
+ ]
+}

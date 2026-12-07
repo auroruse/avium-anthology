@@ -19,7 +19,7 @@ const tallest = Math.max(...months.values()), span12 = (TO - FROM) * 12;
 const decades = [1890, 1900, 1910, 1920, 1930];
 ---
 <Base title="Timeline" at="/timeline/">
-  <main>
+  <main class="edge">
     <section class="time" id="time">
       <div class="tstage">
         <div class="backdrop fill" data-backdrop="threads" aria-hidden="true"></div>
@@ -47,7 +47,7 @@ const decades = [1890, 1900, 1910, 1920, 1930];
                 {first && <span class="mark num">{year}</span>}
                 <a class="cell" href={href(e)} data-at={at.toFixed(5)} data-year={year}>
                   <span class="num">{span(d.set_from, d.set_to)}</span>
-                  <span class:list={['pic', { card: !pic }]}>{pic ? <img src={pic.mid} alt="" width={pic.w} height={pic.h} loading="lazy" transition:name={`still-${e.id.replace(/\W/g, '-')}`} /> : <i>{series[d.series].name}</i>}</span>
+                  <span class:list={['pic', { card: !pic }]}>{pic ? <img src={pic.mid} alt="" width={pic.w} height={pic.h} loading="lazy" /> : <i>{series[d.series].name}</i>}</span>
                   <span class="name"><span>{d.title}</span></span>
                   <span class="by">{series[d.series].name}{code(d) && <span class="num">{code(d)}</span>}</span>
                   <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
@@ -80,11 +80,13 @@ const decades = [1890, 1900, 1910, 1920, 1930];
   .time.held .strip { cursor: grabbing; }
   .strip::-webkit-scrollbar { display: none; }
   .time.scrub .strip { overflow: hidden; }
-  .reel { position: relative; display: flex; align-items: flex-end; gap: clamp(18px, 2vw, 30px); width: max-content; padding: 0 max(var(--gutter), (100vw - var(--wide)) / 2); will-change: transform; }
+  .reel { position: relative; display: flex; align-items: flex-end; gap: clamp(18px, 2vw, 30px); width: max-content; padding: 0 var(--gutter); will-change: transform; }
   .reel li { position: relative; flex: none; }
   /* A year begins: its number stands over the first frame, and a line marks the place. */
   .reel li.first { padding-left: clamp(18px, 2vw, 30px); border-left: 1px solid var(--line); }
   .reel .mark { position: absolute; left: clamp(18px, 2vw, 30px); bottom: calc(100% + 14px); color: var(--text); font-size: 15px; font-weight: 500; }
+  /* A frame nearing either edge of the screen is pressed thin and dimmed, as if the row ran through glass there (after React Bits' Flex Carousel). */
+  .cell { will-change: transform, filter; }
   .cell { display: grid; gap: 7px; width: clamp(240px, min(40vw, (100svh - 400px) * 1.78), 640px); color: var(--text-2); font-size: 13px; -webkit-user-drag: none; user-select: none; }
   .cell .pic { aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; margin: 3px 0 5px; }
   /* An episode with no still has a title card in its place. */

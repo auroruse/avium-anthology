@@ -707,7 +707,7 @@ Something at the edge of the pass. A shape, or the suggestion of one, pale again
 
 She watched for ten seconds It could have been a ridge in the ice; it could have been a trick of the light. She went back to her notebook.
 
-```
+```hand
 Edge of camp. Possible contact. Pale shape, low, motionless. Unconfirmed.
 ```
 

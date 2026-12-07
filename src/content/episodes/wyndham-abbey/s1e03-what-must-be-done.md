@@ -127,7 +127,7 @@ Sergeant Thomas Rook: If you weren't a traitor I might have felt bad for you. Go
 # HIGH COMMAND CONFERENCE ROOM
 
 Director-General Ernest Rowan: This confirms it. Tatiana Ordóñez…..
-Umberto Gálvez and Sofía Ruiz. Testuderan aristocrats. Our operations can no longer be confined to Elvester.
+Umberto Gálvez and Sofía Ruiz. Askurian aristocrats. Our operations can no longer be confined to Elvester.
 
 Commodore Ian Wesley: Are we authorized to do that?
 

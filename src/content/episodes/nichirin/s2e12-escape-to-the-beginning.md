@@ -39,7 +39,7 @@ Hideaki Katsuragi: The security arrangements for their travel were handled throu
 
 Suiren Makinami: I know. That's partly why I called you in. Two senior officials with Alemannian connections traveling internationally while MAJESTY is still operational. I wanted your read on it.
 
-Hideaki Katsuragi: My read is that the Akenau Conference is a low-risk environment. Ymirian domestic security is competent. Conway's operational posture has contracted since Genosa. The transit route avoids congested airspace and major commercial corridors. Fewer eyes will mean fewer opportunities.
+Hideaki Katsuragi: My read is that the Akenau Conference is a low-risk environment. Ymirian domestic security is competent. Conway's operational posture has contracted since Turulia. The transit route avoids congested airspace and major commercial corridors. Fewer eyes will mean fewer opportunities.
 
 Suiren Makinami: Good!
 

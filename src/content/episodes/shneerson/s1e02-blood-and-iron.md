@@ -10,7 +10,7 @@ set_from: "1930"
 set_to: "1930"
 tags: ["PG-16"]
 banner: "/media/shneerson/s1e02-blood-and-iron/banner.webp"
-cast: ["Mendel Shneerson", "Theo Herschel", "Side Character(s)", "\"Golden Eagle\""]
+cast: ["Mendel Shneerson", "Theo Herschel", "Guard", "Shlomo Dorowitz", "Dovid Dorowitz", "Mendel Lankowicz", "Guard #1", "Guard #2", "Guard #3", "Dovi Meyer", "\"Golden Eagle\""]
 words: 3804
 discord: "1502684009963196576"
 ---
@@ -69,31 +69,31 @@ Theo Herschel: Understood, sir.
 
 *A guard stops him.*
 
-Side Character(s): Guard: “You there! Do you have an invitation for this event?”
+Guard: You there! Do you have an invitation for this event?
 
 *Golden Eagle murmurs something under his breath before producing his card—a forgery, almost flawlessly crafted by his associates back in Arlbern. The guard takes it, studies it for a moment, then motions for him to move along.*
 
 *He moves deeper into the building toward his destination. He knows exactly where to go, having been supplied with a map of the complex. He finds the room where he and three other Shivonites—each harboring a distaste for the Order yet willing to cooperate with the SDF for this operation—agreed to meet. One of them motioned him inside.*
 
-Side Character(s): Shlomo Dorowitz: "So, you’re Golden Eagle, right?"
+Shlomo Dorowitz: So, you’re Golden Eagle, right?
 
 *Golden Eagle gives a deadpan look at him.*
 
 "Golden Eagle": Who else would I be?
 
-Side Character(s): Shlomo Dorowitz: "Well, we thought you’d be one of them guards comin’ over here—"
+Shlomo Dorowitz: Well, we thought you’d be one of them guards comin’ over here—
 
 *The other one, Dovid, cuts him off and gives the correct answer himself.*
 
-Side Character(s): Dovid Dorowitz: “Which we took care of.”
+Dovid Dorowitz: Which we took care of.
 
 *The third one, Mendel Lankowicz, then interrupts him in turn.*
 
-Side Character(s): Mendel Lankowicz: “I’m sorry about the three of us. It’s just… this mission is so dangerous. You know what the Order does to traitors.”
+Mendel Lankowicz: I’m sorry about the three of us. It’s just… this mission is so dangerous. You know what the Order does to traitors.
 
 "Golden Eagle": I understand.
 
-Side Character(s): Dovid Dorowitz: “Anyway… here’s the plan. The three of us will blow up the warehouse nearby as a distraction. Don’t worry, it’s abandoned. When it goes up, and everyone’s in chaos, that’s your moment to take the shot at Shneerson. We’ll try to escape, and you’ll do your thing.”
+Dovid Dorowitz: Anyway… here’s the plan. The three of us will blow up the warehouse nearby as a distraction. Don’t worry, it’s abandoned. When it goes up, and everyone’s in chaos, that’s your moment to take the shot at Shneerson. We’ll try to escape, and you’ll do your thing.
 
 "Golden Eagle": Understood.
 
@@ -193,21 +193,21 @@ Mendel Shneerson: Gah! What the hell—
 
 *He can’t help her; stopping would put both himself and the mission in danger. Instead, he turns toward the flaming warehouse. He’s a trained agent—he can take these three men on if he plays the game right. He slips into the rubble and ducks behind a ruined wall as the men rush past.*
 
-Side Character(s): Guard #1: "Where is the son of a bitch?"
+Guard #1: Where is the son of a bitch?
 
-Side Character(s): Guard #2: "Don't know, but we gotta keep looking."
+Guard #2: Don't know, but we gotta keep looking.
 
-Side Character(s): Guard #3: "Fan out and search. We saw him come here, and we didn't see him leave."
+Guard #3: Fan out and search. We saw him come here, and we didn't see him leave.
 
 *These were the words Golden Eagle had been waiting to hear. Now he could take them out one by one, ambushing each in turn. Stealth was his true calling.*
 
 *Minutes passed as he crept up behind one of the guards. In a swift motion, he clamped a hand over the man’s mouth, seized his knife, and slit his throat. He lowered the guard slowly as the man silently choked on his own blood. The second guard stood nearby and began to turn toward the commotion—but Golden Eagle had already slipped behind a pile of rubble.*
 
-Side Character(s): Guard #2: "Whose there?"
+Guard #2: Whose there?
 
 *The guard slowly walked toward the noise and saw his comrade on the ground, spasming and gurgling as red liquid flowed down his neck and mouth.*
 
-Side Character(s): Guard #2: “Oh my God… no, no, no!”
+Guard #2: Oh my God… no, no, no!
 
 *He shouted for the third guard to come help, but it was already too late. Golden Eagle snaked an arm around the second guard’s neck, locking in a brutal chokehold. The man thrashed for a few seconds before a sickening crack cut through the air, and his body went limp.*
 
@@ -257,7 +257,7 @@ Mendel Shneerson: I'll kill you for that.
 
 *Mendel recovers first, twisting his body to drive a heel kick toward Golden Eagle’s head. Golden Eagle raises his forearm just in time, the kick smashing into his guard with a crack that sends a flare of pain up his arm.*
 
-*He catches Mendel’s ankle under his arm and yanks, dragging him off balance. Mendel tumbles, but as he falls, he thrusts a palm strike into Golden Eagle’s chest, knocking him backward and forcing him to release his grip.**
+*He catches Mendel’s ankle under his arm and yanks, dragging him off balance. Mendel tumbles, but as he falls, he thrusts a palm strike into Golden Eagle’s chest, knocking him backward and forcing him to release his grip.*
 
 *They scramble to their feet, chests heaving, eyes locked. Golden Eagle’s lips curl into a feral grin. He feints left, then darts right, delivering a vicious punch to Mendel’s side. The blow lands square on the ribs, ripping a pained exhale from Mendel.*
 
@@ -267,7 +267,7 @@ Mendel Shneerson: I'll kill you for that.
 
 *A sharp crack, a flash of white pain—Golden Eagle staggers back, hand flying to his face as blood begins to trickle between his fingers.*
 
-*Mendel doesn’t waste the moment. He closes in, driving three rapid punches into Golden Eagle’s midsection—one, two, three—each one thudding into muscle and forcing the air from his lungs. *
+*Mendel doesn’t waste the moment. He closes in, driving three rapid punches into Golden Eagle’s midsection—one, two, three—each one thudding into muscle and forcing the air from his lungs.*
 
 *Golden Eagle doubles over, but as Mendel cocks back for a finishing blow, Golden Eagle surges upward, ramming his shoulder into Mendel’s chest and sending him sprawling across the ground.*
 
@@ -347,17 +347,17 @@ Mendel Shneerson: I'll deal with him later. You, on the other hand, I'm done wit
 
 *It was done. Mendel rolled over beside Yousef’s corpse and stared up at the sky. The sun was about to rise, and within minutes, medics arrived on the scene. One of the Order’s ministers, Dovi Meyer, who had been attending the speech, came over and helped Shneerson to his feet.*
 
-Side Character(s): Dovi Meyer: "Supreme Director, are you okay? Talk to me.”
+Dovi Meyer: Supreme Director, are you okay? Talk to me.
 
 Mendel Shneerson: I live.
 
-Side Character(s): Dovi Meyer: "Come on, we gotta go to the hospita-"
+Dovi Meyer: Come on, we gotta go to the hospita-
 
 *Shneerson cuts him off, fisting a hand in his collar and yanking him down to his level with a snarl.*
 
 Mendel Shneerson: No. The doctor comes to *my* office. Don’t forget who’s in charge.
 
-Side Character(s): Dovi Meyer: “Alright, alright—but I must insist that we vacate the premises immediately.”
+Dovi Meyer: Alright, alright—but I must insist that we vacate the premises immediately.
 
 Mendel Shneerson: One more thing. This is the man who tried to kill me. I have a feeling the so‑called ‘resistance’ is behind this. Still, now that he’s dead, we can turn this to our advantage. I want my men to document everything.
 

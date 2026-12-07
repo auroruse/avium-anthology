@@ -1,9 +1,0 @@
----
-// The Compendium's views, as a row under the title of each.
-import { views } from '../lib/menu.mjs';
-import { url } from '../lib/base.mjs';
-const { at } = Astro.props;
----
-<nav class="tabs views" aria-label="Views">
-  {views.map(([to, name]) => <a href={url(to)} aria-current={at === to ? 'page' : undefined}>{name}</a>)}
-</nav>

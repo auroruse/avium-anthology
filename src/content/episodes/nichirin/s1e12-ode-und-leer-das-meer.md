@@ -280,7 +280,7 @@ Hideaki Katsuragi: Kitta's body was recovered within forty minutes of the gunsho
 
 Makinami's breathing had stopped entirely.
 
-Hideaki Katsuragi: I made a decision. The man in that bed was a radicalized senior military officer with documented war crimes, an ideological position incompatible with the Shogunate's direction, and enough political support to destabilize the Niiyama agreements if he resumed public life. He was also the most experienced field tactician in the country's service. The bullet gave me an opportunity to solve both problems.
+Hideaki Katsuragi: I made a decision. The man in that bed was a radicalized senior military officer with documented war crimes, an ideological position incompatible with the Shogunate's direction, and enough political support to destabilize the Tōhara agreements if he resumed public life. He was also the most experienced field tactician in the country's service. The bullet gave me an opportunity to solve both problems.
 
 Masashi Miyamoto: Both problems.
 
@@ -292,7 +292,7 @@ Hideaki Katsuragi: I did.
 
 Masashi Miyamoto: We stood at a grave.
 
-Hideaki Katsuragi: And the Niiyama Conferences proceeded without a martyred war hero for the opposition to rally around. The Guandongese cooperation protocols expanded on schedule. Kitta's political allies lost their figurehead and dispersed within months. The peace held.
+Hideaki Katsuragi: And the Tōhara Conferences proceeded without a martyred war hero for the opposition to rally around. The Guandongese cooperation protocols expanded on schedule. Kitta's political allies lost their figurehead and dispersed within months. The peace held.
 
 Masashi Miyamoto: Because you faked a man's death and let the people who cared about him carry it.
 

@@ -231,7 +231,7 @@ Goro Kurotowa: You got it.
 
 As the others dispersed around the complex, Conway's attention was focused onto a small stack of papers on top of one of the boxes. She took a step closer, making out someone's handwriting on it.
 
-```
+```hand
 June 3rd... I think.
 Everything hurts. I've been coughing up blood for a few days now.
 
@@ -241,7 +241,7 @@ Please just make it stop already
 
 She flipped a page over.
 
-```
+```hand
 June 16th
 I barely pulled and a clump of hair came off my head.
 

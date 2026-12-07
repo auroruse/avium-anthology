@@ -16,6 +16,7 @@
   --bar: 56px; --gutter: clamp(18px, 3.2vw, 40px); --wide: 1240px; --column: 41rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --size: 20px;   /* the reading size; the reader's control moves it */
+  --lead: 1.7; --face: var(--read);   /* the reading text's line spacing and typeface; the Reading panel moves them, and --column */
 }
 * { box-sizing: border-box; }
 html { background: var(--black); -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--black); }
@@ -29,6 +30,9 @@ ol, ul { list-style: none; }
 .num { font-variant-numeric: tabular-nums; }
 .only-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: min(var(--wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
+/* A page that runs the width of the screen, as the shelf does: its bar and everything in it keep to the page's edge. */
+body:has(main.edge) .bar { padding-inline: var(--gutter); }
+.edge .wrap { width: auto; margin-inline: var(--gutter); }
 
 /* ---- the bar ---- */
 /* Its contents keep the page's own left and right edges. */
@@ -36,7 +40,7 @@ ol, ul { list-style: none; }
 /* Its ground is a blur that thins out downward, so nothing passes under a hard edge. */
 .bar::before { content: ''; position: absolute; inset: 0 0 -28px 0; z-index: -1; backdrop-filter: blur(14px); background: linear-gradient(#000c, #0000); mask-image: linear-gradient(#000 55%, #0000); pointer-events: none; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; letter-spacing: 0.01em; flex: none; }
-.brand svg { width: 22px; height: 22px; }
+.brand img { display: block; height: 21px; width: auto; }
 .bar nav { display: flex; gap: 22px; margin-left: auto; }
 .bar nav > * { color: var(--text-2); font-weight: 500; font-size: 14px; padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
 .bar nav .off { color: var(--text-3); opacity: 0.6; cursor: default; }
@@ -58,12 +62,56 @@ ol, ul { list-style: none; }
 .acct .menu button:hover, .acct .menu button:focus-visible { background: #1b1d22; color: var(--text); }
 .bar .where { min-width: 0; flex: 1; color: var(--text-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 0.3s; }
 .reading .bar .where { opacity: 1; }
+/* The reader's rail floats at the right edge of an episode, in reach wherever the reader is: a small A and a large one for the
+   size of the text, and the Reading panel. It steps back while the text is being read and comes forward under the pointer. */
+.rail { position: fixed; right: 18px; top: 50%; z-index: 39; transform: translateY(-50%); display: grid; background: var(--panel); border: 1px solid var(--line); transition: opacity 0.4s; }
+.rail button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text-2); font: 400 15px var(--read); transition: color 0.2s, background 0.2s; }
+.rail button + button { border-top: 1px solid var(--line); }
+.rail button:nth-child(2) { font-size: 22px; }
+.rail button:hover, .rail .tool[aria-expanded='true'] { color: var(--text); background: #1b1d22; }
+.rail button:disabled { color: var(--text-3); opacity: 0.5; cursor: default; background: none; }
+.rail svg { width: 20px; height: 20px; }
+.deep .rail:not(:hover, :focus-within, :has([aria-expanded='true'])) { opacity: 0.4; }
+/* The reader's two panels drop from the bar: the scenes of the episode, and how its text is set. */
+.bar .where { text-align: left; font: inherit; font-size: 14px; }
+.bar .where:not(:disabled) { cursor: pointer; }
+.bar .where:not(:disabled):hover, .bar .where[aria-expanded='true'] { color: var(--text); }
+.drop { position: fixed; top: 50%; right: 72px; transform: translateY(-50%); z-index: 42; width: min(380px, 100vw - 2 * var(--gutter)); background: var(--panel); border: 1px solid var(--line); padding: 8px 18px; font-size: 14px; }
+.drop[hidden], .ruler[hidden] { display: none; }
+.drop.scenes { top: calc(var(--bar) + 10px); transform: none; right: auto; left: max(var(--gutter), (100% - var(--wide)) / 2); width: min(460px, 100vw - 2 * var(--gutter)); max-height: min(70svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 8px 0; }
+.drop.scenes button { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; width: 100%; padding: 9px 18px; text-align: left; font: inherit; color: var(--text-2); transition: background 0.2s, color 0.2s; }
+.drop.scenes button span:first-child { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.drop.scenes button:hover, .drop.scenes button:focus-visible { background: #1b1d22; color: var(--text); }
+.drop.scenes button[aria-current] { color: var(--text); }
+.pick { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pick:last-child { border-bottom: 0; }
+.pick.size { display: none; }
+.pick > span { color: var(--text-2); font-weight: 500; }
+.pick button { height: 34px; border: 1px solid var(--line); color: var(--text-2); font: 500 13px var(--ui); transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.pick button:hover { color: var(--text); border-color: var(--text-2); }
+.pick button[aria-pressed='true'] { color: var(--black); background: var(--text); border-color: var(--text); }
+/* The line reader: the page dims but for a band three lines deep, which follows the pointer and otherwise stands a little above the middle. */
+.ruler { position: fixed; inset: 0; z-index: 30; pointer-events: none; --band: calc(var(--size) * var(--lead) * 3); }
+.ruler i { position: absolute; inset-inline: 0; background: #000000c7; }
+.ruler i:first-child { top: 0; height: calc(var(--ry, 42svh) - var(--band) / 2); border-bottom: 1px solid #ffffff2e; }
+.ruler i:last-child { top: calc(var(--ry, 42svh) + var(--band) / 2); bottom: 0; border-top: 1px solid #ffffff2e; }
 .progress { position: fixed; inset: var(--bar) 0 auto 0; z-index: 41; height: 2px; background: var(--ignis); transform-origin: 0 50%; transform: scaleX(0); }
+/* Where the text reaches the edge of the screen there is no room beside it for the rail. */
+@media (max-width: 960px) {
+  /* The rail is one button in the corner, and the size of the text goes into the panel it opens. */
+  .rail { top: auto; right: 14px; bottom: 16px; transform: none; }
+  .rail [data-size] { display: none; }
+  .rail .tool { border-top: 0; }
+  .drop:not(.scenes) { top: auto; bottom: 70px; right: 14px; transform: none; width: min(380px, 100vw - 28px); }
+  .pick.size { display: grid; }
+}
 @media (max-width: 720px) {
   .bar { gap: 14px; }
   .bar nav { gap: 14px; }
   .bar nav > * { font-size: 13px; }
-  .brand span { display: none; }
+  .brand img { height: 17px; }
+  /* In an episode on a phone the wordmark is cut to its first word, to leave the scene its room. */
+  .reading .brand img { width: 106px; object-fit: cover; object-position: 0 50%; }
   .signin { padding: 0; width: 32px; justify-content: center; }
   .signin span { display: none; }
   .reading .bar nav { display: none; }
@@ -93,12 +141,21 @@ main > .backdrop ~ *, .backdrop.top ~ main, .tstage > .backdrop ~ * { position: 
 .ledger.order { --cols: 32px minmax(0, 1fr) 72px 170px 64px; }
 .row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 20px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 14px; position: relative; transition: background 0.2s; }
 a.row:hover, a.row:focus-visible { background: var(--panel); color: var(--text); }
+.row[hidden] { display: none; }
+/* A run of meetings as one row: it opens to the meetings in it, which stand a step in under it. */
+button.row { width: 100%; text-align: left; }
+button.row:hover, button.row:focus-visible { background: var(--panel); color: var(--text); }
+button.row:hover .pic img { transform: scale(1.06); }
+.row.set .name > span::after { content: '+'; margin-left: 12px; color: var(--text-3); font-family: var(--ui); }
+.row.set[aria-expanded='true'] .name > span::after { content: '\2212'; }
+.row.member .name { padding-left: 22px; }
 .row.heads { min-height: 34px; color: var(--text-3); font-size: 13px; font-weight: 500; }
 .row .pic { width: 96px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); }
 .row .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 a.row:hover .pic img { transform: scale(1.06); }
 /* A name never wraps or shrinks: one too long for its place slides under an edge fade. */
-.name { white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
+/* The box reaches past the line above and below, so the cut at the right edge never takes the tail of a letter with it. */
+.name { white-space: nowrap; overflow: hidden; padding-block: 0.25em; margin-block: -0.25em; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
 .name > span { display: inline-block; }
 a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: translateX(var(--slide)); }
 .row .name { color: var(--text); font: 400 17px/1.25 var(--read); }
@@ -149,9 +206,14 @@ a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: t
 .ways a[aria-current] { color: var(--text); }
 .ways a[aria-current] > span { font-style: normal; }
 .ways .off { color: var(--text-3); opacity: 0.5; cursor: default; }
-.foot .small { display: flex; gap: 24px; padding-top: 30px; }
-.foot .small a:hover { color: var(--text); }
-.foot .right { margin-left: auto; }
+.foot .small { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px 48px; padding-top: 30px; }
+.foot .small p { max-width: 62ch; line-height: 1.5; text-wrap: pretty; }
+/* The three icons stand as tall as the notice beside them: site.js measures it into --tall. */
+.foot .small nav { display: flex; gap: 14px; flex: none; height: var(--tall, 63px); }
+.foot .small nav a { display: block; height: 100%; aspect-ratio: 1; opacity: 0.72; transition: opacity 0.2s, transform 0.3s var(--ease); }
+.foot .small nav a:hover, .foot .small nav a:focus-visible { opacity: 1; transform: translateY(-3px); }
+.foot .small nav img { display: block; width: 100%; height: 100%; }
+@container (max-width: 860px) { .foot .small { flex-direction: column; } .foot .small nav { --tall: 56px !important; } }
 @container (max-width: 640px) {
   .ways { grid-template-columns: 1fr; }
   .ways > * { padding: 16px 0 18px; }
@@ -167,9 +229,20 @@ a:hover .name.long > span { transition: transform 2.4s linear 0.3s; transform: t
 .cover ~ * { position: relative; }
 
 /* ---- page change: the clicked picture travels, the rest crosses through black ---- */
+/* Into an episode: the picture pressed (or the empty place of one) is named `still` at the press (site.js) and grows to fill the
+   screen, gathering speed and settling. It keeps its proportions the whole way, the full picture comes up inside it at once,
+   and the opening words come in when it has nearly arrived. */
 ::view-transition-old(root) { animation: 0.16s ease-in both leave; }
 ::view-transition-new(root) { animation: 0.3s ease-out 0.12s both arrive; }
 ::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+::view-transition-group(still) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.62, 0, 0.12, 1); }
+::view-transition-image-pair(still) { isolation: auto; }
+::view-transition-old(still), ::view-transition-new(still) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(still) { animation: none; }
+::view-transition-new(still) { animation: 0.3s ease-out both arrive; }
+::view-transition-old(opening) { animation: 0.16s ease-in both leave; }
+::view-transition-new(opening) { animation: 0.45s ease-out 0.55s both arrive; }
+::view-transition-group(opening) { animation: none; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

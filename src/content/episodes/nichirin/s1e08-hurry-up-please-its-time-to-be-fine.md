@@ -1,5 +1,5 @@
 ---
-title: "Hurry Up Please, It’s Time To Be Fine"
+title: "Hurry Up Please, It’s Time to Be Fine"
 series: "nichirin"
 season: 1
 episode: 8
@@ -9,7 +9,6 @@ ic_dates: ["1928-07-28"]
 set_from: "1928-07-28"
 set_to: "1928-07-28"
 tags: ["Certified Cinema", "Story of the Week"]
-banner: "/media/nichirin/s1e08-hurry-up-please-its-time-to-be-fine/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann", "Kanade Tachibana"]
 words: 2707
 discord: "1465832525866729534"
@@ -95,9 +94,9 @@ Akane Shikinami-Hoffmann: That’s nice of him. You took the sprouts, right?
 
 Suiren Makinami: I don’t eat vegetables.
 
-Conversation flowed more easily now. Work gossip, weather turning oppressive, whether they needed more rice. Makinami talked about a newspaper article she'd read, some scandal involving a Vostokiyan expat stranded at Nexus Airport.
+Conversation flowed more easily now. Work gossip, weather turning oppressive, whether they needed more rice. Makinami talked about a newspaper article she'd read, some scandal involving a Rudanian expat stranded at Nexus Airport.
 
-A series of sharp, involuntary glances kept pulling Akane’s eyes back to her. The way Makinami moved had changed. She was still energetic, but more grounded, as if she'd remembered her body had weight and that it mattered where she put it. When she laughed at her own joke about Vostokiyan cuisine, the sound carried no hollow edges. No tremors disturbed her hand when she reached for water.
+A series of sharp, involuntary glances kept pulling Akane’s eyes back to her. The way Makinami moved had changed. She was still energetic, but more grounded, as if she'd remembered her body had weight and that it mattered where she put it. When she laughed at her own joke about Rudanian cuisine, the sound carried no hollow edges. No tremors disturbed her hand when she reached for water.
 
 Seven days of this. Makinami caught her staring, sandwich scraps halfway to her mouth.
 
@@ -179,7 +178,7 @@ Kanade Tachibana: That’s why my instincts are screaming right now. The entire 
 
 Two ticket stubs landed on the table between them.
 
-Kanade Tachibana: After I mentioned that I was delivering medicine to you, “a sick friend,” Henderson offered these immediately. VIP tickets to their Kazehana concert on August eleventh.
+Kanade Tachibana: After I mentioned that I was delivering medicine to you, “a sick friend,” Henderson offered these immediately. VIP tickets to their Genkai concert on August eleventh.
 
 Makinami leaned back in her chair. The movement looked casual, wasn't. She had used more energy than she'd budgeted for. Her liver was still rebuilding itself cell by cell.
 
@@ -191,7 +190,7 @@ Akane's shoulders were drawn tight, and her jaw had gone back to clenching. She'
 
 Akane Shikinami-Hoffmann: What do you want to do?
 
-Kanade Tachibana: Test my theory. I was thinking of attending the Kazehana concert with Admiral Makinami once her condition improves. If they're operatives, they'll make contact, probe for information, and try to establish rapport. If they're genuine, they'll be polite, nothing more.
+Kanade Tachibana: Test my theory. I was thinking of attending the Genkai concert with Admiral Makinami once her condition improves. If they're operatives, they'll make contact, probe for information, and try to establish rapport. If they're genuine, they'll be polite, nothing more.
 
 Suiren Makinami: You’re using me as bait, huh?
 

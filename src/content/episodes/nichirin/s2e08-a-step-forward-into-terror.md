@@ -1,5 +1,5 @@
 ---
-title: "A Step Forward Into Terror"
+title: "A Step Forward into Terror"
 series: "nichirin"
 season: 2
 episode: 8

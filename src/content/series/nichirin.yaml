@@ -1,2 +1,3 @@
 name: "NICHIRIN"
+kind: main
 spine: { face: caslon, ink: "#101010", caps: true }

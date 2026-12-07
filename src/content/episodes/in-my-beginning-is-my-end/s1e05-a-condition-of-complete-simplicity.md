@@ -9,7 +9,6 @@ ic_dates: ["1928-05-21"]
 set_from: "1928-05-21"
 set_to: "1928-05-21"
 tags: ["Certified Cinema"]
-banner: "/media/in-my-beginning-is-my-end/s1e05-a-condition-of-complete-simplicity/banner.webp"
 cast: ["Akane Shikinami-Hoffmann", "Suiren Makinami"]
 words: 2017
 discord: "1454085629678714990"
@@ -285,4 +284,4 @@ Makinami thought that maybe the cost was worth it.
 
 Maybe all of it was worth it.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1454153163903865009/1454153163903865009)
+## TO BE CONTINUED

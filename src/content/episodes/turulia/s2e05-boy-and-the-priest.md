@@ -1,5 +1,5 @@
 ---
-title: "Boy And The Priest"
+title: "Boy and the Priest"
 series: "turulia"
 season: 2
 episode: 5
@@ -16,9 +16,9 @@ words: 1146
 discord: "1520627192105668609"
 ---
 
-GENOSA II, V | Boy And The Priest
+TURULIA II, V | Boy And The Priest
 
-# GENOSA II, IV | Boy And The Priest
+# TURULIA II, IV | Boy And The Priest
 
 *The nighttime air was cool against Marc’s skin as he stared at the patch of overgrown grass, the cross a defining figure amid the greenery's encroachment. Without taking his eyes off the cross, he lowered the lantern to the ground. His focus was purely on the wooden, beautifully carved cross that rested in his yard. Slowly lowering onto his knees, he continued to stare lifelessly at the cross and the soil beneath it. Inhaling deeply, Marc began rubbing his eyes, failing to notice the specks of crusted blood flying off his eyebrows.*
 

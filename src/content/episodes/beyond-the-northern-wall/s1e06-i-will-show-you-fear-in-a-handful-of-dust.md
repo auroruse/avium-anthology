@@ -1,5 +1,5 @@
 ---
-title: "I Will Show You Fear In a Handful of Dust"
+title: "I Will Show You Fear in a Handful of Dust"
 series: "beyond-the-northern-wall"
 season: 1
 episode: 6

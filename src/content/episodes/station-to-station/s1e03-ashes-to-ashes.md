@@ -35,7 +35,7 @@ Col. George Elwood: So you're sending us off on skis to trek who knows how far n
 
 Agent Conway: Not on skis, you'll be mostly traveling on the modified *Scimitar* we brought along with us.
 
-*The Scimitar was the nickname of the newest bomber plane manufactured by the State Aeronautics Factory. Elwood had never had the chance to see it for himself, especially since he'd mostly been deployed out in the field. *
+*The Scimitar was the nickname of the newest bomber plane manufactured by the State Aeronautics Factory. Elwood had never had the chance to see it for himself, especially since he'd mostly been deployed out in the field.*
 
 Col. George Elwood: We intending to rain iron down on the seals below?
 
@@ -49,7 +49,7 @@ Col. George Elwood: So what'll we do if we find something?
 
 Agent Conway: Investigate if its civilian or military, who they're working for, and then mark their location and come back here.
 
-** *Some hours later...* **
+***Some hours later...***
 
 *Elwood had packed his bag full of necessary equipment for the trip. Dry clothes, canned and dried food, field cutlery, and a lantern and its oil. He was standing inside the hangar next to the behemoth that was the Scimitar. A monoplane with 3 engines, its normal chrome exterior had been hastily painted completely white, with its blue underside remaining untouched.*
 
@@ -153,7 +153,7 @@ Col. George Elwood: Alright, gather up the group and lets head back to the Scimi
 *The group would meet at the back of the ship. They didn't manage to find much, except a singular frozen skeleton still standing on the ice. However, Langley reported signs of something having passed through the area recently, with clear signs of ice being shuffled and pushed aside by a large vessel, with a clear heading as well.*
 *Returning to the Scimitar, the plane takes off from the glacier and begins following the trail left behind on this frozen wasteland.*
 
-** *Some hours later.* **
+***Some hours later.***
 
 *Elwood was still on observation duty, following along the trail in the ice with his binoculars. He could hear the navigator list coordinates and bearings through the plane's intercom, barely audible above the roaring of the engines.*
 

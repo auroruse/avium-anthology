@@ -6,7 +6,7 @@ episode: 2
 authors: ["shivon"]
 posted: "2025-11-04"
 tags: []
-cast: []
+cast: ["Thomas Binkowicz", "Anissa Shistava"]
 words: 508
 discord: "1435302673401384960"
 ---
@@ -35,30 +35,48 @@ There was a knock on his door, and he said they could come in.
 
 It was his assistant, Anissa Shistava, standing in the doorway with her usual composed posture and a stack of folders in her hands, and an expression that mixed discipline with quiet irritation.
 
-What do you want?” he asked, not bothering to look up from his newspaper. The smoke from his pipe drifted lazily toward the ceiling.
+Thomas Binkowicz: What do you want? *not bothering to look up from his newspaper*
 
-“Just here to serve,” she said, stepping in and closing the door behind her. “I’m your assistant, remember?”
+The smoke from his pipe drifted lazily toward the ceiling.
 
-He finally looked up, exhaled, and said, “Right. I keep forgetting that.”
+Anissa Shistava: Just here to serve. *stepping in and closing the door behind her* I’m your assistant, remember?
 
-“You forget a lot of things,” she replied under her breath, moving toward his desk. She placed the folders neatly in front of him.
+He finally looked up and exhaled.
 
-“You’ve got three meetings today — one with the Ministry of Labor, one with the Trade Council, and another with the Governor at four.”
+Thomas Binkowicz: Right. I keep forgetting that.
 
-He tapped the ash off his pipe and muttered, “Cancel the first two.”
+Anissa Shistava: *under her breath, moving toward his desk* You forget a lot of things.
 
-She blinked. “And the reason?”
+She placed the folders neatly in front of him.
 
-“Tell them I’m busy,” he said flatly. “Tell them something important came up.”
+Anissa Shistava: You’ve got three meetings today — one with the Ministry of Labor, one with the Trade Council, and another with the Governor at four.
 
-Anissa sighed. “They’ll know that’s an excuse.”
+He tapped the ash off his pipe.
 
-“Then let them know I don’t care,” he said, folding his newspaper. “The Governor’s the only one worth talking to. The rest just talk in circles.”
+Thomas Binkowicz: *muttering* Cancel the first two.
 
-She frowned slightly but didn’t argue. Instead, she went to the phonograph and lowered the volume of the music, the old record still spinning softly. “You’ll burn bridges doing that, sir.”
+She blinked.
 
-He leaned back in his chair, eyes fixed on the window where the temple and clocktower stood like silent judges. “Bridges are for people who plan to cross back,” he said quietly.
+Anissa Shistava: And the reason?
 
-Anissa paused, then nodded, scribbling a note on her clipboard. “I’ll make the calls,” she said, her tone subdued.
+Thomas Binkowicz: Tell them I’m busy. *flatly* Tell them something important came up.
+
+Anissa sighed.
+
+Anissa Shistava: They’ll know that’s an excuse.
+
+Thomas Binkowicz: Then let them know I don’t care. *folding his newspaper* The Governor’s the only one worth talking to. The rest just talk in circles.
+
+She frowned slightly but didn’t argue. Instead, she went to the phonograph and lowered the volume of the music, the old record still spinning softly.
+
+Anissa Shistava: You’ll burn bridges doing that, sir.
+
+He leaned back in his chair, eyes fixed on the window where the temple and clocktower stood like silent judges.
+
+Thomas Binkowicz: *quietly* Bridges are for people who plan to cross back.
+
+Anissa paused, then nodded, scribbling a note on her clipboard.
+
+Anissa Shistava: I’ll make the calls. *her tone subdued*
 
 He didn’t answer. The sound of the phonograph filled the room again, mingling with the low hum of the city outside.

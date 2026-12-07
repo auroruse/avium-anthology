@@ -189,7 +189,7 @@ He quickly disappeared out into the hallway, closing the door behind him and lea
 
 She stared at the door for a minute before turning towards the small window of her quarters, and at the white infinity stretching out beyond the horizon. She held her gaze there for a moment longer, before turning back towards her journal, picking up the pen before starting a whole new sentence on the page.
 
-```
+```hand
 She has to be the one I think she is. There's no such things as coincidences in situations like these.
 
 I can't help but shake the feeling like we're on a ferry to our deaths.

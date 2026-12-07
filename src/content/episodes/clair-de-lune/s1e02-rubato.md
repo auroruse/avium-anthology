@@ -173,7 +173,7 @@ A letter arrived between a draft trade communiqué and a naval procurement autho
 
 Pencil on lined paper. The handwriting was neat, the letters still deciding which direction to lean.
 
-```
+```hand
 Dear Shogun-sama,
 
 Thank you for coming to see my mother. She was happy after you left. She said she wasn't, but I could tell because she made extra rice at dinner, and she only does that when she's in a good mood.

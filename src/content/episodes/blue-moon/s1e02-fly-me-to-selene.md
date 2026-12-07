@@ -1,5 +1,5 @@
 ---
-title: "Fly Me To Selene"
+title: "Fly Me to Selene"
 series: "blue-moon"
 season: 1
 episode: 2
@@ -15,7 +15,7 @@ words: 6276
 discord: "1473061690995114004"
 ---
 
-# Izumiya Bank Stadium, Kazehana, Nichirin. August 11th, 1928.
+# Izumiya Bank Stadium, Genkai, Nichirin. August 11th, 1928.
 
 *The last vestiges of an August evening's sunlight glitter on the upper support beams of the Izumiya Bank Stadium, golden beams of light reflecting off of the metal into the eyes of some.*
 
@@ -80,7 +80,7 @@ Blue Moon [Both together]: *I looove youuuuu...*
 *As the violins fade, the audience rises to a standing ovation. The duo walk up to the front of the stage, bowing a few times before gesturing to the sound mixing teams, as well as the orchestra that's with them.*
 *Amber grabs the microphone one more time.*
 
-Amber Gripen: Thank you Kazehana, you're all beautiful!
+Amber Gripen: Thank you Genkai, you're all beautiful!
 
 Sebastian Henderson: Have a good night everyone!
 
@@ -136,7 +136,7 @@ Kanade Tachibana: No, I just don't understand why people need the music to wande
 
 Suiren Makinami: That's the most you thing you've ever said.
 
-A stadium attendant was working his way up the aisles, collecting trash. The evening air had cooled, carrying the smell of grilled food from the concession stands. August in Kazehana was far warmer than Shinkeisei.
+A stadium attendant was working his way up the aisles, collecting trash. The evening air had cooled, carrying the smell of grilled food from the concession stands. August in Genkai was far warmer than Shinkeisei.
 
 Makinami shifted in her seat. Her body ached in that dull, persistent way it had since the hospital. Everything took more effort now; standing up from a chair required a conscious decision rather than automatic movement. She'd spent the concert cataloging her own physical state the way she used to catalog fleet positions: adequate oxygen, some nausea, hands steady, pulse slightly elevated from the crowd noise.
 
@@ -529,7 +529,7 @@ Makinami took a moment longer, gripping the armrest as she pushed herself up.
 
 *Sebastian stood as well, a bright smile plastered on his face.*
 
-Suiren Makinami: Great show tonight. Kazehana's humidity is murdering my joints, though, so we'd better get moving before I fossilize in this chair.
+Suiren Makinami: Great show tonight. Genkai's humidity is murdering my joints, though, so we'd better get moving before I fossilize in this chair.
 
 Sebastian Henderson: Its been a pleasure to have you three with us tonight. I wish you all good health and fair winds to your future.
 
@@ -555,7 +555,7 @@ Suiren Makinami: So?
 
 Kanade Tachibana: Later.
 
-They walked in silence out into the Kazehana night. The air was warm and the streets still held the remnants of concert traffic, couples and groups drifting toward restaurants and train stations.
+They walked in silence out into the Genkai night. The air was warm and the streets still held the remnants of concert traffic, couples and groups drifting toward restaurants and train stations.
 
 Makinami scanned the crowd. After a few seconds, she found what she was looking for. Akane was leaning against a lamppost half a block down, reading a newspaper.
 
@@ -677,7 +677,7 @@ Kaji Yanagawa: Good thing I told you to back down when I did...
 
 Kaji Yanagawa: ...I'll see myself out then.
 
-*Kaji stood up and left the room into the depths of the stadium, exiting through a side entrance and disappearing into Kazehana's night.*
+*Kaji stood up and left the room into the depths of the stadium, exiting through a side entrance and disappearing into Genkai's night.*
 
 *Meanwhile, Amber and Sebastian remained sat on the couch, with Sebastian cuddling and trying to calm Amber down, who was crying her eyes out. They only stopped when Taylor showed up to shoo them out into their car ride back to the hotel.*
 

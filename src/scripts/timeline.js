@@ -17,7 +17,7 @@ function timeline() {
   const scrub = !still();
   root.classList.toggle('scrub', scrub);
 
-  let travel = 0, centres = [], shown = '';
+  let travel = 0, centres = [], shown = '', bent = [];
   const top = () => root.offsetTop;
   // Two pixels of reel for each pixel of scroll: the page is long enough as it is.
   const where = () => (scrub ? clamp((scrollY - top()) * RATE, 0, travel) : strip.scrollLeft);
@@ -42,6 +42,20 @@ function timeline() {
     const c = x + strip.clientWidth / 2, i = near(x), j = clamp(c < centres[i] ? i - 1 : i + 1, 0, frames.length - 1);
     const k = j === i ? 0 : clamp((c - centres[i]) / (centres[j] - centres[i]), 0, 1);
     now.style.left = `${((at[i] + (at[j] - at[i]) * k) * 100).toFixed(3)}%`;
+    // The edges of the screen: a frame crossing one is pressed thin toward the middle and dimmed.
+    if (scrub) {
+      const w = strip.clientWidth, zone = Math.min(280, w * 0.17), next = [];
+      for (let n = Math.max(0, i - 9); n <= Math.min(frames.length - 1, i + 9); n++) {
+        const cx = centres[n] - x, e = clamp(1 - Math.min(cx, w - cx) / zone, 0, 1);
+        if (!e) continue;
+        const f = frames[n]; next.push(f);
+        f.style.transformOrigin = cx < w / 2 ? '100% 50%' : '0 50%';
+        f.style.transform = `scaleX(${(1 - 0.34 * e * e).toFixed(3)})`;
+        f.style.filter = `blur(${(2.4 * e * e).toFixed(2)}px) brightness(${(1 - 0.4 * e).toFixed(3)})`;
+      }
+      for (const f of bent) if (!next.includes(f)) { f.style.transform = ''; f.style.filter = ''; }
+      bent = next;
+    }
     if (years[i] !== shown) { shown = years[i]; digits.forEach((d, n) => { d.style.transform = `translateY(${-shown[n] * 10}%)`; }); }
   }
   function measure() {

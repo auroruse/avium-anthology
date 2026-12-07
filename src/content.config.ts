@@ -26,7 +26,8 @@ const series = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/series' }),
   schema: z.object({
     name: z.string(),
-    cover: z.string().optional(),                 // the still on its book; the first episode's banner when absent
+    kind: z.enum(['main', 'side', 'backstory', 'standalone', 'meeting', 'war']).default('side'),   // where it stands in the Compendium
+    cover: z.string().optional(),                 // the still on its book; a piece of its own cover when it has one, else this, else the first episode's banner
     cloth: z.string().optional(),                 // its book's cloth colour; a cover of its own overrides it
     spine: z.object({                             // how its name is set on the spine
       face: z.enum(['literata', 'caslon', 'grotesk', 'mono', 'cardo', 'gothic']).default('literata'),
@@ -44,6 +45,8 @@ const orders = defineCollection({
       series: z.string().optional(), season: z.number().optional(), from: z.number().optional(), to: z.number().optional(),
       episode: z.string().optional(), title: z.string().optional(), kind: z.string().optional(),
       side: z.boolean().default(false), note: z.string().optional(),
+      section: z.string().optional(),               // opens a part of the reading order
+      tier: z.enum(['required', 'recommended', 'optional']).optional(),   // how far a newcomer needs it
     })),
   }),
 });

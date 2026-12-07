@@ -17,7 +17,7 @@ discord: "1462580196065673440"
 
 *It is November of 1928 in Prauvenberg, Arlbern. There have been talks of resisting the current government of Shivon, but no one has ever acted on them.*
 
-*That is, until today. A relatively unknown singer named Birtha Kirshner has gathered a group of exiled Shivonians and Nabataeans in a rented warehouse for what is meant to be a public gathering. She plans to perform a song with her close associates. About 342 people have arrived to hear her.*
+*That is, until today. A relatively unknown singer named Birtha Kirshner has gathered a group of exiled Shivonites and Nabataeans in a rented warehouse for what is meant to be a public gathering. She plans to perform a song with her close associates. About 342 people have arrived to hear her.*
 
 *Right now, she is in the back room, preparing herself for the event.*
 
@@ -61,7 +61,7 @@ Sayeed Bakari: I suppose so, let's get started.
 
 Birtha Kirshner: Attention everybody, attention please...thank you.
 
-Birtha Kirshner: As you know, we are all gathered here to talk about a certain country in the Holy Land. However, under the current circumstances, it can no longer be called ‘holy.’ It is a dictatorship ruled by a cruel man named Joseph Binkowicz. He is directly responsible for a despicable and outrageous ethnic cleansing that continues to this day.
+Birtha Kirshner: As you know, we are all gathered here to talk about a certain country in the Holy Land. However, under the current circumstances, it can no longer be called ‘holy.’ It is a dictatorship ruled by a cruel man named Thomas Binkowicz. He is directly responsible for a despicable and outrageous ethnic cleansing that continues to this day.
 
 Birtha Kirshner: Luckily, we are here to shed light on it. We are going to put a stop to this madness, and one day, in our lifetime, see a pure, cleansed Shivon. I want you all to spread the word.
 
@@ -82,7 +82,6 @@ Birtha Kirshner: Counting bodies by the miles.
 Birtha Kirshner: They say it’s fate, they say it’s pride,
 
 Birtha Kirshner: But coffins keep the better score tonight.
-
 
 *Sayeed blows the saxophone as Ahmad hits the drums some more.*
 
@@ -110,7 +109,7 @@ Birtha Kirshner: They toast to peace with clinking glass,
 
 Birtha Kirshner: "Sign the checks, then hit “send” fast,"
 
-Birtha Kirshner: *Maps are redrawn with tidy lines,
+Birtha Kirshner: Maps are redrawn with tidy lines,
 
 Birtha Kirshner: While mothers redraw bedtime rhymes.
 

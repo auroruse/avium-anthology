@@ -1,0 +1,13 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/blue-moon/s1e01-ring-a-ding-ding.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/blue-moon/s1e02-fly-me-to-selene.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/blue-moon/s1e03-dunmaris-by-night.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e01-im-afraid-of-elysians.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e02-starman.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e03-blackstar.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e04-the-man-who-sold-the-world.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e05-neighborhood-threat.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e06-anyway-anyhow-anywhere.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e07-who-will-love-aladdin-sane.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e08-the-return-of-the-thin-white-duke.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e09-they-were-green-but-nobodys-home.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/george-elwood/s1e10-how-many-times-does-an-angel-fall.md

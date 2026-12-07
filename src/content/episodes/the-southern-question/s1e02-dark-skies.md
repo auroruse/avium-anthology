@@ -25,7 +25,9 @@ discord: "1499225625326518444"
 
 *He crouched over the core sample and wrote.*
 
-*Formation consistent with grid references seven through fourteen. Strata uninterrupted. No sign of termination.*
+```hand
+Formation consistent with grid references seven through fourteen. Strata uninterrupted. No sign of termination.
+```
 
 *He sat back on his heels and looked at the horizon.*
 
@@ -161,7 +163,9 @@ Jābir ibn Khalid: Send word anyway. What she knows and what she has been told a
 
 *It was in the third paragraph. A single line - the kind of line that appears in close-out reports when a site representative is being thorough and does not yet understand that thoroughness had limits:*
 
-*Federal survey team departed southern access road at 06:30 on June 2. Direction of travel: south-southwest. Estimated distance from base: 47 kilometers at time of writing.*
+```document
+Federal survey team departed southern access road at 06:30 on June 2. Direction of travel: south-southwest. Estimated distance from base: 47 kilometers at time of writing.
+```
 
 *Hesam put the report down.*
 
@@ -201,7 +205,9 @@ Jābir ibn Khalid: Send word anyway. What she knows and what she has been told a
 
 *Then he wrote one more line:*
 
-*Tomorrow I am going to ask Hussain what he knows.*
+```hand
+Tomorrow I am going to ask Hussain what he knows.
+```
 
 *He closed the notebook.*
 

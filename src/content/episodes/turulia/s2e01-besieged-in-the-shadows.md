@@ -1,5 +1,5 @@
 ---
-title: "Besieged in The Shadows"
+title: "Besieged in the Shadows"
 series: "turulia"
 season: 2
 episode: 1
@@ -16,7 +16,7 @@ words: 1247
 discord: "1500309721066766506"
 ---
 
-# SZERENCSCHELY GEN, JULY 3RD 1930
+# SZERENCSEHELY, TURULIA, JULY 3RD 1930
 
 *Marc Angstrov stares deep into the reflection of the mirror, as if it may suddenly change like some magic trick. He aimlessly fiddled with the corners of his drape suit, pressing or lifting some sections to relieve his body of non-existent pressure against his skin. He'd blink back to reality, glancing to his watch. 8:00 PM. Marc glancing into his dark and unfurnished home, listening for any indication of life, seems she is now resting. Returning to the mirror, he'd poke at the suit once more for good measure, before grasping the door to his home and leaving.*
 
@@ -24,7 +24,7 @@ discord: "1500309721066766506"
 
 *He eventually arrives to a small warehouse on the outskirts of city lines, the warehouse itself seemingly run down, It's windows weathered and fogged from whatever has been on the interior, however light is visible inside. Marc cautiously approaches the back door as if he may be shot if caught moving too fast despite there being no obvious gunman.*
 
-*Grasping the handle, the door opens, revealing a stage along with rows of chairs. Many chairs are taken, and lighting seemingly from spotlights out of sight focus on the center stage. Feeling in his breast pocket, Marc grabs out a small pin, a red and yellow star, he'd gently and carefully insert it onto his suit, his hands lightly trembling as to make sure he's careful. Glancing across the room reveals many men and women, a few he recognized, but he knew they all stood for the same cause. Above the stage, a small banner displayed the words, "Genosa kommunistái!" Or rather, Communist's of Genosa.*
+*Grasping the handle, the door opens, revealing a stage along with rows of chairs. Many chairs are taken, and lighting seemingly from spotlights out of sight focus on the center stage. Feeling in his breast pocket, Marc grabs out a small pin, a red and yellow star, he'd gently and carefully insert it onto his suit, his hands lightly trembling as to make sure he's careful. Glancing across the room reveals many men and women, a few he recognized, but he knew they all stood for the same cause. Above the stage, a small banner displayed the words, "Turulia kommunistái!" Or rather, Communist's of Turulia.*
 
 *He stared at the banner for a long moment, unsure if he's supposed to feel pride. Now examining the full room, he notices many people seem to be worriedly chatting, it's understandable. As Marc goes to find a chair, he feels someone tap his back, then go to his side and put their arm onto his shoulder.*
 

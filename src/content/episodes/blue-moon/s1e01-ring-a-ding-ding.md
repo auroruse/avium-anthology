@@ -15,7 +15,7 @@ words: 3734
 discord: "1458131779834745046"
 ---
 
-# Hokkyokusei Theater, Shinkensei, Nichirin. 27th of July, 1928.
+# Hokkyokusei Theater, Shinkeisei, Nichirin. 27th of July, 1928.
 
 *The main theater's audience was abuzz with activity, with indistinct mumbling and speech filling the whole room with noise.*
 
@@ -82,7 +82,7 @@ Blue Moon [Both together]: Ring-a-ding ding!
 
 *As the applause dies down, Sebastian takes up to the microphone, quickly clearing his throat before speaking.*
 
-Sebastian Henderson: Gooooood evening Shinkensei! It is a complete and thorough pleasure to see so many of you with us tonight.
+Sebastian Henderson: Gooooood evening Shinkeisei! It is a complete and thorough pleasure to see so many of you with us tonight.
 
 Sebastian Henderson: In case you may not be familiar with who I am and what the hell I'm doing screaming into a microphone on stage, allow me the pleasure to introduce my merry band of bards and musical prodigies...
 
@@ -114,7 +114,7 @@ Sebastian Henderson: A merry bunch indeed. Now, let's keep up the momentum for t
 
 *As the last notes for the night's last song ring out across the theater, the audience bursts into a standing ovation, with the singers both bowing to the overwhelming wave of applause.*
 
-Sebastian Henderson: Thank you Shinkensei! It's been an honor!
+Sebastian Henderson: Thank you Shinkeisei! It's been an honor!
 
 Amber Gripen: Get home safe everyone!
 
@@ -327,7 +327,7 @@ Sebastian Henderson: No need, wait wait there a minute...
 
 *Seb goes to the clothesrack and digs something from the pocket of a dark blue greatcoat hanging from it, likely his own. He quickly goes to a nearby table with whatever he dug from the pocket, a pen and a piece of paper. He quickly scribbles something onto the paper, before offering Kanade the note, and a closed envelope.*
 
-Sebastian Henderson: Inside the envelope's VIP tickets for two. The last left for our concert in Kazehana. Could be an opportunity for you to see us again with your friend if you feel so inclined. Note's just a personal get-well message.
+Sebastian Henderson: Inside the envelope's VIP tickets for two. The last left for our concert in Genkai. Could be an opportunity for you to see us again with your friend if you feel so inclined. Note's just a personal get-well message.
 
 Kanade Tachibana: Thank you. I'll ask if she's interested.
 
@@ -383,7 +383,7 @@ Sebastian Henderson: *I'll tell you soon.*
 
 Unknown Voice: Did you manage anything else?
 
-Sebastian Henderson: Gave her the last two tickets to our gig in Kazehana, told her to give them to her sick friend. H-How should we proceed?
+Sebastian Henderson: Gave her the last two tickets to our gig in Genkai, told her to give them to her sick friend. H-How should we proceed?
 
 Unknown Voice: Chances are that her sick friend's another senior shogunal advisor. Just go about it the same way you've done so far.
 
@@ -421,6 +421,6 @@ Sebastian Henderson: Hey, that's the perks of being a damn good singer.
 
 Taylor Mallard: Alright lovebirds, ride's here and waiting. Get yourself ready to go.
 
-*The two quickly gather their things and leave through a staff entrance of the theater, being greeted by the setting July sun of Shinkensei casting a warm orange hue over the unfolding cityscape.*
+*The two quickly gather their things and leave through a staff entrance of the theater, being greeted by the setting July sun of Shinkeisei casting a warm orange hue over the unfolding cityscape.*
 
 # TO BE CONTINUED

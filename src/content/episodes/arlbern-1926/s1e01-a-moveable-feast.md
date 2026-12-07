@@ -76,7 +76,7 @@ Suiren Makinami: Come on, it's been five years. Don't you want to see how your h
 
 Akane Shikinami-Hoffmann: I don't know if–
 
-Suiren Makinami: Look, Masashi's making me take leave because apparently I'm 'concerning people.' I need someone who speaks Teutonian and won't bitch to me about my drinking habits. You're a good fit.
+Suiren Makinami: Look, Masashi's making me take leave because apparently I'm 'concerning people.' I need someone who speaks Nordmarker and won't bitch to me about my drinking habits. You're a good fit.
 
 Akane studied her face. Makinami now looked tired in a way that her makeup and puppy face couldn't hide.
 
@@ -172,7 +172,7 @@ Suiren Makinami: Land? That's funny.
 
 She pulled out her pocket map.
 
-Suiren Makinami: We've got a few days total. Multiple stops for refueling and overnight stays. This leg is about six, seven hours maybe. We'll hit Shanggang, Ville Tonkinoise, Johannshafen, Bakou, and then we'll get to Mürrental.
+Suiren Makinami: We've got a few days total. Multiple stops for refueling and overnight stays. This leg is about six, seven hours maybe. We'll hit Shanggang, Tallon, Johannshafen, Buzrâbekhaz, and then we'll get to Mürrental.
 
 Akane's eye flinched.
 
@@ -768,7 +768,7 @@ Wheels hit the ground. They'd arrived.
 
 ## Mürrental | 11 December 1926
 
-The sharp December air felt more temperate than how Akane remembered it. It still reeked of coal. Akane stepped onto the stairs and heard it: Teutonian, everywhere. The accent was exactly like her father's.
+The sharp December air felt more temperate than how Akane remembered it. It still reeked of coal. Akane stepped onto the stairs and heard it: Nordmarker, everywhere. The accent was exactly like her father's.
 
 The language wrapped around her like it had never left.
 
@@ -848,9 +848,9 @@ She spotted an attendant with heaps of baggage standing near the exit.
 
 Suiren Makinami: Oh good, I need my very important supplies.
 
-They grabbed Makinami's clinking luggage and went through customs, another stamp, and a nod at Makinami's rank. When they went outside, people everywhere were speaking Teutonian, moving through a normal December afternoon.
+They grabbed Makinami's clinking luggage and went through customs, another stamp, and a nod at Makinami's rank. When they went outside, people everywhere were speaking Nordmarker, moving through a normal December afternoon.
 
-Akane stood there for a moment, just listening. The specific rhythm of Arlbernian Teutonian and the way people existed in this space.
+Akane stood there for a moment, just listening. The specific rhythm of Arlbernian Nordmarker and the way people existed in this space.
 
 Five years. She'd been gone five years.
 
@@ -890,7 +890,7 @@ Suiren Makinami: My brain's still drunk so I'm taking your word for it.
 
 The taxi turned onto Olympiastraße. There were newer buildings here, constructed in the last decade. The hotel appeared on the right with a very modern design. It definitely hadn't been here when Akane left.
 
-They pulled up and the check-in was quick. Akane handled it entirely in Teutonian, code-switching so smoothly it scared her. It felt like putting on clothes that still fit perfectly even though you thought you'd outgrown them. The clerk handed over keys.
+They pulled up and the check-in was quick. Akane handled it entirely in Nordmarker, code-switching so smoothly it scared her. It felt like putting on clothes that still fit perfectly even though you thought you'd outgrown them. The clerk handed over keys.
 
 Clerk: Third floor, rooms 304 and 305. Enjoy your stay.
 
@@ -1022,7 +1022,7 @@ Suiren Makinami: Then what are you here for?
 
 Akane didn't have an answer.
 
-The food came quickly. Large portions, steam rising from the plates. The pork was crispy-skinned, the potatoes were golden, and everything smelled of butter. They ate in silence for a bit. The gasthaus filled up around them, conversations in Teutonian washing over everything.
+The food came quickly. Large portions, steam rising from the plates. The pork was crispy-skinned, the potatoes were golden, and everything smelled of butter. They ate in silence for a bit. The gasthaus filled up around them, conversations in Nordmarker washing over everything.
 
 Makinami finished her whiskey and signaled for another without looking up from her food.
 

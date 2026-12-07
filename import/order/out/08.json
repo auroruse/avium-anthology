@@ -1,0 +1,150 @@
+{
+  "batch": 8,
+  "episodes": [
+    {
+      "id": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka",
+      "about": "Eight convicts of a penal vanguard squad (Mikumo, Katsuragi, Kujo, Mako, Tsujimura, Hanagata, Tsubaki, Aoyagi) descend the priestly route under the Northern Wall glacier on 7 October 1930, guided by Kanade's radio voice from Keter. They confess their crimes to one another, and a pale descendant drops from the ceiling onto Katsuragi at 600 m.",
+      "needs": [
+        { "what": "That Kujo is the Chief Operative who shot Hideki Otonashi from a Tenjin-dori rooftop on Tsujimura's order, and that she wore a mask and a different face (Uzume the caterer) in Tsujimura's Mizuhara operation. Tsujimura recognises her here.", "from": "nichirin/s2e05-thanatos", "hard": true, "where": "Kujo's 'I killed Hideki Otonashi' and Tsujimura's realisation that his Chief Operative is the woman beside him. Exact Nichirin episodes unconfirmed: S2 e05-e12 mention Tenjin and S2 e12 covers the Katsuragi trial." },
+        { "what": "That Katsuragi is the disgraced SEELE intelligence director convicted of treason, who sourced weapons to Tsujimura's yakuza.", "from": "nichirin", "hard": true, "where": "Hanagata's joke about the Katsuragi trial; Tsubaki's 'We know who you are, Katsuragi-sama'; the 'architect' line." },
+        { "what": "Who Kanade Tachibana is (white-haired Chief Historian at Keter) and that she crossed this cave alone in July 1930 (Beyond the Northern Wall S2).", "from": "beyond-the-northern-wall", "hard": false, "where": "Her radio voice guiding the squad along the 'priestly route'." },
+        { "what": "What the 'descendants' are, and the Hyperborea expedition and Keter base setup.", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": false, "where": "The briefing at Keter is referred to but not shown; Mikumo's 'thousand years of things that hunt in the dark'." },
+        { "what": "That Mako Yugao is a silent product of a state program. Introduced here through the squad's roll call, and the episode explains little.", "from": "unknown", "hard": false, "where": "Kujo's attempts to provoke the silent scythe girl." }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Hideki Otonashi (death)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
+        { "name": "Kiyonari Tsujimura (Mizuhara yakuza boss)", "with": "nichirin", "how": "appears" },
+        { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "appears" },
+        { "name": "Kanade Tachibana", "with": "nichirin", "how": "appears" },
+        { "name": "Tenjin-dori rooftop shooting", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "The main line marks Season 3 as a side arc, optional. This opener is a character-heavy ensemble introduction with the Kujo/Tsujimura and Katsuragi payoffs resting on Nichirin S2-S3."
+    },
+    {
+      "id": "beyond-the-northern-wall/s3e02-do-not-look-upon-me",
+      "about": "First fight with descendants at 600 m. Hanagata is clawed, Aoyagi freezes, Mako speaks for the first time, and the squad finds a descendant funeral and a nursery of infants. Katsuragi proposes killing the infants and Mikumo physically stops Kujo, setting the two men against each other.",
+      "needs": [
+        { "what": "Katsuragi's character: the cold architect of SEELE's intelligence net who treats people as variables. His murder-by-arithmetic offer at the nursery depends on it.", "from": "nichirin", "hard": false, "where": "The nursery argument: 'It's calculation. The emotional register you assign to it is your decision.'" },
+        { "what": "That Kujo is a professional assassin (rooftop sniper), so her hand going to the knife reads as trained compliance.", "from": "nichirin/s2e05-thanatos", "hard": false, "where": "'She'd followed directives built on worse math than this.'" },
+        { "what": "S3e01 (confessions, squad roster, the ceiling descendant).", "from": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka", "hard": true, "where": "Opens mid-fight at the exact second the first episode ends." }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "appears" },
+        { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
+        { "name": "Kanade Tachibana", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A self-contained horror-action episode within an optional side season. It sets up Mikumo/Katsuragi but touches the Nichirin plot only through character."
+    },
+    {
+      "id": "beyond-the-northern-wall/s3e03-when-he-lit-the-fire",
+      "about": "The squad splits in two at 750 m. Team B (Kujo, Mako, Tsubaki, Tsujimura) clears a root chamber section by section, and Mako reveals she was made by a government intelligence program whose director was Katsuragi. Team A finds Kanade's July trail of blood and match stubs, sees a mammoth in the ice, and Katsuragi walks off alone.",
+      "needs": [
+        { "what": "Mako's origin: a Third Pillar/SEELE program that conditioned orphans for violence, with Katsuragi as its designer. The episode tells it in Mako's own words, but it only means something if the reader knows who Katsuragi is.", "from": "nichirin", "hard": false, "where": "'He's in this cave. The intelligence director.' Kujo connects Mako to Katsuragi." },
+        { "what": "Kanade's July solo traverse of this cave, and that Katsuragi's SEELE file knows something about the Tohantan matrilineal line that he withholds.", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": false, "where": "Katsuragi at the blood smear: 'She understood the script without needing to translate.'" },
+        { "what": "Kujo's mask and the Mizuhara caterer cover, and Tsujimura's dismissal of her warning.", "from": "nichirin", "hard": false, "where": "Tsujimura and Kujo's exchange: 'You told me the caterer moved too well.'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Mako's program / Third Pillar conditioning", "with": "nichirin", "how": "central" },
+        { "name": "Katsuragi as SEELE intelligence director", "with": "nichirin", "how": "central" },
+        { "name": "Kanade Tachibana's July traverse", "with": "beyond-the-northern-wall", "how": "mentioned" },
+        { "name": "Mizuhara Waterfront operation (Tsujimura, Kujo as caterer)", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "The longest chapter of the side season and the key backstory for Mako, but the main line gains nothing from it that S3e06 does not restate."
+    },
+    {
+      "id": "beyond-the-northern-wall/s3e04-once-you-have-seen",
+      "about": "The squad is ambushed in the crystal forest, then crosses a bioluminescent lake. A descendant wave hunts them through the fungus chambers; Aoyagi's femoral artery is cut and Tsubaki, treating her, is stabbed and decapitated, his mask falling off to show a burned face that Aoyagi alone sees.",
+      "needs": [
+        { "what": "S3e01-e03: who Tsubaki, Hanagata and Aoyagi are and the bond the squad has built.", "from": "beyond-the-northern-wall/s3e03-when-he-lit-the-fire", "hard": true, "where": "The death of Tsubaki is the whole episode's weight." }
+      ],
+      "gives_away": [
+        { "what": "Death of Gentaro Tsubaki, the plague-doctor medic, with his burned face revealed. Does not spoil another series.", "of": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka" }
+      ],
+      "shares": [
+        { "name": "Kanade Tachibana (radio warning 'be careful about the silence')", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Side-season episode; its deaths matter inside the arc only, and Nichirin refers to none of them. Only the 11 October grave in S3e06 echoes it."
+    },
+    {
+      "id": "beyond-the-northern-wall/s3e05-eating-the-food-of-the-dead",
+      "about": "Aoyagi screams in grief, a crossbeam kills her and the radio, and the breach releases a horde. Mikumo dies holding it alone, Katsuragi reappears and sends Tsujimura across worm ground, and Tsujimura is eaten and shoots himself. On the plateau Hanagata tries seppuku and Mako beheads him. Only Kujo, Mako and Katsuragi survive.",
+      "needs": [
+        { "what": "Tsujimura's history with Kujo (his Mizuhara organisation, the caterer who 'stole the operation from the pantry') and with Katsuragi, whose arms supplied his yakuza. His last look at Katsuragi and 'death is no disgrace' depend on both.", "from": "nichirin", "hard": true, "where": "Tsujimura's death; his thought of 'the caterer in Mizuhara' and 'Uzume stole his operation from the pantry'." },
+        { "what": "Aoyagi's tirade names the squad's crimes: 'Kujo killed the Chief of Staff! Katsuragi armed the YAKUZA! Tsujimura ran the entire Mizuhara Waterfront!' Same knowledge as S3e01.", "from": "nichirin", "hard": false, "where": "Aoyagi's scream in the corridor." },
+        { "what": "Kanade's July crossing (the seventeen matches and the basalt outcrop where she sat) and the ice worm that saved her.", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": false, "where": "Katsuragi's 'relevant precedent' and the closing outcrop on the plateau." },
+        { "what": "Everything before in S3 (squad bonds, Tsubaki's death).", "from": "beyond-the-northern-wall/s3e04-once-you-have-seen", "hard": true, "where": "Opens directly on the aftermath." }
+      ],
+      "gives_away": [
+        { "what": "Deaths of Aoyagi, Mikumo, Tsujimura and Hanagata; Katsuragi, Kujo and Mako are the only survivors. Spends the surprise of Tsujimura's fate for any Nichirin story that later shows him alive or references him.", "of": "nichirin" }
+      ],
+      "shares": [
+        { "name": "Kiyonari Tsujimura (death)", "with": "nichirin", "how": "central" },
+        { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
+        { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "appears" },
+        { "name": "Mizuhara Waterfront / Uzume cover", "with": "nichirin", "how": "mentioned" },
+        { "name": "Hideki Otonashi's skull (Kujo's long-range-shot story)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Kanade Tachibana's July route", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "The arc's high point (tagged Story of the Week) and it kills off Tsujimura, who belongs to Nichirin; readers of Nichirin S2-S3 will want the fate of that thread."
+    },
+    {
+      "id": "beyond-the-northern-wall/s3e06-the-purification",
+      "about": "On 11 October 1930 Kitta finds the survivors beside a grave of five names. At Keter, Shinazugawa and Kanade conclude Katsuragi cannot leave Nichirin, and at the briefing Shinazugawa shoots him dead. Kujo wakes in the medbay and the two women are offered positions at SEELE.",
+      "needs": [
+        { "what": "The long grievance against Katsuragi: Otonashi's death via Kujo/Tsujimura, Toda killed in the siege with Katsuragi's weapons, Kitta's identity terminated by Katsuragi's protocol in 1926/'28, Takemikazuchi stranded in Shivon, eleven dead in Prauvenberg.", "from": "nichirin/s3e03-you-and-whose-army", "hard": true, "where": "Shinazugawa's four-hour trace of causes in her office. Exact source episodes uncertain: Prauvenberg and Takemikazuchi appear in Nichirin S3 e02-e04 and S4 e04-e05, and the Toda siege and Kitta's termination are in Nichirin S1-S3 (not confirmed by me)." },
+        { "what": "SEELE structure: Directors, pillars (Center Pillar Shinazugawa, Third Pillar Katsuragi), Shogun, Chief Historian Kanade, and Takahashi's earlier warning to Shinazugawa.", "from": "nichirin", "hard": true, "where": "'Center Pillar and a product of the Third Pillar's program'; 'The Third Pillar was dark. It had been dark since March.'" },
+        { "what": "Mayu Kitta as Commandant of the Hyperborea expedition (formerly a different identity), his seized right hand, and Rin Shiragiku the biologist at the caldera camp.", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": false, "where": "Opening scene on the red algae fields." },
+        { "what": "S3e05 (the five dead, the notebook on the plateau).", "from": "beyond-the-northern-wall/s3e05-eating-the-food-of-the-dead", "hard": true, "where": "The grave names and Katsuragi's 'secured' notebook." },
+        { "what": "Masashi Miyamoto's confrontation with Katsuragi in 1928 over Kitta.", "from": "nichirin/s1e01-june-fifth", "hard": false, "where": "Kanade: 'In '28, when Masashi confronted him about Kitta, he offered three options.' Source episode is a guess." }
+      ],
+      "gives_away": [
+        { "what": "Hideaki Katsuragi is shot dead by Yui Shinazugawa at FOB Keter on 11 October 1930. Any Nichirin episode set after this that features Katsuragi alive would contradict it; Nichirin S3e08 (set 13 October) and S4 episodes about 'A Cruel Director's Thesis' and the Prauvenberg fallout come later in story time.", "of": "nichirin" },
+        { "what": "Kujo and Mako recruited into SEELE.", "of": "nichirin" }
+      ],
+      "shares": [
+        { "name": "Yui Shinazugawa", "with": "nichirin", "how": "central" },
+        { "name": "Hideaki Katsuragi (death)", "with": "nichirin", "how": "central" },
+        { "name": "Mayu Kitta", "with": "nichirin", "how": "appears" },
+        { "name": "Kanade Tachibana", "with": "nichirin", "how": "appears" },
+        { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
+        { "name": "Prauvenberg (eleven dead), Takemikazuchi in Shivon, Toda's siege, Otonashi", "with": "nichirin", "how": "mentioned" },
+        { "name": "Shogun / Takahashi / Masashi Miyamoto", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It ends Katsuragi, a central Nichirin villain, and recruits Kujo and Mako to SEELE; it also depends on Nichirin S2-S3 and on the earlier episodes of this arc."
+    }
+  ],
+  "series": [
+    {
+      "id": "beyond-the-northern-wall",
+      "link": "main",
+      "why": "Season 3 is the cave descent of the Nichirin penal squad; it kills Tsujimura and Katsuragi, two Nichirin figures, and places Kujo and Mako (both Nichirin cast) at SEELE.",
+      "breaks": [
+        "beyond-the-northern-wall/s3e02-do-not-look-upon-me",
+        "beyond-the-northern-wall/s3e03-when-he-lit-the-fire"
+      ],
+      "notes": [
+        "S3 is set 7-12 October 1930, after Nichirin S3e06 (3 Oct) and before Nichirin S3e08 (13 Oct); the main line puts it between S3e07 and S3e08 and marks it side/Optional. That placement is consistent.",
+        "S3e06 spoils Katsuragi's death for Nichirin S4 episodes that discuss him ('A Cruel Director's Thesis', 'Untouchable') and for Nichirin S3e08, so the ordering after Nichirin S3e07 and before S3e08 is correct.",
+        "The Nichirin cast list includes 'Mako Murakumo' while this series uses 'Mako Yugao' for the scythe girl; I could not confirm whether they are the same person or two characters.",
+        "Strong gap-filler: S3e05-e06 explain where Kujo, Mako and Tsujimura went after Nichirin S3, and Hanagata's and Tsubaki's deaths never appear elsewhere that I saw.",
+        "Episodes e01-e04 can be skipped with S3e05/S3e06 alone giving the Nichirin-relevant outcome, though e04-e05 carry the arc's emotional weight."
+      ]
+    }
+  ]
+}

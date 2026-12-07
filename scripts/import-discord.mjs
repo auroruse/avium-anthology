@@ -5,6 +5,15 @@
  *   node scripts/import-discord.mjs                    every exported thread
  *   node scripts/import-discord.mjs --only Sundown     threads whose title contains the text
  *   node scripts/import-discord.mjs --from <dir>       an export folder other than the default
+ *   node scripts/import-discord.mjs --from <dir> --rp --series Meetings --map import/meetings-map.json --name meetings
+ *                                                      a forum of roleplay threads (meetings, war rooms): see below
+ *
+ * A roleplay thread (--rp) is written by everyone in it, so every person who posts is a writer and nobody is a reader
+ * commenting. Its title is taken whole (the map gives the clean one), it is filed under --series, and what is not the
+ * scene comes out: a reply's quoted line, a message that is only a mention or an emoji, a remark in brackets, the
+ * line that closes a meeting. Each dice roll and each list of forces is gathered into one block (scripts/rp-blocks.mjs).
+ * A thread is left out when none of its writers has an account. --map names the thread map to read (only its listed
+ * threads are imported when it has "only": true) and --name the report it writes (import/report-<name>.json).
  *
  * Writes src/content/episodes/<series>/<episode>.md, saves each image to public/media/ as a
  * WebP no wider than 1600 px (an image already converted is left alone), and
@@ -19,16 +28,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { correct } from './corrections.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const FROM = path.resolve(arg('--from') || path.join(ROOT, '..', 'Discord Story Export', 'export'));
 const ONLY = arg('--only');
-const OUT = path.join(ROOT, 'src', 'content', 'episodes');
+const RP = process.argv.includes('--rp');
+// --pictures makes every picture again from its source and writes nothing else: no episode text is touched.
+// --missing-pictures makes only the ones that are not there, and likewise writes nothing else.
+const MISSING = process.argv.includes('--missing-pictures');
+const PICS = process.argv.includes('--pictures') || MISSING;
+const SERIES = arg('--series');
+const NAME = arg('--name');
+// --out <folder> writes the episode text there and nothing else: no picture, no record. For comparing against what stands.
+const TRIAL = arg('--out');
+const OUT = TRIAL || path.join(ROOT, 'src', 'content', 'episodes');
 const MEDIA = path.join(ROOT, 'public', 'media');
 const readJson = (p, fallback) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback);
-const SERIES_MAP = readJson(path.join(ROOT, 'import', 'series-map.json'), {});
+const SERIES_MAP = readJson(path.resolve(ROOT, arg('--map') || path.join('import', 'series-map.json')), {});
 const ACCOUNTS = readJson(path.join(ROOT, 'import', 'accounts.json'), {});
+import { tidy } from './tidy-marks.mjs';
+import { rolls, forces } from './rp-blocks.mjs';
 const FIXES = readJson(path.join(ROOT, 'import', 'fixes.json'), {});
 
 const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -85,11 +106,40 @@ function unquote(s) {
 }
 const yaml = (v) => (Array.isArray(v) ? `[${v.map((x) => JSON.stringify(x)).join(', ')}]` : JSON.stringify(v));
 
+/**
+ * A thread whose speakers are typed as "[ELWOOD]:" on a line, with what they say in quotation marks under it, becomes
+ * speech like the rest ("George Elwood: ..."). The series map names them (`speakers`: tag -> name, and `_` for whoever
+ * speaks before the first tag). Where two people trade lines under their tags, one in plain quotation marks and one in
+ * italics, each keeps the style of the first line under their own tag. A quoted line nobody owns is left as typed.
+ */
+function tagged(blocks, names, cast) {
+  const bound = names._ ? { plain: names._ } : {};
+  let fresh = null;
+  blocks.forEach((b, i) => {
+    if (b === BREAK || /^(#|!\[|```)/.test(b)) return;
+    const out = [];
+    for (const row of b.split('\n')) {
+      let t = row.trim();
+      if (!t) continue;
+      const tag = t.match(/^\[([A-Z][A-Z .'-]*)\]:\s*(.*)$/);
+      if (tag && names[tag[1]]) { fresh = names[tag[1]]; t = tag[2].trim(); if (!t) continue; }
+      const q = t.match(/^["“](.+)["”]$/);
+      const style = !q || /^\*\*/.test(q[1]) ? null : /^\*[^*].*\*$/.test(q[1]) ? 'italic' : 'plain';
+      if (style && fresh) { bound[style] = fresh; fresh = null; }
+      if (!style || !bound[style]) { out.push(t); continue; }
+      if (!cast.includes(bound[style])) cast.push(bound[style]);
+      out.push(`${bound[style]}: ${style === 'italic' ? q[1].slice(1, -1) : q[1]}`);
+    }
+    blocks[i] = out.join('\n\n');
+  });
+}
+
 function convert(thread) {
-  const meta = { ...readTitle(thread.name), ...(SERIES_MAP[thread.id] || {}) };
+  const meta = { ...(RP ? { series: SERIES, title: thread.name } : readTitle(thread.name)), ...(SERIES_MAP[thread.id] || {}) };
   const seriesSlug = slug(meta.series || 'standalone');
   const num = meta.episode != null ? `s${meta.season}e${String(meta.episode).padStart(2, '0')}-` : '';
-  const epSlug = num + slug(meta.title);
+  // A title set right in the series map keeps the address its episode already has (`slug`).
+  const epSlug = num + (meta.slug || slug(meta.title));
   const notes = { comments: 0, unquoted: 0, spoilers: 0, mentions: 0, subtext: 0, underline: 0, undatedHeaders: [] };
 
   // Who wrote it: the account that opened the thread, and any other account that posted a
@@ -97,9 +147,14 @@ function convert(thread) {
   const people = thread.messages.filter((m) => !m.webhook_id && !m.author.bot);
   const tally = {};
   for (const m of people) (tally[m.author.username] ||= { n: 0, head: false, id: m.author.id }).n++, tally[m.author.username].head ||= m.content.startsWith('#');
-  const writers = Object.entries(tally).filter(([, t]) => t.id === thread.owner_id || t.head || t.n >= 5).map(([u]) => u);
+  const writers = Object.entries(tally).filter(([, t]) => RP || t.id === thread.owner_id || t.head || t.n >= 5).map(([u]) => u);
 
-  const blocks = [], cast = [], dates = [], loose = [], images = [];
+  // The series map's `cast` names the speakers of lines a fix has set as speech (speech the writer typed as prose).
+  const blocks = [], cast = [...(meta.cast || [])], dates = [], loose = [], images = [];
+  // A picture given by hand (the series map's `banner`, a file in this repository) stands first, as the episode's opening still.
+  if (meta.banner) images.push({ from: path.join(ROOT, meta.banner), file: 'banner.webp' });
+  let seen = images.length;
+  const ownerNation = ACCOUNTS[Object.entries(tally).find(([, t]) => t.id === thread.owner_id)?.[0]];
   for (const m of thread.messages) {
     if (m.author.bot && !m.webhook_id) continue;
     if (!m.webhook_id && !writers.includes(m.author.username)) { notes.comments++; continue; }
@@ -107,10 +162,16 @@ function convert(thread) {
       if (!a.local) continue;
       // A picture many times wider than tall is a divider strip a writer posted between scenes.
       if (a.width && a.height && a.width / a.height > 6) { blocks.push(BREAK); continue; }
-      const file = images.length ? `image-${images.length + 1}.webp` : 'banner.webp';
+      // Each picture keeps the number of its place among those posted, whether or not it is kept.
+      const n = seen++, file = n ? `image-${n + 1}.webp` : 'banner.webp';
+      // Nichirin's own pictures that would show blurred are left out, to be made again (Kirin, 7 December 2026): an opening
+      // still fills the screen and wants 2400 across, a picture in the text 1600. Other writers' pictures stay whatever their size.
+      const mine = (RP ? ACCOUNTS[m.author.username] : ownerNation) === 'nichirin';
+      if (mine && a.width && a.width < (n ? 1600 : 2400)) { small.push(`${seriesSlug}/${epSlug}/${file} ${a.width}`); continue; }
       images.push({ from: path.join(FROM, a.local), file });
-      if (images.length > 1) blocks.push(`![](/media/${seriesSlug}/${epSlug}/${file})`);
+      if (n) blocks.push(`![](/media/${seriesSlug}/${epSlug}/${file})`);
     }
+    if (m.fence) blocks.push(m.fence);
     let text = m.content.replace(/<a?:(\w+):\d+>/g, ':$1:').trim()
       // Discord lets a code block start and end mid-line. Markdown reads the words after an opening
       // fence as a language and drops them, and wants the closing fence alone, so both go on their own lines.
@@ -121,7 +182,10 @@ function convert(thread) {
     notes.subtext += (text.match(/^-# /gm) || []).length;
     notes.underline += (text.match(/(?<![\w_])__[^_]+__(?![\w_])/g) || []).length;
     if (m.webhook_id) {
-      const who = m.author.username;
+      // A line filed under a stand-in ("Side Character(s)") belongs to the name typed at its head: "Overseer: ...".
+      let who = m.author.username;
+      const inner = /^Side Character/.test(who) && text.match(/^(\p{Lu}[^:\n\[\]]{0,30}):\s*/u);
+      if (inner) { who = inner[1]; text = text.slice(inner[0].length); }
       if (!cast.includes(who)) cast.push(who);
       const said = unquote(text);
       if (said !== text) notes.unquoted++;
@@ -152,8 +216,9 @@ function convert(thread) {
   const kept = blocks.filter((b, i) => b !== BREAK || (i > 0 && i < blocks.length - 1
     && blocks[i - 1] !== BREAK && !blocks[i - 1].startsWith('#') && !blocks[i + 1].startsWith('#')
     && blocks.slice(0, i).some((x) => !x.startsWith('![')) && blocks.slice(i + 1).some((x) => x !== BREAK)));
+  if (meta.speakers) tagged(kept, meta.speakers, cast);
   // Scene headers say when it is set. Failing those, the set-apart lines, then the title. A date given by hand wins.
-  const icDates = meta.ic_dates || [...new Set(dates.length ? dates : loose.length ? loose : datesIn(meta.title))];
+  const icDates = meta.ic_dates || [...new Set(dates.length ? dates : loose.length ? loose : datesIn(meta.title).length ? datesIn(meta.title) : datesIn(thread.name))];
 
   // When an episode is set: the year most of its dated headers fall in, so a flashback or an epilogue does not move it.
   const all = meta.ic_dates || (dates.length ? dates : icDates);
@@ -171,11 +236,12 @@ function convert(thread) {
     authors: [...new Set(writers.map((u) => ACCOUNTS[u]?.nation || ACCOUNTS[u]).filter((n) => typeof n === 'string'))],
     // Set when the story belongs to a nation other than its writer's own.
     // The series map can say so for one thread ("for"): a writer who has played more than one nation.
-    ...(meta.for ? { nation: meta.for } : writers.some((u) => ACCOUNTS[u]?.for) ? { nation: writers.map((u) => ACCOUNTS[u]?.for).find(Boolean) } : {}),
+    // In a meeting or war room every writer keeps a place: each one's nation, the one written for where that differs.
+    ...(meta.for ? { nation: meta.for } : RP ? (writers.some((u) => ACCOUNTS[u]?.for) ? { nation: [...new Set(writers.map((u) => ACCOUNTS[u]?.for || ACCOUNTS[u]?.nation || ACCOUNTS[u]).filter((n) => typeof n === 'string'))] } : {}) : writers.some((u) => ACCOUNTS[u]?.for) ? { nation: writers.map((u) => ACCOUNTS[u]?.for).find(Boolean) } : {}),
     posted: thread.created.slice(0, 10),
     ...(icDates.length ? { ic_dates: icDates, set_from: sorted[0], set_to: sorted.at(-1) } : {}),
     tags: thread.tags.filter((t) => !/^\d+$/.test(t)),
-    ...(images.length ? { banner: `/media/${seriesSlug}/${epSlug}/${images[0].file}` } : {}),
+    ...(images[0]?.file === 'banner.webp' ? { banner: `/media/${seriesSlug}/${epSlug}/banner.webp` } : {}),
     cast,
     words: body.split(/\s+/).filter(Boolean).length,
     discord: thread.id,
@@ -185,34 +251,67 @@ function convert(thread) {
   return { seriesSlug, epSlug, text, images, front, notes, seriesName: meta.series };
 }
 
-const report = [], names = {}, failed = [], left = [], media = {};
+const report = [], names = {}, failed = [], left = [];
+// The record of every picture is added to, so an import of one forum keeps the pictures of another.
+const mediaFile = path.join(ROOT, 'src', 'data', 'media.json');
+const media = RP || ONLY ? readJson(mediaFile, {}) : {};
+const small = [];
+/** What in a roleplay thread is not the scene. */
+function scene(thread) {
+  thread.messages = thread.messages.filter((m) => m.type === 0 || m.type === 19 || m.type === 20);   // a post, a reply, a roll called by command
+  for (const m of thread.messages) {
+    m.content = m.content.replace(/^> \[Reply to\][^\n]*\n(?:>[^\n]*\n?)*/, '').replace(/<@[!&]?\d+>/g, '').replace(/^https:\/\/discord\.com\/channels\/\S+\s*/gm, '').trim();
+    const c = m.content;
+    if (/^(?:<a?:\w+:\d+>\s*)+$/.test(c) || (!m.webhook_id && /^\([^()]*\)$/.test(c)) || /^[-–—\s*_]*end (?:of )?(?:the )?meeting[-–—\s*_.!]*$/i.test(c)) m.content = '';
+  }
+  // A message that only repeats the thread's own name is its title, typed again.
+  for (const m of thread.messages) if (!m.webhook_id && m.content.replace(/[*_#\s]/g, '').toLowerCase() === thread.name.replace(/[*_#\s]/g, '').toLowerCase()) m.content = '';
+  rolls(thread.messages);
+  forces(thread.messages);
+  thread.messages = thread.messages.filter((m) => m.content || m.fence || m.attachments.length);
+}
 let converted = 0;
 const files =fs.readdirSync(path.join(FROM, 'threads')).filter((f) => f.endsWith('.json'));
 for (const f of files) {
   const thread = JSON.parse(fs.readFileSync(path.join(FROM, 'threads', f), 'utf8'));
   if (ONLY && !thread.name.toLowerCase().includes(ONLY.toLowerCase())) continue;
-  if (!thread.messages.length || SERIES_MAP[thread.id]?.skip) continue;
+  if (!thread.messages.length || SERIES_MAP[thread.id]?.skip || (SERIES_MAP.only && !SERIES_MAP[thread.id])) continue;
+  if (RP) {
+    scene(thread);
+    const who = new Set(thread.messages.filter((m) => !m.webhook_id && !m.author.bot).map((m) => m.author.username));
+    if (![...who].some((u) => ACCOUNTS[u])) { left.push(thread.name); continue; }
+  }
   const owner = thread.messages.find((m) => m.author.id === thread.owner_id)?.author.username;
-  if (ACCOUNTS[owner] === false) { left.push(thread.name); continue; }
+  if (!RP && ACCOUNTS[owner] === false) { left.push(thread.name); continue; }
   for (const fix of FIXES[thread.id] || []) {
     const hits = thread.messages.filter((m) => m.content.includes(fix.from));
+    // A fix marked `all` is for a line posted more than once (a chant): every message that is exactly that line takes it.
+    if (fix.all) { hits.filter((m) => m.content.trim() === fix.from).forEach((m) => { m.content = fix.to; }); continue; }
     if (hits.length !== 1 || hits[0].content.split(fix.from).length !== 2) { failed.push(`fix not applied in "${thread.name}": "${fix.from}" found ${hits.length} times`); continue; }
     hits[0].content = hits[0].content.replace(fix.from, fix.to);
   }
   const c = convert(thread);
   const dir = path.join(OUT, c.seriesSlug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, c.epSlug + '.md'), c.text);
-  for (const img of c.images) {
+  // Emphasis typed the way Discord allows and Markdown does not is closed up (scripts/tidy-marks.mjs).
+  const cut = c.text.indexOf('\n---\n', 3) + 5;
+  if (!PICS) fs.writeFileSync(path.join(dir, c.epSlug + '.md'), correct(`${c.seriesSlug}/${c.epSlug}`, c.text.slice(0, cut) + tidy(c.text.slice(cut))));
+  for (const img of TRIAL ? [] : c.images) {
     const to = path.join(MEDIA, c.seriesSlug, c.epSlug);
     fs.mkdirSync(to, { recursive: true });
     const dest = path.join(to, img.file);
     const key = `/media/${c.seriesSlug}/${c.epSlug}/${img.file}`;
     if (!fs.existsSync(img.from)) continue;
+    // Made again only where it stands now: an episode renamed or taken out since is left alone.
+    if (PICS && !MISSING && !fs.existsSync(dest)) continue;
     try {
-      if (!fs.existsSync(dest)) {
+      if (!fs.existsSync(dest) || (PICS && !MISSING)) {
         const src = sharp(img.from).rotate();
-        await src.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(dest);
+        // The opening still fills the screen and a picture in the text is 984 wide: on a screen of double density that is 2000 and more across.
+        const { width: full } = await src.metadata();
+        await src.clone().resize({ width: 2560, withoutEnlargement: true }).webp({ quality: 86 }).toFile(dest);
+        const mid = dest.replace(/\.webp$/, '-1600.webp');
+        if (full > 1600) await src.clone().resize({ width: 1600 }).webp({ quality: 82 }).toFile(mid); else fs.rmSync(mid, { force: true });
         await src.clone().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dest.replace(/\.webp$/, '-800.webp'));
         if (img.file === 'banner.webp') await src.clone().resize(640, 360, { fit: 'cover', position: 'attention' }).webp({ quality: 76 }).toFile(dest.replace(/\.webp$/, '-thumb.webp'));
         converted++;
@@ -229,15 +328,16 @@ for (const f of files) {
   console.log(`${c.seriesSlug}/${c.epSlug}.md${c.front.words} words  ${c.front.authors.join(', ')}`);
 }
 fs.mkdirSync(path.join(ROOT, 'import'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'import', 'report.json'), JSON.stringify(report, null, 1));
+if (!PICS && !TRIAL) fs.writeFileSync(path.join(ROOT, 'import', NAME ? `report-${NAME}.json` : 'report.json'), JSON.stringify(report, null, 1));
 fs.mkdirSync(path.join(ROOT, 'src', 'data'), { recursive: true });
-if (!ONLY) fs.writeFileSync(path.join(ROOT, 'src', 'data', 'media.json'), JSON.stringify(media, null, 0));
+if ((!ONLY || RP || PICS) && !TRIAL) fs.writeFileSync(mediaFile, JSON.stringify(media, null, 0));
 // A series record is made once, from the thread titles; after that it is edited by hand and never overwritten.
 const seriesDir = path.join(ROOT, 'src', 'content', 'series');
 fs.mkdirSync(seriesDir, { recursive: true });
-for (const [id, name] of Object.entries(names)) {
+for (const [id, name] of TRIAL ? [] : Object.entries(names)) {
   const file = path.join(seriesDir, id + '.yaml');
-  if (!fs.existsSync(file)) fs.writeFileSync(file, `name: ${JSON.stringify(id === 'standalone' ? 'One-offs' : name)}\n`);
+  if (!fs.existsSync(file)) fs.writeFileSync(file, `name: ${JSON.stringify(id === 'standalone' ? 'Standalones' : name)}\n`);
 }
+if (small.length) console.log(`Nichirin pictures left out as too small (${small.length}):\n${small.join('\n')}`);
 if (left.length) console.log(`left out, by writer: ${left.join('; ')}`);
 console.log(`${report.length} episodes written, ${converted} images converted${failed.length ? `, ${failed.length} failed:\n${failed.join('\n')}` : ''}`);

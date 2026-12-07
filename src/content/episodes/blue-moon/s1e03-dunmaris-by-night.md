@@ -1,5 +1,5 @@
 ---
-title: "Dunmaris By Night"
+title: "Dunmaris by Night"
 series: "blue-moon"
 season: 1
 episode: 3

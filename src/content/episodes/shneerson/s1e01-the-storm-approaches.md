@@ -10,7 +10,7 @@ set_from: "1930-07"
 set_to: "1930-07"
 tags: ["Sensitive Content"]
 banner: "/media/shneerson/s1e01-the-storm-approaches/banner.webp"
-cast: ["Mendel Shneerson", "Theo Herschel", "Side Character(s)"]
+cast: ["Mendel Shneerson", "Theo Herschel", "Minister of Domestic Affairs"]
 words: 1827
 discord: "1500170246093541406"
 ---
@@ -51,7 +51,7 @@ Theo Herschel: Yes, Mr. Shneerson. It’s a telegram from that Aphirican man.
 
 *Shneerson’s eyes sharpened with sudden interest. He read the telegram quickly, scanning each line hastily:*
 
-```
+```wire
 SCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.
 ```
 
@@ -149,11 +149,11 @@ Mendel Shneerson: Go, you're dismissed.
 
 *Herschel stood quickly, gave a sharp salute, and without another word took the book and left the room. The door clicked shut behind him. Shneerson finished what was left of his tea in a few slow sips. Then he reached for the pipe resting on the table, lit it, and let the first smoke curl upward in a thin, steady line. After a moment, he rose and walked to the telephone. He picked up the reciever and began dialing the number for the Minister of Domestic Affairs.*
 
-Side Character(s): Minister of Domestic Affairs: "Hello?"
+Minister of Domestic Affairs: Hello?
 
 Mendel Shneerson: I’ve made up my mind. When Meyer is brought back to our country, we’ll interrogate him. Afterward, we’ll skip the trial and proceed with a private execution carried out by me personally. Understand?
 
-Side Character(s): Minister of Domestic Affairs:“Understood, Director. How will the execution be carried out?”
+Minister of Domestic Affairs: Understood, Director. How will the execution be carried out?
 
 Mendel Shneerson: Beheading. Write that down.
 

@@ -1,5 +1,5 @@
 ---
-title: "What Keeps Human From Beast?"
+title: "What Keeps Human from Beast?"
 series: "turulia"
 season: 2
 episode: 2
@@ -16,7 +16,7 @@ words: 1142
 discord: "1505553940027019305"
 ---
 
-# SZERENSCEHELY GEN, OCT 20TH 1925
+# SZERENCSEHELY, TURULIA, OCT 20TH 1925
 
 *Marc hesitantly steps to the mirror. His mother, Sandra, to his right. Her energy filled the room, could make any darkness feel brighter. He always mentioned that when questioned about her.*
 
@@ -44,7 +44,7 @@ Marc Angstrov: Yeah, you're right Mom.
 
 Sandra Angtrov: The main thing is getting to do something you really want to do.
 
-*Marc nods, taking the quiet moment to think on his next words. *
+*Marc nods, taking the quiet moment to think on his next words.*
 
 Marc Angstrov: So do you.. Do I come off too arrogant?
 
@@ -88,7 +88,7 @@ Marc Angstrov: ..FUC-
 
 *His dried throat worsened with each cough, his chest heaving as he desperately reached for any structure or object to support his escape, excluding the corpses.*
 
-*Tears grew in each eye, the coughing fit ravaging his already tormented state. Grasping a few rocks, Marc grimaced as he lifted himself out of the pit. *
+*Tears grew in each eye, the coughing fit ravaging his already tormented state. Grasping a few rocks, Marc grimaced as he lifted himself out of the pit.*
 
 *Marc reached into his breast pocket, hands trembling as flame grew from the match. The limited flame gave enough, illuminating the nearby corpses.*
 
@@ -128,7 +128,7 @@ Marc Angstrov: Smart girl..
 
 *He looks towards a larger piece near the top, one not crushed to bits.*
 
-*He shares a glance with a madman, *
+*He shares a glance with a madman,*
 
 *The crust and bags across his eyes...*
 

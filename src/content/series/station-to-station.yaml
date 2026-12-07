@@ -1,3 +1,4 @@
 name: "Station to Station"
+kind: main
 cloth: "#d9d2c1"
 spine: { face: grotesk, ink: "#1a1a1a", caps: true, track: 0.08, place: middle }

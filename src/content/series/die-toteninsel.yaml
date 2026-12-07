@@ -1,3 +1,4 @@
 name: "Die Toteninsel"
-cloth: "#20282a"
-spine: { face: caslon, ink: "#b9c2bf", caps: true, track: 0.1, place: middle }
+kind: backstory
+cloth: "#b10d15"
+spine: { face: gothic, ink: "#0c0c0c", caps: true, track: 0.03 }

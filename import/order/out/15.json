@@ -1,0 +1,634 @@
+{
+ "batch": 15,
+ "episodes": [
+  {
+   "id": "god-and-shivon/s1e01-the-meeting-with-a-dictator",
+   "about": "In 1928 Director Thomas Binkowicz tells his assistant Aliyah Henko that Shivon's turn to theocracy is a tool for controlling the population, then has Henko seized for treason and names Atyom Benji as his new second in command. He also says the Supre-Nationale dissolved within a year and that a 'special operation' against the Nabateans continues in secret.",
+   "needs": [
+    {
+     "what": "Shivon is a Hasmonean state led by an authoritarian Directorate; the Nabatean minority and the 'special operation' against them are only alluded to",
+     "from": "unknown",
+     "hard": false,
+     "where": "Binkowicz: 'Nabateans still exist in our country... continuation of our special operation'"
+    },
+    {
+     "what": "The Supre-Nationale (a short-lived supranational body) that dissolved after under a year",
+     "from": "unknown",
+     "hard": false,
+     "where": "Binkowicz: 'The Supre-Nationale dissolved after not even a year of existence, we were backstabbed'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "A single office scene of Binkowicz's cynicism; the main line meets Shivon through Shneerson, not him."
+  },
+  {
+   "id": "god-and-shivon/s1e02-for-the-second-time",
+   "about": "A few days after Henko's removal, Binkowicz pardons the sociopathic ex-prisoner Joseph Krul, makes him head of a new secret service (the KUA) and tells him to build a 'Golden Legion' army and to check on Elysians working in Shivon in exchange for something from 'a mysterious woman in white'.",
+   "needs": [
+    {
+     "what": "Who the 'Elysians' in Shivon and the 'mysterious woman in white' are (reads as the E.S.U.'s hidden base and the Maiden in White of Majesty, but the text does not say so; my identification is a guess)",
+     "from": "majesty/s1e01-invisible",
+     "hard": false,
+     "where": "Binkowicz: 'we have Elysians in our territory... in exchange for something that some mysterious woman in white gave me'"
+    },
+    {
+     "what": "Follows s1e01: Henko is gone and Atyom Benji was named to replace him (the episode instead gives the post to Krul)",
+     "from": "god-and-shivon/s1e01-the-meeting-with-a-dictator",
+     "hard": false,
+     "where": "'I used to have a second in command... we had to deal with him'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Maiden in White / the Elysian presence in Shivon",
+     "with": "majesty",
+     "how": "mentioned"
+    },
+    {
+     "name": "KUA (Kovert Undercover Authority)",
+     "with": "resistance",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Origin of the KUA and a hint at the E.S.U. arrangement behind Majesty, but Majesty tells that story itself."
+  },
+  {
+   "id": "god-and-shivon/s1e03-nationalist-heart",
+   "about": "On 1 November 1929, before a mass rally at the Great Temple, Binkowicz prays with Rabbi Eliezer, then promises the nation peace and says he will never send 'a single boot' into another nation's territory. The speech is delivered with tanks, biplanes and black-and-gold smoke.",
+   "needs": [
+    {
+     "what": "That Binkowicz is a ruthless manipulator, so the pacifist speech reads as a lie",
+     "from": "god-and-shivon/s1e01-the-meeting-with-a-dictator",
+     "hard": false,
+     "where": "Speech: 'I do not like war... Peace is the only thing the world can truly afford'"
+    },
+    {
+     "what": "The 'war now ravaged a former ally in the north' is a real conflict elsewhere in the ACU; the text does not name it",
+     "from": "unknown",
+     "hard": false,
+     "where": "Speech: 'War now ravaged a former ally in the north'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Shows Shivon's public face under Binkowicz on the eve of his fall; no plot the main line needs."
+  },
+  {
+   "id": "god-and-shivon/s1e04-a-new-beginning",
+   "about": "On 21 March 1930, with the Order leaderless after Binkowicz's arrest, the Directorate holds a leadership hearing and elects Mendel Shneerson High Director by 21 votes to 14. Shneerson campaigns on having prevented corruption, designed the reforms and not having 'blundered with Majesty'.",
+   "needs": [
+    {
+     "what": "Binkowicz was arrested and removed, and what 'Majesty' was (the E.S.U. base/operation in Shivon that Binkowicz exposed)",
+     "from": "majesty/s1e02-union-of-the-snake",
+     "hard": true,
+     "where": "Shneerson: 'Binkowicz was unable to stop himself from being arrested... I was NOT the one who blundered with Majesty'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Shneerson becomes ruler of Shivon in March 1930 after Binkowicz's arrest",
+     "of": "nichirin/s3e02-life-in-a-glasshouse"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Majesty (Binkowicz's blunder)",
+     "with": "majesty",
+     "how": "mentioned"
+    },
+    {
+     "name": "Binkowicz's arrest",
+     "with": "e-s-u",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It is the moment Shneerson, Nichirin's Shivonite antagonist from season 3, takes power."
+  },
+  {
+   "id": "god-and-shivon/s1e05-the-man-in-the-ring",
+   "about": "In 1930 Shneerson, a former heavyweight boxing champion, interviews his new 19-year-old assistant Theo Herschel (a convert from the Nazarene faith), explains his creed of nationalism and patience ('wait for external factors') toward a restored Hasmonean Empire, and mentions a dream of Eretz in flames in a global war.",
+   "needs": [
+    {
+     "what": "Shneerson has just replaced the imprisoned Binkowicz",
+     "from": "god-and-shivon/s1e04-a-new-beginning",
+     "hard": false,
+     "where": "'Unlike the fool Binkowicz, who is now rotting in prison'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Shneerson's dream of a world war with Eretz burning foreshadows the war and fall of Shivon",
+     "of": "nichirin/s4e01-nulla-poena-sine-lege"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Theo Herschel",
+     "with": "shneerson",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Introduces Shneerson and Herschel as people, which gives weight to Shneerson's role in Nichirin season 3 and 4."
+  },
+  {
+   "id": "hesam-pakdel/s1e01-the-letter-on-the-desk",
+   "about": "On 21 December 1929 industrialist Hesam Pakdel keeps rewriting his answer to a letter from Director Behruz Sepehr of the National Air Service about hangar ironwork, until foreman Farhad tells him to go home because Yalda is in three days and his daughter Nasrin came to the office and left.",
+   "needs": [
+    {
+     "what": "Sepehr's air programme and the Assembly vote that created it",
+     "from": "varahmehr/s1e01-thirty-three-to-twenty-four",
+     "hard": false,
+     "where": "'a letter... signed by a Director Behruz Sepehr' about airfield hangars"
+    },
+    {
+     "what": "The 'Nichirin negotiation' over oil infrastructure that Hesam is positioning for",
+     "from": "nichirin",
+     "hard": false,
+     "where": "'the oil infrastructure work that the Nichirin negotiation was beginning to make real'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Behruz Sepehr and the National Air Service",
+     "with": "varahmehr",
+     "how": "mentioned"
+    },
+    {
+     "name": "Nichirin oil-infrastructure negotiation",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A domestic study of a Varahmehri contractor, not on the main line's path."
+  },
+  {
+   "id": "hesam-pakdel/s1e02-the-book-she-was-reading",
+   "about": "The same night Hesam comes home to find his wife Shireen awake, who tells him she knew about the Sepehr letter before he told her and that their son Dariush asked her, not him, whether he would be home for Yalda.",
+   "needs": [
+    {
+     "what": "The Sepehr letter and Nasrin's visit",
+     "from": "hesam-pakdel/s1e01-the-letter-on-the-desk",
+     "hard": true,
+     "where": "'There was a letter. From the National Air Service' / 'Farhad told me she came to the office'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A two-hander about his marriage; no link to the main line."
+  },
+  {
+   "id": "hesam-pakdel/s1e03-the-longest-night",
+   "about": "On Yalda, 25 December 1929, Hesam keeps his promise to be home; Nasrin reads a Hafez verse, and Shireen tells him Dariush asked whether the company matters more than the family. He sits alone in the dark after the fire goes out.",
+   "needs": [
+    {
+     "what": "The strain between Hesam and his family built over the first two episodes",
+     "from": "hesam-pakdel/s1e02-the-book-she-was-reading",
+     "hard": false,
+     "where": "Shireen: 'Dariush asked me this week if the company was more important to you than we are'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Hesam's Yalda night (the story of the pomegranates and the dark fire)",
+     "with": "varahmehr",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The emotional core of the series; Varahmehr s1e08 even echoes it, but nothing in the main line depends on it."
+  },
+  {
+   "id": "hesam-pakdel/s2e01-the-commission",
+   "about": "On 23 March 1930 a sealed federal letter from the Ministry of the Federal Hearth orders Hesam to build 'Qasr-e Tājir', a confidential 30-person survey base in Barkeh, in eight weeks; he notes he does not know who recommended his firm.",
+   "needs": [
+    {
+     "what": "Hesam's family situation and the Sepehr letter (his workload)",
+     "from": "hesam-pakdel/s1e03-the-longest-night",
+     "hard": false,
+     "where": "'Long enough for nothing to have changed'"
+    },
+    {
+     "what": "Who is behind the federal commission and what the southern interior base is for",
+     "from": "the-southern-question",
+     "hard": false,
+     "where": "'geological survey commission... confidentiality clause'; Qasr-e Tājir and Barkeh recur in The Southern Question"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Qasr-e Tājir survey base, Barkeh",
+     "with": "the-southern-question",
+     "how": "central"
+    },
+    {
+     "name": "Ministry of the Federal Hearth",
+     "with": "varahmehr",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Sets up a base that The Southern Question uses, but the episode itself is a stub that leads nowhere on its own."
+  },
+  {
+   "id": "hesam-pakdel/s2e02-i-counted-the-bolts",
+   "about": "On 14 May 1930 Hesam finishes the base in 51 days and, after an odd federal inspection by Morādi, counts four cisterns, a vehicle gate and oversized storage and concludes in his notebook that 'this base was not built for six months'.",
+   "needs": [
+    {
+     "what": "The commission and the Barkeh site",
+     "from": "hesam-pakdel/s2e01-the-commission",
+     "hard": true,
+     "where": "Qasr-e Tājir, thirty personnel, eight weeks"
+    },
+    {
+     "what": "What the base really houses (Dāvarzani's ministry and the Nabatean-desert events of The Southern Question)",
+     "from": "the-southern-question",
+     "hard": false,
+     "where": "'Somewhere south... something moved' / Dāvarzani's ministry"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Qasr-e Tājir / Kamal Dāvarzani's ministry",
+     "with": "the-southern-question",
+     "how": "central"
+    },
+    {
+     "name": "Inspector Morādi (possibly the Moradi, 1927 propeller graduate, in Varahmehr s1e02; my guess from the shared name)",
+     "with": "varahmehr",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Plants the mystery of the base; the answer lies in The Southern Question, which is a side series."
+  },
+  {
+   "id": "shneerson/s1e01-the-storm-approaches",
+   "about": "In July 1930 Shneerson reads a telegram that his hired 'Aphirican man' (read as Takemikazuchi, a Nichirin character, by my reading) has raided Schillerstrasse, killed the staff and captured Meyer, and tells his assistant Herschel to ignore 'foreign news' of genocide and labour camps. He orders Meyer privately beheaded by himself.",
+   "needs": [
+    {
+     "what": "Takemikazuchi's raid on the SSU press on Schillerstraße in Prauvenberg and the capture of Shlomi Meyer, leader of the Shivonite Socialist Union",
+     "from": "nichirin/s3e03-you-and-whose-army",
+     "hard": true,
+     "where": "Telegram: 'SCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED'"
+    },
+    {
+     "what": "Shneerson's rise and relationship with Herschel",
+     "from": "god-and-shivon/s1e05-the-man-in-the-ring",
+     "hard": false,
+     "where": "Herschel's fear and the 'Property of the Order of Shivon' book"
+    },
+    {
+     "what": "The genocide and labour-camp policy that the news reports (Nabatean victims)",
+     "from": "unknown",
+     "hard": false,
+     "where": "Herschel: 'What about that... genocide I heard about?'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Takemikazuchi's operation succeeded and Meyer is brought to Shivon alive",
+     "of": "nichirin/s3e03-you-and-whose-army"
+    },
+    {
+     "what": "Shneerson plans to behead Meyer personally",
+     "of": "nichirin/s4e01-nulla-poena-sine-lege"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Takemikazuchi",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "Shlomi Meyer",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Schillerstrasse raid",
+     "with": "nichirin",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It is the Shivonite side of the Meyer abduction in Nichirin season 3 and shows what the regime is."
+  },
+  {
+   "id": "shneerson/s1e02-blood-and-iron",
+   "about": "At a midnight speech in Eretz, an SDF operative codenamed 'Golden Eagle' (Yonatan ben Yousef, sent by Noah Baruch) shoots Shneerson in the arm after three Shivonite dissidents blow up a warehouse; Shneerson beats and kills him in a brutal street fight and Herschel flees in horror.",
+   "needs": [
+    {
+     "what": "Noah Baruch and the SDF's network inside Shivon",
+     "from": "nichirin/s3e03-you-and-whose-army",
+     "hard": false,
+     "where": "'Dispatched by the SDF — more specifically by Noah Baruch'; Nichirin refers to 'Baruch's network'"
+    },
+    {
+     "what": "The sanctions on Shivon and the genocide of Nabateans that drive the resistance",
+     "from": "unknown",
+     "hard": false,
+     "where": "'With sanctions aimed like a gun towards the Order'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Noah Baruch / SDF",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "Theo Herschel",
+     "with": "god-and-shivon",
+     "how": "appears"
+    },
+    {
+     "name": "Arlbern (forged papers)",
+     "with": "arlbern-1926",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A violent set piece that deepens Shneerson and ends Herschel's loyalty, but no main-line plot rests on it as far as I can see."
+  },
+  {
+   "id": "varahmehr/s1e01-thirty-three-to-twenty-four",
+   "about": "On 13 December 1929 Behruz Sepehr watches the Assembly pass his air programme 33 to 24; in February 1930 an old Consultant who has waited six years brings him a folder.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "The founding of Varahmehr's air service, a country the main line only touches at its edge."
+  },
+  {
+   "id": "varahmehr/s1e02-the-folder",
+   "about": "Sepehr and the Consultant spend a night reading six years of aircraft and engine design; Sepehr asks him to stay and name former students, including a certain Moradi.",
+   "needs": [
+    {
+     "what": "The vote and the consultant's folder",
+     "from": "varahmehr/s1e01-thirty-three-to-twenty-four",
+     "hard": false,
+     "where": "'Six years' / 'The vote was in December'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Moradi (1927 graduate)",
+     "with": "hesam-pakdel",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Character-building for a side nation's programme."
+  },
+  {
+   "id": "varahmehr/s1e03-ceiling",
+   "about": "On 14 April 1930 a foundry consortium cannot make the engine mounts, the Consultant pushes Sepehr to design for the foundries he needs, and his assistant quietly finds a workable alternative.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Ahanestan foundry consortia",
+     "with": "the-southern-question",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Mid-programme drama with no link outward."
+  },
+  {
+   "id": "varahmehr/s1e04-the-first-component",
+   "about": "On 29 July 1930 the first engine mount arrives; the Consultant warns Sepehr that things will change and urges him to take the foundry workers to the first flight.",
+   "needs": [
+    {
+     "what": "The mount problem and the Āhanshahr consortium",
+     "from": "varahmehr/s1e03-ceiling",
+     "hard": false,
+     "where": "'the engine mounts'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Quiet episode that sets up the Consultant's death."
+  },
+  {
+   "id": "varahmehr/s1e05-zugzwang",
+   "about": "On 21 August 1930 the Consultant, Mansoor Karimi, meets a Ministry of the Federal Hearth official who thanks him and calls him by name; outside, a young clerk stabs him and he dies, reported as 'sudden illness'.",
+   "needs": [
+    {
+     "what": "The Consultant and the programme",
+     "from": "varahmehr/s1e04-the-first-component",
+     "hard": true,
+     "where": "'He thought about the engine mount on Sepehr's desk'"
+    },
+    {
+     "what": "What the 'Phase Two construction' and hidden funding are (probably Qasr-e Tājir)",
+     "from": "the-southern-question",
+     "hard": false,
+     "where": "'Phase Two construction... funding that the Ministry will not be able to account for' (my guess)"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Ministry of the Federal Hearth / Phase Two",
+     "with": "the-southern-question",
+     "how": "mentioned"
+    },
+    {
+     "name": "Leyla Shirvanli (journalist, Morning Kestrel)",
+     "with": "the-southern-question",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The Consultant's murder is the turning point of this side series."
+  },
+  {
+   "id": "varahmehr/s1e06-roya",
+   "about": "On 23 August 1930 Roya, Sepehr's assistant, has read of the Consultant's 'sudden illness'; Sepehr gets the official letter and, at day's end, asks her name for the first time.",
+   "needs": [
+    {
+     "what": "The Consultant's death",
+     "from": "varahmehr/s1e05-zugzwang",
+     "hard": true,
+     "where": "The obituary and the Senior Advisor's letter"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Emotional aftermath, nothing the main line uses."
+  },
+  {
+   "id": "varahmehr/s1e07-the-prototype",
+   "about": "In December 1930 Roya watches Sepehr, unreadable and distant, finish the prototype aircraft without showing any feeling.",
+   "needs": [
+    {
+     "what": "Sepehr's grief for the Consultant",
+     "from": "varahmehr/s1e06-roya",
+     "hard": false,
+     "where": "'The unread newspaper', 'the winter of the year his friend had died'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Mood study."
+  },
+  {
+   "id": "varahmehr/s1e08-owj",
+   "about": "On 14 February 1931 the prototype makes its first flight, flown by Shivonite exile Aharon Belkin, and Sepehr feels nothing; he is sure the Consultant was murdered, and Roya sees his emptiness.",
+   "needs": [
+    {
+     "what": "Who the Consultant was and why Sepehr believes he was killed",
+     "from": "varahmehr/s1e05-zugzwang",
+     "hard": true,
+     "where": "'a sudden illness that Sepehr did not for one moment believe had been an illness'"
+    },
+    {
+     "what": "Hesam Pakdel and the Barkeh base",
+     "from": "hesam-pakdel/s2e02-i-counted-the-bolts",
+     "hard": false,
+     "where": "'the industrialist Pakdel... whose firm had built the survey base in the south'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Hesam Pakdel",
+     "with": "hesam-pakdel",
+     "how": "mentioned"
+    },
+    {
+     "name": "Shivonite refugees under 'Article Nine of the Compact' (Belkin)",
+     "with": "god-and-shivon",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The air programme's peak, still apart from the main line."
+  },
+  {
+   "id": "varahmehr/s1e09-sayeh",
+   "about": "On 14 January 1932 chief engineer Pirzad learns that a Ministry review will turn Sepehr into an 'advisory' director, and finds Sepehr agrees with it in a flat voice.",
+   "needs": [
+    {
+     "what": "The history of the programme and Sepehr's decline",
+     "from": "varahmehr/s1e08-owj",
+     "hard": false,
+     "where": "'the Director had agreed'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Mostafa Nassour's office",
+     "with": "the-southern-question",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Sad epilogue to a side nation's programme."
+  }
+ ],
+ "series": [
+  {
+   "id": "god-and-shivon",
+   "link": "strong",
+   "why": "It shows Shivon's two rulers, Binkowicz and Shneerson, whom Majesty, E.S.U. and Nichirin seasons 3 and 4 treat as the enemy state.",
+   "breaks": [
+    "god-and-shivon/s1e03-nationalist-heart"
+   ],
+   "notes": [
+    "s1e01-s1e03 are the Binkowicz era (1928-29); s1e04-s1e05 are the Shneerson era (1930), so a reader wanting only the Nichirin-relevant half can start at s1e04.",
+    "s1e01 and s1e02 are set in 1928, posted on 28 Dec 2025 and 4 Jan 2026 alongside Majesty s1e01; s1e03 was posted in March 2026 and set before Binkowicz's fall, so posting order is chronological here.",
+    "Theo Herschel is 'nineteen' in s1e05 but 'eighteen' in Shneerson s1e02, a small inconsistency.",
+    "These episodes are rough scripts with Discord artefacts (a pasted reply in s1e01, misspellings of Hasmonean)."
+   ]
+  },
+  {
+   "id": "shneerson",
+   "link": "strong",
+   "why": "It is the Shivonite view of the Meyer abduction told in Nichirin season 3 and sets up Nichirin season 4.",
+   "breaks": [
+    "shneerson/s1e01-the-storm-approaches",
+    "shneerson/s1e02-blood-and-iron"
+   ],
+   "notes": [
+    "s1e01 is set July 1930 but Nichirin s3e03 is June 1930 and s3e04 July 1930, so read it after s3e03/04 or it spoils the operation's result.",
+    "Dovi Meyer (a Shivonite minister in s1e02) is not the same man as Shlomi Meyer, the captured SSU leader in Nichirin; the names are easy to confuse.",
+    "s1e02 is dated only '1930' and lists Golden Eagle's SDF/Noah Baruch; I did not read the SDF material in Nichirin, so I cannot say which season it connects to."
+   ]
+  },
+  {
+   "id": "hesam-pakdel",
+   "link": "weak",
+   "why": "A Varahmehri family drama that supplies the contractor who builds the base used in The Southern Question.",
+   "breaks": [
+    "hesam-pakdel/s1e03-the-longest-night",
+    "hesam-pakdel/s2e01-the-commission"
+   ],
+   "notes": [
+    "s1e01 and s1e02 are set the same night, and s1e03 four days later (Yalda, 25 Dec 1929); s2 resumes in March 1930.",
+    "Hesam's biggest building is 'a foundry in Āhanshahr' in s1e03 but 'the Kuhestan foundry complex' in s2e02, a small inconsistency.",
+    "s2e02 ends on a hook (something moves in the desert) that The Southern Question, set from 28 May 1930, picks up; read that series next if the mystery matters.",
+    "Both seasons end 'TO BE CONTINUED'; no later episode in this batch continues Hesam's own story."
+   ]
+  },
+  {
+   "id": "varahmehr",
+   "link": "weak",
+   "why": "It tells how Varahmehr, an ally/neighbour of Nichirin and Ymiria in later seasons, built its air service; the main line mentions Varahmehr only in passing.",
+   "breaks": [
+    "varahmehr/s1e02-the-folder",
+    "varahmehr/s1e05-zugzwang",
+    "varahmehr/s1e06-roya",
+    "varahmehr/s1e08-owj"
+   ],
+   "notes": [
+    "Zugzwang (s1e05) is the murder of the Consultant, Mansoor Karimi, by a federal clerk: it ties to the Ministry of the Federal Hearth in Hesam Pakdel and The Southern Question.",
+    "Dates overlap The Southern Question (30 May 1930 to Sept 1931); the Consultant's death (21 Aug 1930) falls in the middle of it.",
+    "s1e09 was posted nearly two months after s1e08 and jumps ahead to January 1932; it is the latest episode set in this series so far.",
+    "Nichirin s4e01 and s4e02 mention Varahmehr/Sepehr in passing; I only confirmed this by search, not by reading."
+   ]
+  }
+ ]
+}

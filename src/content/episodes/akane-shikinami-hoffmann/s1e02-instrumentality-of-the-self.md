@@ -20,7 +20,7 @@ The Central Powers collapsed the way Kyoko had. Starting slowly, then all at onc
 
 Her grandparents' estate had survived the ordeal physically intact but financially ruined. Her grandparents were *really* old now, clinging to aristocratic thought in a republic that had no use for aristocrats. Otto spent his days writing angry letters to newspapers about the "betrayal" of the armistice. Greta prayed more and spoke less.
 
-Akane spent her days in the estate library, teaching herself Nichirian. She was fluent in Arvernois, competent in Ishiskian, and passable in Vicilian. Now, she attacked Nichirian with the same mechanical precision she applied to everything else.
+Akane spent her days in the estate library, teaching herself Nichirian. She was fluent in Arvernois, competent in Rudanian, and passable in Vicilian. Now, she attacked Nichirian with the same mechanical precision she applied to everything else.
 
 She didn't know why it mattered because she'd never been to Nichirin. Her Nichirian grandmother had stopped writing years ago. She's probably dead now.
 
@@ -90,7 +90,7 @@ Otto called her a fool. Greta stood and watched her leave. Akane packed her bags
 
 Seventeen recruits started the program. Most were men, but there were three women. By the end of the first month, one woman had quit, unable to handle the psychological pressure. Akane, however, excelled.
 
-She was good at languages. By the end of year one, she was completely fluent in Nichirian, Arvernois, Ishiskian, Vicilian, Skjarnish, Karjanian, and half-fluent in Hezhouan. What really set her apart, however, was her willingness to become whatever the mission required.
+She was good at languages. By the end of year one, she was completely fluent in Nichirian, Arvernois, Rudanian, Vicilian, Skjarnish, Karjanian, and half-fluent in Hezhouan. What really set her apart, however, was her willingness to become whatever the mission required.
 
 It was time for her performance review with Hauptmann Timo Werner, her instructor.
 
@@ -106,7 +106,7 @@ She was whatever they needed her to be. It was supposed to feel like freedom, bu
 
 Instructor Werner called Akane into his office.
 
-Timo Werner: We're sending you to Ishiski. You'll be working with General Semen Voronovkin's forces as a liaison officer. The White Army is fracturing, but Voronovkin's still considered a competent commander. We need someone on the ground assessing whether he's worth continued support.
+Timo Werner: We're sending you to Rudania. You'll be working with General Semen Voronovkin's forces as a liaison officer. The White Army is fracturing, but Voronovkin's still considered a competent commander. We need someone on the ground assessing whether he's worth continued support.
 
 Akane Shikinami-Hoffmann: When do I leave?
 
@@ -128,13 +128,13 @@ Akane Shikinami-Hoffmann: Yes, sir. I'm ready.
 
 ### She wasn't.
 
-## Yaqanis, Ishiski | Spring, 1922
+## Yaqanis, Rudania | Spring, 1922
 
 She was thrown amidst a civil war that had raged since 1917, swallowing the largest country in the world. Arlbern, like most of the traditional Evrian powerhouses, rooted for the White Army. The White Army's most populous holding at the time, Yaqanis, was a nightmare dressed in snow.
 
 The city clung to the edge of civilization. Everywhere was the smell of smoke and unwashed bodies. The White Army had established a command post here, coordinating their remaining forces while the Reds tightened the noose.
 
-Akane arrived in March, when the temperature had "warmed" to minus twenty degrees Celsius. She wore a uniform that was still inadequate for Ishiskian winter. Her breath crystallized in the air as she stepped off the supply truck that had brought her from the railhead.
+Akane arrived in March, when the temperature had "warmed" to minus twenty degrees Celsius. She wore a uniform that was still inadequate for Rudanian winter. Her breath crystallized in the air as she stepped off the supply truck that had brought her from the railhead.
 
 Captain Dmitri Makarov was waiting for her. Forty-something, scar running from temple to jaw.
 
@@ -168,7 +168,7 @@ Semen Voronovkin: You look Nichirian.
 
 Akane Shikinami-Hoffmann: Yes. Fluently Nichirian.
 
-Semen Voronovkin: Good. The Nichirians send us guns and ammunition occasionally but their liaison officers speak terrible Ishiskian. You'll fix that.
+Semen Voronovkin: Good. The Nichirians send us guns and ammunition occasionally but their liaison officers speak terrible Rudanian. You'll fix that.
 
 Semen Voronovkin: Makarov, get her set up in the women's barracks, if we still have them.
 

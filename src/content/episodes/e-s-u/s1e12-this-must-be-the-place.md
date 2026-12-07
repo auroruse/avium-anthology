@@ -106,7 +106,7 @@ Eric D'Angelo: I SAID I'M FINE!
 
 *Eric crouched down to go through the cabinet drawers. They were all alphabetically labeled, with rows upon rows of documents inside. He pulled up a file at random from the A drawer, opening it up to show a report of some kind, with a photo of a boy with brown hair hanging onto it with a paperclip. He began to read through:*
 
-```
+```document
 PROJECT PROMETHEUS INTERNAL REPORT
 
 ***
@@ -127,7 +127,7 @@ STATUS: Euthanized
 
 *He didn't want to believe what he was reading was real. The thought alone was churning his stomach around like a cyclone. He quickly put the folder back into the drawer and picked another file out at random, this time from the E drawer.*
 
-```
+```document
 DESCRIPTION: Subject JX-45, age 8, was screened by Nurse Peters on the 12th of April, 1905. Initial analysis showed signs of compatability to newly 
 distilled formula Echo. Initial signs pointed to wanted reactions to the formula in question, however upon activation began displaying the following symptoms:
 -Drowziness
@@ -141,7 +141,7 @@ STATUS: Euthanized
 
 *He picked out another one, this time only skipping to the bottom of the report. He didn't dare look the photos of the children in the eye.*
 
-```
+```document
 STATUS: Deceased on operating table
 ```
 
@@ -155,7 +155,7 @@ STATUS: Deceased on operating table
 
 ![](/media/e-s-u/s1e12-this-must-be-the-place/image-2.webp)
 
-```
+```document
 PROJECT PROMETHEUS INTERNAL REPORT
 
 ***
@@ -245,7 +245,7 @@ SIS Agent: The lab, gotta be.
 
 *Eric's attention suddenly shot to a small bottle sitting empty on a nearby countertop. He walked over to it, grabbing the bottle and turning it to read its label.*
 
-```
+```label
 NAUSOL 
 15 DOSES
 ```

@@ -1,0 +1,6 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e01-nulla-poena-sine-lege.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e02-kakugi-iv.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e03-das-unheimliche.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e04-a-cruel-directors-thesis.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e05-requiem-for-a-dream.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s4e06-proof-of-life.md

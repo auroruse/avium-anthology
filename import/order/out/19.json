@@ -1,0 +1,1023 @@
+{
+  "batch": 19,
+  "episodes": [
+    {
+      "id": "die-toteninsel/s1e01-katabasis",
+      "about": "June 1926, aboard the USS Navarre off Hyperborea: civilian scientists Matthew Durante, Gaius Vergilius and Sarah Thaxter work under a cold, glowing-eyed CO, Cassandra Conway, who sends Durante to check on Thaxter. Thaxter privately suspects Conway is someone she knew 'ages ago' and fears they are on 'a ferry to our deaths'.",
+      "needs": [],
+      "gives_away": [
+        {
+          "what": "Conway was already running a Hyperborean expedition on the Navarre in 1926, a year before Elwood and Beckett board the same ship; the 1927 voyage is not the first",
+          "of": "station-to-station/s1e01-2-may-1927"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Cassandra Conway (as CO of the Navarre)",
+          "with": "station-to-station",
+          "how": "central"
+        },
+        {
+          "name": "Cassandra Conway",
+          "with": "majesty",
+          "how": "central"
+        },
+        {
+          "name": "USS Navarre, Point Foxtrot, Hyperborea",
+          "with": "station-to-station",
+          "how": "central"
+        },
+        {
+          "name": "Point Foxtrot / Hyperborean coast",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Pure setup for a 1926 prequel; nothing in it is needed for the main line, and it only pays off once episodes 2 and 3 land."
+    },
+    {
+      "id": "die-toteninsel/s1e02-purgatorio",
+      "about": "16-17 August 1926: the three scientists wake in the sealed Foxtrot bunker to find the whole expedition gone, left behind under 'Special order 312' for 'Project Prometheus'. Thaxter reveals she nursed at a blacksite in Odawa that experimented on orphans, that Conway is its surviving success 'CC-01', and that Durante's 'Nausol' formula was used; a hidden lab holds a frozen boy, MA-02, and the scene ends on the smell of gasoline.",
+      "needs": [
+        {
+          "what": "That Conway commands the expedition and was last seen leaving them behind (from die-toteninsel s1e01, same series and batch)",
+          "from": "die-toteninsel/s1e01-katabasis",
+          "hard": false,
+          "where": "Thaxter: 'Gaius knows', the CO's office"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway is a product of a military child-experiment programme (CC-01) and the boy MA-02 was its other success",
+          "of": "majesty"
+        },
+        {
+          "what": "The blue book 'An Essay on the Gestalt' by Daedalus sits in the CO's office at Foxtrot, i.e. Daedalus ran this base, before Elwood is told what Daedalus is",
+          "of": "station-to-station/s1e05-lazarus"
+        },
+        {
+          "what": "Foxtrot Base and its bunker were in use and abandoned with people inside in 1926, which Maine later describes as an untouched facility",
+          "of": "station-to-station/s1e05-lazarus"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Cassandra Conway (origin, 'CC-01')",
+          "with": "majesty",
+          "how": "central"
+        },
+        {
+          "name": "Daedalus and 'An Essay on the Gestalt'",
+          "with": "station-to-station",
+          "how": "appears"
+        },
+        {
+          "name": "M12 blue-eye emblem on the mission's uniforms",
+          "with": "station-to-station",
+          "how": "appears"
+        },
+        {
+          "name": "Emmerich (Gaius: 'Emmerich's already in jail'); likely Dr. Emmerich Holden, who is in george-elwood's cast, a guess",
+          "with": "george-elwood",
+          "how": "mentioned"
+        },
+        {
+          "name": "Uranium ore deposit at Point Foxtrot",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the only episode that explains what Conway is and where her Daedalus and Foxtrot ties start, which gives weight to the main-line villain."
+    },
+    {
+      "id": "die-toteninsel/s1e03-inferno",
+      "about": "Gaius tries to burn the bunker and is shot by Sarah, who nurses the speared Matthew; over the months Matthew dies and Sarah keeps living beside his corpse, hallucinating him. On 24 July 1927 Conway and Goro Kurotowa reopen the bunker, find the bodies, and Conway, after a talk in which Sarah tells her she killed 'Michael', raises a pistol to the dying woman and whispers 'I'm sorry'.",
+      "needs": [
+        {
+          "what": "Who Thaxter, Durante and Vergilius are and what Conway is to Thaxter (die-toteninsel s1e02, same series and batch)",
+          "from": "die-toteninsel/s1e02-purgatorio",
+          "hard": true,
+          "where": "Sarah and Conway's final exchange about 'exemplars', Michael, and 'they made us something bad'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway and Kurotowa arrive at Foxtrot Base on 24 July 1927, the same day the Navarre reaches its destination in Elwood's story, and the bunker they open is the one Maine later calls abandoned and untouched",
+          "of": "station-to-station/s1e02-22-july-1927"
+        },
+        {
+          "what": "Conway killed a fellow experiment, 'Michael' (very probably MA-02), and was kept from having attachments",
+          "of": "majesty/s1e06-heres-to-you"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Goro Kurotowa, already Conway's man in July 1927",
+          "with": "majesty",
+          "how": "appears"
+        },
+        {
+          "name": "Cassandra Conway (kills or mercy-kills her creator-side witness)",
+          "with": "majesty",
+          "how": "central"
+        },
+        {
+          "name": "Foxtrot Base landing, 24 July 1927",
+          "with": "station-to-station",
+          "how": "central"
+        },
+        {
+          "name": "Goro Kurotowa",
+          "with": "station-to-station",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows Conway at the moment she re-takes the base, and its last scene is the other side of the arrival Elwood sees in Station to Station episode 2."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e01-east-coker",
+      "about": "8-9 May 1928: Akane Shikinami-Hoffmann comes home to find moving crates and discovers Admiral Suiren Makinami has taken the flat next door. They talk at the door and share an umbrella the next morning, unsure whether this will be 'good weird or bad weird'.",
+      "needs": [
+        {
+          "what": "Who Akane (chief liaison officer at the Ministry of Foreign Affairs) and Admiral Makinami are and the friction and closeness between them",
+          "from": "nichirin",
+          "hard": false,
+          "where": "Akane's reaction to hearing Makinami through the wall; 'the usual armor'"
+        },
+        {
+          "what": "That Makinami keeps a flask and drinks heavily",
+          "from": "unknown",
+          "hard": false,
+          "where": "'drink until I can't see straight'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Suiren Makinami",
+          "with": "nichirin",
+          "how": "central"
+        },
+        {
+          "name": "Akane Shikinami-Hoffmann",
+          "with": "nichirin",
+          "how": "central"
+        },
+        {
+          "name": "Shinkeisei, Shiomachi Ward, Nichirin Palace staff quarters",
+          "with": "nichirin",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A domestic side story about the two main-line leads; it adds colour to their bond but no plot the main series depends on."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e02-not-known-because-not-looked-for",
+      "about": "13 May 1928: Akane follows Makinami to the Naval Officers' Pool and asks to learn to swim; Makinami teaches her, hands on ribs and hips, and an almost-kiss ends when Makinami pulls away and swims hard laps.",
+      "needs": [
+        {
+          "what": "The established attraction between Akane and Makinami (in-my-beginning s1e01, same series and batch)",
+          "from": "in-my-beginning-is-my-end/s1e01-east-coker",
+          "hard": false,
+          "where": "'You followed me here, huh?'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "with": "nichirin",
+          "how": "central"
+        },
+        {
+          "name": "Nariyoshi Miyagi ('Wax on, wax off, as Miyagi would say')",
+          "with": "nichirin",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Romance beat between main-line characters with no bearing on the plot."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e03-quick-now-here-now-always",
+      "about": "16 May 1928: Minister Miyagi gently tells Akane everyone has noticed she wears Admiral Makinami's coat; she goes to return it, and Makinami refuses it and states plainly that she wants Akane in her clothes and her life.",
+      "needs": [
+        {
+          "what": "Langley died three feet from Akane in a freezing warehouse in January 1928 and Makinami gave Akane the coat that night; likely the January 1928 Beyond the Northern Wall finale or The Unknowing (both set 17-18 Jan 1928, both list Langley; a guess from dates and casts)",
+          "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+          "hard": false,
+          "where": "17:00 scene: 'after Langley died three feet from Akane's face'"
+        },
+        {
+          "what": "Who Minister Nariyoshi Miyagi is and his place in the government",
+          "from": "nichirin",
+          "hard": false,
+          "where": "Miyagi's opening scene in Akane's office"
+        },
+        {
+          "what": "The First Niiyama Conference",
+          "from": "unknown",
+          "hard": false,
+          "where": "Miyagi remembers Makinami wearing the coat at it"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Nariyoshi Miyagi",
+          "with": "nichirin",
+          "how": "appears"
+        },
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "with": "nichirin",
+          "how": "central"
+        },
+        {
+          "name": "Special Agent Langley's death (January 1928)",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        },
+        {
+          "name": "Langley's death",
+          "with": "majesty",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Moves the main-line couple forward but changes nothing the main plot needs."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e04-intolerable-wrestle-with-words-and-meanings",
+      "about": "20-21 May 1928: Makinami finds Akane crying over a letter from her Arlbernian grandmother reporting that her grandfather Otto died; Akane tells her about her mother's laudanum, her mother's suicide at a field hospital and her father's war, and falls asleep on Makinami, who is later carried home by Akane.",
+      "needs": [
+        {
+          "what": "Akane's childhood: Arlbernian father who went to war, Nichirian mother who took laudanum and hanged herself at a field hospital, grandparents Otto and a grandmother in Arlbern; the Akane Shikinami-Hoffmann backstory series (marked Outdated in the main line) covers this",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "The photograph scene and 'Before she hanged herself at a fucking field hospital'"
+        },
+        {
+          "what": "The Kōyō Maru, a voyage on which Akane's hair was never disordered",
+          "from": "unknown",
+          "hard": false,
+          "where": "'not even on the Kōyō Maru'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Akane's parents and grandparents (Otto Hoffmann)",
+          "with": "akane-shikinami-hoffmann",
+          "how": "central"
+        },
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "with": "nichirin",
+          "how": "central"
+        }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "The fullest statement of Akane's family wound and the moment the pair stop pretending; it explains her later behaviour, though no plot depends on it."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e05-a-condition-of-complete-simplicity",
+      "about": "21 May 1928: Makinami wakes in her bed, finds Akane has burned breakfast, cooks for her, and over a shared meal and a talk about the photograph the two agree they do not want to stop whatever this is.",
+      "needs": [
+        {
+          "what": "Akane's grandmother's letter and the night of grief (in-my-beginning s1e04, same series and batch)",
+          "from": "in-my-beginning-is-my-end/s1e04-intolerable-wrestle-with-words-and-meanings",
+          "hard": true,
+          "where": "'My grandmother wrote that she's proud of me'"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "with": "nichirin",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A quiet romance beat that confirms the relationship; skippable for plot."
+    },
+    {
+      "id": "in-my-beginning-is-my-end/s1e06-in-my-end-is-my-beginning",
+      "about": "26-27 May 1928: Makinami is ordered on an eight-day inspection of a naval facility at Satsuno (with General Semen Voronovkin and White Army remnants), invites Akane to dinner and asks what they are; Akane says 'I want you', then comes to her door at one a.m. and they sleep together, and Makinami asks her to move in.",
+      "needs": [
+        {
+          "what": "The previous breakfast scene and the coat scene (in-my-beginning s1e03 and s1e05, same series and batch)",
+          "from": "in-my-beginning-is-my-end/s1e05-a-condition-of-complete-simplicity",
+          "hard": true,
+          "where": "'palm up, an offer' and the hand-holding callback"
+        },
+        {
+          "what": "General Semen Voronovkin and the White Army remnants in Satsuno; the Akane backstory series lists him in its cast",
+          "from": "akane-shikinami-hoffmann",
+          "hard": false,
+          "where": "Makinami's orders for the Satsuno inspection"
+        },
+        {
+          "what": "Miyagi's advice about 'cat trying to hide in empty room'",
+          "from": "in-my-beginning-is-my-end/s1e03-quick-now-here-now-always",
+          "hard": false,
+          "where": "Akane's closet scene"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann (the relationship begins)",
+          "with": "nichirin",
+          "how": "central"
+        },
+        {
+          "name": "General Semen Voronovkin and the White Army remnants in Satsuno",
+          "with": "akane-shikinami-hoffmann",
+          "how": "mentioned"
+        },
+        {
+          "name": "Nariyoshi Miyagi's advice, remembered",
+          "with": "nichirin",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is when Akane and Makinami become a couple, a fact the main Nichirin series treats as settled from its first episode (set 5 June 1928) onward."
+    },
+    {
+      "id": "majesty/s1e01-invisible",
+      "about": "8 June 1928, Site Malawid in the Shivonian desert: Director Conway, masked and cloaked, returns to her aide Kurotowa, praises the use of Nabatean labour (to be killed or absorbed into MAJESTY once the base is built), reports a new customer in Ishiski who wants a strike on 'Malkuth' (Nichirin), and states MAJESTY wants what Maine wants but will do what he is too cautious to do. Kurotowa privately looks at a photo of himself with a dead young woman and whispers 'For Unity'.",
+      "needs": [
+        {
+          "what": "Conway runs a private organisation outside Maine's state, led by Daedalus's ideology: her ONI cover, her place in the Elysian Gestalt movement and Maine as Supreme Protector",
+          "from": "station-to-station/s1e05-lazarus",
+          "hard": true,
+          "where": "'Same as what Maine wants to achieve with the E.S.U.' and 'the same reason why Daedalus exists'"
+        },
+        {
+          "what": "Langley's death at MAJESTY's hand in January 1928 and the ESU being blamed for it; the January 1928 Nichirin/E.S.U. episodes (guess: Beyond the Northern Wall s1e06 or The Unknowing)",
+          "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+          "hard": false,
+          "where": "'what went down with Langley'; 'we have to kill our friends'"
+        },
+        {
+          "what": "Conway has been classified dead and an unnamed 'double' was found or not found; the source is unknown",
+          "from": "unknown",
+          "hard": false,
+          "where": "'you've been classified as a cadaver'"
+        },
+        {
+          "what": "Ishiski and 'Malkuth' (Nichirin, read from 'the prospect to get at Nichirin'); no episode here defines Malkuth",
+          "from": "unknown",
+          "hard": false,
+          "where": "'an assault on Malkuth'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway's complicity in killing Langley",
+          "of": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Cassandra Conway (Director of MAJESTY), Goro Kurotowa",
+          "with": "station-to-station",
+          "how": "central"
+        },
+        {
+          "name": "Archer Maine and the E.S.U.",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Daedalus",
+          "with": "station-to-station",
+          "how": "mentioned"
+        },
+        {
+          "name": "Nichirin, Shinkeisei (red pin on the map), Shivon, the Nabatean detention camps",
+          "with": "nichirin",
+          "how": "mentioned"
+        },
+        {
+          "name": "Shivonian government supplying the labour pool",
+          "with": "binkowicz",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It introduces MAJESTY as an organisation and states its aim, which every later MAJESTY storyline in the Nichirin and E.S.U. series builds on."
+    },
+    {
+      "id": "majesty/s1e02-union-of-the-snake",
+      "about": "4 February 1929: Kurotowa travels by submarine (Captain Spiegel) to the Vostokiyan base 'Volch'ye Logovo' and reports to Conway, who says Genosa will host a MAJESTY branch office. She gives him the case on Kanade Tachibana, whom she saw at a Genosa/Pentapartite meeting, to be taken alive and her escort eliminated.",
+      "needs": [
+        {
+          "what": "Binkowicz let MAJESTY's existence slip, causing the loss of the Shivon base; 'Elwood's attempted assassination' and Langley's death are also referenced",
+          "from": "binkowicz",
+          "hard": true,
+          "where": "'Binkowicz was a fool to let slip of our existence'; 'its loss is a minor setback'"
+        },
+        {
+          "what": "Elwood's attempted assassination by MAJESTY; likely in the George Elwood series' 1928-09 to 1928-11 episodes, which are posted after this one (a guess)",
+          "from": "george-elwood",
+          "hard": false,
+          "where": "'even more so after the attempted assassination of Elwood'"
+        },
+        {
+          "what": "Langley's death and the decorative Academy knife",
+          "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+          "hard": false,
+          "where": "The knife on Conway's bookshelf"
+        },
+        {
+          "what": "Who Kanade Tachibana is (Chief Historian of the Miyamoto Shogunate), and the Pentapartite Pact",
+          "from": "beyond-the-northern-wall",
+          "hard": true,
+          "where": "Conway's handover of the Tachibana dossier"
+        },
+        {
+          "what": "Genosa's dictatorship and 'recent events' (a war soon to be fought)",
+          "from": "unknown",
+          "hard": false,
+          "where": "Genosa branch office and the dictator's insecurity"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "MAJESTY's Shivon operation was exposed and abandoned before this date, and an attempt was made on Elwood's life",
+          "of": "george-elwood"
+        },
+        {
+          "what": "That MAJESTY now targets Kanade Tachibana for abduction while she travels outside Nichirin",
+          "of": "beyond-the-northern-wall/s2e01-whats-past-is-prologue"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Kanade Tachibana as MAJESTY's kidnap target",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Binkowicz's leak and the loss of Shivon",
+          "with": "binkowicz",
+          "how": "mentioned"
+        },
+        {
+          "name": "Genosa, the Pentapartite Pact, the Miyamoto Shogunate",
+          "with": "nichirin",
+          "how": "mentioned"
+        },
+        {
+          "name": "Elwood, Elysia",
+          "with": "george-elwood",
+          "how": "mentioned"
+        },
+        {
+          "name": "Langley's death",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows Conway fixing on Kanade Tachibana, the motive behind MAJESTY's later moves against Nichirin, but the main series can be followed without it."
+    },
+    {
+      "id": "majesty/s1e03-ordinary-world",
+      "about": "21 October 1929: Conway tells Klaus Grimm that his Genosa operation has frozen MAJESTY's assets in the Thorne, cost 270 operatives and dropped Rosa Industries 9 percent, then shoots him five times in the head while Kurotowa watches. Kurotowa vomits, is given Grimm's duties, and quietly asks Larry Foulke to consider opposing Conway.",
+      "needs": [
+        {
+          "what": "The Genosa operation and the Thorne (Dunmaris, Rosa Industries, 270 operatives caught); the source is probably a Rudania-authored series or an E.S.U. season-1 episode such as Blue Moon s1e03 or Wyndham Abbey (a guess)",
+          "from": "unknown",
+          "hard": true,
+          "where": "'Reports from Dunmaris. Specifically regarding our Genosa branch'"
+        },
+        {
+          "what": "The message Conway sent to Binkowicz, which she paraphrases to Grimm",
+          "from": "unknown",
+          "hard": false,
+          "where": "'Do you recall what I said in the message I sent to Mr. Binckowicz?'"
+        },
+        {
+          "what": "Who Grimm, Foulke and Kurotowa are and MAJESTY's hierarchy",
+          "from": "majesty/s1e01-invisible",
+          "hard": false,
+          "where": "Kurotowa's trembling and the bathroom talk"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "The Genosa operation failed and MAJESTY lost its assets and about 270 operatives in the Thorne, with Rosa Industries exposed",
+          "of": "e-s-u/s1e01-a-day-at-the-races"
+        },
+        {
+          "what": "Kurotowa and Foulke begin to doubt Conway and discuss factionalism",
+          "of": "majesty/s1e05-goodnight-emilie"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Rosa Industries, Dunmaris stock exchange, the Thorne",
+          "with": "blue-moon",
+          "how": "mentioned"
+        },
+        {
+          "name": "Klaus Grimm and Larry Foulke",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Binkowicz's message",
+          "with": "binkowicz",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows how brutal Conway is and plants the first crack in Kurotowa's loyalty, which pays off in the finale, but gives the Nichirin plot only background."
+    },
+    {
+      "id": "majesty/s1e04-friends-of-mine",
+      "about": "5 November 1929: Disguised as a man, Conway meets a scarred golfer, the Handler, in Elvester, who says he caused the April 2nd bombings and wants 200 trained fighters for a revolt on the Golden Coast. She agrees at 67,500 dollars per lost operative, and asks for help erasing MAJESTY's Rosa Industries trail in the Genosa war and for notice if Makinami, Akane Shikinami-Hoffmann or Kanade Tachibana appears in Elvester or Pentapartite territory, to be taken alive.",
+      "needs": [
+        {
+          "what": "Who the Handler is and the April 2nd bombings; probably 1812 HRS (set 2 April 1929, Rudania) and E.S.U. s1e04 (set 2 April 1929)",
+          "from": "standalone/1812-hrs",
+          "hard": true,
+          "where": "'My organisation was behind the April 2nd bombings'"
+        },
+        {
+          "what": "Genosa's defeat in the war and the investigation of Rosa Industries' part in it",
+          "from": "majesty/s1e03-ordinary-world",
+          "hard": false,
+          "where": "'Because of Genosa's defeat in the war'"
+        },
+        {
+          "what": "General Gyula's death and Henry Kimble's suspension in Elvester; the sources are unknown (Gyula may belong to the Turulia series, a guess)",
+          "from": "unknown",
+          "hard": false,
+          "where": "'Rather unfortunate what happened to that General Gyula'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway's bargain with the Handler to supply 200 fighters for a Golden Coast revolt, and Conway's request to capture three Nichirin advisors",
+          "of": "a-thousand-cuts/k2"
+        }
+      ],
+      "shares": [
+        {
+          "name": "The Handler (Rudania-written)",
+          "with": "a-thousand-cuts",
+          "how": "central"
+        },
+        {
+          "name": "Solomon Adeyemi, April 2nd bombings",
+          "with": "standalone",
+          "how": "mentioned"
+        },
+        {
+          "name": "Suiren Makinami, Akane Shikinami-Hoffmann, Kanade Tachibana as targets",
+          "with": "nichirin",
+          "how": "mentioned"
+        },
+        {
+          "name": "Elvester, Henry Kimble, Mr Beddoes",
+          "with": "wyndham-abbey",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the crossover where MAJESTY hires out a force and names Makinami, Akane and Tachibana as targets, which gives the Nichirin leads a concrete enemy."
+    },
+    {
+      "id": "majesty/s1e05-goodnight-emilie",
+      "about": "24 November 1929: Conway invites Kurotowa to a candlelit dinner in her quarters, drugs him with chloroform on the napkin, and he wakes in her bed. He tells Foulke nothing, and looks at the photo of his dead friend, promising not to fail her a third time.",
+      "needs": [
+        {
+          "what": "Grimm's execution and Kurotowa's doubts (majesty s1e03, same series and batch)",
+          "from": "majesty/s1e03-ordinary-world",
+          "hard": false,
+          "where": "'First the situation with Grimm, now this?'"
+        },
+        {
+          "what": "Langley, 'old friend, long passed', and her wedding in Albern; the source of Langley's wedding is unknown",
+          "from": "unknown",
+          "hard": false,
+          "where": "Waistcoat 'since Langley's wedding'; the photograph and the promise"
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Kurotowa and Conway's relationship",
+          "with": "station-to-station",
+          "how": "central"
+        },
+        {
+          "name": "Sidanya-Elysia TMA, Dunmaris, Ponurvia intelligence reports",
+          "with": "e-s-u",
+          "how": "mentioned"
+        },
+        {
+          "name": "Langley and the Albern wedding",
+          "with": "arlbern-1926",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A personal beat that deepens Kurotowa's reasons to turn on Conway but moves no main-line event."
+    },
+    {
+      "id": "majesty/s1e06-heres-to-you",
+      "about": "11 May 1933, Rivet Maximum Security Prison, E.S.U.: after a twenty-minute military trial, Cassandra Conway is walked through the cell block (spitting at Emmerich's old cell) and shot by firing squad, refusing the blindfold and glimpsing a blond blue-eyed man on the roof.",
+      "needs": [
+        {
+          "what": "Everything MAJESTY did and what Conway was; the finale assumes she is a notorious enemy of Elysia",
+          "from": "majesty/s1e01-invisible",
+          "hard": true,
+          "where": "'Elysia's enemy'; the chain-gang prisoners saluting her"
+        },
+        {
+          "what": "Conway's capture, the trial's foreign specialist and how MAJESTY fell; the sources are unknown (the Fall of MAJESTY war room and Nichirin season 4 are the likely ones)",
+          "from": "unknown",
+          "hard": true,
+          "where": "'a foreign specialist' who interrogated her; 'these past months'"
+        },
+        {
+          "what": "Conway's origin and that Michael was a boy she knew, a guess: the blond blue-eyed man on the roof",
+          "from": "die-toteninsel/s1e03-inferno",
+          "hard": false,
+          "where": "The final vision before the volley"
+        },
+        {
+          "what": "Emmerich's former cell and the Ranger Captain, a general with an artificial left eye (probably Elwood, a guess)",
+          "from": "george-elwood",
+          "hard": false,
+          "where": "The charred food slit; the officer on the observation platform"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway is tried and executed in May 1933, three months after the February 1933 events",
+          "of": "nichirin/s4e09-the-remains-of-the-day"
+        },
+        {
+          "what": "Binkowicz was tried and executed earlier than Conway ('longer than Binkowicz')",
+          "of": "binkowicz"
+        },
+        {
+          "what": "Conway's fate for every Hyperborea, Daedalus and Elwood story told from 1927 to 1929",
+          "of": "station-to-station"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Cassandra Conway's execution",
+          "with": "e-s-u",
+          "how": "central"
+        },
+        {
+          "name": "Emmerich's cell at Rivet",
+          "with": "george-elwood",
+          "how": "mentioned"
+        },
+        {
+          "name": "Kurotowa (a soldier who looks like him)",
+          "with": "station-to-station",
+          "how": "mentioned"
+        },
+        {
+          "name": "Binkowicz's execution",
+          "with": "binkowicz",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It resolves MAJESTY and Conway's arc, but because it gives away the end of the main antagonist it should come after the S4 and E.S.U. S2 events, as the hand-made order already has it."
+    },
+    {
+      "id": "station-to-station/s1e01-2-may-1927",
+      "about": "May-June 1927: Archer Maine, Supreme Protector of the Unity State, sends Colonel George Elwood and Vice Admiral Cooper Beckett on an off-the-books expedition to the Hyperborean Ocean to find hidden bases for Gestaltism if the state falls. Their ship is commanded by an 'Office of Naval Intelligence' agent, Cassandra Conway, an agency Elwood knows does not exist.",
+      "needs": [
+        {
+          "what": "Elysia's civil war and the Navy's 'Old Guard', Elwood's intelligence help that crippled the fleet, and Gestaltism",
+          "from": "george-elwood",
+          "hard": false,
+          "where": "Elwood and Beckett's tension in the study"
+        },
+        {
+          "what": "Who Archer Maine is and what the Unity State is",
+          "from": "archer-maine",
+          "hard": false,
+          "where": "Maine's opening briefing"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Conway is already commanding at Foxtrot in 1926 and her ONI cover is false",
+          "of": "die-toteninsel/s1e01-katabasis"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Archer Maine (Supreme Protector)",
+          "with": "archer-maine",
+          "how": "central"
+        },
+        {
+          "name": "George Elwood",
+          "with": "george-elwood",
+          "how": "central"
+        },
+        {
+          "name": "Cassandra Conway (ONI cover)",
+          "with": "majesty",
+          "how": "central"
+        },
+        {
+          "name": "Blue-eye emblem on the Port of Muscovite uniforms (Daedalus/M12)",
+          "with": "die-toteninsel",
+          "how": "appears"
+        },
+        {
+          "name": "USS Navarre",
+          "with": "die-toteninsel",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "The opening of the Elysian side of the Hyperborea expedition that meets Nichirin in Beyond the Northern Wall season 1."
+    },
+    {
+      "id": "station-to-station/s1e02-22-july-1927",
+      "about": "July 1927: after two months at sea Elwood, tired, confronts Conway in her cabin, pulls a gun and accuses her of being a spy for a nonexistent agency; she talks him down, blames the Hyperborean strain, and says Beckett is a danger. The Navarre has just reached the site for the outpost.",
+      "needs": [
+        {
+          "what": "Elwood's suspicion of Conway and the ONI (station-to-station s1e01, same series and batch)",
+          "from": "station-to-station/s1e01-2-may-1927",
+          "hard": false,
+          "where": "'THERE IS NO OFFICE OF NAVAL INTELLIGENCE!'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Elwood sees 'An Essay on the Gestalt' (Daedalus) in Conway's quarters before knowing it is the organisation's text",
+          "of": "die-toteninsel/s1e02-purgatorio"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Conway and the Navarre's destination, Foxtrot",
+          "with": "die-toteninsel",
+          "how": "central"
+        },
+        {
+          "name": "Elwood",
+          "with": "george-elwood",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It sets up Conway's manipulation of Elwood, which the Daedalus reveal and the later Elwood and MAJESTY arcs rest on."
+    },
+    {
+      "id": "station-to-station/s1e03-ashes-to-ashes",
+      "about": "3-4 August 1927: Elwood, Lt McCaffrey, Langley, the pilot Skippy and others fly the Scimitar to survey, find the frozen Nichirian ship Fubuki (surgical tools, bodies, a 1911 manifest naming Captain Yoshimitsu Harada and Lieutenant Suiren Makinami) and then a Nichirian camp of four ships, whose flag he recognises.",
+      "needs": [
+        {
+          "what": "The Fubuki's history and crew; the NCH Fubuki series (set 1913-14) covers the ship, Harada and Lt Makinami",
+          "from": "nch-fubuki",
+          "hard": false,
+          "where": "The crew manifest and the discovery of the bodies"
+        },
+        {
+          "what": "The Nichirian expedition in Hyperborea whose camp this is; the Nichirian side is Beyond the Northern Wall season 1, episodes 1-2",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": false,
+          "where": "'Nichirian naval jack' camp"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "The Fubuki is found as a frozen graveyard wreck with surgical remains and one standing skeleton, years after the events of the series",
+          "of": "nch-fubuki"
+        },
+        {
+          "what": "Elysia's Unity State party watches the Nichirian camp and tails it toward the cave",
+          "of": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe"
+        }
+      ],
+      "shares": [
+        {
+          "name": "The wreck of the Fubuki (called 'Blizzard'), Captain Yoshimitsu Harada, Lt Suiren Makinami",
+          "with": "nch-fubuki",
+          "how": "central"
+        },
+        {
+          "name": "The Nichirian expedition camp",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Special Agent Langley, Lt McCaffrey",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It ties Makinami's past ship to the Hyperborean plot and shows the Elysian party first meeting the Nichirians."
+    },
+    {
+      "id": "station-to-station/s1e04-tvc15",
+      "about": "5 August 1927: Elwood, Langley and McCaffrey ski after a Nichirian party, see a bear and live mammoths, and shelter from a blizzard in a cave mouth, where McCaffrey drops a magazine and the noise echoes into the cave; the episode ends on a cliffhanger.",
+      "needs": [
+        {
+          "what": "Who the Nichirian party is and what is in the cave; the Nichirian side is Beyond the Northern Wall s1e03 (same day, 5 August 1927)",
+          "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe",
+          "hard": false,
+          "where": "The rock formation with a crack at its root"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Elysian intelligence follows the Nichirian party into the cave and is nearly caught",
+          "of": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe"
+        }
+      ],
+      "shares": [
+        {
+          "name": "The cave and the Nichirian party Elwood is tailing",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Mammoths in Hyperborea",
+          "with": "beyond-the-northern-wall",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the Elysian half of the cave encounter whose Nichirian half is Beyond the Northern Wall season 1, and it should be read next to it."
+    },
+    {
+      "id": "station-to-station/s1e05-lazarus",
+      "about": "10-11 August 1927: back at Foxtrot Base, Elwood is debriefed by Conway (and learns Kurotowa is her aide), names Kanade Tachibana, Suiren Makinami and Akane Shikinami-Hoffmann as the Nichirians at the cave and its sacrificial temple, then is made to beat Vice Admiral Beckett to death with a hammer as a loyalty test. Maine tells him the base belongs to Daedalus, an organisation to champion Gestaltism even if the E.S.U. falls, and gives him 'An Essay on the Gestalt'.",
+      "needs": [
+        {
+          "what": "What happened in the cave and the temple, seen from the Nichirian side",
+          "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe",
+          "hard": false,
+          "where": "Elwood's debrief about the sacrificial temple and Tachibana's knowledge"
+        },
+        {
+          "what": "Elwood's earlier suspicion of Conway and Beckett's notes (station-to-station s1e01-s1e02, same series and batch)",
+          "from": "station-to-station/s1e02-22-july-1927",
+          "hard": true,
+          "where": "'He was taking his own notes on the coordinates and headings'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Daedalus exists, is led by Maine and Conway, and Elwood joins it after killing Beckett",
+          "of": "george-elwood"
+        },
+        {
+          "what": "Elwood has seen the cave temple of the Nichirian expedition and Tachibana's role in it",
+          "of": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe"
+        },
+        {
+          "what": "Elwood's murder of Beckett and his recruitment into Daedalus, which later Elwood episodes treat as a secret",
+          "of": "george-elwood/s1e05-neighborhood-threat"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Daedalus, Archer Maine, Conway and Kurotowa as aide",
+          "with": "majesty",
+          "how": "central"
+        },
+        {
+          "name": "Kanade Tachibana, Suiren Makinami, Akane Shikinami-Hoffmann at the temple cave",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Foxtrot Base bunker, which die-toteninsel shows being used and abandoned in 1926",
+          "with": "die-toteninsel",
+          "how": "central"
+        },
+        {
+          "name": "Daedalus's 'An Essay on the Gestalt'",
+          "with": "die-toteninsel",
+          "how": "appears"
+        },
+        {
+          "name": "George Elwood becomes a Daedalus loyalist",
+          "with": "george-elwood",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It is the reveal of Daedalus and how Elwood is turned, the source of the Elwood, E.S.U. and MAJESTY plot threads that run through the main line."
+    }
+  ],
+  "series": [
+    {
+      "id": "die-toteninsel",
+      "link": "weak",
+      "why": "A 1926 prequel that gives Conway's origin and the earlier use of Foxtrot Base, which matters to MAJESTY's villain but not to the Nichirin plot.",
+      "breaks": [
+        "die-toteninsel/s1e01-katabasis"
+      ],
+      "notes": [
+        "Posted 30 Sep-9 Oct 2026, long after the 1927 events it explains; it spoils Conway's origin for anyone who has not yet read Station to Station or MAJESTY.",
+        "Episode 3's last scene (24 July 1927, Conway and Kurotowa open the bunker) is the same day the Navarre reaches its destination in station-to-station s1e02; the two ought to be read in that order.",
+        "Contradiction: in station-to-station s1e05 Maine says the bunker was built two years before and was 'untouched' since, while die-toteninsel shows it in use in 1926 with three people left inside and two dead by July 1927.",
+        "Episode 2 names 'Project Prometheus'; there is a Clarity episode titled 'The Unbounding of Prometheus' (1915); whether the two are connected is unknown from this batch.",
+        "The blond blue-eyed man Conway sees at her execution (majesty s1e06) very probably recalls Michael / MA-02 (white-haired boy, 1926); a guess."
+      ]
+    },
+    {
+      "id": "in-my-beginning-is-my-end",
+      "link": "weak",
+      "why": "A six-part domestic romance between two main-line leads, Makinami and Akane, set just before Nichirin season 1 begins, with no plot the main line needs.",
+      "breaks": [
+        "in-my-beginning-is-my-end/s1e03-quick-now-here-now-always",
+        "in-my-beginning-is-my-end/s1e05-a-condition-of-complete-simplicity"
+      ],
+      "notes": [
+        "The main-line order marks it Optional and places it before Nichirin season 1; the dates (8-27 May 1928) fit that, since Nichirin s1e01 is set 5 June 1928.",
+        "Episodes 4-6 are one continuous stretch of 20-27 May; they should not be split.",
+        "Episode 6 ends with Akane moving in with Makinami, so the main Nichirin series assumes that and the Satsuno inspection it mentions.",
+        "Contains sex scenes and a suicide backstory (Akane's mother); ep6 is tagged PG-16 and ep3 Sensitive Content.",
+        "Episode 6 is marked 'Story of the Week'."
+      ]
+    },
+    {
+      "id": "majesty",
+      "link": "main",
+      "why": "It follows the private organisation that opposes Nichirin and Elysia (Conway, Kurotowa), from its founding in 1928 to Conway's execution in 1933.",
+      "breaks": [
+        "majesty/s1e01-invisible",
+        "majesty/s1e02-union-of-the-snake",
+        "majesty/s1e04-friends-of-mine",
+        "majesty/s1e05-goodnight-emilie"
+      ],
+      "notes": [
+        "Episodes 1-5 are posted December 2025 to March 2026 and set 1928-29; episode 6 is posted August 2026 and set May 1933, so the finale must be held back (the hand-made order already places it after E.S.U. season 2 episode 8).",
+        "Episode 6 gives away Conway's execution, which spoils her place in every Elysian and Hyperborean story set before May 1933.",
+        "Episode 4 is co-written with the Rudania author (the Handler) and contains raw Discord mention strings such as <@438379593980706816> left in the text; its Handler scene assumes the 2 April 1929 bombings (1812 HRS and E.S.U. s1e04).",
+        "Episode 3 spells the name 'Binckowicz', other places 'Binkowicz'.",
+        "Episode 2 refers to Elwood's attempted assassination and the loss of the Shivon base, which belong to stories posted later; a reader going in posting order meets the consequence before the cause.",
+        "Gap: how Conway is captured and tried is not in this series; it presumably belongs to the Fall of MAJESTY war room and Nichirin season 4, which are not hosted here."
+      ]
+    },
+    {
+      "id": "station-to-station",
+      "link": "main",
+      "why": "It is the Elysian side of the 1927 Hyperborea expedition, covering Elwood's recruitment into Daedalus and the Nichirin camp and cave that Beyond the Northern Wall tells from the other side.",
+      "breaks": [
+        "station-to-station/s1e01-2-may-1927",
+        "station-to-station/s1e02-22-july-1927",
+        "station-to-station/s1e03-ashes-to-ashes",
+        "station-to-station/s1e04-tvc15"
+      ],
+      "notes": [
+        "It interleaves with Beyond the Northern Wall season 1: s1e03 (3 Aug) then BNW s1e03 (5 Aug, the cave) and s1e04 (5 Aug) then BNW s1e03 and s1e04 (8 Aug), and finally s1e05 (10 Aug). Ending s1e04 on a cliffhanger at the cave mouth is resolved on the Nichirian side in BNW s1e03.",
+        "Date slips: the title '22 July 1927' sits over an episode set on 24 July; episode 1's title says 2 May but the departure is 4 May; s1e04 is dated 5 August while Elwood in s1e05 says he observed the Nichirians on 'the 7th'.",
+        "The crew manifest in s1e03 is dated August 1911, while the NCH Fubuki series is set October 1913 to January 1914; the date may be a mismatch or a manifest from an earlier voyage.",
+        "Episode 4 contains a dice-roll line ('Dot: Circui / Elysian State of Unity rolls 17, 13, and 13') from the roleplay session.",
+        "Maine's account of the bunker in s1e05 contradicts die-toteninsel (Foxtrot Base used in 1926, July 1927 bodies); a reader who has read both will notice.",
+        "s1e05 and s1e03 spoil NCH Fubuki's ending and, by naming the three Nichirian witnesses, set up MAJESTY's interest in Kanade Tachibana."
+      ]
+    }
+  ]
+}

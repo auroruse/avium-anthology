@@ -1,0 +1,518 @@
+{
+ "batch": 10,
+ "episodes": [
+  {
+   "id": "e-s-u/s2e01-det-basta-vi-har-hort",
+   "about": "The morning after Unity Day 1930, Archer Maine wakes hungover in the Palace with Snipes and Alyssa Traton, hunts for his missing shoe and keys, and finds out he and Traton apparently slept together. They agree to pretend it never happened and head to the Congress meeting.",
+   "needs": [
+    {
+     "what": "Who Archer Maine (Supreme Protector of the E.S.U.), Gabriel Snipes and Alyssa Traton (party chairwoman) are, and that Snipes is a minister and old friend",
+     "from": "e-s-u/s1e01-a-day-at-the-races",
+     "hard": false,
+     "where": "Opening scene and the Snipes/Traton banter; the season 1 cast is assumed"
+    },
+    {
+     "what": "Robyn leaving 'to check up on Elwood's dog' and Peter Händel as a Congress colleague",
+     "from": "unknown",
+     "hard": false,
+     "where": "Traton's recollection of the night and the line about Händel"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Blue Moon's record 'Let's Dance' (the band)",
+     "with": "blue-moon",
+     "how": "mentioned"
+    },
+    {
+     "name": "George Elwood (his dog)",
+     "with": "george-elwood",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A comic hangover episode with no plot for the main line, but it starts the Archer and Traton relationship that e-s-u s2e06 builds on."
+  },
+  {
+   "id": "e-s-u/s2e02-dancing-through-fire-shower",
+   "about": "Goro Kurotowa returns to MAJESTY's Rudanian base, the Wolf's Lair, and Cassandra Conway orders him to Nichirin to recruit the people behind two recent assassinations. He tells Foulke over scotch that he will use the trip to defect, and asks that Conway's son Sean be given a proper home.",
+   "needs": [
+    {
+     "what": "Who Conway, Kurotowa and Foulke are: MAJESTY's leadership (the 'Majestic Council') and what MAJESTY is",
+     "from": "majesty/s1e01-invisible",
+     "hard": true,
+     "where": "The whole episode treats MAJESTY and its Council as known"
+    },
+    {
+     "what": "Conway faked her death after the Hyperborea survey and MAJESTY then relocated to Rudania",
+     "from": "unknown",
+     "hard": true,
+     "where": "'the Golden Coast job was fumbled', the base in Vostokiya; Hyperborea events are in Beyond the Northern Wall s1 and Station to Station"
+    },
+    {
+     "what": "The two political assassinations in Nichirin in the past half year, and the imprisoned Nichirian intelligence chief",
+     "from": "nichirin",
+     "hard": false,
+     "where": "Conway's briefing; likely Nichirin s1 (Otonashi and others) but I could not confirm which murders she means"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Conway has a child, Sean; Kurotowa will defect to Nichirin (revealed again in s2e03)",
+     "of": "majesty/s1e01-invisible"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Cassandra Conway, Goro Kurotowa, Larry Foulke (MAJESTY)",
+     "with": "majesty",
+     "how": "central"
+    },
+    {
+     "name": "Volch'ye Logovo / the Wolf's Lair base, Rudania",
+     "with": "gruppa-krovi",
+     "how": "mentioned"
+    },
+    {
+     "name": "Nichirin assassinations",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Sets up Kurotowa's defection and Conway's plan to recruit in Nichirin, which s2e03 pays off; skipping it loses little plot."
+  },
+  {
+   "id": "e-s-u/s2e03-someday-maybe",
+   "about": "Kurotowa lets himself be caught at Makinohara port, is taken to Shinkeisei, and offers Interior Minister Ogasawara and then Admiral Suiren Makinami the location of MAJESTY's base inside Rudania in return for protection and a faked death. Makinami finds the Rudania-Internationale-Elysia implications explosive and wants proof; Kurotowa can only give the exotic precursors of the drug Nausol.",
+   "needs": [
+    {
+     "what": "MAJESTY, Conway's faked death and the Hyperborea survey where Langley died and Makinami, Akane and Maine were present",
+     "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+     "hard": true,
+     "where": "Makinami's account: lockdown, dart in Langley's neck, Maine handing over Kurotowa's collected evidence, Conway leaving 'through her own window with stage blood'"
+    },
+    {
+     "what": "Who Makinami (Senior Advisor/Admiral), Akane, Ogasawara and the Shogun are and how the Nichirian state works",
+     "from": "nichirin/s1e01-june-fifth",
+     "hard": true,
+     "where": "Ogasawara introduces himself as Minister of Interior; Makinami references the Shogun, Orlov and the Kōkūgun"
+    },
+    {
+     "what": "Rudania under Orlov leads the Internationale, of which the Elysian State of Unity is a member",
+     "from": "unknown",
+     "hard": true,
+     "where": "Makinami's chain of implications about diplomatic fallout"
+    },
+    {
+     "what": "Kurotowa's own earlier role and Conway's defection from Elysia",
+     "from": "majesty/s1e01-invisible",
+     "hard": false,
+     "where": "His summary of Evria, Shivon, Genosa, Wolf's Lair"
+    },
+    {
+     "what": "Akane and Makinami are a couple",
+     "from": "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
+     "hard": false,
+     "where": "Shower and 'unable to walk' jokes"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Location of MAJESTY's base (Wolf's Lair, 120 km west of Yadrosk) and Rudanian state complicity, which sets up the assault in The Fall of MAJESTY",
+     "of": "The Fall of MAJESTY"
+    },
+    {
+     "what": "Conway's gathering of allies, her attempt to blackmail Makinami and Langley's disappearance, retold from Kurotowa's side",
+     "of": "majesty/s1e01-invisible"
+    },
+    {
+     "what": "Conway has a son",
+     "of": "e-s-u/s2e07-come-undone"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Kurotowa defects to Nichirin",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Suiren Makinami and Akane Shikinami-Hoffmann",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Munehiro Ogasawara",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Hyperborea survey and Langley's death",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    },
+    {
+     "name": "Binkowicz (MAJESTY tried Shivon first)",
+     "with": "binkowicz",
+     "how": "mentioned"
+    },
+    {
+     "name": "Orlov and Rudania",
+     "with": "what-the-snow-preserves",
+     "how": "mentioned"
+    },
+    {
+     "name": "Nausol precursors",
+     "with": "e-s-u/s2e06-in-the-countrys-distress",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "required",
+   "why": "This is the hinge: Kurotowa's defection and the Rudania lead are what drive the Monsoon and Fall of MAJESTY episodes that follow."
+  },
+  {
+   "id": "e-s-u/s2e04-you-know-my-name",
+   "about": "In late September 1930 SIS operatives scattered across the world (Redwood in Ymiria, Burgundy in Shinkeisei, Garnet in Sidanya, Eric D'Angelo in the E.S.U., 'Williams' at a ranger range) are each summoned to headquarters by Number 1 under 'Priority Blank'. Eric kills an informant on the way; the meeting itself is not shown.",
+   "needs": [
+    {
+     "what": "What SIS is and that its operatives work under colour or bird codenames, with Number 1 as chief",
+     "from": "e-s-u/s1e01-a-day-at-the-races",
+     "hard": true,
+     "where": "Whole episode is a roll call; codenames Scarlet, Burgundy, Garnet, Silvereye, Nest"
+    },
+    {
+     "what": "The last 'Priority level Blank' came when Conway and her group vanished",
+     "from": "george-elwood",
+     "hard": false,
+     "where": "Eric's memory; probably the Conway disappearance after the Hyperborea survey"
+    },
+    {
+     "what": "Garnet calls Number 1 'Georgie' and 'the Colonel', implying Number 1 is Col. George Elwood (my inference)",
+     "from": "george-elwood",
+     "hard": false,
+     "where": "Telegram scene in Grovingard"
+    },
+    {
+     "what": "Rivet prison, 'the Genosan War' and Elysian sanctions as setting detail",
+     "from": "unknown",
+     "hard": false,
+     "where": "Redwood's censorship list"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Burgundy in Shinkeisei, Nichirin",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Shinkeisei market (Shiomachi)",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Eric D'Angelo / Silvereye, who also appears in e-s-u s1",
+     "with": "e-s-u",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A set-up chapter that gathers SIS agents; I cannot tell from this text what the summons leads to, and the E.S.U. plot continues without it."
+  },
+  {
+   "id": "e-s-u/s2e05-little-archer-a-slippery-fellow",
+   "about": "Snipes is woken by news that Elwood has put emergency plan 'Simon' into effect. Archer wakes in the Palace of the Solar Halo in Shinkeisei after a collapse, tells Malloran it felt like the firing squad he faced in the camp and that he cried out for his mother (Emilie, 'äiti'); Akane is with her too, and Malloran quietly books him a physician.",
+   "needs": [
+    {
+     "what": "What happened in Shinkeisei on 22 June 1931 that incapacitated Elwood and floored Archer; the text only calls it 'up North'",
+     "from": "unknown",
+     "hard": true,
+     "where": "Marion's call, Archer's 'on the floor like a fish', Malloran's line that Elwood put Simon into effect. Probably a Nichirin S4 episode or the Shinkeisei meeting; I could not tell which"
+    },
+    {
+     "what": "Archer's past: the camp, the faked execution, his mother Emilie's death from heart disease",
+     "from": "archer-maine/s1e01-under-the-north-star",
+     "hard": true,
+     "where": "Archer's confession to Malloran"
+    },
+    {
+     "what": "Who Elwood, Malloran, Snipes, Marion and Rockwell are",
+     "from": "george-elwood",
+     "hard": false,
+     "where": "Phone call and embassy call"
+    },
+    {
+     "what": "Arianne Malloran is a General-of-the-Army and 'Chief Liaison Officer' room is in the palace",
+     "from": "george-elwood",
+     "hard": false,
+     "where": "Her TO-DO list: 'Find homeland correspondent with Nichirian military'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Akane Shikinami-Hoffmann",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Palace of the Solar Halo, Shinkeisei (Nichirin)",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Elwood's incapacity and Archer's collapse",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "Karjania souvenir cup",
+     "with": "archer-maine",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Shows the E.S.U. leadership shaken during the Nichirin storyline and sets up Archer's health scare, which s2e06 follows through."
+  },
+  {
+   "id": "e-s-u/s2e06-in-the-countrys-distress",
+   "about": "Back in Nexus, Traton rushes to Archer after the Simon scare and he tells her he is thinking of retiring because of the heart episode. They spend the night together; at dawn a scrambled voice, Number 4, calls and Archer reports the Shogun's Nausol chemical lead pointing to a Rudanian Arctic port, then lies to Traton that it was the Interior Ministry.",
+   "needs": [
+    {
+     "what": "The episode that caused Simon and Archer's collapse; Traton knows only that Simon went into effect",
+     "from": "e-s-u/s2e05-little-archer-a-slippery-fellow",
+     "hard": true,
+     "where": "Opening embrace and 'Malloran reserved me a checkup'"
+    },
+    {
+     "what": "The Shinkeisei meeting where the Shogun gave the E.S.U. the Nausol chemical trail, and Elwood's questions about Nausol",
+     "from": "unknown",
+     "hard": true,
+     "where": "Number 4's questions; the meeting itself is not in this batch (probably a Nichirin or Hyperborea-era meeting)"
+    },
+    {
+     "what": "MAJESTY, Nausol and the Rudania base",
+     "from": "e-s-u/s2e03-someday-maybe",
+     "hard": false,
+     "where": "Nausol link is the same one Kurotowa gives Makinami"
+    },
+    {
+     "what": "Archer's past (burn scars from a pile of bodies 11 years earlier, mother's illness) and his marriage",
+     "from": "archer-maine/s1e01-under-the-north-star",
+     "hard": false,
+     "where": "Traton strokes his scarred knuckles; wedding ring"
+    },
+    {
+     "what": "Who 'Number 4' is: a senior SIS figure Archer fears",
+     "from": "unknown",
+     "hard": false,
+     "where": "Archer's heart 'jumped into his throat'; I am guessing from s2e04 numbering"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Nausol and Rudanian Arctic port",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "The Shogun's Shinkeisei meeting",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Shows the E.S.U. acting on the Nichirian intelligence and Archer concealing it from Traton, but the main line does not depend on his retirement thread."
+  },
+  {
+   "id": "e-s-u/s2e07-come-undone",
+   "about": "In February 1933 Eric D'Angelo collects Sae Kujo from a ship in Axiom and takes her to Rivet prison, where she gets the broken Conway talking by goading her about the knife fight in Rudania. Conway names Emmerich and Lowry, answers four SIS questions, and asks where her son Sean is; Kujo is awarded the Distinguished Service Cross.",
+   "needs": [
+    {
+     "what": "The Rudanian assault on MAJESTY: Kujo fought Conway in a burning room and stabbed her in the shoulder rather than the throat; Conway tried to kill herself afterward",
+     "from": "The Fall of MAJESTY",
+     "hard": true,
+     "where": "Kujo's taunts: 'You couldn't finish it with the knife', 'while the ceiling burned', 'Rudania'"
+    },
+    {
+     "what": "Hyperborea: five people died next to Kujo in a cave, a temple under the ice",
+     "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+     "hard": true,
+     "where": "Kujo's reply about 'things that don't have scientific names'; Conway's temple line"
+    },
+    {
+     "what": "Kujo's own history (assassin, Kagemusha), Nichirian background",
+     "from": "sundown/s1e01-red-sorghum",
+     "hard": false,
+     "where": "Cast intro and the DSC joke about Kagemusha"
+    },
+    {
+     "what": "Dr. Emmerich, the Emmerich Institute and General Myron Lowry (Conway's origins)",
+     "from": "george-elwood/s1e01-im-afraid-of-elysians",
+     "hard": false,
+     "where": "Conway names them; Kujo admits she never read the file"
+    },
+    {
+     "what": "Conway's son Sean",
+     "from": "e-s-u/s2e02-dancing-through-fire-shower",
+     "hard": false,
+     "where": "Final question; Kujo and Händel learn it for the first time"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Conway captured alive, now at Rivet, with the Wolf's Lair destroyed and MAJESTY dissolved",
+     "of": "The Fall of MAJESTY"
+    },
+    {
+     "what": "Orlov and Alexey Gromov plus 25 security officers and 12 officers worked with MAJESTY",
+     "of": "what-the-snow-preserves/grigori-orlov"
+    },
+    {
+     "what": "Kujo survived the Rudania operation and is alive in 1933",
+     "of": "nichirin"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Sae Kujo",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Kagemusha",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "Conway's Rudanian partners (Orlov, Gromov)",
+     "with": "what-the-snow-preserves",
+     "how": "mentioned"
+    },
+    {
+     "name": "Hyperborea temple",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    },
+    {
+     "name": "Elvester affiliates",
+     "with": "e-s-u",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Gives the aftermath of the main story's biggest operation, Conway's fate and Sean, plus the 'temple under the ice' hook; it adds no plot the main line needs."
+  },
+  {
+   "id": "e-s-u/s2e08-see-you-space-cowboy",
+   "about": "A 1919 flashback shows Kurotowa saving a wounded Emilie Langley after an Albern archive heist, with Conway and Eric watching. In February 1933 a presumed-dead Kurotowa meets Makinami and Akane at Shinkeisei's port: he tells them Conway belonged to a global conspiracy that may have installed Elysia's government, announces he will become a freelance soldier, and leaves with Foulke.",
+   "needs": [
+    {
+     "what": "Kurotowa's defection and faked death; the paperwork Makinami mentions",
+     "from": "e-s-u/s2e03-someday-maybe",
+     "hard": true,
+     "where": "'Bold seat for a dead man', 'Tanaka Taro', 'released out of custody'"
+    },
+    {
+     "what": "Conway's capture after a knife fight in Rudania and her interrogation by Kujo on 3 February",
+     "from": "e-s-u/s2e07-come-undone",
+     "hard": true,
+     "where": "Makinami and Akane brief him; 'the agent who brought her in is off the grid'"
+    },
+    {
+     "what": "Langley died in Hyperborea, so Kurotowa's promise in the flashback is ironic",
+     "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+     "hard": true,
+     "where": "'I promise nothing's gonna happen to you' and 'Thanks for saving me'"
+    },
+    {
+     "what": "Akane's knife (whose it was) and her recruitment file",
+     "from": "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
+     "hard": false,
+     "where": "'Take care of her knife for me'; flipping to Akane's prospective-hire file"
+    },
+    {
+     "what": "Eric D'Angelo is part of Conway's circle in 1919, and then SIS agent later",
+     "from": "e-s-u/s1e01-a-day-at-the-races",
+     "hard": false,
+     "where": "Flashback; Eric is 'the man at the radio'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Conway's fall (captured, sentence expected) and the Fall of MAJESTY from the Nichirian side",
+     "of": "The Fall of MAJESTY"
+    },
+    {
+     "what": "Langley is dead and Kurotowa was her friend (flashback)",
+     "of": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice"
+    },
+    {
+     "what": "Conway is hinted to have belonged to an older global secret group",
+     "of": "e-s-u/s3e01-when-the-lilacs-bloom"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Suiren Makinami and Akane Shikinami-Hoffmann",
+     "with": "nichirin",
+     "how": "central"
+    },
+    {
+     "name": "Larry Foulke and Kurotowa leaving",
+     "with": "majesty",
+     "how": "central"
+    },
+    {
+     "name": "Langley's death",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    },
+    {
+     "name": "Sae Kujo",
+     "with": "nichirin",
+     "how": "mentioned"
+    },
+    {
+     "name": "Albern and the Staatsevidenzdienst",
+     "with": "arlbern-1926",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "Closes Kurotowa's arc as a defector, and plants the Conway-conspiracy hook that Makinami and Akane react to, but main plot continues without it."
+  }
+ ],
+ "series": [
+  {
+   "id": "e-s-u",
+   "link": "main",
+   "why": "The E.S.U. is the Elysian state at the centre of the Hyperborea, MAJESTY and Rudania plots, and season 2 is where its story meets Nichirin's.",
+   "breaks": [
+    "e-s-u/s2e04-you-know-my-name",
+    "e-s-u/s2e06-in-the-countrys-distress",
+    "e-s-u/s2e08-see-you-space-cowboy"
+   ],
+   "notes": [
+    "Batch 10 covers s2e01 to s2e08. The posting order is s2e03 (26 May, set 8 Nov 1930) before s2e04 (29 May, set 27-29 Sep 1930): s2e04 comes first in story time, and s2e02 (28 Aug) precedes both.",
+    "s2e05 and s2e06 (June 1931) were posted in July 2026, after s2e03/s2e04, and the author-made main-line order puts them after The Fall of MAJESTY, but the text does not say what the Shinkeisei event (Simon, Archer's collapse) was; someone should check which Nichirin episode causes it.",
+    "s2e07 (3 Feb 1933) and s2e08 (flashback 1919, then 12 Feb 1933) spoil the outcome of the Fall of MAJESTY (Conway alive and captured, the Wolf's Lair gone), so they should come after it; s2e08 refers back to the 3 Feb interrogation, so s2e07 comes first.",
+    "s2e08's flashback is set 1919, long before the rest; Kurotowa says Conway 'never said' the name of her group, while s2e07 has her naming the Doctor and the General, which is probably the 'Round Table' / Emmerich thread and not a contradiction.",
+    "s2e04 is a roll call whose payoff is not in this batch; the in-text link to Number 1 being Elwood is my inference.",
+    "s2e03 and s2e08 draw heavily on Nichirin material (Makinami, Akane, Ogasawara); s2e05 and s2e07 are cowritten by the Nichirin author."
+   ]
+  }
+ ]
+}

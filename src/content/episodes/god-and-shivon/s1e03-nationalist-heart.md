@@ -115,9 +115,9 @@ Thomas Binkowicz: I think it’s time now.
 
 Rabbi Eliezer: It sure is.
 
-*Binkowicz removes the yarmulke and replaces it with his military commander’s cap, his cape settling across his shoulders as he steps forward. He leads the way to the podium, where hundreds of thousands have gathered below. On both sides, the military stands in flawless ranks—countless soldiers upright, eyes fixed ahead. Behind them, tanks sit in formation, engines rumbling low and heavy, while three biplanes fly overhead, releasing black-and-gold vapor, the colors of Shivon. Flags drape every corner, and confetti drifts through the air like ash. Across the nation, millions listen in through their radios.
+*Binkowicz removes the yarmulke and replaces it with his military commander’s cap, his cape settling across his shoulders as he steps forward. He leads the way to the podium, where hundreds of thousands have gathered below. On both sides, the military stands in flawless ranks—countless soldiers upright, eyes fixed ahead. Behind them, tanks sit in formation, engines rumbling low and heavy, while three biplanes fly overhead, releasing black-and-gold vapor, the colors of Shivon. Flags drape every corner, and confetti drifts through the air like ash. Across the nation, millions listen in through their radios.*
 
-High-ranking officers stand at each flank of Binkowicz, and his wife waits at his side. Eliezer steps up to the microphone.*
+*High-ranking officers stand at each flank of Binkowicz, and his wife waits at his side. Eliezer steps up to the microphone.*
 
 Rabbi Eliezer: We gather here today on the eve of the holy day of Shabbat—the day the Lord rested after creating the world. Tonight is when we return to our homes, spend time with our families, and rejoice. A time to turn our eyes toward one another instead of abroad beyond our borders. And above all, a time for repentance.
 
@@ -149,8 +149,8 @@ Thomas Binkowicz: “Unfortunately, the path to that future is long. As I have s
 
 “It is in times like these that we must look inward, stand together, and take pride in the name *Shivonite*.”
 
-*Binkowicz gives a single nod, signaling the end of the speech. For a heartbeat the square is still—then the streets erupt with roaring cheers. The sound rolls through the city like thunder. Above, the biplanes circle back and streak across the sky once more, spilling long trails of black and gold—the colors of Shivon—across the heavens.
+*Binkowicz gives a single nod, signaling the end of the speech. For a heartbeat the square is still—then the streets erupt with roaring cheers. The sound rolls through the city like thunder. Above, the biplanes circle back and streak across the sky once more, spilling long trails of black and gold—the colors of Shivon—across the heavens.*
 
-The soldiers begin chanting, “Long live Binkowicz!” as artillery booms in the distance, firing ceremonial rounds while the military parade prepares to begin. Binkowicz wraps one arm around his wife and gazes past the city, out toward the desert—toward the lands where their ancestors first received the revelations of their Lord thousands of years ago.*
+*The soldiers begin chanting, “Long live Binkowicz!” as artillery booms in the distance, firing ceremonial rounds while the military parade prepares to begin. Binkowicz wraps one arm around his wife and gazes past the city, out toward the desert—toward the lands where their ancestors first received the revelations of their Lord thousands of years ago.*
 
 # END

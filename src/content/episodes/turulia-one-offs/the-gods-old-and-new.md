@@ -1,5 +1,5 @@
 ---
-title: "The Gods; Old And New"
+title: "The Gods, Old and New"
 series: "turulia-one-offs"
 authors: ["salishia"]
 nation: "turulia"
@@ -18,7 +18,7 @@ discord: "1470571857228075185"
 
 It is a beautiful spring day, the skies a bright blue with occasional cloud. The air smells of fresh and ripe flowers, and the trees stand tall and proud along every corner. The birds sing their endless song for the many to hear and listen, sitting on the branches of those tall proud trees without a care. 
 
-The peaceful silence of nature was interrupted as a faint rumbling sound grew louder and louder, the sound approaching via the gravel and cobblestone road which leads to the cemetery. Two horses reached the gates to the cemetery first as if to scout the place, the riders share a silent nod of assurance as they both climb off their horses and stand at attention as more rumbling approached. A car based off the model T slowly rumbled forward and to the gate, inside holding the infamous General Gyula, current leader / dictator of Genosa.
+The peaceful silence of nature was interrupted as a faint rumbling sound grew louder and louder, the sound approaching via the gravel and cobblestone road which leads to the cemetery. Two horses reached the gates to the cemetery first as if to scout the place, the riders share a silent nod of assurance as they both climb off their horses and stand at attention as more rumbling approached. A car based off the model T slowly rumbled forward and to the gate, inside holding the infamous General Gyula, current leader / dictator of Turulia.
 
 The ride was not peaceful; underdeveloped roads causing bumpy trips and further discomforts. He sat quietly, watching out the frame at the endless trees and deep forests, ceasing once the vehicle stops. His personal guards quickly scrambled out from the vehicle, two watching perimeter and the third opening the door for Gyula. He climbs out, taking a moment to breathe in the air; less polluted than the inner city of the capital, that's for sure. He stood onto the gravel road, taking seconds to settle his shoes into the gravel comfortably. He waved off his guards as he approached the gate, dismissing them in his usual firm manner.
 

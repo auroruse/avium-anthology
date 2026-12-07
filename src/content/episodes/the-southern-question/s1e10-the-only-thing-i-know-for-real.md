@@ -1,5 +1,5 @@
 ---
-title: "The Only Thing I Know For Real"
+title: "The Only Thing I Know for Real"
 series: "the-southern-question"
 season: 1
 episode: 10

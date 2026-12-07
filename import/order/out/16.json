@@ -1,0 +1,247 @@
+{
+  "batch": 16,
+  "episodes": [
+    {
+      "id": "clair-de-lune/s1e01-pianissimo",
+      "about": "Tribune labor reporter Mio Amemiya follows a dockhand's offhand tip to four families of staff killed in a classified Shiratsuki building on 6 February 1930. The Shogun, Masashi Miyamoto, turns up at Mrs. Hamasaki's flat and prostrates himself on her floor; Mio decides she will not write the story.",
+      "needs": [
+        { "what": "The 6 February 1930 attack on a classified government facility in Shiratsuki Ward that killed seven staff (a guard, a clerk, a janitor and others), which the Shogun sealed. The episode only ever says 'the building was attacked' and does not show it.", "from": "nichirin/s2e10-komm-susser-tod (guess: it is the Nichirin episode set on 1930-02-06, the exact date given here; I have not read it)", "hard": false, "where": "Masashi on the floor: 'the building was attacked ... I sealed the information'; the families' 'security incident' letters" },
+        { "what": "Who Masashi Miyamoto is: Shogun of Nichirin, lost his right eye long ago. The text gives only the portrait-and-stamp version of him.", "from": "nichirin", "hard": false, "where": "Mrs. Hamasaki recognising him at her door; Mio's description of the eyepatch" }
+      ],
+      "gives_away": [
+        { "what": "That the 6 Feb 1930 attack on the Shiratsuki facility left seven civilian staff dead and that the Shogun personally sealed the records (the outcome, not the attack itself). Guess at which episode: the 6 Feb 1930 Nichirin episode.", "of": "nichirin/s2e10-komm-susser-tod" }
+      ],
+      "shares": [
+        { "name": "Masashi Miyamoto (the Shogun)", "with": "nichirin", "how": "appears" },
+        { "name": "Mio Amemiya (listed in the cast of Nichirin as well as this series)", "with": "nichirin", "how": "appears" },
+        { "name": "The Shiratsuki incident, 6 Feb 1930", "with": "nichirin", "how": "central" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It introduces Mio and the human cost of the sealed Shiratsuki attack and shows the Shogun off-duty; skipping it loses no main-line plot. (That Mio matters later is inferred from her name in Nichirin's cast list.)"
+    },
+    {
+      "id": "clair-de-lune/s1e02-rubato",
+      "about": "Mio's editor pushes her to publish Shiratsuki; she instead queries three municipal offices and finds the building exists on the map and in no database. Kuroda reports her queries to the Shogun, who orders no intervention, and a letter from nine-year-old Tsukiko Hamasaki reaches his desk.",
+      "needs": [
+        { "what": "The Shivon sanctions package Mio files: Kenzō Kamiya's prosecution framework and Nichirin's recognition of the SDF and SSU (Shivon factions).", "from": "unknown (Nichirin season 3 or the Shivon-authored series such as god-and-shivon / shneerson; not identified)", "hard": false, "where": "Mio's draft 'on the Shivon sanctions'; Kamiya quote outside the Chamber; the Tribune evening edition Masashi reads" },
+        { "what": "Background of Mio's labor beat: the Mizuhara dockworker reorganization after Tsujimura fled, and the Katsuragi trial.", "from": "unknown (Beyond the Northern Wall / Nichirin; not identified)", "hard": false, "where": "Kuroda's file on Mio" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Kenzō Kamiya (Minister of Justice) and the Shivon sanctions", "with": "nichirin", "how": "mentioned" },
+        { "name": "Kiyonari Tsujimura's flight and the Katsuragi trial", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Newsroom and records-hunt episode that only advances the Shiratsuki thread a step and the Masashi-Mio thread by a letter."
+    },
+    {
+      "id": "clair-de-lune/s1e03-fermata",
+      "about": "Masashi hand-delivers a reply to Tsukiko's letter outside the Tribune and fumbles his compliment ('your sourcing was precise'), then is told off by Ogasawara in the car. That night Mio reads the same mistake in a magazine serial about two women musicians.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [
+        { "name": "Munehiro Ogasawara (Minister of Interior Affairs, flask in pocket)", "with": "nichirin", "how": "appears" },
+        { "name": "Nariyoshi Miyagi (named by Ogasawara as another possible go-between)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Masashi Miyamoto", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Comic beat in the courtship; nothing in the main line depends on it."
+    },
+    {
+      "id": "clair-de-lune/s1e04-semplice",
+      "about": "Kyouko Katsuragi brings Mio leaked Tsukumo payroll records and drags the whole Shogun story out of her. Mio admits he is 'interesting'; Kyouko goes back to the overtime figures.",
+      "needs": [
+        { "what": "Who Kyouko Katsuragi is (an insider with illicit access to records; a Katsuragi, presumably kin of Hideaki Katsuragi, tried earlier).", "from": "unknown (Nichirin / Beyond the Northern Wall; not identified)", "hard": false, "where": "Kyouko arriving with records 'that shouldn't have been accessible' and 'I have sat across from this man in rooms where people don't joke'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Kyouko Katsuragi", "with": "nichirin", "how": "appears" },
+        { "name": "The stevedore overtime / port authority discrepancy (Tsukumo payroll)", "with": "the-engawa", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A friend-teases-friend scene; the port overtime thread it plants resurfaces in The Engawa s1e01."
+    },
+    {
+      "id": "clair-de-lune/s1e05-a-due",
+      "about": "After 26 failed drafts Masashi sends Mio a three-word note, 'Not about sourcing', with unwanted coaching from Ogasawara and Makinami. On 16 August he walks Gōtoku with her in a hat, talks about the cello, fishing and never having chosen the Shogunate, and asks to do it again.",
+      "needs": [
+        { "what": "Makinami (Marshal-Admiral) and Akane are a couple; here Makinami only says she and Akane are going to Ayanami.", "from": "nichirin", "hard": false, "where": "Makinami bursting into the office with a leave form" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Suiren Makinami (Marshal-Admiral of the Nichirian Navy)", "with": "nichirin", "how": "appears" },
+        { "name": "Akane (going to Ayanami with Makinami)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Munehiro Ogasawara", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "Gives the Shogun's interior (inherited office, cello, the pond) and starts the relationship the rest of the series is about; no plot is lost without it."
+    },
+    {
+      "id": "clair-de-lune/s1e06-senza-sordino",
+      "about": "On 6 September Masashi comes to Mio's flat; they cook yakisoba, she says she is 'dating the Shogun', and he admits he went to the Tōtetsu docks to understand her reporting. She kisses his cheek.",
+      "needs": [
+        { "what": "The Tsukumo / port-authority overtime story Mio is working with Kyouko, and that Kuroda is told to look at port labor compliance.", "from": "clair-de-lune/s1e04-semplice", "hard": false, "where": "Mio: 'I'll tell you about the Tsukumo story without Kyouko's name'; Masashi: 'I'm having Kuroda look into the Port Authority's labor compliance'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Masashi Miyamoto and his security detail", "with": "nichirin", "how": "appears" },
+        { "name": "Kyouko Katsuragi (named as source of the dock gossip)", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "The point where the relationship becomes official; the main line is intelligible without it."
+    },
+    {
+      "id": "clair-de-lune/s1e07-cadenza",
+      "about": "Masashi brings his cello to Mio's flat and plays the Goëttler prelude, failing at the same passage; they spend the night together and he makes breakfast. Rated PG-16 with a sexual scene played mostly by implication.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [
+        { "name": "Masashi Miyamoto", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Intimacy payoff of the courtship; later episodes restate where the couple stands, so it can be skipped."
+    },
+    {
+      "id": "clair-de-lune/s1e08-coda",
+      "about": "On 21 September Masashi and Mio visit the Hamasaki flat. Mio's Tribune piece on the seven families ran with his approval, Tsukiko guesses they are together, and the couple leave holding hands.",
+      "needs": [],
+      "gives_away": [],
+      "shares": [
+        { "name": "Masashi Miyamoto", "with": "nichirin", "how": "appears" },
+        { "name": "Mio Amemiya", "with": "nichirin", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "Closes the Shiratsuki-families thread and confirms the couple publicly to the reader; it is the series' short epilogue."
+    },
+    {
+      "id": "sundown/s1e01-red-sorghum",
+      "about": "On the eve and morning of the Guandongese President's funeral, a young Guandongese private, Shi Gui, is shot dead on the Section Eight joint patrol line. Nichirian Lt. Hayashi finds the body, the Nichirian delegation attends the funeral in Beining, SEELE's Kujō and Mako find a Nichirian 1915 casing 112 paces away, and in Tōhara a Hezhouan worker gives the Nichirian inspector the dead boy's name.",
+      "needs": [
+        { "what": "The settlement between Nichirin and Guandong: the four Eastern Manshu cities (Tōhara among them), the joint patrol zone, Makinami's 1917 victory at Serica and the peace she negotiated at Tōhara.", "from": "unknown (Nichirin season 4 and earlier, possibly BNW; not identified. Guess only)", "hard": false, "where": "Funeral eulogy ('the admiral who took our fleet at Serica'); the joint-zone patrols; the Tōhara mills striking in mourning" },
+        { "what": "Who Kujō (GEVURAH) and Mako are: SEELE field operatives, reporting to Kyougoku (TORIFUNE).", "from": "nichirin", "hard": false, "where": "The relay report 'GEVURAH to TORIFUNE'; Kujō's rifle 'through a SEELE armoury'" },
+        { "what": "The 1915 Mizuhara war: Hayashi's leg wound from 'a wall in Mizuhara nineteen years ago', and Nichirian 1915-dated brass that 'somebody has kept since Mizuhara'.", "from": "clarity", "hard": false, "where": "Hayashi at the body; the headstamp '15' on the casing" },
+        { "what": "Makinami, Akane and Kriemhilt von Bismarck as figures: Marshal-Admiral, Chief Liaison Officer, High Commissioner who also runs Foreign Affairs.", "from": "nichirin", "hard": false, "where": "The funeral car in Beining" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Suiren Makinami, Akane Shikinami-Hoffmann, Kriemhilt von Bismarck", "with": "nichirin", "how": "appears" },
+        { "name": "Sae Kujō and Mako Murakumo (SEELE)", "with": "nichirin", "how": "appears" },
+        { "name": "Kiyoshi Kiryū (Marshal-General of the Bulwark)", "with": "nichirin", "how": "appears" },
+        { "name": "Ayaka Kyougoku (receives the relay as TORIFUNE)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Mizuhara 1915 war", "with": "clarity", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It opens the current main-line series (Section Eight killing, Guandong, the planted Nichirian casing) that Kakugi V and later episodes pick up."
+    },
+    {
+      "id": "sundown/s1e02-kakugi-v",
+      "about": "On 29 June 1935 the Nichirian cabinet meets, with Kiryū newly Minister of Defense, to decide its answer to the Elysian aid ships bound for Eireland and the Crown's order to search them. The Shogun rules the note of 6 September stands and Nichirin says nothing to Dunmaris or Nexus, while Kiryū and Hibana warn that Beining may do the same for Tōhara.",
+      "needs": [
+        { "what": "The Eireland crisis: the Williamsby town hall shooting in September 1934, the Crown's Special Branch registration of residents, the Eirish Republic recognised by Alemannia on 7 September, the Crown's promised assembly due that September.", "from": "unknown (E.S.U. season 3, probably; not identified)", "hard": false, "where": "Kriemhilt's briefing on the Order in Council; Kamiya's legal analysis" },
+        { "what": "The Section Eight killing and the nine quiet months since.", "from": "sundown/s1e01-red-sorghum", "hard": true, "where": "'Nothing on the wire since the boy in Section Eight'; Kiryū's insistence he would not give Beining any city; Hibana's warning about Tōhara" },
+        { "what": "Who sits at the Kakugi table: Shizuhata (Finance), Kamiya (Justice), Asahina (Infrastructure), Hibana (METI), Ogasawara (Interior), Kanade (Chief Historian), and that Saionji, Defense Minister for years, has just died.", "from": "nichirin/s4e02-kakugi-iv (the previous cabinet session; exact earlier cast introductions unknown)", "hard": false, "where": "The cushion tied to Saionji's chair; the roll call of the room" },
+        { "what": "Malloran and Akane's direct line since June 1931 and the planned Protectorate Palace visit (Hyperborea framework).", "from": "unknown (E.S.U. / the Hyperborea Talks meetings)", "hard": false, "where": "Akane: 'Malloran wouldn't put a ship out to be searched. She'd have told me.'" }
+      ],
+      "gives_away": [
+        { "what": "That Elysia announced ambulances, kitchens and fuel for the Eirish republicans with a Monday sailing date, and that the Crown answered with an Order in Council to search every Eireland-bound ship at Colter. If the Colter convoy is dramatised in E.S.U. s3e6 'Phantom Liberty' (set 8 July 1935), this spends it; I have not read it.", "of": "e-s-u/s3e06-phantom-liberty" }
+      ],
+      "shares": [
+        { "name": "Eireland / the Crown / Dunmaris (Parkside) / Nexus (Minister Elwood) / Malloran", "with": "e-s-u", "how": "central" },
+        { "name": "Dunmaris", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Kakugi cabinet (Makinami, Akane, Kriemhilt, Kamiya, Shizuhata, Ogasawara, Kanade, Kiryū, Masashi)", "with": "nichirin", "how": "appears" },
+        { "name": "Suzu Hibana", "with": "the-engawa", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It sets Nichirin's policy of silence on Eireland and links the Eirish and Manshu questions, which the main line depends on."
+    },
+    {
+      "id": "the-engawa/s1e01-yoroshiku",
+      "about": "On 8 August 1930 Suzu Hibana arrives early for her METI interview and meets the dead minister Toda's deputy Nakagawa and Foreign Minister Miyagi. The Shogun tells her the post is already hers and gives her Toda's unfinished stevedore-overtime notes, and the next morning she takes the office and cleans the coffee rings off his desk.",
+      "needs": [
+        { "what": "Toda, the previous Minister of Economy, Trade and Industry, died in February 1930, the stevedore-overtime lead he brought the Shogun in January, and the investigation 'concluded through other channels' (some classified).", "from": "nichirin (season 2 or 3: Kishibe Toda is in the cast; death episode not identified)", "hard": false, "where": "Nakagawa on the empty office; the Shogun explaining the drawer" },
+        { "what": "The child's crayon drawing of an eyepatch man pinned to the Shogun's lamp, and the Tribune folded to the political section: Tsukiko Hamasaki's gift and Masashi's interest in Mio.", "from": "clair-de-lune/s1e02-rubato", "hard": false, "where": "Hibana: 'She got the eyepatch on the right side!'" },
+        { "what": "The overtime / port authority discrepancy seen from the other side.", "from": "clair-de-lune/s1e04-semplice", "hard": false, "where": "Toda's notes on stevedore overtime at Shizuku Riverfront" }
+      ],
+      "gives_away": [
+        { "what": "That Toda died in February 1930 and that his Shizuku docks lead led to a classified investigation.", "of": "nichirin (the episode where Kishibe Toda dies; unconfirmed which)" }
+      ],
+      "shares": [
+        { "name": "Masashi Miyamoto, Nariyoshi Miyagi, Izumi Shizuhata, Kishibe Toda (dead)", "with": "nichirin", "how": "appears" },
+        { "name": "Tsukiko Hamasaki's drawing", "with": "clair-de-lune", "how": "mentioned" },
+        { "name": "Suzu Hibana's later cabinet role", "with": "sundown", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It is how Hibana, a later Kakugi regular, came to the cabinet; Sundown's Kakugi V uses her without explaining it."
+    },
+    {
+      "id": "the-engawa/s1e02-the-body-keeps-the-score",
+      "about": "On a flash-flood Saturday, 5 June 1932, Makinami and Akane quarrel over groceries, wrestle, and mark the fourth anniversary of moving in together; a thunderclap triggers Akane, who admits she has no family to invite to their wedding. Meanwhile Kriemhilt comes to the Palace at dawn for an earring and learns from Hibana that Shizuhata and Kamiya are lovers.",
+      "needs": [
+        { "what": "Akane's trauma (thunder; the grandmother's letter; her family dead, Veynach, Kriegsschule and SED training).", "from": "akane-shikinami-hoffmann (series is marked Outdated in the main-line order); possibly nichirin s1", "hard": false, "where": "Akane's freeze at the thunderclap; 'everyone I would have wanted there is dead or a stranger'" },
+        { "what": "How Makinami and Akane came to live together on 5 June 1928 ('you moved your entire life three meters across a hallway'), and Makinami returning from Satsuno.", "from": "nichirin/s1e02-three-meters (guess from the title and 'June Fifth' on 1928-06-05)", "hard": false, "where": "Four-year anniversary conversation" },
+        { "what": "The Internationale session opening 6 June 1932: Rudania sheltering Conway, Article Four Section Four, Orlov's delegation, Gray's briefing, Nichirin and the E.S.U. absorbing Rudanian industry.", "from": "unknown (E.S.U. season 2 or a Rudania series; not identified)", "hard": false, "where": "Akane's briefing monologue; Hibana's dye-export estimates" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Suiren Makinami and Akane Shikinami-Hoffmann as a couple", "with": "nichirin", "how": "central" },
+        { "name": "Cassandra Conway, Orlov and Rudania's sheltering of her", "with": "e-s-u", "how": "mentioned" },
+        { "name": "Malloran and Elwood (possible wedding guests)", "with": "e-s-u", "how": "mentioned" },
+        { "name": "Kenzō Kamiya and Izumi Shizuhata's affair", "with": "nichirin", "how": "appears" },
+        { "name": "Kiyonari Tsujimura's shell company finances", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Domestic episode that deepens Makinami, Akane and Kriemhilt, but no main-line plot rests on it."
+    }
+  ],
+  "series": [
+    {
+      "id": "clair-de-lune",
+      "link": "weak",
+      "why": "A side romance between the Shogun and the journalist Mio Amemiya (who appears in Nichirin's cast), set in the aftermath of the Shiratsuki attack, with no effect on war or politics.",
+      "breaks": ["clair-de-lune/s1e02-rubato", "clair-de-lune/s1e04-semplice", "clair-de-lune/s1e06-senza-sordino", "clair-de-lune/s1e08-coda"],
+      "notes": [
+        "Masashi is 'thirty-six' in s1e03 but 'thirty-four' in The Engawa s1e01 (8 Aug 1930) and thirty-nine in Kakugi V (29 June 1935), which fits thirty-four. s1e03 is the outlier.",
+        "s1e07 is tagged PG-16 with a sexual scene; s1e06 has strong language. s1e07 is also tagged Story of the Week.",
+        "Set 28 July to 21 September 1930, so it overlaps Nichirin s3e7 'Lucky' (5 Aug 1930) and runs before Beyond the Northern Wall s3 (Oct 1930); the main-line list puts it after BNW season 2, which fits.",
+        "The Engawa s1e01 (8 Aug 1930) is set between s1e04 and s1e05 here and refers back to Tsukiko's drawing from s1e02, so it fits best read after s1e04.",
+        "The Shiratsuki facility's purpose is never explained here; the date matches Nichirin s2e10 (6 Feb 1930), which I did not read."
+      ]
+    },
+    {
+      "id": "sundown",
+      "link": "main",
+      "why": "The ongoing Nichirin main-line series after Nichirin season 4: the Section Eight killing and the Eireland / Manshu question, with the full cabinet at the table.",
+      "breaks": ["sundown/s1e01-red-sorghum", "sundown/s1e02-kakugi-v"],
+      "notes": [
+        "The main-line list puts all of Sundown before all of E.S.U. season 3, but by in-world date Red Sorghum (26 Sep 1934) falls between E.S.U. s3e2 (11 Aug 1934) and s3e3 (4 Nov 1934), and Kakugi V (29 June 1935) falls between E.S.U. s3e7 (9 June 1935) and s3e6 (8 July 1935).",
+        "Kakugi V assumes the E.S.U. season 3 Eireland events (Williamsby shooting, Crown's response, Elysian aid) that are not dramatised here; a newcomer reading the main-line order will meet the summary first. I did not read E.S.U. season 3 to confirm.",
+        "Kriemhilt's title differs: 'High Commissioner of the Kōrin' in Sundown and 'of the Aureate Co-Prosperity Sphere' in The Engawa s1e02 (both 'four territories', but e2 also says 'two territories').",
+        "Cast names show 'Mako Yūgao' in Beyond the Northern Wall and 'Mako Murakumo' in Nichirin and Sundown; possibly one character renamed, unconfirmed."
+      ]
+    },
+    {
+      "id": "the-engawa",
+      "link": "weak",
+      "why": "Slice-of-life side episodes about the cabinet's private lives (Hibana's appointment; Makinami and Akane; Shizuhata and Kamiya) that supply background to Kakugi regulars.",
+      "breaks": ["the-engawa/s1e01-yoroshiku", "the-engawa/s1e02-the-body-keeps-the-score"],
+      "notes": [
+        "s1e01 (Aug 1930) and s1e02 (June 1932) are two years apart; main-line order interleaves them correctly (s1e01 after BNW season 2, s1e02 before Nichirin s4e3).",
+        "s1e02's anniversary is 5 June 1928, the date of Nichirin s1e01 'June Fifth'; the 'three meters' line echoes the title of s1e02 'Three Meters' of Nichirin (1928-05-29). Unverified link.",
+        "Shizuhata is Hibana's former Tax Bureau superior (three years, s1e02) while Kakugi V says she has been Finance Minister seven years (since 1928); the timeline looks tight, unconfirmed.",
+        "s1e02 reveals the Shizuhata-Kamiya relationship, which Kakugi V (1935) hints at only through Shizuhata and Kamiya's table banter."
+      ]
+    }
+  ]
+}

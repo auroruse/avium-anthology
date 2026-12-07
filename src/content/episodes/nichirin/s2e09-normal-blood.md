@@ -77,7 +77,7 @@ Akane Shikinami-Hoffmann: You keep reading it.
 
 Suiren Makinami: It's terrible. I need to know how much worse it gets.
 
-The January light through the window made the tea look darker than it was. Akane mentioned a filing error in the SED translations she'd spent the morning untangling; a Vostokiyan verb conjugation that changed the meaning of an entire deposition. Makinami listened with half an ear, someone who found bureaucratic precision both admirable and slightly alien.
+The January light through the window made the tea look darker than it was. Akane mentioned a filing error in the SED translations she'd spent the morning untangling; a Rudanian verb conjugation that changed the meaning of an entire deposition. Makinami listened with half an ear, someone who found bureaucratic precision both admirable and slightly alien.
 
 Akane washed the dishes. The water ran so hot it steamed. Makinami came up behind her, good arm around her waist, chin finding the curve between Akane's neck and shoulder. The sling pressed awkwardly against Akane's hip, and Akane shifted her weight to make room, her hands still in the water, the motion automatic. She'd been adjusting around Makinami's body for eight months, and the sling was just new geometry in an old equation.
 

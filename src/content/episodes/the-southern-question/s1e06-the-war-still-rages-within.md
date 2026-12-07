@@ -39,7 +39,9 @@ discord: "1504150366005235855"
 
 *The article was titled, in her own handwriting at the top of the first page:*
 
-*FEDERAL OPERATIONS IN THE SOUTHERN CORRIDOR: WHAT WE KNOW.*
+```label
+FEDERAL OPERATIONS IN THE SOUTHERN CORRIDOR: WHAT WE KNOW.
+```
 
 *The title was deliberately bloodless. The Morning Kestrel had never run a story with this much weight beneath it. She had decided, somewhere in the third or fourth revision, that the title's bloodlessness was the only way to publish it without the article reading like an accusation. The reader would understand the weight from the content. The title needed to convey nothing except that the newspaper was reporting on something that had not previously been reported on.*
 
@@ -47,7 +49,9 @@ discord: "1504150366005235855"
 
 *The current version read:*
 
-> In late May 1930 the Ministry of the Federal Hearth commissioned the construction of a federal survey base at the southern boundary of Ahanestan's Barkeh shahrestān, in territory previously considered outside the federation's active administrative interest. This newspaper has confirmed that the base, completed in mid-May, has served as the operational headquarters for a geological survey commission whose work has extended substantially south of the original Ahanestan oil field boundaries. This newspaper has also confirmed that the survey's findings have produced figures of sufficient significance to prompt the Ministry to commission a Phase Two expansion of the facility in early August. The expansion increases personnel capacity from thirty to seventy-five and extends the facility's footprint forty percent further south. This newspaper raises the following questions, which the federal government has not publicly addressed.
+```document
+In late May 1930 the Ministry of the Federal Hearth commissioned the construction of a federal survey base at the southern boundary of Ahanestan's Barkeh shahrestān, in territory previously considered outside the federation's active administrative interest. This newspaper has confirmed that the base, completed in mid-May, has served as the operational headquarters for a geological survey commission whose work has extended substantially south of the original Ahanestan oil field boundaries. This newspaper has also confirmed that the survey's findings have produced figures of sufficient significance to prompt the Ministry to commission a Phase Two expansion of the facility in early August. The expansion increases personnel capacity from thirty to seventy-five and extends the facility's footprint forty percent further south. This newspaper raises the following questions, which the federal government has not publicly addressed.
+```
 
 *She read it for the forty-fourth time.*
 

@@ -23,7 +23,7 @@ discord: "1502386958939197452"
 *He frantically fumbled around his desk for his glasses, he could feel something cold at the end of his fingers, knocking it over and causing something wet to splash on his hand. He slowly brought his hand up to his nose to try and identify it...*
 
 *He took a sniff. Smells like vanilla.*
-*He carefully gave it a lick, causing him to physically scrunch up in response. Rum, the spiced kind he'd received from a recent Testuderan diplomatic visit.*
+*He carefully gave it a lick, causing him to physically scrunch up in response. Rum, the spiced kind he'd received from a recent Askurian diplomatic visit.*
 
 *His hands finally found his glasses sitting atop a stack of documents on his desk. The world finally came to focus around him.*
 

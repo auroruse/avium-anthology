@@ -305,7 +305,7 @@ Mr. Amemiya: It's exactly the story. She said, and I'm quoting: "Carrots are sus
 
 He brought the onigiri on a plate and the soup in a pot. Kyouko ate fast. He noticed, and a second plate appeared without comment. He refilled her tea before the cup was empty.
 
-He asked about the newspaper. Mio told him about the coverage on the Genosan War, the peace talks, the editorial cycle. He listened with his whole face, asking questions that showed he'd been reading her work.
+He asked about the newspaper. Mio told him about the coverage on the Turulian War, the peace talks, the editorial cycle. He listened with his whole face, asking questions that showed he'd been reading her work.
 
 Mr. Amemiya: I gave your Shiratsuki piece to my seniors. Akemi couldn't finish reading it in class.
 

@@ -136,8 +136,8 @@ He did the two from the tram inquiry first, because those had people waiting dow
 Surname. Given name. Date. Cause.
 
 Thirty-one years distributed across a hundred unlogged shifts, nine subordinate clauses, one absence on a shelf in a ward office, and whatever two women were still carrying out of a lobby in January. At six-forty on the morning of the fourteenth of February, a man who will never know any of that pulled all of it in and set it down inside a rectangle nine centimeters by fourteen, at forty words a minute, without reading it.
-``
-```
+
+```label
 KONAKA, MASARU. 9 January 1933. Gunshot wound, neck.
 ```
 

@@ -31,7 +31,7 @@ Eric Graver: ...That's the kind of mindset that leads kids to their deaths in th
 *He didn’t. He’d had this feeling that whatever would emerge from under those bandages would be something he wouldn’t like to see. Something else than what he saw himself as.*
 
 **Something he would hate.**
-*The bandages would keep whatever it may be hidden. It gave him a sense of control, of normalcy. He could keep deluding himself that under it all was the same man that’d arrived in this city 43 days ago. It kept the truth hidden so that he could keep the lie alive. *
+*The bandages would keep whatever it may be hidden. It gave him a sense of control, of normalcy. He could keep deluding himself that under it all was the same man that’d arrived in this city 43 days ago. It kept the truth hidden so that he could keep the lie alive.*
 
 *He studied what was left of his face some more. His facial hair had started to grow out. He barely kept it, he only shaved when its length would’ve disrupted the effectiveness of a gas mask. He didn’t know why he still kept this tradition. He hadn’t seen real combat for well over 13 years now. His eyes had started to go bloodshot from staying up for prolonged periods of time.*
 
@@ -81,7 +81,7 @@ Gen. Arianne Malloran: ...Never knew what it was to lose something that... felt 
 *He got up and closed the curtains of the window, settling himself on the bed, just to stare at the ceiling fan spin in a circle until the end of time.*
 
 *In that single solitary moment, he realized it. There was no respite in store for George Elwood, no friendship, no warm smile from a friend. Only George Elwood. That it was all him. Is him. Only him.*
-*He did it. He screwed himself over. He screwed himself because, finally, when he could have paid for his actions, when he could’ve listened to those around him, when he could’ve been thinking of those he'd harmed. He was thinking about himself. Because, now, himself is all he will ever have. *
+*He did it. He screwed himself over. He screwed himself because, finally, when he could have paid for his actions, when he could’ve listened to those around him, when he could’ve been thinking of those he'd harmed. He was thinking about himself. Because, now, himself is all he will ever have.*
 
 *And he rages and screams and curses the Shadow that has destroyed him. But he is so far less now than what he was. He was but a shell of the leader, of the person he used to be. He felt like a painter gone blind, a composer gone deaf.*
 

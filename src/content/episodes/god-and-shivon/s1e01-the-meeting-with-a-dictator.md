@@ -1,5 +1,5 @@
 ---
-title: "The Meeting With a Dictator"
+title: "The Meeting with a Dictator"
 series: "god-and-shivon"
 season: 1
 episode: 1
@@ -122,11 +122,7 @@ Thomas Binkowicz: I just wanted to say this and piss you off but..have you ever 
 
 *The guards would pause the process and allow Henko to respond*
 
-Aliyah Henko: Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON
-
-Aliyah Henko: > [Reply to](<https://discord.com/channels/@me/1454959801749737767/1454982293897613629>): @Aliyah Henko (<@!1420962569568653513>)
-> Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON
--'T CARE! LET ME FREE!
+Aliyah Henko: Y-yes I have...He's a renowned racist...a-and a murderer- BUT I DON'T CARE! LET ME FREE!
 
 Thomas Binkowicz: you missed one thing: He's smart. He knows what to do in the case of our nation's situation.
 
@@ -134,8 +130,6 @@ Thomas Binkowicz: He will take your place and be my second in command. Take him 
 
 *The guards resume pulling him into the hallway and out to where he will be taken and tried. His screams ring out across the building*
 
-Thomas Binkowicz: well that when't well.
-
-*went
+Thomas Binkowicz: well that went well.
 
 **END**

@@ -9,7 +9,6 @@ ic_dates: ["1928-06-05"]
 set_from: "1928-06-05"
 set_to: "1928-06-05"
 tags: ["Certified Cinema", "Sensitive Content"]
-banner: "/media/nichirin/s1e01-june-fifth/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 3346
 discord: "1454887915799842869"

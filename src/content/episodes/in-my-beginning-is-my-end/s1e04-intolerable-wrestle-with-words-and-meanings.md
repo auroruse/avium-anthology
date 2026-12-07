@@ -1,5 +1,5 @@
 ---
-title: "Intolerable Wrestle With Words and Meanings"
+title: "Intolerable Wrestle with Words and Meanings"
 series: "in-my-beginning-is-my-end"
 season: 1
 episode: 4
@@ -9,7 +9,6 @@ ic_dates: ["1928-05-20", "1928-05-21"]
 set_from: "1928-05-20"
 set_to: "1928-05-21"
 tags: ["Certified Cinema"]
-banner: "/media/in-my-beginning-is-my-end/s1e04-intolerable-wrestle-with-words-and-meanings/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 2989
 discord: "1454051927494234274"
@@ -77,7 +76,7 @@ Makinami stepped forward and pulled her into a hug.
 
 They ended up on the couch. Akane was pressed against Makinami’s shoulder, arms wrapped around her, shaking.
 
-The apartment was dim; Akane hadn't opened the curtains. On the nightstand, Makinami could see a letter in what appeared to be Teutonian, an envelope addressed in elegant script, and a photograph. A family portrait. Two adults and a small, timid child between them.
+The apartment was dim; Akane hadn't opened the curtains. On the nightstand, Makinami could see a letter in what appeared to be Nordmarker, an envelope addressed in elegant script, and a photograph. A family portrait. Two adults and a small, timid child between them.
 
 Akane Shikinami-Hoffmann: My grandfather died. Last year. My grandmother wrote to tell me.
 
@@ -115,9 +114,9 @@ Suiren Makinami: Do you want to tell me about it? Or would you rather I just sit
 
 Akane looked toward the nightstand.
 
-Akane Shikinami-Hoffmann: The letter's in Teutonian.
+Akane Shikinami-Hoffmann: The letter's in Nordmarker.
 
-Suiren Makinami: I can’t read Teutonian.
+Suiren Makinami: I can’t read Nordmarker.
 
 Akane Shikinami-Hoffmann: I know. That's– that helps, actually. I can tell you without you seeing what she actually wrote.
 
@@ -275,4 +274,4 @@ Akane Shikinami-Hoffmann: Thank you.
 
 She left, closing the door softly behind her.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1454085629678714990/1454085629678714990)
+## TO BE CONTINUED

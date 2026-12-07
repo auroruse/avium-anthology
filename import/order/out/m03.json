@@ -1,0 +1,292 @@
+{
+  "batch": 3,
+  "episodes": [
+    {
+      "id": "meetings/a-stormy-encounter",
+      "about": "On 12 April 1928 the Maiden in White breaks into Director Binkowicz's residence in New Jerusalem and offers Elysian intelligence, paid for in capital and a government-backed base on Shivonese soil. Binkowicz accepts and receives the B-26 'Scimitar' bomber documents as a first sample.",
+      "date_note": "",
+      "needs": [
+        { "what": "Who Binkowicz is and that Shivon is an expansionist state under him", "from": "binkowicz/s1e01-the-man-who-truly-hates", "hard": false, "where": "he had not felt fear since the night he killed his father with a pistol" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Shivon gets the B-26 Scimitar technical documents and gives the Maiden's organisation a base on Shivonese soil under cover of an industrial project", "used_by": "meetings/an-unexpected-meeting" },
+        { "what": "The stolen Scimitar schematic that Elysia later finds matched in Shivon's own 1928 bomber design, the evidence behind the demands on Shivon", "used_by": "meetings/ambarino-meeting" },
+        { "what": "The Maiden's first contact with a state client and the shell-company payment route (Rosa)", "used_by": "meetings/insr-e-s-u-meeting" }
+      ],
+      "after": "archer-maine/s1e03-who-murdered-mrs-skrof",
+      "before": "meetings/insr-e-s-u-meeting",
+      "place_why": "It is the first scene of the Maiden's trade in intelligence, dated the day after Mrs. Skrof, and must precede her Ishiski pitch and the Majesty series.",
+      "tier": "recommended",
+      "why": "It is where Shivon's later link to Majesty starts; the Ambarino Meeting's case against Shivon cannot be understood without it, though no main-line plot is lost by skipping it."
+    },
+    {
+      "id": "meetings/insr-e-s-u-meeting",
+      "about": "At the Kalendinka Hotel in Aleksandriya the Maiden in White poses as an Elysian delegation, then pitches her 'Agentstvo' to three Ishiskian diplomats. She gives them an officer list and the location of the Hyperborean temple full of decapitated Tohantan bodies, to be used against the Shogunate, and points them to Rosa Incorporated.",
+      "date_note": "Set 7 June 1928, the day before Majesty s1e01. The Maiden's temple details (900 years old, 'hundreds' of bodies, 15 km inland) differ from SEELE I (eight hundred years, three thousand bodies); she is working from a partial leak.",
+      "needs": [
+        { "what": "The Hyperborea temple and its frozen decapitated dead, as found by the Nichirian expedition", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": true, "where": "Inside lies an ancient Nichirian temple, at least 900 years old ... hundreds of bodies" },
+        { "what": "Ishiski's civil conflict and the purged intelligence director Prusakov, whose loyalists are the 'communists' in the officer list", "from": "unknown", "hard": false, "where": "those still with loyalties towards Prusakov's cause" }
+      ],
+      "gives_away": [
+        { "what": "The Hyperborean temple's contents and that Nichirin is guarding it, revealed to a foreign power", "of": "beyond-the-northern-wall" }
+      ],
+      "sets_up": [
+        { "what": "A foreign state (Ishiski) now knows about the temple and is a Majesty client; the Maiden's 'customer' interested in an assault on Malkuth", "used_by": "majesty/s1e01-invisible" },
+        { "what": "Rosa Incorporated as the logistics front and the name 'Agentstvo'", "used_by": "meetings/rosa-industries-and-subsidiaries-genosa" }
+      ],
+      "after": "in-my-beginning-is-my-end/s1e06-in-my-end-is-my-beginning",
+      "before": "majesty/s1e01-invisible",
+      "place_why": "It is dated the day before Majesty s1e01, whose new customer and Malkuth plan it sets up, and it needs the Hyperborea run before it.",
+      "tier": "recommended",
+      "why": "It explains who the customer is in Majesty s1e01 and how the leak about Malkuth began, but the main plot can be followed without it."
+    },
+    {
+      "id": "meetings/seele-i-after-the-knowledge-what-forgiveness",
+      "about": "In Seele's red-lit chamber Shogun Masashi Miyamoto asks Spymaster Katsuragi, Dr Shinazugawa and General Takahashi what to do with Malkuth, the Hyperborean massacre site. He orders the bodies reburied in Tohanto, and they persuade him to keep the site, fund two years of institute research and garrison it with two Kagemusha units (200 operatives) and a sub-fleet, with Seele given operational autonomy and weekly briefings.",
+      "date_note": "Exact: 12:35, 13 June 1928.",
+      "needs": [
+        { "what": "The Hyperborea expedition, Imperial Site H-041 (Malkuth), the bodies and the emperors' remains", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": true, "where": "Imperial Site H-041, designated Malkuth. The temple complex beneath the ice." },
+        { "what": "Who Masashi is as Shogun and that his father ruled before him", "from": "nichirin/s1e01-june-fifth", "hard": true, "where": "Your father would have left them." },
+        { "what": "Kanade Tachibana as Chief Historian who recommended reburial", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": false, "where": "I've accepted a recommendation from her, regarding the bodies" },
+        { "what": "Elysian and Daedalus interest in the site", "from": "beyond-the-northern-wall/s1e04-here-sighs-and-laments", "hard": false, "where": "The Elysians have already shown interest, and Daedalus operates with its own agenda" }
+      ],
+      "gives_away": [
+        { "what": "What Malkuth holds (about three thousand Tohantan dead, imperial records of genocide, the emperors' remains moved to the Imperial Archive) and what Nichirin decided to do with it", "of": "beyond-the-northern-wall" }
+      ],
+      "sets_up": [
+        { "what": "The reinforced Seele and Kagemusha garrison at Malkuth with two years of institute research and a sub-fleet at base camp", "used_by": "beyond-the-northern-wall/s2e01-whats-past-is-prologue" },
+        { "what": "Seele's grant of operational autonomy under weekly briefing, the basis of later Seele decisions (guess: where the later SEELE meetings pick up)", "used_by": "meetings/seele-ii-the-four-headed-dragon" },
+        { "what": "Reburial of the Tohantan dead in Tohanto and the public disclosure problem", "used_by": "unknown" }
+      ],
+      "after": "nichirin/s1e04-time-for-you-and-time-for-me",
+      "before": "nichirin/s1e05-teach-us-to-care-and-not-to-care",
+      "place_why": "Same day as Nichirin s1e04 and it follows the Hyperborea arc, so it fits at the opening of Nichirin season 1, before the Shogun is shown living with the decision.",
+      "tier": "recommended",
+      "why": "It is the room where Nichirin chose to fortify Malkuth and give Seele its freedom, which the Hyperborea series and later Seele meetings rest on, but the episodes restate the outcome."
+    },
+    {
+      "id": "meetings/an-unexpected-meeting",
+      "about": "Binkowicz's enforcer Joseph Krul and his Golden Legionnaires inspect the Maiden in White's compound in the Shivonese desert. Krul tries to impose Shivonese troops there, the Maiden threatens him, and after the retcon marker the two talk through the inspection and the Maiden resolves to plant insiders and arm separatists in Shivon.",
+      "date_note": "September 1928 with no day. The final lines (Elwood spotted rushing to the Foreign Ministry, operative failed to report) fit the failed attack on Elwood on 9 September, so about 9 to 10 September.",
+      "needs": [
+        { "what": "Shivon's deal with the Maiden: B-26 blueprints for a base and government backing", "from": "meetings/a-stormy-encounter", "hard": true, "where": "The equipment blueprints we provided your government were a simple taste" },
+        { "what": "The attempt on Elwood in Nexus", "from": "george-elwood/s1e05-neighborhood-threat", "hard": false, "where": "Is Elwood dead? ... Our operative has failed to report in." },
+        { "what": "Krul as Binkowicz's right-hand enforcer", "from": "unknown", "hard": false, "where": "Joseph Krul, now Binkowicz's right-hand enforcer" }
+      ],
+      "gives_away": [
+        { "what": "The Maiden in White is Cassandra Conway (the narration slips and calls her 'Conway' in the retcon section), tied to Kurotowa and the attempt on Elwood", "of": "george-elwood" }
+      ],
+      "sets_up": [
+        { "what": "Majesty/Icarus treats Shivon as its base, plans to plant insiders and arm Shivonese separatists if watched, and aims for land in Ishiski", "used_by": "unknown" },
+        { "what": "Krul's knowledge of the 'gestaltist end goals' and Shivon's wariness of the Maiden before Binkowicz's later dealings", "used_by": "meetings/ambarino-meeting" }
+      ],
+      "after": "george-elwood/s1e06-anyway-anyhow-anywhere",
+      "before": "meetings/daedalus-i-an-invisible-war",
+      "place_why": "It must follow Elwood's interrogation episode, which names the Director, so its slip of Conway's name spoils nothing, and it precedes Daedalus's reaction on 23 September.",
+      "tier": "optional",
+      "why": "Part of it is marked as retconned by its own author and it shows only friction between Shivon and Majesty that the Ambarino Meeting restates."
+    },
+    {
+      "id": "meetings/daedalus-i-an-invisible-war",
+      "about": "On the 99th floor of Dynamo Tower in Axiom, Archer Maine, Elwood and Snipes brief Daedalus's international board. Elwood reports what the captured assassin said: the enemy is called MAJESTY, it has one central base, and its Director is Elysian naval intelligence agent Cassandra Conway, whose death was faked. The board agrees to tighten security and Maine plans to merge all Elysian military and foreign intelligence under Elwood.",
+      "date_note": "",
+      "needs": [
+        { "what": "The attack on Elwood, the captured assassin and his death in custody", "from": "george-elwood/s1e06-anyway-anyhow-anywhere", "hard": true, "where": "On the 9th of this month, I was met by an assassin hiding in my apartment in Nexus." },
+        { "what": "Agent Langley's assassination and the 'Daedalus sends its regards' message", "from": "unknown", "hard": false, "where": "prior to Agent Langley's assassination" },
+        { "what": "What Daedalus is and Archer Maine's place in it", "from": "archer-maine/s1e02-the-unknown-soldier", "hard": false, "where": "Archer Maine: Ladies and Gentlemen, thank you for your swift and succinct response to my call for a general meeting." },
+        { "what": "The Hyperborea facility Daedalus wants guarded", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": false, "where": "our facility in Hyperborea" }
+      ],
+      "gives_away": [
+        { "what": "Conway is Majesty's Director and her death was faked", "of": "george-elwood" }
+      ],
+      "sets_up": [
+        { "what": "Merger of Elysian military and foreign intelligence agencies under Elwood, with Snipes keeping internal security", "used_by": "unknown" },
+        { "what": "Daedalus's decision to treat Majesty as an internal rogue element and to watch Hyperborea, Shinkeisei and government targets", "used_by": "meetings/george-elwood-under-pressure" },
+        { "what": "Agents sent to Shinkeisei by Kaji Yanagawa to protect targets", "used_by": "unknown" }
+      ],
+      "after": "meetings/an-unexpected-meeting",
+      "before": "meetings/george-elwood-under-pressure",
+      "place_why": "It follows the interrogation on the 16th and the Majesty compound scene, and precedes Elwood taking the same warning to Nichirin on 23 November.",
+      "tier": "recommended",
+      "why": "It is the room where Daedalus learns who the enemy is and decides the response; the George Elwood series carries Elwood's findings but not the board's decision."
+    },
+    {
+      "id": "meetings/george-elwood-under-pressure",
+      "about": "At the Elysian embassy in Shinkeisei, Elwood (with his dog Olli as noise cover) briefs Kanade Tachibana: Majesty, militaristic Gestaltism, Conway as Director, a 500 million bounty, and Goro Kurotowa as her lieutenant. Tachibana is unmoved and hints that Nichirin has dealt with what lay in Hyperborea; Elwood leaves the embassy and a car bomb throws him across the gardens.",
+      "date_note": "Header says 23 November 1928, but the closing narration speaks of the 'frigid air of early November'. Same day as the Saint Testudera Summit, which happens at the same hour in Nexus, and as the setting of George Elwood s1e07.",
+      "needs": [
+        { "what": "Elwood's captured assassin and the Conway reveal", "from": "george-elwood/s1e06-anyway-anyhow-anywhere", "hard": true, "where": "I managed to extract the name of their organization's Director" },
+        { "what": "Tachibana's earlier meeting with Conway, who tried blackmail and 'died' the day after", "from": "nichirin/s1e01-june-fifth", "hard": false, "where": "I thought so when she 'died' the day after meeting me." },
+        { "what": "What Elwood and Tachibana saw in Hyperborea and the Admiral's drinking", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": false, "where": "You saw the bodies, she made the decisions that created them." }
+      ],
+      "gives_away": [
+        { "what": "Elwood is hit by a car bomb on leaving the embassy", "of": "george-elwood/s1e07-who-will-love-aladdin-sane" }
+      ],
+      "sets_up": [
+        { "what": "Nichirin is handed Conway's file and Kurotowa's, with a 500 million bounty", "used_by": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues" },
+        { "what": "The car bomb that puts Elwood in hospital and sets off the Politburo's reaction", "used_by": "george-elwood/s1e07-who-will-love-aladdin-sane" },
+        { "what": "Tachibana's promise to warn Elwood within 48 hours if Kurotowa surfaces in Nichirin", "used_by": "unknown" }
+      ],
+      "after": "meetings/daedalus-i-an-invisible-war",
+      "before": "meetings/the-e-s-u-saint-testudera-summit",
+      "place_why": "Its last scene is the bomb whose aftermath opens George Elwood s1e07, so it must come directly before that episode, with the Testudera Summit alongside it.",
+      "tier": "recommended",
+      "why": "It gives the Nichirin side of the Majesty warning and shows the bombing that George Elwood s1e07 starts from, without adding a decision the later stories depend on."
+    },
+    {
+      "id": "meetings/the-e-s-u-saint-testudera-summit",
+      "about": "In Nexus, Archer Maine, Elias Gray and General Malloran receive the Empreza of Saint Testudera, Carina Raiz de Fuerza, and her deputy Tomas Montoya. They agree a Treaty of Mutual Assistance with embassies, Elysian naval ports on Lecama and Fuerteventura, and Testuderan scientists for Elysia's secret fission programme ('Atom Towns'); mid-meeting Maine is told Elwood has been car-bombed and moves to call the Politburo.",
+      "date_note": "Same day and hour as George Elwood: Under Pressure and the bombing in George Elwood s1e07.",
+      "needs": [
+        { "what": "Elwood, the Majesty threat and why he is being watched", "from": "meetings/daedalus-i-an-invisible-war", "hard": false, "where": "Is this about the meeting scheduled for Elwood?" },
+        { "what": "Archer Maine, Elias Gray and Arianne Malloran and the Unity State's founding", "from": "archer-maine/s1e02-the-unknown-soldier", "hard": false, "where": "Elias Gray: I was dragged out of prison after having my left eye gouged out" }
+      ],
+      "gives_away": [
+        { "what": "Elwood is hit by a car bomb", "of": "george-elwood/s1e07-who-will-love-aladdin-sane" }
+      ],
+      "sets_up": [
+        { "what": "Elysian-Testuderan alliance, Elysian bases on Lecama and Fuerteventura, and Testuderan scientists in the nuclear programme", "used_by": "e-s-u/s1e01-a-day-at-the-races" },
+        { "what": "Maine's plan to keep the car bomb and MAJESTY from Congress and to bring the Politburo in first", "used_by": "meetings/ambarino-meeting" },
+        { "what": "Elysia's plan to bring fission research forward to the early 1930s (guess for the later user)", "used_by": "unknown" }
+      ],
+      "after": "meetings/george-elwood-under-pressure",
+      "before": "george-elwood/s1e07-who-will-love-aladdin-sane",
+      "place_why": "It runs at the same hour as Elwood's embassy meeting and ends with the news of the bomb, so it sits between that meeting and George Elwood s1e07.",
+      "tier": "recommended",
+      "why": "It sets up the Testudera alliance, the island ports and the fission programme that the E.S.U. series take as given, but the main plot does not stop without it."
+    },
+    {
+      "id": "meetings/rosa-industries-and-subsidiaries-genosa",
+      "about": "The Maiden in White meets Genosa's foreign minister Bartek Kaminiski at the Ministry in Szerencsehely, drops the logistics pretence and offers her mercenary and espionage firm. Kaminiski agrees to a branch office in Genosa and signs; she thanks him for 'signing on with Icarus'.",
+      "date_note": "4 December 1928, though it could belong just after the Ambarino Meeting if its 'Icarus' name is later; the text itself gives no sign of that.",
+      "needs": [
+        { "what": "Rosa Industries as the Maiden's logistics front", "from": "meetings/insr-e-s-u-meeting", "hard": false, "where": "Rosa Industries is here to offer affordable transport contracts" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "The Icarus branch office in Szerencsehely and Genosa's contract with it", "used_by": "meetings/icarus-genosa-meeting" },
+        { "what": "The warning that Genosa would be punished if it exposed Icarus, which the Maiden invokes by phone", "used_by": "meetings/genosan-invasion-of-the-thorne-peace-talks" }
+      ],
+      "after": "e-s-u-one-offs/alyssa-traton-eyes-without-a-face",
+      "before": "nichirin/s1e09-the-hollow-men",
+      "place_why": "It falls on 4 December, between Alyssa Traton and Nichirin s1e09, and it precedes the May 1929 Icarus contract.",
+      "tier": "optional",
+      "why": "It concerns Genosa, a side nation, and only starts the Icarus branch that later meetings show in full."
+    },
+    {
+      "id": "meetings/the-danube-conference",
+      "about": "In Szerencsehely, Genosa's Kaminiski and Arlbern's Leon von Bach negotiate over Genosan taxation of ships on the Danube. Kanade Tachibana, arriving late for the Shogunate, passes von Bach a note that inspection is a selective blockade; Genosa drops the tax and instead gets routine inspection rights, which Arlbern accepts.",
+      "date_note": "The 'set in' date (December 1928) is wrong: von Bach cites 'the Invasion of The Thorne' as past, and the Thorne invasion is 1929 (Operation War Pig; peace talks 27 October 1929). It is also consistent with the Arlbern demand to stop Danube taxes at those talks. Best guess: late 1929 to early 1930, after the peace talks.",
+      "needs": [
+        { "what": "Genosa's false-flag invasion of the Thorne and its consequences for Arlbern", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": true, "where": "First the Invasion of The Thorne, then the announcement of the building of the Danube Wall and Dam" },
+        { "what": "Who Kaminiski is and Genosa's relation to the Pentapartite states", "from": "meetings/icarus-genosa-meeting", "hard": false, "where": "states associated with the Pentaparite Pact will be attending" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Genosa's ship-inspection regime on the Danube replacing taxation, later raised as an 'aggressive action' of Genosa", "used_by": "meetings/the-interview" }
+      ],
+      "after": "meetings/genosan-invasion-of-the-thorne-peace-talks",
+      "before": "",
+      "place_why": "The text treats the Thorne invasion and its settlement as past, so it follows the peace talks regardless of its listed date.",
+      "tier": "optional",
+      "why": "It concerns two side nations over a river dispute and has only a cameo from the Shogunate's representative."
+    },
+    {
+      "id": "meetings/ambarino-meeting",
+      "about": "At a meeting of the Elyrian Doctrine members, Archer Maine accuses Shivon of harbouring MAJESTY and stealing the B-26 Scimitar, and moves under Article 2 to make demands: 50 billion chits in reparations, return of files, decommissioning of copied designs, trial of Majesty-linked officials and questioning of Binkowicz, and help suppressing Majesty. Hollosend's King George Windmor softens the reparations and the Doctrine adopts the amended list for Shivon.",
+      "date_note": "Year only (1929). Maine says Shivon's telegram came on 'the 4th of January of this year', so it is after 4 January 1929, and Elwood is still hospitalised, so most likely January to March 1929. The Unity State has just rejoined the Elyrian Doctrine.",
+      "needs": [
+        { "what": "The Maiden's deal with Binkowicz and the B-26 blueprints", "from": "meetings/a-stormy-encounter", "hard": true, "where": "a Shivonite bomber schematic dated to 1928, which was practically a 1-1 match to ... our own B-26 Scimitar" },
+        { "what": "MAJESTY, Conway, and the car bomb on Elwood", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": true, "where": "an attempted carbombing which has left the chief of our Military Intelligence Service hospitalized" },
+        { "what": "Shivon's offer on 4 January to help find Majesty", "from": "unknown", "hard": false, "where": "an unprompted telegram from the Order of Shivon" },
+        { "what": "Hollosend's King Windmor and the Elyrian Doctrine bloc", "from": "unknown", "hard": false, "where": "George Windmor: Welcome gentleman." }
+      ],
+      "gives_away": [
+        { "what": "Shivon admits openly to working with MAJESTY, and the Unity State publicly discloses Majesty for the first time", "of": "majesty" }
+      ],
+      "sets_up": [
+        { "what": "A Doctrine-approved ultimatum on Shivon (reparations by commission, return of stolen designs, trials, Binkowicz questioned) and the threat of blockade and war if refused (guess for the later war: the 1930 Shivon war room)", "used_by": "war-room/operation-midnight-lightning" },
+        { "what": "The public exposure of MAJESTY as a terrorist organisation by the Unity State", "used_by": "majesty/s1e02-union-of-the-snake" }
+      ],
+      "after": "resistance/s1e02-afterthought",
+      "before": "majesty/s1e02-union-of-the-snake",
+      "place_why": "It must follow Elwood's bombing and the Shivon material of early 1929 and precede Majesty s1e02 (4 February 1929).",
+      "tier": "recommended",
+      "why": "It is the room where Elysia and the Doctrine decide how to treat Shivon's alliance with Majesty, which later conflicts depend on, but the stories restate the result."
+    },
+    {
+      "id": "war-room/operation-war-pig",
+      "about": "Icarus, hired by Genosa, tries a false-flag raid in the Thorne: smuggled propaganda, men in Thornean uniform burning Genosan-minority towns, sabotage charges on bridges and power stations. Dice have the paper trail uncovered, the radio mines mostly fail and about half the 250 operatives who got in are lost, and the Thorne, Vostokiya and Arlbern each trace it to Genosa and Rosa Industries.",
+      "date_note": "Year only (1929); the war room's own roll text says '1930' at several points. After the 23 May 1929 contract and before the 27 October 1929 peace talks, most likely summer to early autumn 1929.",
+      "needs": [
+        { "what": "The contract that sets the operation: Icarus's deal with Genosa, uniforms, newspapers and sabotage", "from": "meetings/icarus-genosa-meeting", "hard": true, "where": "Under contract from the Republic of Genosa, the former Elysian Special Reconnaissance Service No.12" }
+      ],
+      "gives_away": [
+        { "what": "The false flag fails: Genosa invades, the Thorne holds, and about 120 Icarus operatives are lost to custody or death", "of": "meetings/genosan-invasion-of-the-thorne-peace-talks" }
+      ],
+      "sets_up": [
+        { "what": "The Thorne, Arlbern and Vostokiya learn the false flag came from Genosa through Rosa Industries, and 120 Icarus agents are in Thornean custody", "used_by": "meetings/genosan-invasion-of-the-thorne-peace-talks" },
+        { "what": "An untouched sabotage network left in the Thorne", "used_by": "unknown" }
+      ],
+      "after": "meetings/icarus-genosa-meeting",
+      "before": "meetings/genosan-invasion-of-the-thorne-peace-talks",
+      "place_why": "It executes the 23 May contract and has to be read before the peace talks that refer to War Pig by name.",
+      "tier": "optional",
+      "why": "It is a dice game over a side nation's invasion, and the peace talks restate what the main story needs from it."
+    },
+    {
+      "id": "meetings/icarus-genosa-meeting",
+      "about": "Icarus's Special Agent Goro Kurotowa meets Genosa's Bartek Kaminiski in the Rosa Industries branch office. Kaminiski wants the Thorne's government overthrown; Kurotowa talks him into a false flag with Genosan-minority harassment, smuggled newspapers and sabotage, paid for in two destroyers and possibly a submarine, and they sign a contract.",
+      "date_note": "",
+      "needs": [
+        { "what": "Icarus as Majesty's trading name and the branch office it opened in Genosa", "from": "meetings/rosa-industries-and-subsidiaries-genosa", "hard": false, "where": "Rosa Industries, Special Logistics Division" },
+        { "what": "Who Kurotowa is, the Maiden's right-hand man", "from": "meetings/george-elwood-under-pressure", "hard": false, "where": "Special Agent Kurotowa: Please, do make yourselves comfortable." }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "The false-flag plan against the Thorne and the two-destroyer payment", "used_by": "war-room/operation-war-pig" },
+        { "what": "Genosa's later claim that it could not deliver the ships promised to Icarus", "used_by": "meetings/genosan-invasion-of-the-thorne-peace-talks" }
+      ],
+      "after": "wyndham-abbey/s1e02-the-price-of-betrayal",
+      "before": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues",
+      "place_why": "It is dated 23 May 1929, just after Wyndham Abbey s1e02 and before the Kurotowa one-off of 5 June.",
+      "tier": "optional",
+      "why": "It shows how a side nation hired Majesty, but the War Pig and peace talks entries carry what the main story takes from it."
+    },
+    {
+      "id": "meetings/genosan-invasion-of-the-thorne-peace-talks",
+      "about": "At the Thornean defence headquarters in Rozai, President Alardescu, Archduke Leopold of Arlbern and Vostokiya's Alexeev dictate terms to Genosa's Kaminiski on the day General Gyula is killed by a car bomb: annexation, reparations of about 6.3 billion, an army cap of 300,000, and Arlbern keeping Fehervaros and Sombathar. Kaminiski takes a call from the Maiden in White, who warns him and confirms Icarus, and he tells the table that Icarus and Rosa Industries ran the false flag.",
+      "date_note": "Exact: 27 October 1929.",
+      "needs": [
+        { "what": "Operation War Pig, the Genosan false flag and Icarus's role", "from": "war-room/operation-war-pig", "hard": true, "where": "Full disclosure of Operation War Pig, every name in the chain of command" },
+        { "what": "The Maiden in White and her Genosa contract", "from": "meetings/icarus-genosa-meeting", "hard": false, "where": "Maiden in White: Have you signed anything yet?" },
+        { "what": "Genosa's invasion of the Thorne and who the Mizuhara Pentapartite members are", "from": "unknown", "hard": false, "where": "Archduke, Arlbern is a member of the Mizuhara Pentapartite, correct?" }
+      ],
+      "gives_away": [
+        { "what": "Genosa's General Gyula is dead, assassinated by Icarus, and Kaminiski takes over", "of": "turulia" }
+      ],
+      "sets_up": [
+        { "what": "Icarus is identified to the Thorne and Arlbern, and Arlbern telegraphs the Pentapartite at Veynach about it", "used_by": "meetings/1st-conference-of-alemannian-nations" },
+        { "what": "Genosa shrinks and is occupied under Thornean and Arlbernian oversight, with Arlbern holding Fehervaros and Sombathar", "used_by": "meetings/the-interview" },
+        { "what": "Nichirin's later hunt for Icarus and the link between Icarus and MAJESTY", "used_by": "meetings/seele-ii-the-four-headed-dragon" }
+      ],
+      "after": "majesty/s1e03-ordinary-world",
+      "before": "majesty/s1e04-friends-of-mine",
+      "place_why": "It is dated 27 October 1929, between Majesty s1e03 (21 October) and s1e04 (5 November), and Seele II on 10 November leans on it.",
+      "tier": "recommended",
+      "why": "It is where Icarus is exposed to the Pentapartite and Genosa's defeat is settled, which the Alemannian conferences and Seele II treat as known."
+    }
+  ],
+  "notes": [
+    "The Danube Conference's listed date (December 1928) is contradicted by its text, which cites the Thorne invasion as past. It belongs after the 27 October 1929 peace talks, probably late 1929 to spring 1930.",
+    "An Unexpected Meeting contains its own header 'Everything until Krul leaving is retconned. They end up finishing the discussion and Krul ends up heading back.' Treat the first half as discarded text; the second half names the Maiden as 'Conway'.",
+    "Binkowicz is called 'Director Joseph Binkowicz' in the narration of A Stormy Encounter and 'Thomas Binkowicz' in the dialogue tags; the enforcer is Joseph Krul. The text does not settle which is the right first name.",
+    "A Stormy Encounter, INSR-E.S.U. Meeting, An Unexpected Meeting, Rosa/Genosa and Icarus-Genosa are all the Maiden in White working her intelligence-broker business; they form a chain of Majesty's growth before Majesty s1e01 and the Ambarino Meeting.",
+    "Daedalus I says Conway's body was found in Nexus harbour; Under Pressure has Tachibana say she 'died' the day after they met and that death is easy to fake when the body burns, and George Elwood s1e06 says she was burned to death. The sources differ on how the death was staged.",
+    "Under Pressure and the Saint Testudera Summit both end on the same car bomb and happen the same afternoon (23 November 1928); George Elwood s1e07 is the hospital aftermath. Under Pressure's closing line gives 'early November'.",
+    "The Ambarino Meeting has stray fragments ('?' and 'I am back') and an undated header; it is best read as a rough log. Its tracking of 'this year' (4 January) places it in 1929, not later.",
+    "Operation War Pig's roll text speaks of '1930' internal security though the war is 1929; the war room's own time labels are unreliable.",
+    "The Genosan false-flag (Icarus contract, War Pig, peace talks) is the only part of the Genosa material that the main line leans on, through the Alemannian conferences, Seele II and the Interview; the Rosa/Genosa and Danube entries are background."
+  ]
+}

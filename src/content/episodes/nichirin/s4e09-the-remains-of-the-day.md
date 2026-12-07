@@ -281,7 +281,7 @@ At the bottom, three lines about the Kochōrin Constabulary Benevolent Associati
 
 And along the top of the sheet, underlined once:
 
-```
+```label
 Sgt. Tsuchiya, Karihira.
 ```
 

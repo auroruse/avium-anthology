@@ -22,17 +22,20 @@ const latest = [...episodes].sort((a, b) => b.data.posted.localeCompare(a.data.p
 
 // Thickness is the word count. Every book is the same height.
 const most = Math.max(...shelf.map((s) => s.words));
-const books = await Promise.all(shelf.map(async (s) => {
+// The shelf's list names its books by importance. They stand from the middle out: the first in the middle, the rest to its left and right in turn.
+const stood = shelf.reduce((row, s, i) => (i % 2 ? [s, ...row] : [...row, s]), []);
+const books = await Promise.all(stood.map(async (s) => {
   const n = nation(s.nation), h = 1;
   return {
     id: s.id, name: s.name, nation: n.name, flag: n.flag, years: years(s.from, s.to), count: s.episodes.length,
     href: url(`/${s.id}/`), words: count(s.words),
     still: s.cover && { src: s.cover.mid, w: s.cover.w, h: s.cover.h }, thumb: s.cover?.thumb,
     // Its own cover, when it has one: the picture, and the cloth colour read from it.
-    art: covers[s.id] && url(covers[s.id].src), spine: s.spine || {}, cloth: covers[s.id]?.cloth ?? s.cloth ?? await cloth(s.id, s.cover?.raw.replace(/\.webp$/, '-thumb.webp')),
+    art: covers[s.id] && url(covers[s.id].src), spine: s.spine || {}, cloth: s.cloth ?? covers[s.id]?.cloth ?? await cloth(s.id, s.cover?.raw.replace(/\.webp$/, '-thumb.webp')),
     h, t: +(0.058 + 0.2 * Math.sqrt(s.words / most)).toFixed(4),
   };
 }));
+const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its middle book
 ---
 <Base at="/">
   <main>
@@ -47,13 +50,13 @@ const books = await Promise.all(shelf.map(async (s) => {
         <div class="well"></div>
         <div class="at wrap">
           <p class="facts">
-            <span class="what" data-f="name">{books[0].name}</span>
+            <span class="what" data-f="name">{opens.name}</span>
             <span class="who" data-f="nation"></span>
             <span class="num" data-f="years"></span>
             <span class="num caps" data-f="count"></span>
             <span class="num caps" data-f="words"></span>
           </p>
-          <p class="go"><a class="read" href={books[0].href} data-f="read">Read</a></p>
+          <p class="go"><a class="read" href={opens.href} data-f="read">Read</a></p>
         </div>
         <img class="ghost" alt="" hidden />
       </div>
@@ -70,7 +73,7 @@ const books = await Promise.all(shelf.map(async (s) => {
           {latest.map((x, i) => (
             <li><a class:list={['shot', { on: !i }]} href={x.to} data-key={x.key} aria-label={x.d.title} draggable="false">
               {x.pic
-                ? <img src={x.pic.mid} srcset={`${x.pic.mid} 800w, ${x.pic.src} ${x.pic.w || 1600}w`} sizes="(max-width: 860px) 86vw, 62vw" alt="" loading="lazy" draggable="false" />
+                ? <img src={x.pic.mid} srcset={x.pic.set} sizes="(max-width: 860px) 86vw, 40vw" alt="" loading="lazy" draggable="false" />
                 : <span class="card">{x.d.title}</span>}
             </a></li>
           ))}
@@ -109,7 +112,7 @@ const books = await Promise.all(shelf.map(async (s) => {
      and is the page itself where the shelf cannot be drawn. */
   .shelf { position: relative; height: 100svh; overflow: clip; }
   .stage { position: relative; height: 100svh; overflow: hidden; will-change: transform; padding-top: var(--bar); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
-  .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; mask-image: linear-gradient(90deg, #0000, #000 10%, #000 90%, #0000); }
+  .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; }
   .stage > canvas.over { cursor: pointer; }
   .stage > canvas.held { cursor: grabbing; }
   .stage > :not(canvas, .back, .ghost, .backdrop) { position: relative; opacity: 0; transition: opacity 1s ease 0.2s; }
@@ -118,8 +121,8 @@ const books = await Promise.all(shelf.map(async (s) => {
   .back { position: absolute; inset: 0; overflow: hidden; opacity: 0.5; mask-image: linear-gradient(#0000 4%, #000 34%, #000 50%, #0000 76%); pointer-events: none; }
   .back i { position: absolute; inset: -12%; background: center / cover no-repeat; filter: blur(64px) saturate(1.35); opacity: 0; transition: opacity 1.1s ease; }
   .back i.on { opacity: 1; }
-  .titles { overflow: hidden; padding: clamp(14px, 3.4svh, 40px) 0 0; mask-image: linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000); pointer-events: none; }
-  .run { position: relative; column-gap: clamp(26px, 3.8vw, 72px); height: 1.2em; font-size: clamp(36px, min(4.5vw, 8.4svh), 74px); }
+  .titles { overflow: hidden; padding: clamp(14px, 3.4svh, 40px) 0 0; mask-image: linear-gradient(90deg, #0000, #000 var(--gutter), #000 calc(100% - var(--gutter)), #0000); pointer-events: none; }
+  .run { position: relative; column-gap: clamp(26px, 3.8vw, 72px); height: 1.2em; font-size: clamp(30px, min(3.4vw, 6.4svh), 60px); }
   .t { position: absolute; left: 0; top: 0; will-change: transform; display: grid; justify-items: center; font: 400 1em/1.2 var(--display); letter-spacing: -0.012em; white-space: nowrap; cursor: pointer; pointer-events: auto; }
   .t > * { grid-area: 1 / 1; font-weight: 400; }
   .t i { opacity: 0.44; }
@@ -127,6 +130,9 @@ const books = await Promise.all(shelf.map(async (s) => {
   .t.long.on b { animation: along 9s ease-in-out 0.9s infinite; }
   @keyframes along { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(var(--over)); } 75% { transform: translateX(calc(-1 * var(--over))); } }
   .well { pointer-events: none; }
+  /* The first screen runs to the page's edges, as the shelf does: the bar over it and the row under it keep only the gutter. */
+  html:not(.no-shelf) body:has(#shelf) .bar { padding-inline: var(--gutter); }
+  .shelf .at { width: auto; margin-inline: var(--gutter); }
   .at { display: flex; align-items: center; gap: 12px 28px; padding-bottom: clamp(16px, 3.4svh, 34px); pointer-events: none; }
   .at > * { pointer-events: auto; }
   .at .facts { margin: 0; flex: 1; min-width: 0; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), #0000); }
@@ -147,9 +153,9 @@ const books = await Promise.all(shelf.map(async (s) => {
   }
 
   /* Latest: the six newest episodes as a row of stills, one chosen. */
-  .latest { position: relative; background: var(--black); padding-top: clamp(56px, 10svh, 120px); overflow-x: clip; }
+  .latest { position: relative; background: var(--black); padding-top: clamp(40px, 7svh, 84px); overflow-x: clip; }
   .latest .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: clamp(22px, 4svh, 44px); }
-  .latest h2 { font: 400 clamp(64px, 10vw, 148px)/0.86 var(--display); letter-spacing: -0.02em; }
+  .latest h2 { font: 400 clamp(30px, 3.4vw, 48px)/1 var(--display); letter-spacing: -0.01em; }
   .turn { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 14px; }
   .turn span { margin-right: 10px; }
   .turn button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--text); transition: background 0.2s, border-color 0.2s, opacity 0.2s; }
@@ -157,7 +163,7 @@ const books = await Promise.all(shelf.map(async (s) => {
   .turn button:disabled { opacity: 0.3; cursor: default; }
   .reel { position: relative; display: flex; gap: clamp(12px, 1.6vw, 22px); transition: transform 0.8s var(--ease); will-change: transform; touch-action: pan-y; user-select: none; }
   .reel.held { transition: none; cursor: grabbing; }
-  .reel li { flex: none; width: 62%; }
+  .reel li { flex: none; width: 40%; }
   .shot { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); opacity: 0.36; transition: opacity 0.5s var(--ease); }
   .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
   .shot .card { display: grid; place-items: center; height: 100%; padding: 8%; font: 400 clamp(26px, 3.4vw, 52px)/1.05 var(--display); text-align: center; }
@@ -168,7 +174,7 @@ const books = await Promise.all(shelf.map(async (s) => {
   .one { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; gap: 24px 44px; align-items: start; padding-top: 24px;
     opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
   .one.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.55s 0.18s, transform 0.7s var(--ease) 0.18s; }
-  .one h3 { font: 400 clamp(30px, 3.3vw, 48px)/1.04 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+  .one h3 { font: 400 clamp(24px, 2.4vw, 34px)/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
   .one .of { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--text-2); font-size: 14px; }
   .one .of img { height: 12px; width: auto; }
   .lede { font: 400 17px/1.55 var(--read); color: var(--text-2); max-width: 36em; }

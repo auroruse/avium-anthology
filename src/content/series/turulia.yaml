@@ -1,3 +1,4 @@
 name: "TURULIA"
+kind: side
 cloth: "#1f4a36"
 spine: { face: mono, ink: "#efe4c8", caps: true, track: 0.06 }

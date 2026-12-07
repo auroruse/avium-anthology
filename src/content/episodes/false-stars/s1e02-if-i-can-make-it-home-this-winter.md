@@ -1,5 +1,5 @@
 ---
-title: "If I Can Make it Home This Winter"
+title: "If I Can Make It Home This Winter"
 series: "false-stars"
 season: 1
 episode: 2
@@ -15,7 +15,7 @@ words: 1342
 discord: "1442935860663287849"
 ---
 
-|1923 SEP 15, KASSA GEN|
+# 1923 SEP 15, KASSA, TURULIA
 
 A man walks into his small shack in Kassa, receiving a greeting from his loving wife as she washes clothes with their son, János. He sighs and once his son turns away, his smile fades as he rests at the dining table. He stares desperately at the page he holds, hoping as if it wasn't true, or possibly not real.. But he knew this was obviously real life and the hard truth. He was going out to the warfront.
 
@@ -23,7 +23,7 @@ The monarchy had called upon working age men to volunteer their time to fight th
 
 ***
 
-|1924 NOV 4, OUT SKIRTS OF DOBREZLIEM GEN|
+# 1924 NOV 4, OUTSKIRTS OF DOBREZLIEM, TURULIA
 
 He opens his eyes, the daydreaming of the best day in his recent few months over. He rubbed his eyes, faint crumbs of dirt fall to the floor as he straightens up and balances himself on the unstable mud of the dirty trench. Its a dark and quite frankly, a rainy night on the warfront. 
 
@@ -35,7 +35,7 @@ Very sudden, catching some of the men off guard, a nearby general suddenly began
 
 ***
 
-|1924 NOV 5, OUTSKIRTS OF DOBREZLIEM GEN, EARLY MORNING|
+# 1924 NOV 5, OUTSKIRTS OF DOBREZLIEM, TURULIA, EARLY MORNING
 
 Instead of the early bright lights of day, the beautiful and plentiful sun rising to greet us with warmth, it is but artillery shells that greet us in the skies. The man is firing a machine gun towards the enemy trench, its so dark and the fog isint fog, but the smoke from the gunpowder and decimation thats happening all around. He doesnt expect to hit anyone, most soldiers fire in hopes of wounding another.
 

@@ -31,7 +31,7 @@ discord: "1451878423562817618"
 *Just as he was about to close his eyes however, he felt something brush his arm. He looked to see what it was, only to find one of the guards walking away from him, and a small piece of paper placed in his lap.*
 *He unfurled it and read it out to himself:*
 
-```
+```hand
 I'm a friend and I want to help you.
 You're due for execution later today. I've been ordered to participate
 That'll serve as your window of opportunity. I'll do my best to hit something else, and you'll play dead.

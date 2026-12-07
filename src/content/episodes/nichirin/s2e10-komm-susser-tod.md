@@ -351,7 +351,7 @@ He paused.
 
 Hideaki Katsuragi: The building performed as expected. The response time was within operational parameters.
 
-Masashi's voice on the line. Katsuragi listened. His face did not change. His face had never changed. This was the same composure, the same temperature he'd used to describe Kitta's faked death and the Niiyama Conference's success. He had been this the entire time.
+Masashi's voice on the line. Katsuragi listened. His face did not change. His face had never changed. This was the same composure, the same temperature he'd used to describe Kitta's faked death and the Tōhara Conference's success. He had been this the entire time.
 
 Hideaki Katsuragi: I'll have the full assessment on your desk within the hour. The response team is completing the site clearance. The ward perimeter is secured.
 

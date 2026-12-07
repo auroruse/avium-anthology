@@ -1,5 +1,5 @@
 ---
-title: "A New End"
+title: "Downfall: A New End"
 series: "downfall"
 season: 1
 episode: 1
@@ -10,7 +10,7 @@ set_from: "1930-12"
 set_to: "1930-12"
 tags: ["Sensitive Content"]
 banner: "/media/downfall/s1e01-a-new-end/banner.webp"
-cast: ["Side Character(s)", "Avraham Shimon"]
+cast: ["Missionary", "Shlomo & Brachi", "Tzipporah", "Abba", "Avraham Shimon"]
 words: 2448
 discord: "1531432412008153159"
 ---
@@ -29,7 +29,7 @@ Downfall | I. A New End
 
 *He passed a few soldiers marching through the streets, then crossed a plaza where the black-and-gold Shivonite flag flew. As he walked on, he bumped into a missionary from the Shivonite Nazarist Church, a small minority within the population.*
 
-Side Character(s): Missionary: “Oh—pardon me, sir. My apologies.”
+Missionary: Oh—pardon me, sir. My apologies.
 
 *The missionary hastily bent down to pick up the vegetables that had fallen out of the bag, but Avraham stopped him and gathered them himself.*
 
@@ -37,7 +37,7 @@ Avraham Shimon: There's no need, sir.
 
 *The missionary raised his hands and stepped back.*
 
-Side Character(s): Missionary: "My apologies once again, truly."
+Missionary: My apologies once again, truly.
 
 *Avraham squinted slightly and pointed a finger.*
 
@@ -45,23 +45,23 @@ Avraham Shimon: How old are you?
 
 *The missionary looked confused for a moment before responding.*
 
-Side Character(s): Missionary: “Seventeen. Why?”
+Missionary: Seventeen. Why?
 
 Avraham Shimon: Ah, that explains your inexperience in these sorts of matters.
 
 *The missionary exhaled sharply, and neither of them spoke for a few seconds before he took a pamphlet from his bag.*
 
-Side Character(s): Missionairy: "I need to give this to you."
+Missionary: I need to give this to you.
 
 Avraham Shimon: What's this?
 
-Side Character(s): Missionary: “It’s a pamphlet containing information about the Shivonite Nazarene Church. You'll need it someday.”
+Missionary: It’s a pamphlet containing information about the Shivonite Nazarene Church. You'll need it someday.
 
 *Avraham flipped the pamphlet over, examining and reading its contents.*
 
 Avraham Shimon: What for?
 
-Side Character(s): Missionary: “For salvation, of course. There’s no other way to God except through the Nazarene.”
+Missionary: For salvation, of course. There’s no other way to God except through the Nazarene.
 
 Avraham Shimon: Interesting.
 
@@ -69,7 +69,7 @@ Avraham Shimon: Interesting.
 
 Avraham Shimon: Alright, what now?
 
-Side Character(s): Missionary: “I’d advise you to read more about the church and discover the truth. You never know when your time might be up.”
+Missionary: I’d advise you to read more about the church and discover the truth. You never know when your time might be up.
 
 *Avraham pulled his sleeve free and gave a single nod, keeping his stoic posture.*
 
@@ -91,7 +91,7 @@ Avraham Shimon: I'll think about it.
 
 *He stepped into the apartment, where Tzipporah was waiting with a cup of tea. His two sons were busy playing with building blocks, while his father sat on the couch reading the newspaper. Shlomo, his older son, was eight, and Brachi, the younger, was four. Both boys squealed with delight when he came through the door.*
 
-Side Character(s): Shlomo & Brachi: "Abba!"
+Shlomo & Brachi: Abba!
 
 *Avraham’s public facade seemed to fade as a smile spread across his face. He knelt and outstretched his arms as they ran toward him.*
 
@@ -99,47 +99,47 @@ Avraham Shimon: There you are. Come here, both of you!
 
 *They both jumped into him, and he kissed them affectionately and ruffled their hair before standing up to hug and kiss Tzipporah.*
 
-Side Character(s): Tzipporah: “Shopping took a bit longer than usual, don’t you think?”
+Tzipporah: Shopping took a bit longer than usual, don’t you think?
 
 Avraham Shimon: Ah, there were a lot of good deals at the market. I couldn’t resist!
 
-Side Character(s): Either way, I'm glad you're home.
+Tzipporah: Either way, I'm glad you're home.
 
 *They shared one final kiss as Avraham set the groceries on the counter.*
 
-Side Character(s): Tzipporah: “Are you sure all of these are kosher?”"
+Tzipporah: “Are you sure all of these are kosher?”"
 
 Avraham Shimon: Honey, this is Shivon. Everything here is kosher!
 
 *Tzipporah gave a sly grin before taking the groceries out of the bag.*
 
-Side Character(s): Tzipporah: "Just checking..."
+Tzipporah: Just checking...
 
 *Tzipporah gathered the utensils to prepare the stew, while Avraham approached his father and extended a hand to him.*
 
 Avraham Shimon: Shalom, abba.
 
-Side Character(s): Abba: "Good to have you back, my son."
+Abba: Good to have you back, my son.
 
 *Avraham’s father rises steadily, sets the newspaper aside, and warmly takes his son’s hand.*
 
-Side Character(s): Abba: "What were the costs now?"
+Abba: What were the costs now?
 
 Avraham Shimon: They were about thirty two Hebrons.
 
 *Avraham’s father’s face fell at the news, and he slowly drew his hand back.*
 
-Side Character(s): Abba: "The prices are rising."
+Abba: The prices are rising.
 
 Avraham Shimon: I'm aware.
 
-Side Character(s): Abba: “Soon, the prices are going to rise so high that we won’t be able to afford any of this. What are we going to do?”"
+Abba: “Soon, the prices are going to rise so high that we won’t be able to afford any of this. What are we going to do?”"
 
 Avraham Shimon: We’re going to have to figure that out as a family, we always do. But for now, we need to enjoy this moment. We have food for us, and Tzipporah is going to turn it into a wonderful stew!
 
 *Avraham’s father muttered something in Krudisch—perhaps an “Oy vey,” though Avraham paid it no mind. For the next few hours, Avraham sat with his family and listened to the national radio, where Shneerson delivered his daily address. He spoke with the familiar cadence of certainty, invoking biblical prophecies Shivon was meant to fulfill, the proud legacy of their Hasmenionean past, and the unfinished work of the nationalist cause. But this time, the speech did not land the way it so often did. The words still carried the shape of conviction, but not its substance. They passed over him hollowly, as though each sentence had been carefully propped up like cardboard, all structure and no weight.*
 
-Side Character(s): Tzipporah: "The stew's ready."
+Tzipporah: The stew's ready.
 
 *Shlomo and Brachi squealed with delight as they made their way to the table. Avraham followed them as Tzipporah set bowls and spoons around the table. His father was the last to arrive, shuffling to his seat before helping himself to some bread.*
 
@@ -157,13 +157,13 @@ Avraham Shimon: First, we got to say the bracha.
 
 Avraham Shimon: That was the best thing I ever tasted, Tzipporah.
 
-Side Character(s): Tzipporah: "I think that too."
+Tzipporah: I think that too.
 
 *They both got under the covers.*
 
 Avraham Shimon: I’m going to have to wake up extra early tomorrow. A dealer came from across the country promising high-quality food at minimal prices. He’ll be gone by seven, according to his venue.
 
-Side Character(s): Tzipporah: “Let’s hope he doesn’t leave earlier than expected. Otherwise, your trip would have been for nothing. Goodnight, Avraham.”
+Tzipporah: Let’s hope he doesn’t leave earlier than expected. Otherwise, your trip would have been for nothing. Goodnight, Avraham.
 
 Avraham Shimon: Goodnight, Tzipporah.
 
@@ -177,7 +177,7 @@ Avraham Shimon: Goodnight, Tzipporah.
 
 Avraham Shimon: What the hell's going on!?
 
-Side Character(s): Tzipporah: "Maybe it's a massive storm."
+Tzipporah: Maybe it's a massive storm.
 
 Avraham Shimon: No, no. Storms don't act like this.
 
@@ -193,11 +193,11 @@ Avraham Shimon: WE GOTTA GET TO A SHELTER, AND QUICK!!!
 
 *Tzipporah quickly got out of her bed.*
 
-Side Character(s): Tzipporah: "I'll Get the kids-"
+Tzipporah: I'll Get the kids-
 
 *The two boys were found wailing hysterically in their bedroom. Toys had been knocked from the shelves by the tremors, and flashes of yellow flickered through the curtains. Tzipporah tried to calm them and guided them out of the apartment. Avraham’s father emerged from his room shirtless, looking bewildered.*
 
-Side Character(s): Abba: "What the hell's going on?!"
+Abba: What the hell's going on?!
 
 Avraham Shimon: We're under attack! Get to shelter NOW!
 
@@ -205,7 +205,7 @@ Avraham Shimon: We're under attack! Get to shelter NOW!
 
 Avraham Shimon: ABBA! Just leave it!
 
-Side Character(s): Abba: "We'll need it! Just go! I'm right behind you."
+Abba: We'll need it! Just go! I'm right behind you.
 
 ![](/media/downfall/s1e01-a-new-end/image-5.webp)
 
@@ -223,7 +223,7 @@ Side Character(s): Abba: "We'll need it! Just go! I'm right behind you."
 
 *He fiddled with it until he reached the national radio station, where a special announcement was underway.*
 
-```
+```radio
 -and as of this moment, we are under bombardment by Shogunate forces, marking the beginning of a war.
 All personnel are now being mobilized and prepared for immediate action. The situation is serious, and every available resource is being directed toward our defense and survival.
 
@@ -235,7 +235,7 @@ Godspeed, and may God help us all.
 
 *Brachi was crying again, and Tzipporah hurried to his side. Avraham’s father turned to him with a somber expression.*
 
-Side Character(s): Abba: “Stay strong, we will get through this together.”
+Abba: Stay strong, we will get through this together.
 
 *Avraham said nothing. He only stared into the distance, his mind elsewhere, understanding one thing with grim certainty: this was the beginning of the end of the Order.*
 

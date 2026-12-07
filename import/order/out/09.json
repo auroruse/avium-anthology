@@ -1,0 +1,265 @@
+{
+  "batch": 9,
+  "episodes": [
+    {
+      "id": "e-s-u/s1e01-a-day-at-the-races",
+      "about": "20 Sep 1929, Elvester: SIS chief Colonel Elwood is spirited from a Dunmaris racecourse to Wyndham Abbey by Sergeant Thomas Rook. He sits in on the interrogation of Earl Huntington, who names a shadowy 'Markus' and a shipment of explosives and machine guns bought through the SS Champagne, and Elwood asks Rowan and Rook about Conway and possible MAJESTY ties.",
+      "needs": [
+        { "what": "Who Conway and MAJESTY are: Elwood calls her a former intelligence operative and the 'Director' of MAJESTY, and treats MAJESTY as his own country's terrorist problem", "from": "majesty", "hard": false, "where": "Elwood to Rowan: 'Have any of the interrogated mentioned a woman named Conway?'" },
+        { "what": "Wyndham Abbey, its staff (Rowan, Wesley, Rook) and the April 2nd bombings task force; the episode re-introduces the cast but this is the series it continues", "from": "wyndham-abbey", "hard": false, "where": "the whole episode; 'K2's well of talent had dried up ... due to the Abbey's continuous attacks' leans on a-thousand-cuts/k2 (my guess at the source)" },
+        { "what": "Why Elwood is covered in bandages and what happened to him in Shinkeisei", "from": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "hard": false, "where": "'having a person covered in bandages walk into the venue'; 'Certainly have the scars to prove it'. The exact source episode is my guess; the injury is shown in the later-set e-s-u s1e04 and s1e09" }
+      ],
+      "gives_away": [
+        { "what": "That Conway is MAJESTY's Director and a former Elysian intelligence officer, stated flatly by Elwood", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "George Elwood", "with": "george-elwood", "how": "central" },
+        { "name": "Wyndham Abbey, Director-General Rowan, Commodore Wesley, Sergeant Thomas Rook", "with": "wyndham-abbey", "how": "central" },
+        { "name": "Sergeant Thomas Rook", "with": "blue-moon", "how": "appears" },
+        { "name": "Conway and MAJESTY", "with": "majesty", "how": "mentioned" },
+        { "name": "K2 (Elvesterian intelligence)", "with": "a-thousand-cuts", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It opens the Elysian-Elvesterian joint hunt for the April 2nd bombers and sets up the Elwood/Conway chase that later episodes pay off, but the leads (Markus, Champagne, Blackstone Valley) are not resolved in this batch."
+    },
+    {
+      "id": "e-s-u/s1e02-thats-life",
+      "about": "15 Nov 1929, Axiom: Blue Moon (Sebastian Henderson and Amber Gripen) finish their world tour, then confront Archer Maine and Elwood in the VIP box. Amber furiously denounces the spying on them and the two walk out, with Amber calling herself 'Ms. Henderson'.",
+      "needs": [
+        { "what": "That Sebastian and Amber are the singing duo Blue Moon who were used as intelligence assets by Archer Maine and Elwood, got a contract, and received government death threats twice", "from": "blue-moon", "hard": true, "where": "'You signed the contract... You two are off the hook'; Amber: 'you decided it was a smart idea to have your brother-in-law spy for you'" },
+        { "what": "Konrad Aalto as the family member (Archer's brother-in-law, Sebastian's relation) who reported on them, and Archer's family ties", "from": "archer-maine", "hard": false, "where": "'you are related to Konrad'; Amber's rant" },
+        { "what": "Elwood's bandaged appearance", "from": "george-elwood", "hard": false, "where": "'they did their best to not bring up Elwood's looks'" }
+      ],
+      "gives_away": [
+        { "what": "That Archer Maine and Elwood were running Blue Moon as spies and having them reported on, and the fact that they are released from the arrangement", "of": "blue-moon" }
+      ],
+      "shares": [
+        { "name": "Blue Moon (Sebastian Henderson, Amber Gripen, Taylor Mallard)", "with": "blue-moon", "how": "central" },
+        { "name": "Archer Maine", "with": "archer-maine", "how": "appears" },
+        { "name": "George Elwood", "with": "george-elwood", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It closes the Blue Moon thread by showing the singers quitting the intelligence game and Amber and Sebastian becoming a couple, but nothing in the main plot depends on it."
+    },
+    {
+      "id": "e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name",
+      "about": "10 Dec 1929, Shinkeisei: an agent called Burgundy murders Kaji Yanagawa, a Nichirian radio engineer, and stages it as a sex-game killing, using a blue book stamped with an eye and 'WRITTEN BY DAEDALUS'. On 13 Dec Archer Maine reports the kill to a hooded council in Nexus, who rebuke him for sacrificing a core member to protect a family member.",
+      "needs": [
+        { "what": "Kaji Yanagawa, the man seen with Blue Moon in Genkai, who was an agent of the same organisation", "from": "blue-moon", "hard": true, "where": "Burgundy: 'the guy that you saw in Genkai with Blue Moon was probably Nichirian intelligence'; the whole murder" },
+        { "what": "Who 'Shikinami-Hoffmann and the Admiral' are (Akane and Suiren) and why they are under watch in Shiomachi", "from": "akane-shikinami-hoffmann", "hard": false, "where": "'watch over Shikinami-Hoffmann and the Admiral'; the 'People of Interest'. Suiren and Akane's later standing is in the nichirin series" },
+        { "what": "MAJESTY's Genosa operations, which Archer expects to draw attention away from Daedalus", "from": "majesty", "hard": false, "where": "Archer: 'With MAJESTY's operations in Genosa bringing further attention in their direction'" }
+      ],
+      "gives_away": [
+        { "what": "That Archer Maine belongs to a secret council ('Daedalus', numbered members under the Eye of Providence) and had his own agent Kaji killed to protect a family member", "of": "archer-maine" },
+        { "what": "That the Blue Moon operation and the watch on Akane and Suiren in Nichirin were run by Daedalus, and that Kaji died on its orders", "of": "blue-moon" }
+      ],
+      "shares": [
+        { "name": "Kaji Yanagawa", "with": "blue-moon", "how": "central" },
+        { "name": "Archer Maine, Daedalus", "with": "archer-maine", "how": "central" },
+        { "name": "Akane Shikinami-Hoffmann and Suiren Makinami (under surveillance, Shiomachi)", "with": "nichirin", "how": "mentioned" },
+        { "name": "MAJESTY and its Genosa operations", "with": "majesty", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It reveals that Archer Maine runs the hidden organisation Daedalus, which drives the later E.S.U. story."
+    },
+    {
+      "id": "e-s-u/s1e04-heaven-knows-im-miserable-now",
+      "about": "2 and 15 April 1929, Nexus: Arianne Malloran helps the freshly bandaged Elwood and Lt McCaffrey move into the floor above hers, finds his 'Memories' album, and is asked by McCaffrey to keep watch on him. Two weeks later Conway phones her at the Ministry of Defense to press an offer, admits she was behind Elwood's maiming, and Malloran hangs up on her.",
+      "needs": [
+        { "what": "How Elwood was injured 'up in Shinkeisei' and that it was a MAJESTY job aimed at Maine's people", "from": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "hard": false, "where": "McCaffrey: 'torn up by what happened up in Shinkeisei'; Conway: 'He was putting his nose where it didn't belong'. Source episode is my guess, the other George Elwood episodes of January 1929 are neighbours" },
+        { "what": "Who Malloran is and what Conway's 'offer' is (that Malloran should defect or feed MAJESTY)", "from": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out", "hard": false, "where": "'Have you considered my offer yet?'" },
+        { "what": "Why Malloran and Conway know each other and why the call hurts", "from": "e-s-u/s1e08-naked-eyes", "hard": false, "where": "the call; e08 (set 1924, posted later) shows their relationship" },
+        { "what": "Stone and the civil war in the U.S.E.", "from": "unknown", "hard": false, "where": "Conway: 'the people closest to Stone parroted that exact kind of rhetoric'" }
+      ],
+      "gives_away": [
+        { "what": "That Conway personally arranged the attack that maimed Elwood and is working to turn Malloran", "of": "george-elwood" }
+      ],
+      "shares": [
+        { "name": "Conway (phone call, MAJESTY's leader)", "with": "majesty", "how": "appears" },
+        { "name": "George Elwood and his injury in Shinkeisei", "with": "george-elwood", "how": "central" },
+        { "name": "Arianne Malloran, Lt McCaffrey", "with": "e-s-u-one-offs", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It sets up Malloran as Elwood's keeper and the target of Conway's courting, but it is set earlier than e01 and its payoff is in e08 and e09."
+    },
+    {
+      "id": "e-s-u/s1e05-hides-the-face-lies-the-snake",
+      "about": "5 July 1905: a small girl named Cassie is brought to the Emmerich Institute, befriends a boy called Mike, and is injected with an orange formula by a doctor whose name is blacked out. In a test room she is handed a knife, blacks out, and wakes with her hands covered in blood and no hare left.",
+      "needs": [
+        { "what": "That the child Cassie (named Conway once in the narration) becomes the later MAJESTY Director; the episode never says so outright", "from": "majesty", "hard": true, "where": "'Conway sheepishly nodded'; 'Little Cassandra'; the sclera pigmentation change, which explains her later blue eyes and sunglasses" }
+      ],
+      "gives_away": [
+        { "what": "Conway's childhood: taken as a small child, injected, turned into a trained killer by an institute", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Conway as a child (Cassie / CC-01)", "with": "majesty", "how": "central" },
+        { "name": "Project Prometheus and the chem-aug formula (possible overlap with Clarity s1e02 'The Unbounding of Prometheus', 1915; unverified)", "with": "clarity", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It is the first piece of Conway's backstory and explains the E.S.U. arc, but it only becomes meaningful alongside e06, e11 and e12."
+    },
+    {
+      "id": "e-s-u/s1e06-sweetest-perfection",
+      "about": "11 Nov 1915: the adult CC-01 (Cassandra) is told by General Myron Lowry and the doctor that her final test is a fight to the death against her only friend, MA-02 (Mike). She kills him on the football field with the help of her conditioning, receives a knife engraved CC-01 and her transfer to Nexus, and tears apart her teddy bear Honey.",
+      "needs": [
+        { "what": "Cassie of e05 is the same person; e05 sets Honey, Mike and the formula", "from": "e-s-u/s1e05-hides-the-face-lies-the-snake", "hard": false, "where": "Honey the bear, Mike, the 'real thing, not tokens' tag. Same season, so listed only for order" },
+        { "what": "That Cassandra becomes Conway of MAJESTY", "from": "majesty", "hard": true, "where": "the closing 'CC-01' knife and 'transferred to Nexus'; the surname is never spoken in this episode, so the link is by the name Conway in the cast list and e05" }
+      ],
+      "gives_away": [
+        { "what": "How Conway became an operative: forced to kill Mike, her only friend, as a final test", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Conway as an agent (CC-01)", "with": "majesty", "how": "central" },
+        { "name": "General Myron Lowry (appears under the name Lowry; also in the george-elwood cast list)", "with": "george-elwood", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It explains Conway's coldness and why she later sees Elwood's side as 'lapdogs', but skipping it loses no plot."
+    },
+    {
+      "id": "e-s-u/s1e07-road-to-nowhere",
+      "about": "15 March 1930: Eric D'Angelo interrogates a 1st Lieutenant, Amir ibn Zayd, at the abandoned MAJESTY base 'Malawid' near Mohonon in Shivon. Amir says the Hasmoneans rounded up his village, MAJESTY gave him a home, and he has been using Nausol.",
+      "needs": [
+        { "what": "What MAJESTY is and that its base in Shivon has been caught: 'Special Reconnaissance Service No. 12' as a cover name, 'caught Shivon red-handed'", "from": "majesty", "hard": true, "where": "'The only military unit to operate out of this base was MAJESTY'" },
+        { "what": "Who Binkowicz is and why he is headed to Rivet prison", "from": "binkowicz", "hard": false, "where": "Eric: 'God knows Binkowicz is sure gonna need some company when he gets tossed into Rivet'; the arrest likely belongs in god-and-shivon s1e04-s1e05 (my guess)" },
+        { "what": "The Hasmonean persecution of Shivon villagers and the Shivon war", "from": "god-and-shivon", "hard": false, "where": "Amir: 'The loathsome Hasmoneans began going around our villages'" },
+        { "what": "Nausol and the iron-stained eyes of the chem-aug operatives, and the attack on Nexus Amir mentions", "from": "unknown", "hard": false, "where": "'That Nausol you've been using?' and 'I read the news about what happened to Nexus'" }
+      ],
+      "gives_away": [
+        { "what": "That Binkowicz was captured and sent to Rivet before March 1930", "of": "binkowicz" },
+        { "what": "That the Elysians raided and seized the main MAJESTY base in Shivon and took prisoners", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "MAJESTY base 'Malawid' and its recruits", "with": "majesty", "how": "central" },
+        { "name": "Binkowicz in Rivet", "with": "binkowicz", "how": "mentioned" },
+        { "name": "Hasmoneans and Shivon", "with": "god-and-shivon", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows how MAJESTY recruited Shivon's displaced villagers and introduces Eric D'Angelo, but the main plot continues without it."
+    },
+    {
+      "id": "e-s-u/s1e08-naked-eyes",
+      "about": "12-13 Dec 1924, Nexus: Conway, an ONI agent, delivers a report to General Malloran, who sees through her blushing and invites her to dinner. They spend the night together, Malloran takes off Conway's sunglasses, and in the morning Malloran calls her Cassie.",
+      "needs": [
+        { "what": "That Conway is the same woman who later becomes the MAJESTY Director, and that Malloran later hangs up on her", "from": "e-s-u/s1e04-heaven-knows-im-miserable-now", "hard": false, "where": "the entire romance; e04 (set 1929, posted earlier) is the aftermath" },
+        { "what": "Yuriko Okamura's capture and execution in Nichirin, and Rudanian White Army soldiers in Sangai", "from": "unknown", "hard": false, "where": "Conway's report: 'the situation regarding Yuriko Okamura and her execution from Nichirin'; likely a Nichirin or Akane Shikinami-Hoffmann story (my guess)" },
+        { "what": "Who Kurotowa and Langley are (ONI agents)", "from": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues", "hard": false, "where": "'always been that blonde woman or the guy that reeks of cigarette smoke'" }
+      ],
+      "gives_away": [
+        { "what": "That Conway and Malloran were lovers in 1924", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Conway, then an ONI agent", "with": "majesty", "how": "central" },
+        { "name": "Arianne Malloran", "with": "e-s-u-one-offs", "how": "central" },
+        { "name": "Yuriko Okamura's execution", "with": "nichirin", "how": "mentioned" },
+        { "name": "Elwood (mentioned as Conway's supposed superior)", "with": "george-elwood", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "It is a self-contained love story and background for the Malloran-Conway call in e04, with no effect on the plot."
+    },
+    {
+      "id": "e-s-u/s1e09-we-can-be-heroes-just-for-one-day",
+      "about": "17 April 1930, Nexus: Elwood fails to arrive at the Politburo meeting, and Malloran finds him in his bathroom, bandages off, bleeding and suicidal. She talks him round, he lets her see him unbandaged, and she realises she no longer needs to calm herself in his presence.",
+      "needs": [
+        { "what": "What happened to Elwood (the accident, the bandages, the dead men he names: Beckett, Langley, Graver, Halligan, Miller)", "from": "george-elwood", "hard": true, "where": "Elwood in the bathroom: 'Beckett's not, Langley's not, Graver, Halligan, Miller... all dead'" },
+        { "what": "Why Malloran fears men in the room and counts breaths", "from": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out", "hard": false, "where": "'she noticed she was automatically balling up her hands into fists'" },
+        { "what": "Who sits on the Politburo (Snipes, Händel, Graves, Petrova, Dumier, Tivruski, Strandburg, Gray, Traton) and why Malloran dislikes Petrova over the carrier group at Eretz", "from": "unknown", "hard": false, "where": "the opening roll call" },
+        { "what": "The Blue Moon song that ends the episode", "from": "e-s-u/s1e02-thats-life", "hard": false, "where": "last paragraph" }
+      ],
+      "gives_away": [
+        { "what": "That Beckett, Langley, Graver, Halligan and Miller are dead", "of": "george-elwood" }
+      ],
+      "shares": [
+        { "name": "George Elwood, his old unit, Olli the dog", "with": "george-elwood", "how": "central" },
+        { "name": "Blue Moon's song", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Politburo ministers Snipes, Händel, Traton, Tivruski, Gray, Strandburg", "with": "e-s-u-one-offs", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the emotional turning point for Elwood, who drives the E.S.U. plot, but no event in it is needed to follow the investigation."
+    },
+    {
+      "id": "e-s-u/s1e10-we-call-it-ford-hauer-for-short",
+      "about": "An excerpt from McCaffrey's novel 'Bounty Hunter', set 50 years after the main timeline: bounty hunter Phil Decker is called by ex-boss Darla Gratch to track five rogue droids, and he kills one in a rooftop elevator fight in Metro Regima.",
+      "needs": [
+        { "what": "Daniel McCaffrey as an author-character (Elwood's former aide), which explains why a novel is in the series", "from": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "hard": false, "where": "the framing line: 'an exerpt from Daniel J. McCaffrey's novel'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Daniel McCaffrey as author", "with": "e-s-u-one-offs", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "It is a non-canon novel excerpt with its own characters and no in-world date, so the investigation does not touch it."
+    },
+    {
+      "id": "e-s-u/s1e11-to-the-cage",
+      "about": "1-5 June 1930: Elwood works out from Conway's redacted file that a drug-based programme made her, and gets the name Dr. Claus Emmerich from Health Minister Händel. He and Eric D'Angelo interview Emmerich in Rivet, who mentions the institute and 'Michael and Cassandra' before two men burn Emmerich alive in his cell, while Conway hums in a military site in rural Rudanya.",
+      "needs": [
+        { "what": "That Conway is the MAJESTY Director whom Elwood has chased for two years", "from": "majesty", "hard": true, "where": "'the woman who might as well have been the manifestation of the devil on Avium'; the closing line about the woman in Rudanya" },
+        { "what": "The childhood and training of Cassandra and Mike at the Emmerich Institute", "from": "e-s-u/s1e05-hides-the-face-lies-the-snake", "hard": false, "where": "Emmerich: 'Little Michael and Cassandra were quite the talented duo'. Same season; e05 and e06 give it" },
+        { "what": "Nausol and 'chem-aug' as the drug given to U.S.E. operatives", "from": "e-s-u/s1e07-road-to-nowhere", "hard": false, "where": "Elwood's question on 'chem-aug agents'" },
+        { "what": "Kane Moore as director of Rivet and his history", "from": "george-elwood", "hard": false, "where": "'I haven't seen you before' / 'your probation's going well'" },
+        { "what": "Who Eric D'Angelo is (a Daedalus operative, shown in e12)", "from": "e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name", "hard": false, "where": "his unexplained authority over Moore and Elwood" }
+      ],
+      "gives_away": [
+        { "what": "Conway's real origin and that the man who made her (Emmerich) is silenced by her own people; she lives in rural Rudanya", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Conway (the woman in Rudanya)", "with": "majesty", "how": "central" },
+        { "name": "Kane Moore, Rivet prison", "with": "george-elwood", "how": "appears" },
+        { "name": "Minister Peter Händel", "with": "e-s-u-one-offs", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It is where Elwood connects Conway to the Emmerich Institute and the witness who could confirm it is murdered."
+    },
+    {
+      "id": "e-s-u/s1e12-this-must-be-the-place",
+      "about": "4 and 12 June 1930: Eric D'Angelo and an SIS agent find the abandoned Emmerich Institute and its files on 'Project Prometheus', including a dossier on CC-01 and Honey's remains in her room. On 12 June an unseen assassin burns Emmerich's office with the archive inside.",
+      "needs": [
+        { "what": "Emmerich's identity and his death in prison", "from": "e-s-u/s1e11-to-the-cage", "hard": true, "where": "the premise of the visit and the burnt office; same season" },
+        { "what": "That the child in the files is Conway of MAJESTY", "from": "majesty", "hard": true, "where": "CC-01 file; Eric: 'the woman who'd almost hired him along to her side'" },
+        { "what": "Eric's earlier near-recruitment by Conway and his Daedalus status", "from": "unknown", "hard": false, "where": "'a Daedalus operative'; 'the woman who'd almost hired him along'" }
+      ],
+      "gives_away": [
+        { "what": "Conway's full origin (Project Prometheus, extracted from Lower Metropol, Mike as MX-02), and that Elysian forces destroyed or lost the institute's archive", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Conway's childhood and the Emmerich Institute", "with": "majesty", "how": "central" },
+        { "name": "Daedalus (Eric called an operative)", "with": "archer-maine", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It confirms the Conway backstory and ends the Emmerich investigation with the evidence burnt."
+    }
+  ],
+  "series": [
+    {
+      "id": "e-s-u",
+      "link": "main",
+      "why": "Listed as a main-line series after Elwood's own series; in this batch it follows the Elysian State of Unity's hunt for MAJESTY and Conway and reveals the Daedalus council behind Archer Maine.",
+      "breaks": [
+        "e-s-u/s1e02-thats-life",
+        "e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name",
+        "e-s-u/s1e09-we-can-be-heroes-just-for-one-day",
+        "e-s-u/s1e10-we-call-it-ford-hauer-for-short"
+      ],
+      "notes": [
+        "S1 is not posted in story order: e04 (April 1929) is set before e01 (Sept 1929), e05 (1905), e06 (1915) and e08 (1924) are flashbacks on Conway and Malloran, and e10 has no in-world date.",
+        "e10 is an excerpt from a novel written by the character Daniel McCaffrey and set 50 years later in an alternate Axiom; it is plainly outside the main line and can be skipped.",
+        "e05, e06, e11 and e12 form the Conway/Emmerich thread: read them together for the reveal; e05 and e06 spoil majesty's treatment of Conway if read first.",
+        "e02 and e03 reveal what the Blue Moon episodes and Archer Maine's backstory hide (Daedalus, Kaji's murder); a newcomer should have read blue-moon first, which the main-line yaml already does.",
+        "e12 says the Emmerich Institute is 'about 20km from Foster' while e11 has Emmerich saying the village of Foster 'never saw' it; the e12 institute burning on 12 June is also set after Emmerich's murder on 5 June, so e12 spans earlier than e11 ends. Clarity s1e02 'The Unbounding of Prometheus' (1915) may overlap with Project Prometheus; I could not confirm it from this batch.",
+        "Two Elvester episodes (e01) lean on the wyndham-abbey series (May-June 1929) and a-thousand-cuts/k2 (Sept 1929); neither is in the main-line yaml."
+      ]
+    }
+  ]
+}

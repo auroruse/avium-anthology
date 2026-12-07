@@ -1,27 +1,22 @@
-# The books on the shelf, in the order they stand (Kirin, 7 December 2026). The shelf is a ring and opens on the
-# first book: what is read after it stands to its right, and the books set before it stand to its left,
-# so the last five here are the ones a reader sees just left of the first.
+# The books on the shelf, by importance, most important first (Kirin, 7 December 2026: "arrange the books center to edge
+# by importantness"). The shelf is a row with two ends and stands them from the middle out: the first here in the middle,
+# the second to its left, the third to its right, and so on in turn, so the last two here are the row's two ends.
+# An odd number of books puts the first exactly in the middle (Kirin: "so that we have an odd number of books; NICHIRIN centered").
+# The shelf opens on the middle book. The Compendium lists them in this order.
 name: Shelf
 entries:
-  # the main story, as it is read
-  - { series: beyond-the-northern-wall }
-  - { series: station-to-station }
-  - { series: majesty }
-  - { series: in-my-beginning-is-my-end }
   - { series: nichirin }
-  - { series: blue-moon }
+  - { series: beyond-the-northern-wall }
   - { series: e-s-u }
+  - { series: george-elwood }
+  - { series: majesty }
   - { series: clair-de-lune }
-  - { series: the-engawa }
   - { series: sundown }
-  - { series: gruppa-krovi }
-  # the rest of the world
-  - { series: varahmehr }
+  - { series: clarity }
+  - { series: in-my-beginning-is-my-end }
+  - { series: nch-fubuki }
+  - { series: archer-maine }
   - { series: the-southern-question }
   - { series: turulia }
-  # before the main story, oldest first
-  - { series: nch-fubuki }
-  - { series: mayu-kitta }
-  - { series: george-elwood }
-  - { series: archer-maine }
+  - { series: varahmehr }
   - { series: die-toteninsel }

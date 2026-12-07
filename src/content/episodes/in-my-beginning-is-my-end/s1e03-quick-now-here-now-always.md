@@ -9,7 +9,6 @@ ic_dates: ["1928-05-16"]
 set_from: "1928-05-16"
 set_to: "1928-05-16"
 tags: ["Certified Cinema", "Sensitive Content"]
-banner: "/media/in-my-beginning-is-my-end/s1e03-quick-now-here-now-always/banner.webp"
 cast: ["Akane Shikinami-Hoffmann", "Nariyoshi Miyagi", "Suiren Makinami"]
 words: 1528
 discord: "1453843105861337230"
@@ -31,7 +30,7 @@ Nariyoshi Miyagi: Tells everyone which side you fight for.
 
 Akane's pen stopped mid-sentence. She looked up. Miyagi was studying the coat hung on her chair.
 
-Nariyoshi Miyagi: Admiral Makinami's coat. Naval buttons very distinctive. I remember, she wore it during first Niiyama Conference. Complained about cold for three hours.
+Nariyoshi Miyagi: Admiral Makinami's coat. Naval buttons very distinctive. I remember, she wore it during first Tōhara Conference. Complained about cold for three hours.
 
 He smiled slightly.
 
@@ -275,4 +274,4 @@ Akane Shikinami-Hoffmann: See you.
 
 That night, Akane lay in bed with the coat spread over her like a blanket.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1454051927494234274/1454051927494234274)
+## TO BE CONTINUED

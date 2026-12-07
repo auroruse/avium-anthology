@@ -1,3 +1,4 @@
 name: "The Engawa"
+kind: side
 cloth: "#b08a5b"
 spine: { face: literata, ink: "#2a1c10" }

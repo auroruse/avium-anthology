@@ -8,10 +8,10 @@ import { gsap } from 'gsap';
 import { navigate } from 'astro:transitions/client';
 import { still } from './site.js';
 
-const FOV = 32;
+const FOV = 22;         // a long lens, so a book at the edge of the screen is not pulled out of shape
 const RATIO = 2 / 3;    // a cover's width over its height: the proportions cover art is made at
-const FRONT = 0.36;     // how far in front of the spines the focused cover stands
-const TURN = 84 * Math.PI / 180;   // how far it turns: not quite square to the reader, so its depth still shows
+const FRONT = 0.12;     // how far in front of the spines the focused cover stands: enough to read as lifted, about a twentieth larger
+const TURN = Math.PI / 2;   // how far it turns: square to the reader, so the cover is not skewed wherever it stands
 const GAP = 0.012;      // the extra room its neighbours give it, each side
 const SEAM = 0.046;     // the gap between one book and the next: each stands apart, so its side shows
 const FOIL = '#efe4c8';
@@ -309,7 +309,7 @@ async function make(root) {
   tidy.push({ dispose: () => books.forEach(strip) });
 
   // The stage: where the books stand on the screen, and how many pixels a unit of shelf is.
-  let unit = 300, shown = -1, f = 0, lit = 0, dim = 0, gone = 0;
+  let unit = 300, away = 4, edge = 0, reach = 4, focus = 0, shown = -1, f = 0, lit = 0, dim = 0, gone = 0;
   const eye = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   // The pointer: where it is, the book it is on (and where on that book), and the name it is on in the title row.
   const at = { x: 0, y: 0, in: false }, hot = { i: -1, x: 0, u: 0.5, v: 0.5 }, tilt = { x: 0, y: 0 };
@@ -334,34 +334,37 @@ async function make(root) {
   function frame() {
     const w = stage.clientWidth, h = stage.clientHeight, room = well.getBoundingClientRect(), box = stage.getBoundingClientRect();
     renderer.setSize(w, h, false);
-    const tan = Math.tan(FOV * Math.PI / 360), part = Math.min(0.5, 0.66 * (w / h) / RATIO, 0.74 * room.height / h), far = 1 / (part * 2 * tan);
+    const tan = Math.tan(FOV * Math.PI / 360), part = Math.min(0.64, 0.66 * (w / h) / RATIO, 0.84 * room.height / h), far = 1 / (part * 2 * tan);
     camera.aspect = w / h; camera.position.set(0, 0.5, far + FRONT); camera.lookAt(0, 0.5, 0);
-    camera.setViewOffset(w, h, 0, Math.round(h / 2 - (room.top - box.top + room.height * 0.45)), w, h);
+    camera.setViewOffset(w, h, 0, Math.round(h / 2 - (room.top - box.top + room.height * 0.47)), w, h);
     camera.updateProjectionMatrix();
     unit = h / (2 * tan * (far + FRONT));
+    away = far + FRONT;   // how far the eye is from the spines
+    reach = w / unit / 2 + 0.5;   // half the screen in shelf units, and a book over
     tw = titles.map((t) => t.offsetWidth); tg = gap();
     // A name wider than the screen slides from end to end while its book is in focus.
-    const fits = w - 2 * parseFloat(getComputedStyle(stage.querySelector('.at')).marginLeft || 0) - 8;
+    edge = Math.max(0, stage.querySelector('.at').getBoundingClientRect().left - box.left);   // the page's margin
+    const fits = w - 2 * edge - 8;
     titles.forEach((t, i) => { const over = Math.max(0, (tw[i] - fits) / 2); t.classList.toggle('long', over > 0); t.style.setProperty('--over', `${over.toFixed(0)}px`); });
     wake();
   }
 
-  // The shelf is a ring: the last book stands to the left of the first, so both sides are always full.
-  // Each book's place is counted outward from the one at the centre.
-  const around = (i) => { const d = i - f; return d - N * Math.round(d / N); };
-  const ring = (width, set) => {
-    const i0 = Math.floor(f), k = f - i0, right = Math.ceil((N - 1) / 2), left = N - 1 - right, at = new Array(N);
-    at[i0] = 0;
-    for (let n = 1, x = 0, last = i0; n <= right; n++) { const i = (i0 + n) % N; x += (width(last) + width(i)) / 2; at[i] = x; last = i; }
-    for (let n = 1, x = 0, last = i0; n <= left; n++) { const i = (i0 - n + N * 2) % N; x -= (width(last) + width(i)) / 2; at[i] = x; last = i; }
-    const mid = at[(i0 + 1) % N] * k;
-    for (let i = 0; i < N; i++) set(i, at[i] - mid);
+  // The shelf is a row with two ends, as on stripe.press (Kirin, 7 December 2026: "Don't make it endless, have edges").
+  const around = (i) => i - f;
+  // Things standing in a row, each with a width: where the middle of each is, counted from the middle of the one in focus,
+  // and where the row's two ends are.
+  const line = (width) => {
+    const at = new Array(N);
+    for (let i = 0, x = 0; i < N; i++) { if (i) x += (width(i - 1) + width(i)) / 2; at[i] = x; }
+    const i0 = Math.min(N - 1, Math.floor(f)), k = f - i0, c = at[i0] + (k ? (at[i0 + 1] - at[i0]) * k : 0);
+    for (let i = 0; i < N; i++) at[i] -= c;
+    return { at, left: at[0] - width(0) / 2, right: at[N - 1] + width(N - 1) / 2, i0, k };
   };
   const gap = () => parseFloat(getComputedStyle(run).columnGap) || 60;
   let tw = [], tg = 60;
 
   function place() {
-    f = wrap(pos.f);
+    f = hold(pos.f);
     feel();
     const facing = hot.i >= 0 && books[hot.i].e > 0.5;
     const tx = facing ? (hot.v - 0.5) * 2 * FACE[1] : 0, ty = facing ? (hot.u - 0.5) * 2 * FACE[0] : 0;
@@ -370,12 +373,21 @@ async function make(root) {
       const b = books[i], d = Math.abs(around(i));
       b.e = ease(Math.max(0, 1 - d)); b.a = b.e * TURN;
       b.slot = b.t * Math.cos(b.a) + b.w * Math.sin(b.a) + 2 * GAP * b.e + SEAM;
-      // Books left of the centre show their front covers through the gaps, so those are drawn further out.
-      const side = around(i);
-      if (side > -9 && side < 3) dress(b); else if (d > 12) strip(b);
     }
-    ring((i) => books[i].slot, (i, x) => {
-      const b = books[i]; b.x = x;
+    // A row longer than the screen has its first book at the left margin when that book is in focus and its last at the right margin
+    // when that one is, and moves evenly between, so the book in focus crosses the screen. A shorter row stands in the middle.
+    // The focused cover stands nearer the eye than the spines and is turned a little, so its two edges are drawn at different depths:
+    // where a point of the shelf lands on the screen, and where the shelf must be for the cover's edge to land on the margin.
+    const cw = books[0].w * Math.sin(TURN) / 2, cz = books[0].w * Math.cos(TURN) / 2, room = Math.max(0, stage.clientWidth / 2 - edge) / unit;
+    const lands = (x, z) => x * unit * away / (away - z), first = cw - room * (away - FRONT - cz) / away, last = room * (away - FRONT + cz) / away - cw;
+    const row = line((i) => books[i].slot);
+    focus = row.right - row.left <= last - first + 2 * cw ? -(row.left + row.right) / 2 : first + (last - first) * (N > 1 ? f / (N - 1) : 0.5);
+    // The lamp stays over the book in focus.
+    lamp.position.x = focus - 1.7; lamp.target.position.x = focus; lamp.target.updateMatrixWorld();
+    row.at.forEach((x, i) => {
+      const b = books[i], d = Math.abs(around(i)); x += focus; b.x = x;
+      // Books left of the eye show their front covers through the gaps, so those are drawn as well as the ones near the focus.
+      if (d < 3 || (x < 0.5 && x > -reach)) dress(b); else if (d > 12 && Math.abs(x) > reach + 1) strip(b);
       // The book under the pointer answers in full, the ones beside it by how near they stand. It comes quickly and goes slowly.
       let want = 0;
       if (hot.i === i || called === i) want = 1;
@@ -393,9 +405,13 @@ async function make(root) {
     camera.position.x = eye.x; camera.position.y = 0.5 + eye.y; camera.lookAt(eye.x * 0.35, 0.5 + eye.y * 0.35, 0);
     if (shifting) wake();
 
-    // The title row rides the same ring: the focused name upright, its neighbours dimmed and in italics.
-    const half = stage.clientWidth / 2;
-    ring((i) => tw[i] + tg, (i, x) => {
+    // The title row is a row of its own: the focused name upright, starting where its book's cover starts, as far as the margins let it,
+    // its neighbours dimmed and in italics.
+    const half = stage.clientWidth / 2, names = line((i) => tw[i] + tg);
+    const wide = tw[names.i0] + (names.k ? (tw[names.i0 + 1] - tw[names.i0]) * names.k : 0), give = half - edge - wide / 2;
+    const over = give > 0 ? clamp(lands(focus - cw, FRONT + cz) + wide / 2, -give, give) : 0;
+    names.at.forEach((x, i) => {
+      x += over;
       const t = titles[i], e = books[i].e, seen = Math.abs(x) - tw[i] / 2 < half;
       if (seen !== t.seen) { t.seen = seen; t.style.visibility = seen ? '' : 'hidden'; }
       if (!seen) return;
@@ -450,14 +466,14 @@ async function make(root) {
   on(stage, 'pointerleave', () => { aim.x = aim.y = 0; wake(); });
 
   // Travel: the shelf has its own place, apart from the page's scroll. Left alone, it settles with one book centred.
-  const wrap = (v) => ((v % N) + N) % N;
-  const keep = () => { pos.f = wrap(pos.f); try { sessionStorage.setItem('aa:shelf', books[Math.round(pos.f) % N].id); } catch { /* private window */ } };
+  const hold = (v) => clamp(v, 0, N - 1);   // the row has ends
+  const keep = () => { pos.f = hold(pos.f); try { sessionStorage.setItem('aa:shelf', books[Math.round(pos.f) % N].id); } catch { /* private window */ } };
   // From rest the shelf gathers speed and then slows, longer for a longer way; already moving (a throw, a key held down) it only slows.
   const glide = (to, duration, moving = gsap.isTweening(pos)) => {
-    gsap.killTweensOf(pos); bound = to;
+    gsap.killTweensOf(pos); bound = to = hold(to);
     gsap.to(pos, { f: to, duration: duration ?? 0.58 + 0.17 * Math.sqrt(Math.abs(to - pos.f)), ease: moving ? 'power3.out' : sweep, onUpdate: wake, onComplete: keep });
   };
-  const go = (i) => { const d = i - pos.f; glide(pos.f + d - N * Math.round(d / N)); };   // the short way round the ring
+  const go = (i) => glide(i);
   const settle = () => { if (!drag) glide(Math.round(pos.f), 0.5); };
   const seen = () => scrollY < stage.clientHeight * 0.5;
 
@@ -473,7 +489,7 @@ async function make(root) {
     // Its speed at the moment of letting go, in books a millisecond, is how far it is thrown.
     const dt = Math.max(1, ev.timeStamp - drag.when), now = -(ev.clientX - drag.last) / (pace * unit) / dt;
     drag.speed += (now - drag.speed) * 0.5; drag.last = ev.clientX; drag.when = ev.timeStamp;
-    pos.f = drag.from - dx / (pace * unit); wake();
+    pos.f = hold(drag.from - dx / (pace * unit)); wake();
   });
   const release = (ev) => {
     if (!drag) return;
@@ -491,7 +507,7 @@ async function make(root) {
   on(stage, 'wheel', (ev) => {
     if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
     ev.preventDefault(); ev.stopPropagation();
-    gsap.killTweensOf(pos); pos.f += ev.deltaX / (pace * unit); wake();
+    gsap.killTweensOf(pos); pos.f = hold(pos.f + ev.deltaX / (pace * unit)); wake();
     clearTimeout(idle); idle = setTimeout(settle, 140);
   }, { passive: false });
   on(document, 'keydown', (ev) => {
@@ -505,7 +521,7 @@ async function make(root) {
   on(run, 'pointerout', (ev) => { if (!ev.relatedTarget?.closest?.('.t')) { called = -1; wake(); } });
   // The series ledger under the shelf is what the keyboard walks: the shelf follows it.
   const rows = [...document.querySelectorAll('main .fallback a.row')];
-  rows.forEach((row, i) => on(row, 'focus', () => go(i)));
+  rows.forEach((row) => { const i = books.findIndex((b) => b.href === row.getAttribute('href')); if (i >= 0) on(row, 'focus', () => go(i)); });
 
   // Opening a book: the plate on its cover is the picture the series page opens on, so it travels there.
   function open(i, leave, name) {
@@ -528,11 +544,10 @@ async function make(root) {
   // A link to the shelf can name a book: /#nichirin opens on it. Otherwise it opens where this visit left it.
   let kept = ''; try { kept = sessionStorage.getItem('aa:shelf') || ''; } catch { /* private window */ }
   const named = books.findIndex((b) => b.id === location.hash.slice(1)), left = books.findIndex((b) => b.id === kept);
-  pos.f = Math.max(0, named >= 0 ? named : left);
+  pos.f = named >= 0 ? named : left >= 0 ? left : Math.floor(N / 2);   // the middle book, the most important, unless one is named or remembered
   frame(); leave(); place();
 
   // The one entrance: the lamp comes up and the books in view settle onto the board, left to right.
-  const reach = stage.clientWidth / unit / 2 + 0.4;
   books.filter((b) => Math.abs(b.x) < reach).sort((a, b) => a.x - b.x).forEach((b, k) => {
     b.rise = 0.16;
     gsap.to(b, { rise: 0, duration: 1.2, ease: 'power3.out', delay: 0.05 + k * 0.035, onUpdate: wake });

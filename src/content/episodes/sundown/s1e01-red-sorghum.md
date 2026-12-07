@@ -171,7 +171,7 @@ He went back along the line to the gap, into his own men, who had not moved. Kan
 
 ![](/media/sundown/s1e01-red-sorghum/image-2.webp)
 
-# Anding Avenue, [Beining](https://auroruse.github.io/avium-map/#city=Beining), Guandong
+# Anding Avenue, Beining, Guandong
 **10:40 | 27 September, 1934**
 
 The loudspeaker on the standard outside the window ran half a sentence behind the one at the corner, so the President arrived twice. The second time he arrived, he was already being answered by a third somewhere up the avenue. The car had not moved since eighteen minutes past ten. Akane had the printed text open on her knee, a pencil down the margin, at the page where the Ministry's translator had reached the word for stove, with the Hezhouan coming through the glass over the top of it, the ninth language and the one she had working rather than whole.
@@ -299,11 +299,11 @@ Mako's hand went to the sling and found it.
 
 They went out by the ditch. Both lamps held their line behind them as far as the bank. It went to Kyougoku at ten to eleven, over the relay.
 
-```
+```wire
 GEVURAH to TORIFUNE. Section 8, the 27th. Ground Corps walked from its own gate to the dead man and back all afternoon and photographed its own fucking boots. Nobody went a step east of him. Thirty paces inside their wire, two men knelt and one fired, a hundred and twelve paces, from a kneel, with our lamp lighting him up for them. One casing with our arsenal's mark, dated to 1915, thrown right. Somebody over there has kept our brass since Mizuhara and has a rifle to put it in, and the Ground Corps just took four rifles off its own post to work out which of ours did it. It'll find what it brought. Ask the Marshal-General how many of his men he means to hang before anybody reads a headstamp. I have the casing. Position not marked, nobody saw us. Tell me what you want done with it, because if I hand it to the army, it'll go in a box with the rifles. I'll hold it till you say. Don't take long. GEVURAH.
 ```
 
-# Kurogane Works, [Tōhara](https://auroruse.github.io/avium-map/#city=T%C5%8Dhara), Nichirin
+# Kurogane Works, Tōhara, Nichirin
 **21:56 | 27 September, 1934**
 
 Inspector Hata had the day's return in front of him with every column filled but one. Kurogane Number One, day shift, one thousand two hundred and six on the roll and nine at the gate. Number Two, one thousand and forty on the roll and none. Down one side of the form, in his own hand, the heads on the roll at the coke ovens, the rolling mills, the kilns out at Block 30 and the north pithead, and down the other the men who had come to work, in figures a child could have added. He had written that form every night for six years and had never once written a nought in it.

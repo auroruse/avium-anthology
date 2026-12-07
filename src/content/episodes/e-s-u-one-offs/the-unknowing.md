@@ -13,7 +13,7 @@ words: 2436
 discord: "1447677674205089993"
 ---
 
-# Port of Shinkensei, 17th of January 1928
+# Port of Shinkeisei, 17th of January 1928
 
 Makinami sat at a corner table in a dockside cafe, nursing a cup of lukewarm tea that she had no intention of drinking. The window gave her a clear view of the newspaper stand across the street, where a woman sat on a wooden crate, looking awfully out of place.
 

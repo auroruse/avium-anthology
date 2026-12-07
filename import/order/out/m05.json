@@ -1,0 +1,521 @@
+{
+ "batch": 5,
+ "episodes": [
+  {
+   "id": "meetings/varahmehr-the-southern-question",
+   "about": "Chancellor Shariati's cabinet in Nourabad hears that the southern Ahanestan oil formation runs past the federal boundary into seasonal Arabi encampments. He authorises the survey extension and a Dorudgar base, names Kār-e Mehr (Pakdel's firm) as contractor, and bars any frontier declaration until the Dīvān-e Adl rules on what Article Three requires.",
+   "date_note": "5 March 1930 is stated in the header and fits: the text says Varahmehr is three months into its first diplomatic relationships and a Nichirin verification team arrives 'weeks rather than months' away.",
+   "needs": [
+    {
+     "what": "Varahmehr is a new federation under a Compact whose Article Three guarantees peoples the right to govern themselves; the Arabi communities of Ahanestan and Shushestan; Pakdel's firm Kār-e Mehr",
+     "from": "varahmehr/s1e01-thirty-three-to-twenty-four",
+     "hard": false,
+     "where": "Babak: 'Article Three does not apply only to citizens'; 'Pakdel knows his stuff'"
+    },
+    {
+     "what": "A Nichirin geological team is coming to verify Varahmehr's oil reserves under a recent deal (the framework Toda negotiated, described in Kakugi III)",
+     "from": "unknown",
+     "hard": false,
+     "where": "'a foreign geological team on their way to conduct independent verification'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Federal survey of the southern corridor is authorised, with no territorial claim until the Dīvān-e Adl opinion; the desert peoples are kin of Varahmehr's own Arabi citizens",
+     "used_by": "the-southern-question/s1e03-the-stains-of-time"
+    },
+    {
+     "what": "Kār-e Mehr (Pakdel) is chosen as contractor for the southern survey bases",
+     "used_by": "hesam-pakdel/s2e01-the-commission (probable; that episode was not read for this)"
+    }
+   ],
+   "after": "hesam-pakdel/s2e02-i-counted-the-bolts",
+   "before": "the-southern-question/s1e01-rules-of-nature",
+   "place_why": "It is the federal cabinet's side of the southern corridor that The Southern Question series plays out from the desert, so it sits just ahead of that series.",
+   "tier": "optional",
+   "why": "A Varahmehr-internal scene that matters only to the Southern Question and Varahmehr side series, not to the Nichirin/Elysia main line."
+  },
+  {
+   "id": "meetings/trial-of-the-directorate",
+   "about": "In the Ministry of Justice in Nexus, Binkowicz and Krul of Shivon are tried for sheltering MAJESTY and holding stolen Elysian documents. Elwood testifies, Miller defends badly, and both get 35 years in Rivet.",
+   "date_note": "12 April 1930 matches the text. Binkowicz's confession was taken by Elwood in Eretz (see meetings/binkowiczs-interrogation, 23 Jan 1930). Elwood is still bandaged from the Shinkeisei car bomb.",
+   "needs": [
+    {
+     "what": "Binkowicz, leader of Shivon, hosted MAJESTY for nine months and was arrested after Elysia demanded it; his confession was recorded by Elwood in Eretz",
+     "from": "meetings/binkowiczs-interrogation",
+     "hard": true,
+     "where": "Chief Prosecutor quotes the transcript; 'We've got a recorded confession'"
+    },
+    {
+     "what": "Elwood was nearly killed in the Shinkeisei car bomb; Kamiya, Nichirin's Minister of Justice, knows him by that",
+     "from": "nichirin/s2e12-escape-to-the-beginning",
+     "hard": false,
+     "where": "Kamiya: 'The one from the car bomb'; Elwood asks about 'Shinkeisei earlier this year'"
+    },
+    {
+     "what": "MAJESTY, its killings and its Nabataean desert base inside Shivon",
+     "from": "majesty/s1e01-invisible",
+     "hard": false,
+     "where": "'in exchange for a base in the Nabataean desert within Shivon's borders'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Binkowicz is convicted and jailed in Rivet for 35 years, ending his rule of Shivon",
+     "of": "the Binkowicz and Shivon side series; Shneerson's rule"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Binkowicz and Krul are held in Rivet from April 1930, leaving Shneerson to rule Shivon",
+     "used_by": "meetings/a-cabin-in-the-woods"
+    },
+    {
+     "what": "Elwood meets Nichirin's Minister of Justice Kamiya in person for the first time",
+     "used_by": "unknown"
+    }
+   ],
+   "after": "meetings/binkowiczs-interrogation",
+   "before": "meetings/the-interview",
+   "place_why": "It is the courtroom end of the Binkowicz interrogation, and the May and June meetings (Interview, Cabin, Terrible Time) all treat him as already in prison.",
+   "tier": "recommended",
+   "why": "It is the only on-page conviction of Binkowicz, which later meetings take as known, but the main plot does not turn on it."
+  },
+  {
+   "id": "meetings/the-interview",
+   "about": "Elysian agents posing as journalists (D'Angelo as 'Robert Blake', Burgundy as 'Timothy Haddock') interview Genosa's General Kaminski in Jolet Castle and spring the word 'Icarus' on him. Yachimata of SEELE shoots their equipment, warns them off, and tells Kaminski she has guarded him since Dâmbova.",
+   "date_note": "8 May 1930 matches the text. Kaminski is alive and in office here; by 13 June (A Cabin in the Woods) Snipes calls him dead.",
+   "needs": [
+    {
+     "what": "Icarus, the clandestine organisation that left Genosa, and Genosa's war with the Thorne ending in the Treaty of Dâmbova under Thorne and Arlbern oversight",
+     "from": "meetings/icarus-genosa-meeting",
+     "hard": true,
+     "where": "'What does the name Icarus mean to you, general?'; Yachimata: 'This is post-war Genosa'"
+    },
+    {
+     "what": "Gyula, the previous Genosan leader, was assassinated and Kaminski succeeded him; Kaminski signed the Treaty of Rozai",
+     "from": "meetings/szerencsehely-genosa",
+     "hard": false,
+     "where": "Kaminski: 'our last leader was... assassinated'"
+    },
+    {
+     "what": "Yachimata, the fox-masked SEELE operative, and the Shogunate's claim on Icarus ('This isn't a Nichirian problem; it's yours')",
+     "from": "nichirin/s2e12-escape-to-the-beginning",
+     "hard": false,
+     "where": "Blake quotes the Shogun; 'Tell old Katsuragi my most gratuitous apologies'"
+    },
+    {
+     "what": "Binkowicz is in prison",
+     "from": "meetings/trial-of-the-directorate",
+     "hard": false,
+     "where": "'alongside Binkowicz'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Yachimata is burned in Elysian files as a white-haired woman in a kitsune mask; she has guarded Kaminski unseen since Dâmbova",
+     "used_by": "meetings/a-terrible-time-for-company"
+    },
+    {
+     "what": "D'Angelo and Burgundy work as an E.S.U. intelligence pair; Scarlet later says he will not repeat D'Angelo's mistake",
+     "used_by": "meetings/a-cabin-in-the-woods"
+    }
+   ],
+   "after": "meetings/trial-of-the-directorate",
+   "before": "meetings/peacekeepers",
+   "place_why": "It follows the trial in date and shows Yachimata in Genosa before the Shivon-opposition meetings she appears in.",
+   "tier": "recommended",
+   "why": "It is the one scene where Elysian and Nichirian intelligence collide over Icarus and it introduces Yachimata's Evria role, but the main plot does not depend on it."
+  },
+  {
+   "id": "meetings/peacekeepers",
+   "about": "Elwood meets Sidanya's Minister Ingrad in Groscown and wins Elysian instructors for Sidanyan intelligence, an SIS branch office there, and equal legal rights for Elysian operatives. He also hands over a photo of a rogue ex-operative who runs a mercenary company, and Ingrad asks Elysia to send jurors for the trial of the Nationalist leaders.",
+   "date_note": "25 May 1930 matches the text. Elwood is jumpy since Shinkeisei.",
+   "needs": [
+    {
+     "what": "Sidanya was freed from the Nationalists in a war Elysia helped win and is now an Internationale ally",
+     "from": "meetings/e-s-u-sidanya-summit",
+     "hard": false,
+     "where": "'Many Sidanyan lives were lost in that senseless war'; 'our military alliance'"
+    },
+    {
+     "what": "Igo Scetsak, a Sidanyan traitor who fled to Genosa",
+     "from": "meetings/the-exchange-of-igo-scetsak",
+     "hard": false,
+     "where": "'the criminal traitor Igo Scetsak'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "An SIS branch office in Sidanya and Elysian operatives' legal status there",
+     "used_by": "unknown"
+    },
+    {
+     "what": "Sidanya's Triarchy will try the Nationalist leaders with Elysian and Rudanian jurors",
+     "used_by": "unknown"
+    },
+    {
+     "what": "A rogue Elysian operative has founded a mercenary company and is hunted by Elysia",
+     "used_by": "unknown"
+    }
+   ],
+   "after": "meetings/the-interview",
+   "before": "nichirin/s3e02-life-in-a-glasshouse",
+   "place_why": "It is dated 25 May, after the Interview and ahead of the June Shivon meetings and the June episodes of Nichirin.",
+   "tier": "optional",
+   "why": "It concerns Elysia and a side ally; the main line neither relies on nor retells it."
+  },
+  {
+   "id": "meetings/a-cabin-in-the-woods",
+   "about": "At Griffon Hall, Gabriel Snipes of Elysia signs Job Federman's small Shivonite Gestaltist party (146 members) to a deal: money, propaganda equipment, a base in Evria rather than Elysia, and a mission to unite the opposition. Snipes assigns Agent Scarlet (alias Redwood) to run its security.",
+   "date_note": "13 June 1930 matches. Snipes says 'with Kaminski dead and Katsuragi behind bars', so Kaminski died between 8 May (The Interview) and this date.",
+   "needs": [
+    {
+     "what": "Shivon's Order regime under Shneerson holds power and Binkowicz is in prison; Elysia is the only other Gestaltist state",
+     "from": "meetings/trial-of-the-directorate",
+     "hard": true,
+     "where": "'the ideology and people that put none other than Binkowicz behind bars'"
+    },
+    {
+     "what": "The SDF and SSU as the two feuding Shivonite opposition parties, and the Order's Undercover Authority",
+     "from": "meetings/embers",
+     "hard": false,
+     "where": "'the two other prominent opposition movements, the SDF and SSU'"
+    },
+    {
+     "what": "Katsuragi is imprisoned",
+     "from": "nichirin/s2e12-escape-to-the-beginning",
+     "hard": false,
+     "where": "Snipes to Scarlet about Shogunate operatives"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Kaminski of Genosa is dead by mid-June 1930",
+     "of": "nichirin/s3e03-you-and-whose-army and the Turulia series"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Scarlet is embedded as the Gestaltists' head of security, with Elysian funding and equipment waiting in a Muscovite warehouse",
+     "used_by": "meetings/the-politburo-i"
+    },
+    {
+     "what": "Scarlet is an Elysian agent working in Evria",
+     "used_by": "e-s-u/s2e04-you-know-my-name"
+    }
+   ],
+   "after": "nichirin/s3e02-life-in-a-glasshouse",
+   "before": "meetings/a-terrible-time-for-company",
+   "place_why": "It is dated 13 June, the day before the Veynach bathroom scene, and the Politburo I debrief on it comes in July.",
+   "tier": "recommended",
+   "why": "It explains Scarlet's mission and Elysia's covert Shivon policy that the Politburo and E.S.U. season 2 assume, but the main line does not depend on its terms."
+  },
+  {
+   "id": "meetings/a-terrible-time-for-company",
+   "about": "In a Veynach pub lavatory after a rally, SEELE's Yachimata corners SDF chairman Noah Baruch and offers him her services. She knows how Binkowicz's network worked and what Shneerson is, and he accepts at once.",
+   "date_note": "14 June 1930 matches. Yachimata says in Nichirin s3e03 that she saw Baruch's rally 'three months ago', which sits oddly with this date.",
+   "needs": [
+    {
+     "what": "Binkowicz's arrest and Shneerson as new Director of Shivon",
+     "from": "meetings/trial-of-the-directorate",
+     "hard": false,
+     "where": "Yachimata: 'Shneerson called Binkowicz weak for getting caught'"
+    },
+    {
+     "what": "The Order's Undercover Authority is silencing dissent abroad",
+     "from": "meetings/embers",
+     "hard": false,
+     "where": "Baruch: 'My friend was shot over thirteen times in an alleyway'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Baruch accepts SEELE backing through Yachimata, with her counter-surveillance on his Veynach office",
+     "used_by": "nichirin/s3e03-you-and-whose-army"
+    },
+    {
+     "what": "Baruch's tie to Yachimata, formalised by the Shogun as a SEELE asset",
+     "used_by": "meetings/seele-iii-dead-reckoning"
+    }
+   ],
+   "after": "meetings/a-cabin-in-the-woods",
+   "before": "meetings/embers",
+   "place_why": "It falls the day after the Cabin meeting, and sets Nichirin and Elysia competing for the same Shivonite opposition.",
+   "tier": "optional",
+   "why": "Nichirin s3e03 and SEELE III both retell the recruitment, so skipping this loses little."
+  },
+  {
+   "id": "meetings/embers",
+   "about": "In Shushabad, Varahmehr's Foreign Minister Ershadi meets SDF representative Leon Goldberg in secret. Ershadi will not choose a government for Shivon but offers a quiet channel, refuge under the Compact and discreet banking, and hints that Varahmehr's silence on the genocide may end.",
+   "date_note": "24 June 1930 matches. It is set about nine days after the Axiom Times genocide article (15 June), which Ershadi calls 'Baruch's speech'.",
+   "needs": [
+    {
+     "what": "Varahmehr holds a treaty with Shivon's Order government, and a Compact that guarantees refuge",
+     "from": "meetings/shivon-varahmehr-summit",
+     "hard": true,
+     "where": "'Varahmehr has a treaty signed with the current Shivon government'"
+    },
+    {
+     "what": "Baruch's speech and the genocide in Shivon",
+     "from": "meetings/a-terrible-time-for-company",
+     "hard": false,
+     "where": "'Baruch's speech. Yes. We are aware of it.'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "A quiet Varahmehr-SDF channel and a possible public Varahmehr break with Shivon",
+     "used_by": "meetings/dry-season (probable; not read)"
+    },
+    {
+     "what": "Varahmehr's turn against the Order that shapes its later Shivon policy",
+     "used_by": "meetings/shamal (probable; not read)"
+    }
+   ],
+   "after": "meetings/a-terrible-time-for-company",
+   "before": "nichirin/s3e03-you-and-whose-army",
+   "place_why": "It is dated ten days after the Veynach scene and ends the June run of Shivonite-opposition outreach before Nichirin s3e03.",
+   "tier": "optional",
+   "why": "Varahmehr's stance reaches the main line through Dry Season and Operation Monsoon, but this is a preliminary step they do not need."
+  },
+  {
+   "id": "meetings/the-politburo-i",
+   "about": "Elysia's Politburo meets in Nexus. It votes sanctions on Shivon over the genocide article (Malloran's call for invasion is overruled by Maine), hears that Conway was 'CC-01' of Dr Emmerich's Project Prometheus and that the evidence was burned, and learns the Elwood expedition has lost radio contact.",
+   "date_note": "26 July 1930 fits the text, which follows 'last night's celebrations' (probably the E.S.U. s2e01 events of the same date) and the Axiom Times piece of 15 June.",
+   "needs": [
+    {
+     "what": "MAJESTY, Conway and the Prometheus programme, and the SIS/SBI investigation",
+     "from": "majesty/s1e01-invisible",
+     "hard": true,
+     "where": "'Project Prometheus'; 'Conway... CC-01'"
+    },
+    {
+     "what": "Elwood is leading a joint expedition into Hyperborea through the Northern Wall",
+     "from": "beyond-the-northern-wall/s2e01-whats-past-is-prologue",
+     "hard": true,
+     "where": "'Has Elwood's party made contact yet?'"
+    },
+    {
+     "what": "Scarlet and the Shivonite Gestaltists",
+     "from": "meetings/a-cabin-in-the-woods",
+     "hard": false,
+     "where": "'Scarlet's already embedded himself as their head of security'"
+    },
+    {
+     "what": "The genocide and pogroms in Shivon, published by the Axiom Times",
+     "from": "meetings/a-terrible-time-for-company",
+     "hard": false,
+     "where": "'SHIVON GUILTY OF GENOCIDE'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Conway is the sole success of the chem-augmentation Project Prometheus (begun by 1904); Emmerich was murdered in prison and the Foster estate burned",
+     "of": "the E.S.U. and MAJESTY series"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Elysian sanctions on Shivon (frozen assets, expelled students, ban on Elysian goods) and Mio Amemiya's Tribune piece on them",
+     "used_by": "clair-de-lune/s1e02-rubato"
+    },
+    {
+     "what": "The Politburo as Elysia's decision-making body, with Maine and Traton in the chair",
+     "used_by": "e-s-u/s2e05-little-archer-a-slippery-fellow"
+    },
+    {
+     "what": "A secret Elysian-Sidanyan plan to handle Genosa",
+     "used_by": "unknown"
+    }
+   ],
+   "after": "beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace",
+   "before": "meetings/seele-iii-dead-reckoning",
+   "place_why": "It must precede the Clair de Lune sanctions stories (from 30 July) and sits with the other end-of-July meetings after the expedition's first act.",
+   "tier": "recommended",
+   "why": "It is the Politburo's decision on Shivon sanctions, which later stories take as given, but the main plot does not stall without it."
+  },
+  {
+   "id": "meetings/seele-iii-dead-reckoning",
+   "about": "In the SEELE chamber under Shiratsuki, the Shogun, Dr Shinazugawa, General Takahashi and three theatre leads review five months of uncoordinated work. The Shogun leaves the third pillar empty, orders every operation reported within seventy-two hours, formalises Yachimata's Baruch and Meyer network, and learns Uzume has been reading Katsuragi's prison notebook.",
+   "date_note": "29 July 1930 matches the text. Shinazugawa says the expedition left Keter on 5 July and has been silent 24 days.",
+   "needs": [
+    {
+     "what": "Katsuragi built SEELE as a three-pillar intelligence service, was imprisoned, and Toda was killed in the siege on the building",
+     "from": "nichirin/s2e12-escape-to-the-beginning",
+     "hard": true,
+     "where": "'the last person who did exactly what you did'; 'Toda's chair'"
+    },
+    {
+     "what": "Yachimata's recruitment of Baruch and Meyer and Takemikazuchi's bombing of the SSU headquarters",
+     "from": "nichirin/s3e03-you-and-whose-army",
+     "hard": true,
+     "where": "Yachimata's report on Prauvenberg and Eretz; 'eleven civilians'"
+    },
+    {
+     "what": "Tsujimura, Kujō and Otonashi on the Shizuku Riverfront",
+     "from": "nichirin/s3e02-life-in-a-glasshouse",
+     "hard": true,
+     "where": "Uzume's report; 'Kujō?'"
+    },
+    {
+     "what": "The Hyperborea expedition (Kitta, Elwood, Altheim, Tachibana) and its radio silence",
+     "from": "beyond-the-northern-wall/s2e03-be-not-afeard",
+     "hard": false,
+     "where": "Shinazugawa on Route Alpha"
+    },
+    {
+     "what": "The SEELE theatre leads and the left pillar dark since March",
+     "from": "meetings/seele-ii-the-four-headed-dragon",
+     "hard": false,
+     "where": "'On the left pillar, nothing'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Meyer was saved from execution by Yachimata; Takemikazuchi killed eleven civilians for Shneerson; Kaminski jumped from a building",
+     "of": "nichirin/s3e03-you-and-whose-army and s3e04-bodysnatchers"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "The seventy-two-hour reporting rule for SEELE theatre leads",
+     "used_by": "unknown"
+    },
+    {
+     "what": "The third SEELE pillar left vacant, and the Katsuragi notebook as a shadow channel",
+     "used_by": "nichirin/s4e01-nulla-poena-sine-lege (probable; not checked)"
+    },
+    {
+     "what": "Futsunushi is tasked to watch for Takemikazuchi",
+     "used_by": "unknown"
+    },
+    {
+     "what": "Shinazugawa's confidence that the caves are sealed and 'no reason anyone would end up underground', set against the Northern Wall caves",
+     "used_by": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka"
+    }
+   ],
+   "after": "meetings/the-politburo-i",
+   "before": "meetings/kakugi-iii",
+   "place_why": "It briefs on events from s3e02 to s3e05 and the expedition's silence, so it follows those episodes and the first act of Beyond the Northern Wall, and it opens the same day as Kakugi III.",
+   "tier": "recommended",
+   "why": "It sets SEELE's post-Katsuragi rules, which later Nichirin episodes build on, but mostly restates events the reader has already seen."
+  },
+  {
+   "id": "meetings/kakugi-iii",
+   "about": "Shogun Miyamoto's cabinet weighs a replacement for the dead Minister of Economy Toda (Shizuhata backs Suzu Hibana over Nakagawa), condemns Genosan militarism and Shneerson's praise of Gyula, plans a coalition condemnation of Shivon, and hears von Bismarck on the Akenauer Bund. Kamiya's demand to prosecute Tsujimura is tabled to protect the sealed Katsuragi trial.",
+   "date_note": "29 July 1930 matches; the cabinet meets four hours after SEELE III. Toda's death is 'five months old' (February).",
+   "needs": [
+    {
+     "what": "Toda's death and Katsuragi's trial; the SEELE building siege",
+     "from": "nichirin/s2e12-escape-to-the-beginning",
+     "hard": true,
+     "where": "'Toda's chair was still empty'; 'since Katsuragi's trial'"
+    },
+    {
+     "what": "The Shizuku Riverfront operation (Tsujimura, Kujō) and the compensation for the seven civilians killed in the SEELE building",
+     "from": "nichirin/s3e02-life-in-a-glasshouse",
+     "hard": true,
+     "where": "'On the Tsujimura Situation'"
+    },
+    {
+     "what": "What the Shogun learned in SEELE III and cannot say aloud",
+     "from": "meetings/seele-iii-dead-reckoning",
+     "hard": true,
+     "where": "'He knew things this room couldn't know'"
+    },
+    {
+     "what": "Gyula's Genosa, Igo Scetsak and the Végzet Squadron; the Treaty of Dâmbova",
+     "from": "meetings/the-second-genosan-war-peace-talks",
+     "hard": false,
+     "where": "Kamiya and von Bismarck on Genosa"
+    },
+    {
+     "what": "The Akenauer Bund (Ymiria, Arlbern, Nordmark) and the Hyperborea expedition's Alemannian contingent",
+     "from": "meetings/1st-conference-of-alemannian-nations",
+     "hard": false,
+     "where": "Von Bismarck on the Bund; Akane on Altheim"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Interviews to choose Toda's successor between Nakagawa and Suzu Hibana before August",
+     "used_by": "the-engawa/s1e01-yoroshiku"
+    },
+    {
+     "what": "Hibana as Minister of Economy at later Kakugi meetings",
+     "used_by": "nichirin/s4e02-kakugi-iv"
+    },
+    {
+     "what": "Nichirin's push for a Pentapartite and Elysian coalition against Shivon, and for formal relations with the Akenauer Bund",
+     "used_by": "unknown"
+    },
+    {
+     "what": "The Tsujimura file left open and Kujō on the watch list",
+     "used_by": "unknown"
+    }
+   ],
+   "after": "meetings/seele-iii-dead-reckoning",
+   "before": "clair-de-lune/s1e01-pianissimo",
+   "place_why": "It follows SEELE III on the same day, and the Hibana interview in The Engawa s1e01 (8 Aug) depends on it.",
+   "tier": "recommended",
+   "why": "It is the cabinet scene that sets up Hibana's appointment and Nichirin's Shivon and Akenauer policy, though each point also arrives in later episodes."
+  },
+  {
+   "id": "war-room/operation-gotterdammerung",
+   "about": "MAJESTY and Bixby's Gentlemen's Club launch a rebel coup in Henekuro, capital of Elvester's Golden Coast. The rebels take the radio and railway stations but fail at the governor's residence and the depots, lose about 16,500 of 22,500 men (many by suicide on order), and the Crown dismisses it as 'a localised disturbance'.",
+   "date_note": "Only 'August 1930' is given. Majesty I (1 Aug) has the Golden Coast training under way and E.S.U. s2e02 (28 Aug) calls the job 'fumbled', so it falls between those dates.",
+   "needs": [
+    {
+     "what": "MAJESTY, the terror group, and the Gentleman's Club front",
+     "from": "majesty/s1e04-friends-of-mine",
+     "hard": true,
+     "where": "'MAJESTY is finally ready to make their next move'"
+    },
+    {
+     "what": "K2 is the mapping intel that MAJESTY used",
+     "from": "a-thousand-cuts/k2",
+     "hard": false,
+     "where": "'+2 would've been mapped by k2 already'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "The Golden Coast coup fails in a single day with about 16,500 rebels dead",
+     "of": "e-s-u/s2e02-dancing-through-fire-shower"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "The 'Henekuro Revolt' as a failed MAJESTY operation, cited by von Bismarck as the reason for Nichirin's Kōrin colonial reforms",
+     "used_by": "meetings/fifth-pentapartite-conference"
+    },
+    {
+     "what": "Larry Foulke's 'Golden Coast job' that was 'fumbled'",
+     "used_by": "e-s-u/s2e02-dancing-through-fire-shower"
+    }
+   ],
+   "after": "meetings/majesty-i-eyes-on-the-prize",
+   "before": "e-s-u/s2e02-dancing-through-fire-shower",
+   "place_why": "Majesty I sets up the training for this coup and E.S.U. s2e02 treats it as already failed.",
+   "tier": "recommended",
+   "why": "It is MAJESTY's one visible operation of 1930 and the source of later talk of the Henekuro Revolt, but main-line episodes only mention it in passing."
+  }
+ ],
+ "notes": [
+  "Kaminski of Genosa is alive on 8 May (The Interview) and dead by 13 June (A Cabin in the Woods). SEELE III has Yachimata say he 'jumped off a building' after the Revolution and transition; the sequence is told in Nichirin s3e03 and the Turulia series, not here.",
+  "The Interview and Peacekeepers call the dead Genosan leader 'Gyula'; Kakugi III (29 July) calls Gyula a 'young man' who inherited his father's grudges and heads the Végzet Squadron. Either a son shares the name or it is a continuity slip; flag for the Genosa writers.",
+  "A Terrible Time for Company is dated 14 June, but Yachimata says in Nichirin s3e03 (early July) she saw Baruch's rally 'three months ago'. That does not fit 14 June.",
+  "The Politburo I opens the morning after 'last night's celebrations', most likely the E.S.U. s2e01 event of the same date (26 July). main-line puts E.S.U. s2e01 far later with the rest of that series, so the Politburo is placed with the Clair de Lune stories that treat the sanctions as known. Not verified.",
+  "The Politburo I, SEELE III and Kakugi III all end 'TO BE CONTINUED'.",
+  "Binkowicz's Interrogation (meetings/binkowiczs-interrogation) is not in main-line and is a hard prerequisite for Trial of the Directorate; it was not in this batch.",
+  "Peacekeepers, A Cabin in the Woods, The Interview and The Politburo I are written in different formats (some lines use a 'Name:' prefix inside italics); Peacekeepers has a stray ': ' line and quote marks around Ingrad's lines, which is a formatting fault in the source.",
+  "Of this batch only SEELE III and Kakugi III bear closely on the Nichirin main plot; the rest are Shivon, Elysia and Varahmehr side material. Operation Götterdämmerung is a dice record whose roll blocks add nothing beyond the outcome."
+ ]
+}

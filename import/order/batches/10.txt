@@ -1,0 +1,8 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e01-det-basta-vi-har-hort.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e02-dancing-through-fire-shower.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e03-someday-maybe.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e04-you-know-my-name.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e05-little-archer-a-slippery-fellow.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e06-in-the-countrys-distress.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e07-come-undone.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s2e08-see-you-space-cowboy.md

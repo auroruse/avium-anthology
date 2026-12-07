@@ -1,0 +1,10 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e01-when-the-lilacs-bloom.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e02-more-than-a-party.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e03-walking-in-my-shoes.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e04-the-pretender.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e05-psycho-killer.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e06-phantom-liberty.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e07-a-heros-tango.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e08-crosseyed-and-painless.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e09-once-in-a-lifetime.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/e-s-u/s3e10-nightless-night.md

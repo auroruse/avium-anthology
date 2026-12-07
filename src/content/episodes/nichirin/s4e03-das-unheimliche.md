@@ -475,7 +475,7 @@ Her voice came out too small for the room. She pulled her hand back and put it i
 
 Kujo moved to the desk. The typewriter held a half-finished memorandum, the ink too old to read clearly, but the letterhead was legible.
 
-```
+```label
 SEELE DIRECTORATE — SPECIAL PROJECTS DIVISION.
 ```
 

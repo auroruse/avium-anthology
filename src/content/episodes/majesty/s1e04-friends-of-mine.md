@@ -43,15 +43,11 @@ Cassandra Conway: After you, *sir*.
 
 Background Character: Enjoy.
 
-<@438379593980706816>
-
 *She climbed inside, keeping direct eye contact with the man all throughout.*
 
 *There were two men inside, one in the back seat and the other in the driver's. The driver was Elvesterian and the man in the backseat was a Pelagonian, dressed in a long-coat and gray shirt. He wore a soft trilby and turned to face Conway as she entered.*
 
 Solomon Adeyemi: Good morning. Our mutual acquaintance is waiting for us. The drive is short, please make yourself comfortable.
-
-<@438379593980706816>
 
 Cassandra Conway: I see... And who might you be to this 'mutual acquaintance?
 
@@ -83,7 +79,7 @@ The Handler: Thank you Solomon.
 
 *Conway walked up to the man, digging out a plain metal cigarette case from her pocket. The paper around the tobacco seemed to have been dipped in something.*
 
-*She took one and left it hanging from her upper lip, digging out a lighter from her pocket. It had an engraving of the Albernian coat-of-arms on the side visible to the man.*
+*She took one and left it hanging from her upper lip, digging out a lighter from her pocket. It had an engraving of the Arlbernian coat-of-arms on the side visible to the man.*
 
 Cassandra Conway: So, I'm to assume this isn't exactly official government business?
 
@@ -129,8 +125,6 @@ Cassandra Conway: I don't drink on business hours.
 
 Cassandra Conway: So that was your work, huh? Impressive, you can swing a hammer wildly around a room.
 
-<@861195829854208000>
-
 The Handler: *Touche*.
 
 *He chuckled.*
@@ -163,8 +157,6 @@ The Handler: ..... are not inclined towards violence. I need soldiers. Soldiers 
 
 The Handler: Hm. Birdie.
 
-<@438379593980706816>
-
 Cassandra Conway: How many?
 
 The Handler: My sources tell me I would need atleast 200 to build up a force of rebels of a sufficient size. I am not inclined to trust them. My agents have already undertaken measures to destabilise the Golden Coast. A few killings, a few protests..... the like. I can finance a trip to the Golden Coast for a few of your people to give me a more accurate number.
@@ -179,15 +171,13 @@ The Handler: Even the governor himself would not be able to apprehend them.
 
 The Handler: Sliced it. Damn.
 
-<@438379593980706816>
-
 Cassandra Conway: "Hm, acceptable."
 
 *She took one last drag from her cigarette before stumping it out under her foot.*
 
 "Now then, time for me to make clear what we need."
 
-Cassandra Conway: Because of Genosa's defeat in the war, the victorious powers are likely to investigate Rosa Industries' connection to the beginning hours of the war. We need any and all telegrams, reports and such regarding MY company... taken care of. Corroborating evidence regarding a false narrative of the Genosa branch's assets either being hijacked or paid off to turn a blind eye during inspections are also a positive.
+Cassandra Conway: Because of Turulia's defeat in the war, the victorious powers are likely to investigate Rosa Industries' connection to the beginning hours of the war. We need any and all telegrams, reports and such regarding MY company... taken care of. Corroborating evidence regarding a false narrative of the Turulia branch's assets either being hijacked or paid off to turn a blind eye during inspections are also a positive.
 
 Cassandra Conway: We can arrange some people to take the fall, your word'll make it ever more believable.
 
@@ -213,8 +203,6 @@ The Handler: You have some powerful enemies. Pitching Wedge.
 
 The Handler: If we do get our hands on them, would you like them dead, or alive?
 
-<@438379593980706816>
-
 Cassandra Conway: Alive. They're worth to us more as a talking head compared to a corpse.
 
 The Handler: Noted. Are those all your conditions?
@@ -236,8 +224,6 @@ Cassandra Conway: Handily.
 *The Handler flashed a wolfish grin as he shook her hand.*
 
 The Handler: Your people can iron out the details with Mr Beddoes. I'll set up a meeting. Pleasure doing business.
-
-<@438379593980706816>
 
 Cassandra Conway: I thank you for this meeting good sir. Slán abhaile.
 

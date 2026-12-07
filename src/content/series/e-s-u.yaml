@@ -1,3 +1,4 @@
 name: "E.S.U"
-cloth: "#2f3a4a"
-spine: { face: gothic, ink: "#e9e4d6", caps: true, track: 0.06, place: middle }
+kind: main
+cloth: "#08090b"
+spine: { face: grotesk, ink: "#1c66bb", caps: true, track: 0.04, place: middle }

@@ -1,0 +1,120 @@
+{
+  "batch": 5,
+  "episodes": [
+    {
+      "id": "nichirin/s4e07-untouchable",
+      "about": "Three days after Takahashi told the cabinet he would do it again, Makinami demands a verb on killing him from Masashi, Akane and Kanade (who admits a letter channel to one of the SEELE leads), and she floats herself as Steward; the next morning Kujo and Mako break into SEELE headquarters through a storm drain, are beaten by Yachimata and questioned by Takahashi and Kyougoku, and Makinami tells Masashi she sat fifty minutes outside Takahashi's door and could not open it. Mio and Kyouko sit in a flat with the fourteen-children file and no way to print it.",
+      "needs": [
+        { "what": "The Kelipah raid of 9 January 1933: Kujo, Mako, Kyouko and Mio find the fourteen intake numbers and the transfer order dated 3 January, the children are already gone, and Konaka is shot in the lobby", "from": "nichirin/s4e03-das-unheimliche", "hard": true, "where": "Kujo at the chamber: 'Fourteen children!'; Mio listing the file and her four unswearable witnesses" },
+        { "what": "Takahashi's Friday (10 Feb) cabinet confession that he would do it again, the death of the previous director Hideaki Katsuragi, and Yachimata putting a round through Yui Shinazugawa on a Tuesday. My inference from the dates and the lines 'a dead director' and 'Takahashi turned out on Friday not to work for us'; I have not read these episodes.", "from": "nichirin/s4e05-requiem-for-a-dream", "hard": true, "where": "Makinami: 'a man who told a cabinet to its face that he'd do it again'; Kujo: 'You had Shinazugawa shot over stationery'; Takahashi's account of the date 7 Feb is probably in s4e06-proof-of-life" },
+        { "what": "Why SEELE is 'untouchable': Kamiya's statute problem (no law reaches SEELE), the Kakugi's protection of religious sites, and the Directorate's standing as a body the state does not admit exists", "from": "nichirin/s4e01-nulla-poena-sine-lege", "hard": true, "where": "'Kamiya has been on his knees for a statute since Friday'; the whole request-twice-then-refused structure; title" },
+        { "what": "What SEELE, the Directorate and the three pillars are, who Takahashi, Kitta and Yachimata are, and that Mako Murakumo was 'manufactured' by the programme and Kujo was recruited off a penal squad", "from": "nichirin", "hard": true, "where": "Central Dogma scene; Takahashi's speech on who he recruits; Kujo's 'Who the fuck am I working for?'" },
+        { "what": "Otonashi was shot on Tenjin-dōri at the start of 1930 and his chair has stood empty since; Makinami's remark 'I'm not going to look up in 1936 and find he died of being sixty-eight'", "from": "nichirin/s2e05-thanatos", "hard": false, "where": "The fourth chair opening and closing the Palace scene (my guess at the episode, by the date 1 Jan 1930)" },
+        { "what": "The 1923-24 Miyamoto succession crisis (Okamura and Keiko Miyamoto proposing stewardship, Masashi signing Okamura's death at twenty-eight) and Akane's post created 21 June 1926", "from": "unknown", "hard": false, "where": "Makinami's Steward speech; Akane's 'You made a post that did not exist and put a stateless woman in it'" },
+        { "what": "Goro Kurotowa has been talking to Makinami in a café, and Conway 'belonged to something before MAJESTY'", "from": "The Fall of MAJESTY", "hard": false, "where": "'Kurotowa gave us another one this afternoon. Conway belonged to something before MAJESTY.'" },
+        { "what": "The December 1932 war in which Kyougoku destroyed the Shivonite navy and their head of state was killed; she sits as the left pillar because she was cast out after a tribunal", "from": "Operation Monsoon", "hard": false, "where": "Kyougoku's 'I took one apart with aircraft'; her courtroom speech" },
+        { "what": "Mio and Masashi's courtship, Mio's cello, and why Mio is the 'succession' Makinami names", "from": "clair-de-lune", "hard": false, "where": "Makinami on marriage and Mio; the cello against the wall in Gōtoku" },
+        { "what": "Prauvenberg: after Hideaki Katsuragi was arrested in a February, one of the four SEELE leads took a foreign contract and built a building there; no one in Nichirin could stop him", "from": "unknown", "hard": false, "where": "Akane's argument against writing to the four leads (guess: beyond-the-northern-wall S2, mid-1930)" }
+      ],
+      "gives_away": [
+        { "what": "Conway belonged to a body before MAJESTY (stated in passing as a defector's revelation; I am guessing it matches Conway's past in Die Toteninsel)", "of": "die-toteninsel" },
+        { "what": "Mayu Kitta is 'dead on paper since 1926' and in fact works for SEELE as High Commandant Shuten", "of": "clarity" }
+      ],
+      "shares": [
+        { "name": "Goro Kurotowa (defector, café meeting with Makinami)", "with": "majesty", "how": "mentioned" },
+        { "name": "Cassandra Conway (earlier allegiance)", "with": "majesty", "how": "mentioned" },
+        { "name": "Mayu Kitta (dead on paper since 1926; 'High Commandant Shuten')", "with": "clarity", "how": "mentioned" },
+        { "name": "Dr Rin Shiragiku (the middle pillar)", "with": "beyond-the-northern-wall", "how": "mentioned" },
+        { "name": "The Shivonite war and the death of their head of state (Dec 1932)", "with": "god-and-shivon", "how": "mentioned" },
+        { "name": "Werner ('Werner would be so proud'; Akane: 'Don't put him in this room')", "with": "akane-shikinami-hoffmann", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It is the hinge of season 4: the Palace decides what to do about SEELE and Kujo and Mako learn what they work for."
+    },
+    {
+      "id": "nichirin/s4e08-zei",
+      "about": "The unit Konaka has lain in since he was shot on 9 January is taken to a public mortuary under Kyougoku's orders so that a homicide with a named victim can be pinned on Kyouko Katsuragi, and Ogasawara warns Mio at dawn and takes the file out of her flat in a bag. Kyouko is arrested and Mio hides the coal-duty proof in a cutlery drawer; three days later Kochōrin police arrive at Kelipah and a Kagemusha shoots a sergeant, and Kitta stays to tend a wounded constable and is taken into custody.",
+      "needs": [
+        { "what": "Konaka as a member of Kujo and Mako's team, how he was shot by Kyouko by accident in the lobby on 9 January, and that Mako closed his eyes; he is meant to be remembered by the reader", "from": "nichirin/s4e03-das-unheimliche", "hard": true, "where": "Opening interior monologue ('Kujo took his rifle... Mako put two fingers on his wrist'); 'A girl shot you by accident'" },
+        { "what": "Kyouko's nine days in the holding level, the eleven days in the treeline, the Banshōmon canvas bag, and the file of fourteen intake numbers", "from": "nichirin/s4e03-das-unheimliche", "hard": true, "where": "Kyouko in the kitchen: 'In January they had come for her inside a building she was already in'" },
+        { "what": "Ogasawara's one-word instruction 'nothing' from Masashi (Friday 10 Feb) and Kamiya's inability to find a law that reaches SEELE", "from": "nichirin/s4e05-requiem-for-a-dream", "hard": true, "where": "Ogasawara: 'Ogasawara, nothing'; 'Kamiya had spent since Friday going through the criminal code twice'" },
+        { "what": "Ayaka Kyougoku as the left pillar and former Fifth Fleet admiral who joined SEELE the previous Friday", "from": "nichirin/s4e07-untouchable", "hard": true, "where": "Kyougoku appearing as an agent of Takahashi's plan" },
+        { "what": "Mayu Kitta is officially dead since 15 November 1926 and is now a SEELE commandant", "from": "clarity", "hard": false, "where": "Closing: 'He had been officially dead since the fifteenth of November, 1926'" },
+        { "what": "Masashi and Mio's 1930 courtship and the twenty-six drafts of a letter", "from": "clair-de-lune", "hard": false, "where": "Ogasawara recalling 'an evening in the autumn of 1930 explaining to a thirty-four-year-old Shogun...'" },
+        { "what": "Mio's Senpan Tribune job and her failure to publish the file", "from": "nichirin/s4e07-untouchable", "hard": false, "where": "The fourth draft left in the typewriter" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Mayu Kitta (Shuten), who stays to tend a wounded constable and is arrested", "with": "clarity", "how": "central" },
+        { "name": "Senpan Tribune and Mio Amemiya", "with": "clair-de-lune", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It carries the arrest of Kyouko and the capture of Kitta that drive the rest of the season, and the Konaka monologue is a main-line character's death."
+    },
+    {
+      "id": "nichirin/s4e09-the-remains-of-the-day",
+      "about": "Makinami drives to SEELE headquarters on 17 February, is received like a dignitary by Yachimata, and finds Takahashi asleep at his desk; she answers his night telephone in Yachimata's voice and refuses every item on the list, including a rescue of Kitta and any move on Mio. She finds his pension calculation for the murdered sergeant's family on the desk and leaves without touching him.",
+      "needs": [
+        { "what": "Makinami's fifty minutes in the SEELE yard on Sunday, her list of twenty-one names, and her saying that nothing stood between her and Takahashi", "from": "nichirin/s4e07-untouchable", "hard": true, "where": "'For the second time in the past week, the barrier went up'; 'She had come here to shoot him'" },
+        { "what": "Yachimata shot Shinazugawa; Takahashi told the cabinet 'I do not count people, Minister. Hideaki did' and has not slept since 7 February; his cracked cane", "from": "nichirin/s4e05-requiem-for-a-dream", "hard": true, "where": "The stair scene; the quoted cabinet line; 'I already know what you did on the seventh'" },
+        { "what": "Kitta's arrest at Kelipah and the shooting of Sergeant Tsuchiya, Kyouko's arrest, and Kamiya's statute hunt", "from": "nichirin/s4e08-zei", "hard": true, "where": "The Voice's list: Shuten at Karihira, the constable who saw four faces, Amemiya, and the pension sheet 'Sgt. Tsuchiya, Karihira'" },
+        { "what": "Makinami's Voronovkin impression (a deep-voiced Akane-series character) and her having been a Marshal-Admiral for eighteen years", "from": "akane-shikinami-hoffmann", "hard": false, "where": "'She has done the deep-voiced Voronovkin at three separate dinners'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Semen Voronovkin (impersonated by Makinami)", "with": "akane-shikinami-hoffmann", "how": "mentioned" },
+        { "name": "Mayu Kitta (as 'Shuten' in custody at Karihira)", "with": "clarity", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It resolves Makinami's wish to kill Takahashi and shows his restraint at work, but no plot is lost without it apart from the three refusals that the later telephone-call reveal in episode 10 repeats."
+    },
+    {
+      "id": "nichirin/s4e10-you-can-not-redo",
+      "about": "Thirteen months later, in March 1934, Arai takes custody of a child's remains from Kelipah, Ogasawara amends Kitta's 1926 death certificate, and Kitta is sworn in Kyouko's trial where he describes the building; Kamiya then prosecutes Kitta on his own 1915 dock-execution deposition and the court lets Kyouko go. In a coda Makinami tells Akane she answered Takahashi's telephone and says she wants the Palace to own the desk that says no.",
+      "needs": [
+        { "what": "Yui Shinazugawa is dead and held in Kelipah's cold store; Akane requested the body twice and was refused (the opening monologue)", "from": "nichirin/s4e07-untouchable", "hard": true, "where": "'Two written requests came down from the Palace for her, four sentences each'" },
+        { "what": "Kyouko's arrest for Konaka's homicide, the cutlery drawer, Mio's hidden coal-duty proof, and the Kelipah clearance with the two crate-boxes that Kitta carried out and put back", "from": "nichirin/s4e08-zei", "hard": true, "where": "Kyouko in the box: 'forks at the front'; Kitta's testimony on the two boxes; Kamiya's 'Everything from the children onward is struck'" },
+        { "what": "Makinami answering Takahashi's night telephone in Yachimata's voice and saying no to every request, including Kitta and Mio", "from": "nichirin/s4e09-the-remains-of-the-day", "hard": true, "where": "Makinami in bed: 'Takahashi's telephone rang. Four times... I answered it in Yachimata's voice'" },
+        { "what": "Kamiya's decision of February 1931 about SEELE and the Kakugi's law protecting religious sites in every theatre", "from": "nichirin/s4e02-kakugi-iv", "hard": false, "where": "Kyougoku: 'You took it in February of 1931 and you took it about buildings'; Kamiya's closing remark on the law" },
+        { "what": "Kitta shot seven prisoners on a Mizuhara dock on 31 July 1915 and was written out as dead on 15/16 November 1926; Kanade took his deposition in December 1928", "from": "clarity", "hard": false, "where": "Kamiya's application and Kitta reading his deposition; the register entry. The 1915 dates and Prisoner #7 in Clarity's cast list suggest it; the December 1928 statement is likely in nichirin season 1 (unknown episode)" },
+        { "what": "Akane's 'one day off' in June 1932 when it rained and she was besieged by a flood", "from": "the-engawa/s1e02-the-body-keeps-the-score", "hard": false, "where": "'I had one in June of thirty-two. It rained.' (guess by date)" },
+        { "what": "Mio's spiked statute piece and Masashi and Mio's relationship; Akane's 'Requiem for a Dream' joke", "from": "nichirin/s4e05-requiem-for-a-dream", "hard": false, "where": "Akane: 'Requiem for a Dream. She had meant the statute'; Makinami: 'Masashi should marry her'" },
+        { "what": "Makinami's 'cruel director's thesis' quip and Akane's German line about das Unheimliche", "from": "nichirin/s4e04-a-cruel-directors-thesis", "hard": false, "where": "Akane quoting episode titles at Kyougoku and Makinami" }
+      ],
+      "gives_away": [
+        { "what": "Kitta's 1915 execution of seven prisoners on a dock at Mizuhara and his death-register entry of 16 November 1926 being false (hedged: I identify the 1915 and 1926 events with Clarity from its cast list and dates, not from reading it)", "of": "clarity" }
+      ],
+      "shares": [
+        { "name": "Mayu Kitta (testifies and is prosecuted)", "with": "clarity", "how": "central" },
+        { "name": "The Engawa flood and Akane's day off", "with": "the-engawa", "how": "mentioned" },
+        { "name": "Senpan Tribune and Mio's cello", "with": "clair-de-lune", "how": "appears" },
+        { "name": "Yui Shinazugawa and the fourteen children", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It resolves the Kyouko trial, brings Kitta back into the open, and ends season 4 on a Makinami-Akane scene."
+    }
+  ],
+  "series": [
+    {
+      "id": "nichirin",
+      "link": "main",
+      "why": "It is the spine of the main line: the Shogun, Akane, Makinami and Kamiya on one side and SEELE on the other.",
+      "breaks": [
+        "nichirin/s4e08-zei",
+        "nichirin/s4e09-the-remains-of-the-day"
+      ],
+      "notes": [
+        "s4e10 is set in March 1934, thirteen months after s4e07-09 (12-17 Feb 1933), but sits before e-s-u s2e7 (1933-02-03), e-s-u s2e8 (1919) and majesty s1e6 (1933-05-11) in the hand-made main line; a reader meets 1934 events (and spoilers for Kitta's trial) before May 1933.",
+        "s4e07 and s4e08 are tagged Sensitive Content; s4e08 contains an on-page killing of a police sergeant and the first-person death-monologue of Konaka.",
+        "Minor date wobble: s4e08 gives Kitta's death as 15 Nov 1926, s4e10's register entry is 16 Nov 1926.",
+        "The index gives nichirin/s4e02-kakugi-iv a set-in of 1931-02-03 but Kamiya in s4e10 treats it as the February 1931 decision, which fits; check that the date and the in-text 'Friday' cabinet in Feb 1933 are not a mix-up between Kakugi IV and S4E5.",
+        "s4e07, s4e08 and s4e09 were posted on the same day (2026-08-07), and s4e07 leans on s4e05 and s4e06, whose ic_dates run 7-10 Feb; the later 1933 episodes of e-s-u and majesty are not needed for them.",
+        "s4e09 depends on a fact it never states: Takahashi killed the previous director on 7 Feb (I infer this from lines in s4e07 and s4e09 and from the Proof of Life date; I did not read s4e06)."
+      ]
+    }
+  ]
+}

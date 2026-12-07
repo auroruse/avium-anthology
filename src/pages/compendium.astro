@@ -1,16 +1,261 @@
 ---
+// The Compendium (DESIGN.md section 5): every arc by its standing, then the standalones, and the reading order as a checklist.
 import Base from '../layouts/Base.astro';
-import SeriesLedger from '../components/SeriesLedger.astro';
-import Views from '../components/Views.astro';
 import Foot from '../components/Foot.astro';
-import { catalog, shelved } from '../lib/catalog.mjs';
-const { all } = shelved(await catalog());
+import { catalog, shelved, still, nation, years, span, count, code, href, of, sets } from '../lib/catalog.mjs';
+import { url } from '../lib/base.mjs';
+
+const all = await catalog();
+const { series, orders } = all;
+// Importance: the shelf's order first, then the longer arc before the shorter.
+const ranked = shelved(all).shelf;
+const rank = (s) => (ranked.includes(s) ? ranked.indexOf(s) : 1000 - s.words / 1e6);
+const of_kind = (kind) => Object.values(series).filter((s) => s.kind === kind).sort((a, b) => rank(a) - rank(b)).map((s, i) => ({ s, i }));
+const dated = (a, b) => (a || '9999').localeCompare(b || '9999');
+// The main line opens by importance. Side arcs, backstories and standalones open by when they are set; the number is still the importance.
+const groups = [['main', 'Main Line', 'rank'], ['side', 'Side Arcs', 'set'], ['backstory', 'Backstories', 'set']]
+  .map(([id, name, by]) => ({ id, name, by, arcs: by === 'set' ? of_kind(id).sort((a, b) => dated(a.s.from, b.s.from) || a.i - b.i) : of_kind(id) }));
+// Standalones, meetings and war rooms are listed by episode: the volumes they were filed in are only folders.
+const lists = [['standalones', 'Standalones', 'standalone'], ['meetings', 'Meetings', 'meeting'], ['war-room', 'War Room', 'war']]
+  .map(([id, name, kind]) => { const eps = of_kind(kind).flatMap(({ s }) => s.episodes); const when = (x) => (x.set ? x.set.from : x.e.data.set_from), size = (x) => (x.set ? x.set.words : x.e.data.words);
+    // Meetings that are one run stand as one row that opens to them (catalog.mjs: sets).
+    return { id, name, size: eps.length, loose: sets(eps).sort((a, b) => size(b) - size(a)).map((x, i) => ({ ...x, i })).sort((a, b) => dated(when(a), when(b)) || a.i - b.i) }; });
+const sections = [...groups.map((g) => [g.id, g.name, g.arcs.length]), ...lists.map((l) => [l.id, l.name, l.size])];
+const two = (n) => String(n).padStart(2, '0');
+
+// The reading order, episode by episode, in its parts. An entry not hosted here (a meeting, a war room) keeps its place as a plain row.
+const parts = orders['main-line'].sections;
+// How many episodes the order has at each tier: the side list's three filters show them.
+const sizes = Object.fromEntries(['required', 'recommended', 'optional'].map((t) => [t, parts.reduce((n, p) => n + p.rows.filter((r) => r.episodes.length && r.tier === t).length, 0)]));
+const total = parts.reduce((n, p) => n + p.rows.filter((r) => r.episodes.length).length, 0);
+// An episode that only touches the main story carries no word for it.
+const tiers = { required: 'Required', recommended: 'Recommended' };
+let n = 0;
 ---
 <Base title="Compendium" at="/compendium/">
-  <main>
+  <main class="edge comp" id="comp">
     <div class="backdrop top" data-backdrop="topography" aria-hidden="true"></div>
-    <header class="head wrap"><h1>Compendium</h1><Views at="/compendium/" /></header>
-    <section class="wrap"><SeriesLedger series={all} /></section>
+    <header class="head">
+      <h1>Compendium</h1>
+      <button class="switch" id="order" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reading Order</button>
+    </header>
+    <div class="cols">
+      <nav class="lines" aria-label="Sections">
+        <div data-for="arcs">
+          {sections.map(([id, name, size], i) => <a href={`#${id}`}><i></i><span class="num">{two(i + 1)}</span><b>{name}</b><span class="num size">{size}</span></a>)}
+        </div>
+        <div data-for="order" hidden>
+          <p class="tally num"><span data-done>0</span> / {total}</p>
+          {parts.map((p, i) => <a href={`#part-${i + 1}`}><i></i><span class="num">{two(i)}</span><b>{p.name.replace(/^Part \w+: /, '')}</b><span class="num size">{p.rows.length}</span></a>)}
+          <div class="tiers" role="group" aria-label="Show">
+            {Object.entries({ required: 'Required', recommended: 'Recommended', optional: 'Optional' }).map(([t, label]) => <button type="button" aria-pressed="true" data-tier={t}><i aria-hidden="true"></i>{label}<span class="num size">{sizes[t]}</span></button>)}
+          </div>
+        </div>
+      </nav>
+
+      <div class="view" data-view="arcs">
+        {groups.map((g) => (
+          <section class="group" id={g.id}>
+            <h2>{g.name}<span class="num">{g.arcs.length}</span></h2>
+            {g.arcs.length ? (
+              <>
+                {g.arcs.some(({ s }) => s.book) && (
+                  <div class="books">
+                    {g.arcs.filter(({ s }) => s.book).map(({ s }) => (
+                      <a class="book" href={url(`/${s.id}/`)} aria-label={s.name}><img src={s.book} alt="" width="1024" height="1536" loading="lazy" /></a>
+                    ))}
+                  </div>
+                )}
+                <div class="ledger arcs" data-sortable>
+                  <div class="row heads">
+                    <button type="button" data-key="rank" data-dir="1" aria-pressed={g.by === 'rank' ? 'true' : 'false'}>No.</button><span></span>
+                    <button type="button" data-key="name">Arc</button><button type="button" data-key="nation">Nation</button>
+                    <button type="button" data-key="set" data-dir="1" aria-pressed={g.by === 'set' ? 'true' : 'false'}>Set</button><button type="button" class="end" data-key="eps">Episodes</button><button type="button" class="end" data-key="words">Words</button>
+                  </div>
+                  {g.arcs.map(({ s, i }) => { const who = nation(s.nation); return (
+                    <a class="row" href={url(`/${s.id}/`)} data-rank={i} data-name={s.name.toLowerCase()} data-nation={who.name.toLowerCase() || 'zzz'} data-set={s.from || '9999'} data-eps={s.episodes.length} data-words={s.words}>
+                      <span class="num n">{i + 1}</span>
+                      <span class="pic">{s.cover && <img src={s.cover.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+                      <span class="name"><span>{s.name}</span></span>
+                      <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
+                      <span class="num keep">{years(s.from, s.to)}</span>
+                      <span class="num end">{s.episodes.length}</span>
+                      <span class="num end">{count(s.words)}</span>
+                    </a>
+                  ); })}
+                </div>
+              </>
+            ) : <p class="none">None</p>}
+          </section>
+        ))}
+        {lists.map(({ id, name, loose, size }) => (
+        <section class="group" id={id}>
+          <h2>{name}<span class="num">{size}</span></h2>
+          {loose.length ? (
+            <div class="ledger arcs" data-sortable>
+              <div class="row heads">
+                <button type="button" data-key="rank" data-dir="1">No.</button><span></span>
+                <button type="button" data-key="name">Title</button><button type="button" data-key="nation">Nation</button>
+                <button type="button" data-key="set" data-dir="1" aria-pressed="true">Set</button><span class="end">{loose.some((x) => x.set) ? 'Meetings' : ''}</span><button type="button" class="end" data-key="words">Words</button>
+              </div>
+              {loose.map(({ e, set, i }) => {
+                const line = (e, inside) => { const d = e.data, pic = still(d.banner), who = nation(of(d)[0]); return (
+                  <a class:list={['row', inside && 'member']} href={href(e)} data-in={inside || undefined} hidden={!!inside} data-rank={i} data-name={d.title.toLowerCase()} data-nation={who.name.toLowerCase() || 'zzz'} data-set={d.set_from || '9999'} data-words={d.words}>
+                    <span class="num n">{inside ? '' : i + 1}</span>
+                    <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+                    <span class="name"><span>{d.title}</span></span>
+                    <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
+                    <span class="num keep">{span(d.set_from, d.set_to)}</span>
+                    <span></span>
+                    <span class="num end">{count(d.words)}</span>
+                  </a>
+                ); };
+                if (!set) return line(e);
+                const pic = still(set.banner), who = nation(set.nation);
+                return (
+                  <>
+                    <button class="row set" type="button" aria-expanded="false" data-set={`${id}-${set.id}`} data-rank={i} data-name={set.name.toLowerCase()} data-nation={who.name.toLowerCase() || 'zzz'} data-set-from={set.from || '9999'} data-words={set.words}>
+                      <span class="num n">{i + 1}</span>
+                      <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+                      <span class="name"><span>{set.name}</span></span>
+                      <span class="of">{who.flag && <img src={who.flag} alt="" />}{who.name}</span>
+                      <span class="num keep">{years(set.from, set.to)}</span>
+                      <span class="num end">{set.episodes.length}</span>
+                      <span class="num end">{count(set.words)}</span>
+                    </button>
+                    {set.episodes.map((x) => line(x, `${id}-${set.id}`))}
+                  </>
+                );
+              })}
+            </div>
+          ) : <p class="none">None</p>}
+        </section>
+        ))}
+      </div>
+
+      <div class="view" data-view="order" hidden>
+        <ol class="parts">
+          {parts.map((p, i) => (
+            <li class="part" id={`part-${i + 1}`}>
+              <h2>{p.name}</h2>
+              <div class="ledger steps">
+                {p.rows.map((r) => { const e = r.episodes[0]; if (!e) return (
+                  <div class="step">
+                    <span></span>
+                    <div class="row plain">
+                      <span class="num n"></span>
+                      <span class="pic"></span>
+                      <span class="name"><span>{r.title}</span></span>
+                      <span class="of">{r.kind}</span>
+                      <span class="keep">Not Hosted Here</span>
+                    </div>
+                  </div>
+                ); const d = e.data, pic = still(d.banner); n++; return (
+                  <div class="step" data-id={e.id} data-tier={r.tier}>
+                    <button class="tick" type="button" role="checkbox" aria-checked="false" aria-label={`Read: ${d.title}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4 6.6 12 13 4.6" /></svg></button>
+                    <a class="row" href={href(e)}>
+                      <span class="num n">{n}</span>
+                      <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+                      <span class="name"><span>{d.title}</span></span>
+                      <span class="of">{series[d.series].kind === 'standalone' ? nation(of(d)[0]).name : series[d.series].name}{series[d.series].kind !== 'standalone' && code(d) && <span class="num">&ensp;{code(d)}</span>}</span>
+                      <span class:list={['tier', r.tier]}>{tiers[r.tier]}</span>
+                      <span class="num keep">{span(d.set_from, d.set_to)}</span>
+                      <span class="num end">{count(d.words)}</span>
+                    </a>
+                  </div>
+                ); })}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
     <Foot at="/compendium/" />
   </main>
 </Base>
+<script>
+  import '../scripts/compendium.js';
+</script>
+<style is:global>
+  .comp .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-inline: var(--gutter); padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  /* The switch between the arcs and the reading order: a square that fills. */
+  .switch { display: inline-flex; align-items: center; gap: 12px; height: 40px; padding: 0 18px 0 14px; border: 1px solid var(--line); color: var(--text-2); font-weight: 500; font-size: 14px; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+  .switch i { width: 12px; height: 12px; border: 1px solid currentColor; transition: background 0.2s; }
+  .switch:hover { color: var(--text); border-color: var(--text-2); }
+  .switch[aria-checked='true'] { color: var(--black); background: var(--text); border-color: var(--text); }
+  .switch[aria-checked='true'] i { background: var(--black); }
+
+  .cols { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-inline: var(--gutter); padding-top: 40px; }
+  /* The side list (after React Bits' Line Sidebar): a line and a name for each section; the lines near the pointer lengthen and their names step out. */
+  .lines { position: sticky; top: calc(var(--bar) + 28px); align-self: start; max-height: calc(100svh - var(--bar) - 56px); font-size: 14px; }
+  .lines a { --k: 0; display: flex; align-items: center; gap: 12px; height: 34px; color: color-mix(in oklab, var(--text) calc(34% + 66% * var(--k)), #0000); }
+  .lines a i { flex: none; height: 1px; width: calc(22px + 34px * var(--k)); background: currentColor; transition: width 0.22s var(--ease); }
+  .lines a b { font-weight: 500; white-space: nowrap; transform: translateX(calc(8px * var(--k))); transition: transform 0.22s var(--ease); }
+  .lines a .num { color: var(--text-3); font-size: 12px; }
+  .lines a .size { margin-left: auto; }
+  .lines a[aria-current] { --k: 1; }
+  .lines .tally { color: var(--text-2); padding-bottom: 16px; font-size: 13px; }
+  .lines .tally span { color: var(--text); font-size: 22px; }
+  /* Which tiers of the reading order are shown: a square that fills, like the switch above. */
+  .tiers { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .tiers button { display: flex; align-items: center; gap: 12px; width: 100%; height: 34px; font: inherit; font-weight: 500; color: var(--text-3); text-align: left; transition: color 0.2s; }
+  .tiers button i { flex: none; width: 12px; height: 12px; margin-inline: 5px; border: 1px solid currentColor; transition: background 0.2s; }
+  .tiers button .size { margin-left: auto; font-size: 12px; color: var(--text-3); }
+  .tiers button:hover { color: var(--text); }
+  .tiers button[aria-pressed='true'] { color: var(--text); }
+  .tiers button[aria-pressed='true'] i { background: currentColor; }
+  .step[hidden], .part[hidden], .lines a[hidden] { display: none; }
+
+  .group { padding-bottom: 76px; scroll-margin-top: calc(var(--bar) + 20px); }
+  .group > h2, .part > h2 { display: flex; align-items: baseline; gap: 14px; font: 300 clamp(26px, 2.6vw, 38px)/1.1 var(--read); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; padding-bottom: 22px; }
+  .group > h2 .num, .part > h2 .num { font: 500 13px/1 var(--ui); letter-spacing: 0; color: var(--text-3); }
+  /* The arcs of a section as books, face out, in a row that runs to the edge of the screen. */
+  .books { display: flex; gap: clamp(12px, 1.3vw, 20px); margin-right: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 30px 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - var(--gutter) - 40px), #0000); }
+  .books::-webkit-scrollbar { display: none; }
+  .book { flex: none; width: clamp(104px, 9.4vw, 152px); aspect-ratio: 2 / 3; background: var(--panel); transition: transform 0.45s var(--ease); }
+  .book img { width: 100%; height: 100%; object-fit: cover; }
+  .book:hover, .book:focus-visible { transform: translateY(-6px); }
+
+  .ledger.arcs { --cols: 30px 96px minmax(0, 1fr) 150px 190px 90px 84px; }
+  .ledger.arcs .n, .ledger.steps .n { color: var(--text-3); }
+  .heads button { font: inherit; color: inherit; text-align: left; white-space: nowrap; transition: color 0.2s; }
+  .heads button.end { text-align: right; }
+  .heads button:hover { color: var(--text); }
+  .heads button[aria-pressed='true'] { color: var(--text); }
+  .heads button[aria-pressed='true']::after { content: ' ↓'; }
+  .heads button[aria-pressed='true'][data-dir='-1']::after { content: ' ↑'; }
+
+  /* The reading order: every part in its place, every episode under it, each with a box to tick. */
+  .part { padding-bottom: 46px; scroll-margin-top: calc(var(--bar) + 20px); }
+  .part > h2 { font-size: clamp(20px, 1.8vw, 26px); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
+  .step .row { border-bottom: 0; }
+  .ledger.steps { --cols: 34px 96px minmax(0, 1fr) 220px 110px 190px 72px; }
+  .step .tier { color: var(--text-3); }
+  .step .tier.required { color: var(--text); }
+  .tick { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--text-3); transition: border-color 0.2s, background 0.2s; }
+  .tick svg { width: 14px; height: 14px; fill: none; stroke: var(--black); stroke-width: 2; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.3s var(--ease); }
+  .tick:hover { border-color: var(--text); }
+  .tick[aria-checked='true'] { background: var(--text); border-color: var(--text); }
+  .tick[aria-checked='true'] svg { stroke-dashoffset: 0; }
+  .step.done .row { color: var(--text-3); }
+  .step.done .row .name { color: var(--text-2); }
+  .step.done .pic { opacity: 0.45; }
+
+  @media (max-width: 1320px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    /* On a narrow screen the side list goes and the three filters stay, in a row above the order. */
+    .lines { position: static; max-height: none; }
+    .lines a, .lines .tally { display: none; }
+    .tiers { display: flex; gap: 22px; margin-top: 0; padding-top: 0; border-top: 0; }
+    .tiers button { width: auto; }
+    .tiers button .size { margin-left: 0; }
+    .comp .head { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 1100px) {
+    .ledger.arcs, .ledger.steps { --cols: 84px minmax(0, 1fr); }
+    .ledger.arcs .row .pic, .ledger.steps .row .pic { grid-row: span 2; }
+    .ledger.arcs .row .n, .ledger.steps .row .n { display: none; }
+    .ledger.arcs .row.heads { display: none; }
+  }
+</style>

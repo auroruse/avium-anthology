@@ -9,7 +9,6 @@ ic_dates: ["1928-07-20"]
 set_from: "1928-07-20"
 set_to: "1928-07-20"
 tags: ["Certified Cinema", "PG-16", "Story of the Week"]
-banner: "/media/nichirin/s1e06-the-wounded-surgeon-plies-the-steel/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 2713
 discord: "1463091868278722652"

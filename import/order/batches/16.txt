@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e01-pianissimo.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e02-rubato.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e03-fermata.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e04-semplice.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e05-a-due.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e06-senza-sordino.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e07-cadenza.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clair-de-lune/s1e08-coda.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/sundown/s1e01-red-sorghum.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/sundown/s1e02-kakugi-v.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-engawa/s1e01-yoroshiku.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-engawa/s1e02-the-body-keeps-the-score.md

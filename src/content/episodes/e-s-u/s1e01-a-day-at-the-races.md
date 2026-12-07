@@ -199,8 +199,6 @@ George Elwood: Could say that. Certainly have the scars to prove it.
 
 George Elwood: So, I heard you're having trouble with some terrorists. Do you still have anyone held in your custody, or have you people squeezed them dry already?`
 
-<@861195829854208000>
-
 *A woman came in with a tray. She placed cups of tea in front of Ian and Elwood. Thomas shook his head when she tried to offer it to him. Wesley took a sip before answering.*
 
 Commodore Ian Wesley: You'd be better off asking Tommy here that question. My responsibilities end when I submit a file to the Director. I haven't been down to the basement yet, and I don't intend to either.
@@ -245,11 +243,11 @@ George Elwood: So, care to tell me a little about this problem of yours?
 
 *Rowan opened a drawer in his desk and took out a file, a thick one, in gray binding. He put it on the table in front of Elwood.*
 
-Director-General Ernest Rowan: This is a comprehensive summary of what we know, and what we've done over these past few months. We have captured 62 individuals involved in the attacks. We have 8 of them in custody now, awaiting interrogation. If you'd like to meet them, Sergeant Rook can show you where they are. The conspiracy goes deep. Several foreign nationals have also been implicated, from Testudera.
+Director-General Ernest Rowan: This is a comprehensive summary of what we know, and what we've done over these past few months. We have captured 62 individuals involved in the attacks. We have 8 of them in custody now, awaiting interrogation. If you'd like to meet them, Sergeant Rook can show you where they are. The conspiracy goes deep. Several foreign nationals have also been implicated, from Askurias.
 
 *Elwood takes the file into his hands and flips through some of the pages, eyeing some of the paragraphs quickly.*
 
-George Elwood: Testudera? Hmm...
+George Elwood: Askurias? Hmm...
 
 George Elwood: They're one of the few nations with which Elysia has a TMA treaty with. Meaning its even more pertinent to figure if our nationals are connected to this case...
 
@@ -261,11 +259,9 @@ George Elwood: Former Intelligence operative. Damn cunning one at that. The so c
 
 George Elwood: While our primary goal here is to assist in uncovering whatever plot there is against the Crown, we need to investigate any and all possible connections to MAJESTY while we're at it. Their involvement could signal a dangerous change in their modus operandi...
 
-George Elwood: Did you have any other leads other than the Testudera connection?
+George Elwood: Did you have any other leads other than the Askurias connection?
 
 Director-General Ernest Rowan: It's all in the file. Commodore Wesley is following through on four of our leads now. We are also interrogating the people we have in custody. If you'd like to meet them, the Sergeant is headed there anyway.
-
-<@438379593980706816>
 
 George Elwood: Might be best to do that. I'll come back if I find something of interest.
 
@@ -293,8 +289,6 @@ George Elwood: What about you, how'd you get to serve in His Majesty's Secret Se
 
 Sergeant Thomas Rook: I was a trench raider during the war. The Director needed an ops chief. My old CO gave him my name and here I am.
 
-<@438379593980706816>
-
 George Elwood: Quite the change in scenery. Though I guess this job needs those with an iron will the most.
 
 Sergeant Thomas Rook: I suppose. Didn't enjoy the old scenery much anyway. Here we are.
@@ -304,8 +298,6 @@ Sergeant Thomas Rook: I suppose. Didn't enjoy the old scenery much anyway. Here 
 Sergeant Thomas Rook: Watch your head.
 
 *They descended the stairs, and Thomas opened another door at the base. The door opened to reveal a spacious basement, lined with cells.*
-
-<@438379593980706816>
 
 *Elwood studied the scene for a moment before walking forward towards some of the doors.*
 
@@ -479,15 +471,11 @@ George Elwood: Wouldn't mind one, thanks.
 
 Director-General Ernest Rowan: It is exceptionally hard running an intelligence organisation. Bloody stressful.
 
-<@438379593980706816>
-
 George Elwood: I know how it is. Got the scars to prove it.
 
 *Rowan finished his tea.*
 
 Director-General Ernest Rowan: Well, I'm afraid I must now return to work. You're free to explore the Abbey if you want to, or I could have someone drop you back off at the embassy. I'll have our technical department set up a private phone line at the embassy. We'll keep you up to date with our investigation. It has been an honour.
-
-<@438379593980706816>
 
 George Elwood: Likewise. I'll personally be leaving for Shivon soon, however Special Agent DuPond will remain here for the duration of our cooperation. Any and all requests and updates should be directed to her.
 

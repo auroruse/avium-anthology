@@ -9,7 +9,6 @@ ic_dates: ["1913-11-15", "1913-12-20", "1913-12-24", "1913-12-27", "1913-12-30",
 set_from: "1913-11-15"
 set_to: "1913-12-30"
 tags: ["Certified Cinema", "PG-16"]
-banner: "/media/nch-fubuki/s1e02-sincerely-yours/banner.webp"
 cast: ["Suiren Makinami", "Hiroshi Tanaka", "Yoshimitsu Harada", "Kenji Daigaku", "Rin Suzuki", "Haruto Sato", "Shinji Koyama", "Watanabe", "Kimura", "Ishida", "Loyalist", "Taro Hamada"]
 words: 6326
 discord: "1448683456988184606"
@@ -1003,4 +1002,4 @@ She looked at them. Blood under her fingernails. Harada's blood. She'd washed he
 
 She'd never stop shaking again.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1448683576756273256/1448683576756273256)
+## TO BE CONTINUED

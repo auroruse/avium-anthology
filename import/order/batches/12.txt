@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e01-rules-of-nature.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e02-dark-skies.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e03-the-stains-of-time.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e04-red-sun.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e05-im-my-own-master-now.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e06-the-war-still-rages-within.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e07-collective-consciousness.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e08-a-soul-cant-be-cut.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e09-a-stranger-i-remain.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e10-the-only-thing-i-know-for-real.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e11-it-has-to-be-this-way.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/the-southern-question/s1e12-return-to-ashes.md

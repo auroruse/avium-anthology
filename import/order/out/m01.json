@@ -1,0 +1,514 @@
+{
+ "batch": 1,
+ "episodes": [
+  {
+   "id": "meetings/the-dunmaris-convention",
+   "about": "Lord Tyrosten Muirhall of Elvester presents the Charter of Principles for a new International Assembly in Dunmaris; Kazimierz Nowak and Jonathan Wilson (USE) object to its colonial carve-outs and to the 'civilised' definition, and Muirhall defers the argument.",
+   "date_note": "Text carries no date; 9 May 1920 is the posting estimate. It reads as the founding day of the Assembly.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Founding of the International Assembly (sovereignty, neutral arbitration, overseas territories protected, yearly sessions, Peace/Disasters/Development committees) as the 1920 post-war peace framework",
+     "used_by": "unknown: no story or meeting in the corpus names the International Assembly or its Charter again (searched 'International Assembly' and 'Charter of Principles' across episodes: only this file)"
+    }
+   ],
+   "after": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "It is the first event of 1920 and opens the run of 1920 diplomacy that the Mizuhara meetings continue; no series leans on it, so it sits as early world-setting.",
+   "tier": "optional",
+   "why": "Elvester/USE debate with no later reference anywhere in the stories."
+  },
+  {
+   "id": "meetings/military-tribunal",
+   "about": "A Nichirian tribunal under Chief Adjudicator Hozumi Yagura, prosecuted by Mayu Kitta, tries Sgt Nakamura's patrol after a border clash with Jiuhean troops; Private Tanaka is sentenced to thirty years for shooting a surrendering Jiuhean.",
+   "date_note": "Text gives 13 May for the clash and the tribunal after it; 26 May 1920 is consistent.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Introduces Mayu Kitta as prosecutor and Hozumi Yagura as Chief Adjudicator, the Jiuhean border war, and the Shogunate's martial-justice habits (Kitta and Yagura return in the 1924 Okamura trial)",
+     "used_by": "meetings/the-trial-of-yuriko-okamura"
+    }
+   ],
+   "after": "meetings/the-dunmaris-convention",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "Dated 17 days after the convention and before the Mizuhara conferences, whose second one mentions the Jiuhean war this clash feeds.",
+   "tier": "optional",
+   "why": "A single border-clash verdict; Kitta and Yagura are introduced but the main story does not need this scene."
+  },
+  {
+   "id": "meetings/dunmaris-talks",
+   "about": "Elvester's Earl Montford chairs a hearing in Dunmaris on Genosa's attack on Sekerya after a Genosan trade ship was sunk; Miyamoto delegate Heiwa Takahashi finds no evidence against Sekerya and Genosa agrees to stop and consider apologising.",
+   "date_note": "Text has no date; 11 June 1920 is a posting estimate. It must fall after the Dunmaris Convention (Elvester hosting the Assembly) and uses Takahashi as a Shogunate delegate.",
+   "needs": [
+    {
+     "what": "A working international forum meeting in Dunmaris",
+     "from": "meetings/the-dunmaris-convention",
+     "hard": false,
+     "where": "'Elvester, Sekerya, The USE, Genosa and the CSE' summoned to resolve a naval incident"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Genosa/Sekerya naval-incident dispute of 1920 and the Genosan retraction (King Miklos asked to apologise)",
+     "used_by": "unknown: no later episode found that retells the Genosa-Sekerya incident"
+    }
+   ],
+   "after": "meetings/military-tribunal",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "Chronologically between the tribunal and the Mizuhara conferences, and it continues the Dunmaris/Rudania thread started by the Convention.",
+   "tier": "optional",
+   "why": "A side-nations dispute (Genosa, Sekerya) that never touches the main story."
+  },
+  {
+   "id": "meetings/mizuhara-conference-21-june-1920",
+   "about": "At Mizuhara, Shogunate Foreign Minister Yuriko Okamura hosts Orssier and Elvester after the assassination of Orssier's President Jean Monet-Praise; Orssier demands 500 billion dollars and the Gold Coast, Elvester's Stanton refuses, and Orssier's Laffitte shoots him dead. Okamura ends mediation.",
+   "date_note": "Date explicit in the title; consistent with the 24 June conference ('three days ago').",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Elvester-Orssier war crisis begins, with Amanoura/the Shogunate as venue; Okamura as MoFA",
+     "used_by": "meetings/redport-peace-talks"
+    },
+    {
+     "what": "The shooting that the 24 June conference cites as the reason for the Mizuhara Tripartite",
+     "used_by": "meetings/mizuhara-conference-24-june-1920"
+    }
+   ],
+   "after": "meetings/dunmaris-talks",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "It is the first of the three June events and must precede 24 June and Redport.",
+   "tier": "optional",
+   "why": "Elvester and Orssier are not main-story nations; it only shows Okamura at her peak."
+  },
+  {
+   "id": "meetings/mizuhara-conference-24-june-1920",
+   "about": "Three days after the shooting, Okamura forms the Mizuhara Tripartite with Ponurvia (Moldenhauer) and Ymiria (Meissner): liaison offices, mutual defence, shared trade routes, an industrial bureau in Aschengel and four-year reviews of trade agreements.",
+   "date_note": "Text says 'three days ago', so 24 June 1920 is confirmed.",
+   "needs": [
+    {
+     "what": "The shooting at the 21 June conference",
+     "from": "meetings/mizuhara-conference-21-june-1920",
+     "hard": false,
+     "where": "'The Elvesterian delegate was slain in cold blood... by the hand of the Orssierian delegate'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Founding of the Mizuhara Tripartite (Nichirin, Ponurvia, Ymiria) and its 1920 economic annex",
+     "used_by": "meetings/3rd-tripartite-conference"
+    },
+    {
+     "what": "The Tripartite and its conference that Akane is liaison officer for",
+     "used_by": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist"
+    }
+   ],
+   "after": "meetings/mizuhara-conference-21-june-1920",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "Sits after the 21 June scene it refers to, and it must come before the Akane episodes that treat the Tripartite as established.",
+   "tier": "recommended",
+   "why": "It is the founding act of the Tripartite that the later Tripartite, Quadripartite and Pentapartite conferences descend from."
+  },
+  {
+   "id": "meetings/redport-peace-talks",
+   "about": "Elvester's Montford and Orssier's delegate Waine settle the crisis: Orssier admits its delegate lied about who drew first, will extradite him, and the two empires sign the Treaty of Redport, a mutual-defence and tariff pact.",
+   "date_note": "Text carries no date; 15 July 1920 is the posting estimate. It must follow the 21 June shooting and the replacement of the Orssier delegate.",
+   "needs": [
+    {
+     "what": "The shooting in Mizuhara and the Orssier war declaration",
+     "from": "meetings/mizuhara-conference-21-june-1920",
+     "hard": true,
+     "where": "'the actions of one renegade diplomat'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Treaty of Redport: Elvester and Orssier as mutual-defence allies, 40 percent tariff cuts",
+     "used_by": "unknown: searched 'Redport' across episodes, it occurs only in this file"
+    }
+   ],
+   "after": "meetings/mizuhara-conference-24-june-1920",
+   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "place_why": "It resolves the 21 June crisis and is the latest of the 1920 meetings.",
+   "tier": "optional",
+   "why": "An Elvester-Orssier alliance with no later appearance in the stories."
+  },
+  {
+   "id": "meetings/outskirts-of-aquilla",
+   "about": "Captain Archer Maine and his adjutant Gabriel Snipes reach Aquilla with Col. George Elwood as the Guard encircles Nexus; the enemy retreats burning the city, and Maine orders no quarter for the final push.",
+   "date_note": "Text says 5 January 1922; the Archer Maine episode 'The Unknown Soldier' is set 14 January 1922 on the Nexus outskirts, nine days later.",
+   "needs": [
+    {
+     "what": "Archer Maine's camp scars and the revolution against Stone",
+     "from": "archer-maine/s1e01-under-the-north-star",
+     "hard": false,
+     "where": "'the burn scars on his neck... when he broke free from that accursed camp'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "The no-quarter policy ordered before the final assault on Nexus",
+     "of": "archer-maine/s1e02-the-unknown-soldier"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Maine's no-quarter order and the burnt city of Aquilla as the ground for the Nexus assault",
+     "used_by": "archer-maine/s1e02-the-unknown-soldier"
+    }
+   ],
+   "after": "archer-maine/s1e01-under-the-north-star",
+   "before": "archer-maine/s1e02-the-unknown-soldier",
+   "place_why": "It is a lead-in to the final assault of the next Archer Maine episode and uses what s1e01 sets up about Maine.",
+   "tier": "optional",
+   "why": "A short scene in the same war the Archer Maine series already dramatises."
+  },
+  {
+   "id": "meetings/emergency-meeting",
+   "about": "With the Shogun incapacitated, Prince Masashi demands recognition as regent, his sister Keiko insists on assembly consent, and Foreign Minister Yuriko Okamura proposes herself or a steward; the session ends in a shouting match and no ruling.",
+   "date_note": "Date 1 October 1923 is consistent with the Nichirin episode that says Okamura and Keiko each proposed stewardship in 1923; the Shogun's death is placed later (November 1924) there.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "The 1923 regency dispute: Masashi refuses shared authority, Okamura puts herself forward, Keiko offers shared oversight",
+     "used_by": "nichirin/s4e07-untouchable"
+    },
+    {
+     "what": "The break between Masashi, Keiko and Okamura that leads to Keiko's coup and Okamura's fall",
+     "used_by": "meetings/the-trial-of-yuriko-okamura"
+    }
+   ],
+   "after": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+   "place_why": "It is the origin of the Masashi/Keiko/Okamura feud and sits before the 1924 episode that already treats Keiko's coup as news.",
+   "tier": "recommended",
+   "why": "Nichirin s4e07 recalls it as the founding refusal of stewardship; reading it gives Okamura and Keiko a face before the trial."
+  },
+  {
+   "id": "meetings/the-trial-of-yuriko-okamura",
+   "about": "Prosecutor Mayu Kitta charges Okamura with murdering Keiko Miyamoto and shooting Shogun Masashi; Okamura admits executing Keiko as a traitor and claims self-defence, the court acquits her, and Masashi overrides the verdict and orders her shot at dawn.",
+   "date_note": "Dated 10 December 1924 in the listing, consistent with the Keiko coup (March 1924) and the ambush recounted in the text.",
+   "needs": [
+    {
+     "what": "Keiko's coup attempt and Okamura's flight to Sangai",
+     "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+     "hard": false,
+     "where": "Kitta's recital of the 5 March killing and the Shichidaika siege"
+    },
+    {
+     "what": "The regency dispute between Masashi, Keiko and Okamura",
+     "from": "meetings/emergency-meeting",
+     "hard": false,
+     "where": "Okamura 'called the Shogun weak'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Okamura's death by firing squad and Keiko's murder by Okamura's hand",
+     "of": "nichirin/s4e07-untouchable"
+    },
+    {
+     "what": "Masashi's lost eye and the executive override of a verdict",
+     "of": "nichirin/s2e01-air-on-the-g-string"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Masashi overrides an acquittal and has Okamura executed, setting the precedent for executive override",
+     "used_by": "nichirin/s2e12-escape-to-the-beginning"
+    },
+    {
+     "what": "The Okamura precedent that Makinami throws at Masashi when she asks to be steward",
+     "used_by": "nichirin/s4e07-untouchable"
+    }
+   ],
+   "after": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "place_why": "Placed after the 1924 Akane episode that only reports Keiko's coup, and before the 1926 episodes that speak of Keiko's murder as past.",
+   "tier": "recommended",
+   "why": "The Okamura override is cited in three Nichirin episodes (s2e01, s2e12, s4e07) as the precedent that drives Masashi."
+  },
+  {
+   "id": "meetings/shoguns-study",
+   "about": "Right after the verdict, a broken Masashi tells Admiral Suiren Makinami he cannot sleep and fears he is only a child pretending to be Shogun; she urges him to see a counsellor and stays with him through the night.",
+   "date_note": "Same day as the trial (10 December 1924). Masashi is called thirty here but twenty-eight in nichirin/s4e07.",
+   "needs": [
+    {
+     "what": "The verdict and override",
+     "from": "meetings/the-trial-of-yuriko-okamura",
+     "hard": true,
+     "where": "'They said not guilty. Not guilty.'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Makinami as Masashi's confidante and carer, and his trauma over Okamura",
+     "used_by": "meetings/shoguns-quarters"
+    },
+    {
+     "what": "Masashi's guilt over overriding the tribunal",
+     "used_by": "nichirin/s2e01-air-on-the-g-string"
+    }
+   ],
+   "after": "meetings/the-trial-of-yuriko-okamura",
+   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "place_why": "It is the same night as the trial and the scene Masashi's later guilt grows from.",
+   "tier": "optional",
+   "why": "Character study of Masashi and Makinami; the plot of the trial is complete without it."
+  },
+  {
+   "id": "meetings/undisclosed-execution-ground",
+   "about": "At dawn, Okamura gives her last speech to Masashi, Makinami and Kitta, apologises about his eye, and is shot by a six-man squad; her last words are 'Even the sun casts shadows... but it keeps rising anyway.'",
+   "date_note": "11 December 1924, the dawn after the trial; the sunrise in the text confirms it.",
+   "needs": [
+    {
+     "what": "The trial and the override",
+     "from": "meetings/the-trial-of-yuriko-okamura",
+     "hard": true,
+     "where": "'condemned to death by decree of the Shogun'"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Okamura's death and the line 'Even the sun casts shadows'",
+     "of": "nichirin/s4e07-untouchable"
+    }
+   ],
+   "sets_up": [
+    {
+     "what": "Okamura's execution at dawn and her last line, which Masashi repeats",
+     "used_by": "meetings/shoguns-quarters"
+    },
+    {
+     "what": "The Okamura execution that Masashi says he signed at twenty-eight, dead by seven the next morning",
+     "used_by": "nichirin/s4e07-untouchable"
+    }
+   ],
+   "after": "meetings/shoguns-study",
+   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "place_why": "It carries out the sentence given at the trial, the morning after the study scene.",
+   "tier": "recommended",
+   "why": "Okamura's death is the core backstory event of Masashi's rule that later episodes refer to."
+  },
+  {
+   "id": "meetings/shoguns-quarters",
+   "about": "On Masashi's birthday a year on, he, Makinami, Kitta, Otonashi and Tachibana drink; Otonashi's mention of Okamura's mining model silences the room, and Masashi confesses he doubts executing her was right.",
+   "date_note": "27 December 1925 (Masashi's birthday, 'a year later'); matches the listing.",
+   "needs": [
+    {
+     "what": "Okamura's trial, execution and her last words",
+     "from": "meetings/undisclosed-execution-ground",
+     "hard": true,
+     "where": "'Even the sun casts shadows... but it keeps rising anyway.'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Hideki Otonashi and Tachibana as Masashi's inner circle; Kitta doubting his own part in the verdict",
+     "used_by": "unknown: appearances of Otonashi and Tachibana in later Nichirin episodes not checked"
+    }
+   ],
+   "after": "meetings/undisclosed-execution-ground",
+   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "place_why": "It is the epilogue to the Okamura case a year later and precedes the 1926 episodes that mention Keiko and Okamura as past.",
+   "tier": "optional",
+   "why": "A warm epilogue; it adds character but no plot."
+  },
+  {
+   "id": "meetings/griffon-hall",
+   "about": "At Griffon Hall, Col. Elwood briefs the Unity State's Politburo on encirclement by neighbours, Archer Maine announces Operation Providence (greenhouses, conscription, stockpiles) and FM Elias Gray sets out the diplomatic line (join the Elyrian Doctrine, seek socialist allies, export Gestaltism); Snipes warns of a possible traitor and Archer refuses a purge.",
+   "date_note": "Dated 13 November 1925 in the listing; text gives no date but the Politburo, Elwood and 'reconstruction period' fit after the 1922 war and before the Delvin Conference.",
+   "needs": [
+    {
+     "what": "Who Archer Maine, Elwood, Snipes and Gray are",
+     "from": "archer-maine/s1e02-the-unknown-soldier",
+     "hard": false,
+     "where": "Elwood 'among the first trained officers of the U.S.E to defect'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Operation Providence and the policy of seeking the Elyrian Doctrine and allies",
+     "used_by": "meetings/marakaya-meeting"
+    },
+    {
+     "what": "The unknown partisan network with inside information that the Cromsine raid then catches",
+     "used_by": "meetings/protectorate-palace-nexus"
+    }
+   ],
+   "after": "e-s-u-one-offs/precious",
+   "before": "meetings/the-high-directorate-assembly",
+   "place_why": "It is the earliest ESU meeting of this group and explains why Gray goes abroad in 1926.",
+   "tier": "optional",
+   "why": "The politics Archer's later speeches assume, but each ESU main episode restates the stakes."
+  },
+  {
+   "id": "meetings/marakaya-meeting",
+   "about": "Foreign Minister Elias Gray meets Prince George Windmor of Hollosend: Gray shows a CSE officer's ID taken at the Cromsine raid; Windmor denies it, demands the Unity State step down for monitored elections, Gray refuses, and Windmor locks the doors until he has finished.",
+   "date_note": "Text says only '1926'. It follows the Cromsine raid (8 March 1926 meeting) and the Delvin coalition, so April or later; it must precede the 'standoff' in 'People Are People' (31 October 1926).",
+   "needs": [
+    {
+     "what": "The CSE ID found at Cromsine",
+     "from": "meetings/protectorate-palace-nexus",
+     "hard": false,
+     "where": "'This was taken from a corpse found at the scene of a meeting between various insurgent movement leaders'"
+    },
+    {
+     "what": "The Elyrian coalition vs the USE",
+     "from": "meetings/elyrian-regional-assembly-delvin-conference",
+     "hard": false,
+     "where": "'what you're keen on starting'"
+    },
+    {
+     "what": "Gray's eyepatch and Stone's labour camps",
+     "from": "archer-maine/s1e01-under-the-north-star",
+     "hard": false,
+     "where": "'the forced labor camp former president Stone sent him into'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Hollosend's terms (resign, internationally monitored elections within six months) and the Unity State's refusal, the casus belli for the 1926-27 confrontation",
+     "used_by": "e-s-u-one-offs/black-celebration-july-26th-1927"
+    },
+    {
+     "what": "George Windmor, 'The Iron Prince', introduced as Hollosend's envoy",
+     "used_by": "meetings/ambarino-meeting"
+    },
+    {
+     "what": "The CSE/Hollosend standoff on the border",
+     "used_by": "e-s-u-one-offs/people-are-people"
+    }
+   ],
+   "after": "meetings/beixing-jiuhe",
+   "before": "e-s-u-one-offs/people-are-people",
+   "place_why": "It is the diplomatic breakdown that Black Celebration's 'adopt their political system or face invasion' and People Are People's border standoff presuppose.",
+   "tier": "recommended",
+   "why": "It is the room where Hollosend's demand and Gray's refusal happen, which the ESU stories treat as known."
+  },
+  {
+   "id": "meetings/the-high-directorate-assembly",
+   "about": "At a Shivon Directorate meeting, High Directorate David Manechem shoots Yoni Yisralle for suggesting concessions to protesters; the others agree to send the State Guard instead of breaking the treaty.",
+   "date_note": "Listed as 9 January 1926 but the text has no date; the listing matches the Delvin and Beixing posting date, so it is an estimate.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Manechem's brutality and the Directorate's treaty restraint",
+     "used_by": "meetings/the-interrogation-in-eshkarot"
+    }
+   ],
+   "after": "meetings/elyrian-regional-assembly-delvin-conference",
+   "before": "meetings/protectorate-palace-nexus",
+   "place_why": "A Shivon-only scene dated to the same day as the Delvin Conference; no story needs it, so it sits in the date window.",
+   "tier": "optional",
+   "why": "Shivon-only Directorate scene, 366 words."
+  },
+  {
+   "id": "meetings/beixing-jiuhe",
+   "about": "Elias Gray signs a mutual-assistance treaty and embassy agreements with Jiuhean president Sun Jianhe in Beixing.",
+   "date_note": "Listed 9 January 1926, but in the 8 March Nexus meeting Archer says Gray is still away on 'two other taskings in Alyria'; so this scene is probably March or April 1926. The text itself carries no date.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Treaty of Mutual Assistance between the Unity State and Jiuhe's People's Republic (eight years old)",
+     "used_by": "unknown: sundown/s1e01-red-sorghum and e-s-u/s3e03-walking-in-my-shoes mention Jiuhe; not checked for this treaty"
+    }
+   ],
+   "after": "meetings/the-interrogation-in-eshkarot",
+   "before": "meetings/marakaya-meeting",
+   "place_why": "It is Gray's first foreign tasking and puts the Unity State's allies in place before the Marakaya confrontation.",
+   "tier": "optional",
+   "why": "A signing scene; Jiuhe's alliance with the USE appears in later stories without needing it."
+  },
+  {
+   "id": "meetings/elyrian-regional-assembly-delvin-conference",
+   "about": "Hollosend (Adam Thompson) calls the Elyrian Doctrine signatories to Delvin after the Unity State takeover; Hollosend proposes suspension, sanctions, a commission and a Coalition for the Restoration of Lawful Government; Lyariona wants an operation, Ponurvia backs an embargo, and Calveria rejects while Kommuhle wavers.",
+   "date_note": "Text states 9 January 1926 and 'six years' after the Doctrine. It also says the regime has held power 'two months', which contradicts the 1922 end of the war in Archer Maine.",
+   "needs": [
+    {
+     "what": "Who the USE regime is and why it is hated by neighbours",
+     "from": "archer-maine/s1e02-the-unknown-soldier",
+     "hard": false,
+     "where": "'overthrown a legitimate, elected, democratic government'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "Formation of the Elyrian Coalition against the Unity State, and Calveria's rejection",
+     "used_by": "meetings/marakaya-meeting"
+    },
+    {
+     "what": "Hollosend-led coalition that Archer calls the threat in his congress speech",
+     "used_by": "e-s-u-one-offs/black-celebration-july-26th-1927"
+    }
+   ],
+   "after": "meetings/griffon-hall",
+   "before": "meetings/protectorate-palace-nexus",
+   "place_why": "Griffon Hall (Nov 1925) is the Unity State's view of the same threat; this is the neighbours' decision that follows it.",
+   "tier": "recommended",
+   "why": "It is where the coalition against the Unity State, central to the ESU main story's opposition, is formed."
+  },
+  {
+   "id": "meetings/the-interrogation-in-eshkarot",
+   "about": "Manechem and Detective Horowitz interrogate a captured 'terrorist collaborator' in Eshkarot; the transcript breaks off after a duplicated line.",
+   "date_note": "Set only as 'March 1926' in the listing; the text has no date.",
+   "needs": [],
+   "gives_away": [],
+   "sets_up": [],
+   "after": "meetings/protectorate-palace-nexus",
+   "before": "meetings/beixing-jiuhe",
+   "place_why": "It follows the High Directorate meeting in time; nothing depends on it.",
+   "tier": "optional",
+   "why": "A 172-word fragment; Horowitz's line repeats Manechem's line word for word."
+  },
+  {
+   "id": "meetings/protectorate-palace-nexus",
+   "about": "In Nexus, Col. Elwood reports to Archer Maine that one of the two insurgents killed at Cromsine carried a CSE officer's ID; Archer decides to send Gray to the Confederacy and orders the culprits found but their misled followers pardoned.",
+   "date_note": "Text says a Monday morning; listing gives 8 March 1926. Archer says Gray is in Alyria on 'two other taskings'.",
+   "needs": [
+    {
+     "what": "Griffon Hall's insurgent network",
+     "from": "meetings/griffon-hall",
+     "hard": false,
+     "where": "'whoever's feeding information to these insurgents'"
+    }
+   ],
+   "gives_away": [],
+   "sets_up": [
+    {
+     "what": "The CSE officer's ID found at Cromsine, which Gray puts before Windmor",
+     "used_by": "meetings/marakaya-meeting"
+    }
+   ],
+   "after": "meetings/the-high-directorate-assembly",
+   "before": "meetings/the-interrogation-in-eshkarot",
+   "place_why": "It gives the evidence the Marakaya meeting opens with.",
+   "tier": "optional",
+   "why": "Marakaya restates the ID and its origin in full, so this is background."
+  }
+ ],
+ "notes": [
+  "Dates: the-dunmaris-convention, dunmaris-talks and redport-peace-talks carry no in-text date; 9 May, 11 June and 15 July 1920 are posting estimates. marakaya-meeting is only '1926' and, by the text, follows 8 March 1926 (the Cromsine raid) and the Delvin Conference. beixing-jiuhe is listed 9 January 1926 but Archer's 8 March line puts Gray's Alyria trip after it; I placed it in the 1926 chain before Marakaya on that reading. the-high-directorate-assembly's 9 January 1926 is a posting estimate.",
+  "Contradiction: Delvin Conference says the USE regime has held power 'two months' on 9 Jan 1926, but archer-maine s1e02 puts the fall of Nexus in January 1922 and Griffon Hall (Nov 1925) calls the Unity State a settled regime. The 'two months' looks like a writer's slip.",
+  "Contradiction: Shogun's Study says Masashi is thirty on 10 Dec 1924, while nichirin/s4e07-untouchable says he signed Okamura's order at twenty-eight and was thirty-six later.",
+  "Shogun's Study, the Execution Ground and Shogun's Quarters are consecutive scenes of one arc (trial, night, dawn, a year later) with the trial; they should stay adjacent.",
+  "the-interrogation-in-eshkarot is a fragment: Detective Horowitz's last line is a verbatim copy of Manechem's, and it ends there. the-high-directorate-assembly is also a very short Shivon scene (366 words); both could be dropped.",
+  "The 1920 Rudania and Nichirin meetings (Dunmaris Convention, Military Tribunal, Dunmaris Talks, both Mizuhara conferences, Redport) form one unit of 1920 diplomacy; only Mizuhara 24 June sets up a later series (the Tripartite). The Akane episodes named in main-line as 'Outdated' are where I anchored them, so if the Akane run is moved the cluster should move with s1e02/s1e03.",
+  "Most of the 1920 meetings never touch the stories: grep -rli for Redport, 'International Assembly' and 'Charter of Principles' across the episodes found them only in these files. They read as Rudania's world-setting for Elvester.",
+  "Griffon Hall's cast list is empty and speakers appear as [ELWOOD], [ARCHER], [GRAY] and unlabelled lines; speakers inferred from context.",
+  "Aquilla, Griffon Hall, Delvin, Nexus, Beixing and Marakaya form one Unity State chain (Archer, Elwood, Gray) that leads into the ESU one-off 'people-are-people' (31 Oct 1926), where the CSE/Hollosend standoff is already running."
+ ]
+}

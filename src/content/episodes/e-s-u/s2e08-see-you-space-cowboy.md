@@ -17,7 +17,7 @@ discord: "1532029782072754286"
 
 ## "You know what they say cowboy, easy come easy go."
 
-# Veynach, Albern | March 15th, 1919.
+# Veynach, Arlbern | March 15th, 1919.
 
 Emilie Langley: Aghhhh... Fuck that hurts!
 

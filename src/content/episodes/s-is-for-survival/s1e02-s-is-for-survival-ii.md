@@ -1,5 +1,5 @@
 ---
-title: "S is for Survival II"
+title: "S Is for Survival II"
 series: "s-is-for-survival"
 season: 1
 episode: 2
@@ -9,7 +9,7 @@ ic_dates: ["1926"]
 set_from: "1926"
 set_to: "1926"
 tags: []
-cast: []
+cast: ["Anastasia", "Milana", "Loudspeaker", "Prisoner", "Old Man"]
 words: 879
 discord: "1433888525933215875"
 ---
@@ -26,21 +26,31 @@ It was finally dinnertime, and the prisoners were herded into the dining area �
 
 As Milana moved through the line, she accidentally stepped on a guard’s boot. Without hesitation, the man swung his rifle around and struck her in the back with the butt of his gun. She fell forward, spilling her thin cabbage soup across the dirty floor. Pain shot through her side as she tried not to cry.
 
-Anastasia rushed over and helped her up. “Milana, are you alright?” she whispered, her voice trembling.
+Anastasia rushed over and helped her up.
 
-Milana nodded weakly, rubbing her shoulder. “I didn’t mean to, Mama. I swear I didn’t.”
+Anastasia: *whispering, her voice trembling* Milana, are you alright?
 
-“I know, sweetheart,” Anastasia said softly. She handed Milana her own bowl of soup. “Here. Eat this.”
+Milana nodded weakly, rubbing her shoulder.
 
-Milana looked at her mother, hesitant. “But what about you?”
+Milana: I didn’t mean to, Mama. I swear I didn’t.
 
-“I’ll be fine,” Anastasia said, forcing a faint smile. “You need it more than I do.”
+Anastasia: *softly* I know, sweetheart.
+
+She handed Milana her own bowl of soup.
+
+Anastasia: Here. Eat this.
+
+Milana looked at her mother, hesitant.
+
+Milana: But what about you?
+
+Anastasia: I’ll be fine. *forcing a faint smile* You need it more than I do.
 
 Milana took the bowl, her hands shaking. Around them, the others ate in silence, the only sounds being the clatter of spoons and the distant barking of guards outside.
 
 Shortly after, the camp speakers blared the Shivonite anthem. A harsh voice followed over the loudspeaker:
 
-“Attention, prisoners. By order of the Camp Director, you will be relocated to another facility in a few days. Any resistance will be met with immediate extermination. Prepare for work tomorrow. Dinner is over.”
+Loudspeaker: Attention, prisoners. By order of the Camp Director, you will be relocated to another facility in a few days. Any resistance will be met with immediate extermination. Prepare for work tomorrow. Dinner is over.
 
 The announcement cut through the warehouse; conversations died. Milana and Anastasia exchanged a look and fell silent, the hollow clang of spoons the only sound that remained.
 
@@ -50,11 +60,11 @@ They woke to the sound of a man screaming — followed by three sharp gunshots t
 
 Milana and Anastasia were sent to their separate assignments. The air in the tunnels was heavy with dust and heat. As Anastasia swung her pickaxe against the rock, a loud crack rang out, followed by a shout. A man stumbled backward, his hands and face slick with a thick black liquid.
 
-“Oil,” someone whispered.
+Prisoner: *whispering* Oil.
 
 The guards rushed over, speaking in low, urgent tones. Work was abruptly halted, and the prisoners were ordered to leave the tunnels. Anastasia exhaled quietly, crossing herself.
 
-“Thank the Lord,” she murmured under her breath, knowing that for once, something had stopped the day’s labor before exhaustion did.
+Anastasia: Thank the Lord. *under her breath, knowing that for once, something had stopped the day’s labor before exhaustion did*
 
 The inspection came swiftly. A convoy of officers from the High Command arrived that same afternoon, their boots leaving sharp prints in the dust as they descended into the tunnels. They spoke little, but their gestures were tense, clipped. Samples were taken, notes scribbled, and after a few hours, the verdict came down.
 
@@ -64,16 +74,20 @@ Anastasia was reassigned to the fields. To her, it felt like a small miracle. Sh
 
 Late in the afternoon, while Anastasia was bent over gathering dried wheat stalks, an older man passed by. His clothes were torn, his eyes sunken, but his movements were deliberate. He crouched near her, pretending to help with her work, glancing around to make sure the guards weren’t watching.
 
-“There’s talk,” he whispered, his voice gravelly but steady. “A revolt. It’s going to happen soon — either tonight or before dawn.”
+Old Man: There’s talk. *whispering, his voice gravelly but steady* A revolt. It’s going to happen soon — either tonight or before dawn.
 
-Anastasia froze, keeping her head down. “You’re serious?” she asked quietly.
+Anastasia froze, keeping her head down.
 
-He nodded once. “We’ve been planning it for weeks. Some of the guards are sympathetic. Others… won’t live to see the morning. You want out of here, don’t you?”
+Anastasia: *quietly* You’re serious?
+
+He nodded once.
+
+Old Man: We’ve been planning it for weeks. Some of the guards are sympathetic. Others… won’t live to see the morning. You want out of here, don’t you?
 
 She looked at him, then toward Milana a few meters away, her small frame hunched under the weight of the day’s labor. The answer came without hesitation.
 
-“I do,” she said softly.
+Anastasia: *softly* I do.
 
-“Then be ready,” the man replied, rising to his feet and walking away as if nothing had happened.
+Old Man: Then be ready. *rising to his feet and walking away as if nothing had happened*
 
 For the rest of the day, Anastasia worked, her heart pounding with a mix of hope and dread. The camp around her seemed ordinary — guards shouting, dust rising, prisoners moving in rhythm — but beneath it all, something unseen was shifting.

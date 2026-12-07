@@ -1,0 +1,6 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e01-whats-past-is-prologue.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e02-brave-new-world.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e03-be-not-afeard.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e04-lasciate-ogne-speranza.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/beyond-the-northern-wall/s2e06-e-n-la-sua-volontade-e-nostra-pace.md

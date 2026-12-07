@@ -132,8 +132,6 @@ The stalker charging Kitta jerked sideways with the first round, stumbled with t
 
 The glacier was quiet. The pale fluid spreading in thin pools below the two dead stalkers was already starting to freeze.
 
-![](/media/beyond-the-northern-wall/s2e03-be-not-afeard/image-3.webp)
-
 *McCaffrey turned to look in the direction of the shots.*
 
 *Williams still had her rifle raised, smoke continuing to pool out from the barrel along with steam from the snow melting and vaporizing from the warmth. She had a wild fire in her eyes, as if the demons of hell had possessed this woman all at once.*
@@ -333,8 +331,6 @@ Kanade Tachibana: Thank you.
 
 The walls opened, and the wind stopped, and the difference was so immediate that Lützelburg's knees buckled.
 
-![](/media/beyond-the-northern-wall/s2e03-be-not-afeard/image-4.webp)
-
 Packs hit the ground. Nobody spoke. People sat where they stopped, on basalt, on moss, on their own packs, the group spreading across the valley floor in the loose pattern of bodies that had stopped being a column and become wreckage.
 
 Altheim was the first one standing again, pulling shelter stakes from his pack. Kitta tried to help and couldn't grip the stakes with his right hand, so he held the canvas with his left while Altheim drove them in.
@@ -526,8 +522,6 @@ He turned and started walking. Von Königsbrück fell in behind him, her cane fi
 Kanade clipped in and adjusted the scroll tube across her chest, making sure the strap sat flat under the rope. She looked at the field ahead, the blue ice fractured into a geometry that the priestly scroll hadn't described because the priests hadn't crossed the glacier. They'd gone under it.
 
 She hadn't told anyone that yet.
-
-![](/media/beyond-the-northern-wall/s2e03-be-not-afeard/image-5.webp)
 
 The crevasse field swallowed sound. The wind couldn't find a straight path, and what reached them came in gusts that changed direction every few seconds. Altheim moved at half the pace they'd been keeping, probing ahead with the ice axe, listening for the pitch change that meant hollow ice beneath a snow skin.
 

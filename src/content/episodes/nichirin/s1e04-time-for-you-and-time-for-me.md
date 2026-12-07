@@ -1,5 +1,5 @@
 ---
-title: "Time For You and Time For Me"
+title: "Time for You and Time for Me"
 series: "nichirin"
 season: 1
 episode: 4
@@ -9,7 +9,6 @@ ic_dates: ["1928-06-13"]
 set_from: "1928-06-13"
 set_to: "1928-06-13"
 tags: ["Certified Cinema"]
-banner: "/media/nichirin/s1e04-time-for-you-and-time-for-me/banner.webp"
 cast: ["Woman", "Suiren Makinami", "Mayu Kitta", "Tomoko Kitta", "Kanade Tachibana", "Akane Shikinami-Hoffmann"]
 words: 2382
 discord: "1456988352887652352"

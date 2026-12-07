@@ -1,2 +1,3 @@
 name: "Beyond the Northern Wall"
+kind: main
 spine: { face: cardo, ink: "#c7a56f" }

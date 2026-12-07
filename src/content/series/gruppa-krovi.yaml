@@ -1,3 +1,4 @@
 name: "GRUPPA KROVI"
+kind: side
 cloth: "#101011"
 spine: { face: gothic, ink: "#d0342c", caps: true, track: 0.03 }

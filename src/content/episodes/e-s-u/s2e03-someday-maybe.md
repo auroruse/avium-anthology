@@ -289,7 +289,7 @@ Goro Kurotowa: I didn't know what to make of that hit... Looking back on it, I t
 
 Goro Kurotowa: First, Shivon. Binkowicz was an insecure enough individual to butter up and convince, and when given the opportunity to take shortcuts, someone like him will do anything to find them.
 
-Goro Kurotowa: Then an attempt in Genosa. Only useful thing we got from that trip was that Gyula's never read Machiavelli.
+Goro Kurotowa: Then an attempt in Turulia. Only useful thing we got from that trip was that Gyula's never read Machiavelli.
 
 Goro Kurotowa: Then, where the core of that organization is now... "Volch'ye Logovo", The Wolf's Lair.
 

@@ -1,5 +1,5 @@
 ---
-title: "Justice For All"
+title: "Justice for All"
 series: "turulia"
 season: 1
 episode: 2
@@ -16,11 +16,9 @@ words: 1322
 discord: "1483999330296926388"
 ---
 
-# SZERENSCEHELY GEN, 17/12/1929
+# SZERENCSEHELY, TURULIA, 17/12/1929
 
 Jozsef Benedek had barely slept that night. The night had passed in fragments: half-finished thoughts, the quiet shifting of papers, his eyes staring blankly into the dying flames he did not dare tend to. His uniform hung neatly on his shoulders, pressed and immaculate; a final, silent act of defiance against those who would give him to the wolves to save themselves. The sun is shining through his windows now, despite his silky curtains dulling some of the invading glow. His office no longer felt familiar; the silent knowledge that it would not be his in a matter of hours pressed upon him. In his breast pocket rests a small sheet, a folded picture. Albeit rather faded and worn, the image was still visible, his wife and himself. The image sent a sense of warmth to his core with every glance, he did it all for her. What does she think of him now?
-
-
 
 A firm, deliberate knock is heard from the door across the room. Benedek stood and walked to the double doors, his hand hesitating above the handle. Taking a moment to adjust his collar, he gripped the handle firmly and opened the door. The moment the door opens, Benedek retreats to his desk as a well-outfitted officer enters the room with his entourage, their expressions unreadable as they follow his trail. The officer stepped forward, clearing his throat to speak.
 

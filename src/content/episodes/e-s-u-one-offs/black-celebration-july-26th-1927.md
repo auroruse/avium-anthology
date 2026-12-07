@@ -47,7 +47,7 @@ Archer Maine: "I have called this congress here today to address you, the people
 
 *Archer flips through some of the pages of his notebook, before raising his gaze to the crowd in front of him.*
 
-"As the primary concern for this State's people and its administration, we will first discuss the threat posed to us by our southwestern neighbors and the wider Elyrian doctrine. These nations have imposed a demand to us, and its message is simple: Adopt their vision of a progressive political system or face a military invasion."
+"As the primary concern for this State's people and its administration, we will first discuss the threat posed to us by our southwestern neighbors and the wider Elysian doctrine. These nations have imposed a demand to us, and its message is simple: Adopt their vision of a progressive political system or face a military invasion."
 
 Archer Maine: "Comrades and citizens, do these demands not sound like the threats of tyrants? Do they not mirror the murderous tendencies of Vincent Stone? And what of us? They demand to see a return of a democratic system to this state, but are you not representing the interests of your respective regions and areas of expertise by coming here?"
 
@@ -121,11 +121,11 @@ Gen. Arianne Malloran: But secondly... I wished to discuss something related to 
 
 Archer Maine: What about it?
 
-Gen. Arianne Malloran: I wish to request permission to prepare a series of invasion plans against Hollosend and the Confederacy.
+Gen. Arianne Malloran: I wish to request permission to prepare a series of invasion plans against Hollosend.
 
 Archer Maine: You- But you know I can't-
 
-Gen. Arianne Malloran: Listen to me. Those two are the main people behind this whole situation we're in. They defend Stone's institutions as the legitimate rulers of Elysia, they're propping up the administration that killed so many of our comrades as their own little casus belli. They're nothing but bloodthirsty brutes!
+Gen. Arianne Malloran: Listen to me. They are the main people behind this whole situation we're in. They defend Stone's institutions as the legitimate rulers of Elysia, they're propping up the administration that killed so many of our comrades as their own little casus belli. They're nothing but bloodthirsty brutes!
 
 Archer Maine: General. With all due respect but we've yet to have a valid reason to even launch an invasion against them. Not to mention the fact that this model of thinking goes against the core of Gestaltism as an ideology.
 
@@ -141,7 +141,7 @@ Gen. Arianne Malloran: Did you have the same mentality when you watched Stone ge
 
 *Archer was left stunned. He couldn't think of anything reasonable as a rebute.*
 
-Gen. Arianne Malloran: This isn't about some personal journey for revenge. This is to prevent what happened here from happening anywhere else in Elyria.
+Gen. Arianne Malloran: This isn't about some personal journey for revenge. This is to prevent what happened here from happening anywhere else in Elysia.
 
 Archer Maine: This might hamper our cause in the long run but... Fair enough. You may draft those plans but only I will decide if they're put into effect.
 

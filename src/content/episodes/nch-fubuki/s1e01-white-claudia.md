@@ -9,14 +9,13 @@ ic_dates: ["1913-10-16", "1913-10-19", "1913-10-22", "1913-10-28", "1913-11-01",
 set_from: "1913-10-16"
 set_to: "1913-11-12"
 tags: ["Certified Cinema", "Sensitive Content"]
+banner: "/media/nch-fubuki/s1e01-white-claudia/banner.webp"
 cast: ["Suiren Makinami", "Yoshimitsu Harada", "Hiroshi Tanaka", "Kenji Daigaku", "Rin Suzuki", "Akio Nakamura", "Isamu Hayashi", "Haruto Sato", "Shinji Koyama", "Taro Hamada"]
 words: 5650
 discord: "1448683399614300282"
 ---
 
 ## NCH Fubuki, Hyperborean Ocean | 16 October 1913
-
-https://i.ibb.co/j92xfbYC/White-Claudia.png
 
 Captain Yoshimitsu Harada stood at the bow, staring north. The ice thickened ahead, white sheets pressing against darker water. Behind him, a nineteen-year-old Suiren Makinami held a stack of weather reports. She cleared her throat.
 
@@ -874,4 +873,4 @@ She left. In the corridor, she passed Harada's cabin. The door was closed now, l
 
 False peace.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1448683456988184606/1448683456988184606)
+## TO BE CONTINUED

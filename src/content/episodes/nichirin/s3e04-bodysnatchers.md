@@ -165,13 +165,13 @@ Yachimata left the safehouse before dawn with her mask on in dark clothing, the 
 
 The government district was twelve blocks south. She'd spent the night studying the map and what she could see of the district from the roof. The building Takemikazuchi's eyes had pointed to was colonial-era stone, two stories, arched windows on the ground floor, a walled courtyard on the east side. Two entrances visible from the street: main doors on the avenue and a service entrance through the courtyard.
 
-[Guards, layout, which room held Meyer. She needed all of it in the next hour, before the whetstone stopped and the sword went up.](https://discord.com/channels/1044699897103929394/1484133463346122802/1500518986746695881)
+Guards, layout, which room held Meyer. She needed all of it in the next hour, before the whetstone stopped and the sword went up.
 
 She reached the government district as the first call to prayer echoed from the Great Temple on Mount Helbrus, carried across the rooftops on still morning air. The building Takemikazuchi's eyes had pointed to was where he'd said it would be. She circled the block once. The main doors were guarded, two men in Department of Sense uniforms with sidearms. The courtyard wall was three meters high, topped with iron spikes. She couldn't see whether the service entrance was guarded from this angle without getting closer, and getting closer meant crossing open ground in almost-daylight.
 
 Yachimata had no idea what was inside it. How many floors were in use, which room held Meyer, how many guards, whether Shneerson was already there with his sword. She was going in blind on the interior.
 
-[Good enough. She'd worked with less.](https://discord.com/channels/1044699897103929394/1484133463346122802/1500519999121391740)
+Good enough. She'd worked with less.
 
 The courtyard wall had a drainage channel at its base where rainwater was supposed to flow during the wet season. In Eretz, the wet season was two weeks in February, and the rest of the year the channel sat dry and empty. It was wide enough for a body pressed flat, running under the wall where the iron spikes didn't reach.
 
@@ -189,7 +189,7 @@ She pressed her ear to the wood. Shneerson's voice, mid-sentence, something abou
 
 The corridor was empty in both directions. A second door, ten meters further along, led to what looked like a storage room. She tried the handle. Unlocked. Inside, there was a high window at ground level, barred but openable. An exit route if she needed one.
 
-[She went back to the door with the light under it and waited, listening, the smoke canister in her left hand and the silenced pistol in her right.](https://discord.com/channels/1044699897103929394/1484133463346122802/1500522934282752000)
+She went back to the door with the light under it and waited, listening, the smoke canister in her left hand and the silenced pistol in her right.
 
 Mendel Shneerson: -# Last chance.
 

@@ -189,7 +189,6 @@ Agent Conway: A guard is stationed outside the door. Once you've made the final 
 
 *Blood began splattering across the room and onto Elwood as he kept on going. Fragments of Beckett's skull began splintering all across the ground at the carnage unfolding, until...*
 
-
 *Elwood stopped. The hammer quietly slipped out of his hand. Clattering onto the ground with a loud sound. He felt his pulse.*
 *Nothing.*
 *He looked down on his hands, stained crimson by his blind thrashing. He dared not look at Beckett, he felt sick enough as is.*
@@ -248,9 +247,10 @@ Archer Maine: You've taken your first step into a great new frontier colonel, an
 
 *He opens a drawer on his desk, and pulls out a dark blue book, with an all too familiar cover.*
 
--= An Essay on the Gestalt =-
-
+```label
+An Essay on the Gestalt
 Written by Daedalus
+```
 
 *Elwood hesitantly takes it, studying the engravings on the cover.*
 

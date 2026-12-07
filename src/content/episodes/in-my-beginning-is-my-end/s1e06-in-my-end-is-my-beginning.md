@@ -9,7 +9,6 @@ ic_dates: ["1928-05-26", "1928-05-27"]
 set_from: "1928-05-26"
 set_to: "1928-05-27"
 tags: ["Certified Cinema", "PG-16", "Story of the Week"]
-banner: "/media/in-my-beginning-is-my-end/s1e06-in-my-end-is-my-beginning/banner.webp"
 cast: ["Akane Shikinami-Hoffmann", "Suiren Makinami", "Nariyoshi Miyagi"]
 words: 3465
 discord: "1454153163903865009"

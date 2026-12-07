@@ -83,7 +83,9 @@ George Elwood: I'll be right with you. Arianne, could you start unpacking that b
 
 *Curious, she flipped it open to a random page. On it was a slew of old family photos featuring a mother, a father, two girls and a boy. The scenes in the photos varied, from ones taken in a photo parlor to some in scenes of nature. A picture of the boy eating an apple under a tree is marked with a date.*
 
-*"June 9th, 1903"*
+```label
+June 9th, 1903
+```
 
 *She flips to a different page again. The tone immediately shifts as she's met with the stoic faces of soldiers staring at her from the past.*
 

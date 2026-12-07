@@ -136,7 +136,7 @@ Myron Lowry: I'll see you in a week's time, Major Elwood.
 
 *He sat back down to his desk and took out the stack of documents from the folder. At the top, were personal orders from General Lowry.*
 
-Myron Lowry: "*As your first mission in our organization, you are to determine and categorize the following operatives in order of most to least concern. We recently managed to gain a mole within the ranks of the Albernian Intelligence community and have received copies of the files on many of their active field agents. Central Command suspects the possibility of Evrian infiltration within the USE to support socialist, communist, and varying other revolutionary elements within our political scene.*"
+Myron Lowry: "*As your first mission in our organization, you are to determine and categorize the following operatives in order of most to least concern. We recently managed to gain a mole within the ranks of the Arlbernian Intelligence community and have received copies of the files on many of their active field agents. Central Command suspects the possibility of Evrian infiltration within the USE to support socialist, communist, and varying other revolutionary elements within our political scene.*"
 
 "*You are to determine the likelyhood of such an infiltration by the listed agents and deliver a report on the matter to me at an address which will be supplied to you later.*"
 

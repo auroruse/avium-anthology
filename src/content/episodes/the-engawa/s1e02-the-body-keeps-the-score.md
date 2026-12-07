@@ -311,7 +311,7 @@ Makinami set the book flat on her chest.
 
 Suiren Makinami: Akane.
 
-Akane Shikinami-Hoffmann: If Gray pushes through to an expulsion vote, he needs two-thirds under Article Three. Both Sidanya and the Thorne run on Rudanian industrial exports, and they won't vote to cut their own supply lines over a compound most of them have never heard of. That's Orlov's leverage, but it's weaker than it looks. We've already signaled that Nichirin and the E.S.U. can absorb Rudanian industrial capacity between us, so the dependency argument has a shelf life. The real question is whether Gray can get firm commitments from the Evrian bloc before the session opens, because if Orlov sees the votes shifting, he'll–
+Akane Shikinami-Hoffmann: If Gray pushes through to an expulsion vote, he needs two-thirds under Article Three. Both Sylesyjo and Slytlia run on Rudanian industrial exports, and they won't vote to cut their own supply lines over a compound most of them have never heard of. That's Orlov's leverage, but it's weaker than it looks. We've already signaled that Nichirin and the E.S.U. can absorb Rudanian industrial capacity between us, so the dependency argument has a shelf life. The real question is whether Gray can get firm commitments from the Evrian bloc before the session opens, because if Orlov sees the votes shifting, he'll–
 
 Suiren Makinami: What day is it today?
 

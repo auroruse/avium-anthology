@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e01-june-fifth.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e02-three-meters.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e03-at-the-still-point.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e04-time-for-you-and-time-for-me.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e05-teach-us-to-care-and-not-to-care.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e06-the-wounded-surgeon-plies-the-steel.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e07-the-houses-are-all-gone-under-the-sea.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e08-hurry-up-please-its-time-to-be-fine.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e09-the-hollow-men.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e10-humankind-cannot-bear-very-much-reality.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e11-what-the-thunder-said.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s1e12-ode-und-leer-das-meer.md

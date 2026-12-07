@@ -19,7 +19,7 @@ discord: "1509891443660161104"
 
 *The gum had started to lose its flavour. Not that there was much of it to savor anyway, especially with the sand and dust kicked up by the two staff cars speeding through what the grunts referred to as “Trauma Straight”. The sun was high, the wind was light, and there was little to no sign of clouds. A perfect range day as she saw it.*
 
-*The two other officers sat behind her in total silence, with the only sign of life from them being the older one of the two sneezing from the dust. The usual idle and pointless chit-chat from the staff-only areas had subsided, instead occupied by an awkward silence, because the drive to the range was barely 5 minutes by car but agonizingly long by foot in this weather. *
+*The two other officers sat behind her in total silence, with the only sign of life from them being the older one of the two sneezing from the dust. The usual idle and pointless chit-chat from the staff-only areas had subsided, instead occupied by an awkward silence, because the drive to the range was barely 5 minutes by car but agonizingly long by foot in this weather.*
 
 *The car pulled up in front of one of the firing ranges, its cote’s walls still freshly painted enough that you could smell it over the residue exhaust fumes of the car. The company’d already formed up into 4 neat rows, with the appointed weekly supervisor standing at ease in a separate line, sweat running in trails down his hands and rifle stock. The moment she stepped forward in front of the unit, the supervisor struck his feet together, before rushing over to her, the trooper’s smell forcing itself into her nostrils.*
 
@@ -105,11 +105,11 @@ Man In Black: There’s no time. You’ll be given a fresh change of uniform onc
 
 *The cup of coffee sat undisturbed next to him, the steam still softly floating up from the black surface. Without shifting his gaze from the paper, Redwood raised the cup up to his lips and took a sip, the bitter taste causing his lips to scrunch up slightly. More so than the bitterness, the drink felt empty.*
 
-*He put down the stack for a moment and reached into his top drawer. Tucked next to the edge was a small black case, inside of which rested a needle, and two bottles full of a transparent orange liquid. He took the one with a dropper screwed in place of the cap, raised it above the drink and sent two drops into the black abyss. *
+*He put down the stack for a moment and reached into his top drawer. Tucked next to the edge was a small black case, inside of which rested a needle, and two bottles full of a transparent orange liquid. He took the one with a dropper screwed in place of the cap, raised it above the drink and sent two drops into the black abyss.*
 
 *He tasted it again. Much better.*
 
-*The papers themselves were nothing spectacular. Regular party ideological pieces, same type he’d seen again and again back home. His job was editorial in nature, but not in the traditional sense. He had to go through each and every one painstakingly to spot articles which could use rewording, which could be changed to sound better, and which would have to be removed for “security reasons”. He’d been handed a long list of “security reasons” before he left for Evria, ranging from the obvious, to more subtle ones, like any mentions of the First Genosan War. He worked quickly, using his fountain pen to underline parts that needed rewording, parts which needed a total redo were usually boxed in, and sections for removal crossed over.*
+*The papers themselves were nothing spectacular. Regular party ideological pieces, same type he’d seen again and again back home. His job was editorial in nature, but not in the traditional sense. He had to go through each and every one painstakingly to spot articles which could use rewording, which could be changed to sound better, and which would have to be removed for “security reasons”. He’d been handed a long list of “security reasons” before he left for Evria, ranging from the obvious, to more subtle ones, like any mentions of the First Turulian War. He worked quickly, using his fountain pen to underline parts that needed rewording, parts which needed a total redo were usually boxed in, and sections for removal crossed over.*
 
 *Suddenly, the vintage telephone brought over to his desk started ringing, the noise only temporarily interrupting his concentration. He laid it in a spot between his shoulder and head that could enable him to talk and keep on working at the same time.*
 
@@ -147,7 +147,7 @@ Scarlet: Maybe a few days, maybe a few weeks. Hard to say right now.
 
 # Shiomachi, Shinkeisei, Nichirin | September 27th, 1930.
 
-*The hustle and bustle of markets like this had never settled right with Burgundy. He’d always felt a strange kind of unease in places like it, like someone would covertly stab him out of nowhere and disappear because it would’ve happened too fast for the layman to notice. He always figured that kind of paranoia was healthy in his line of work. *
+*The hustle and bustle of markets like this had never settled right with Burgundy. He’d always felt a strange kind of unease in places like it, like someone would covertly stab him out of nowhere and disappear because it would’ve happened too fast for the layman to notice. He always figured that kind of paranoia was healthy in his line of work.*
 
 *He skillfully skirted through the crowd, doing his best to get through the mass of people and past the stands to the place’s fishmonger. He carefully stepped forward, folding out yesterday’s newspaper from his repurposed post satchel, as if the fishmonger didn’t already have plenty enough himself.*
 
@@ -185,16 +185,16 @@ Burgundy: Well in that case...
 
 ***
 
-*His apartment was nowhere near what one would consider luxurious, but for the kind of work he did and with the kind of pay he got for it, it served all it needed to. He quickly laid the fish wrapped in newspaper onto his kitchen counter, quickly wiping his hands on a nearby towel to get the oil out quickly. He laid his coat and satchel over the backrest of the dining table chair facing towards the window, before reaching for the knife block sitting between the jars of sugar and salt and skillfully flipping the heaviest one into his hand. *
+*His apartment was nowhere near what one would consider luxurious, but for the kind of work he did and with the kind of pay he got for it, it served all it needed to. He quickly laid the fish wrapped in newspaper onto his kitchen counter, quickly wiping his hands on a nearby towel to get the oil out quickly. He laid his coat and satchel over the backrest of the dining table chair facing towards the window, before reaching for the knife block sitting between the jars of sugar and salt and skillfully flipping the heaviest one into his hand.*
 *With two quick chops, the thing’s head and tail were severed from the rest of its body, revealing a metal round metal canister the size of lipstick stuffed into the fish’s intestines. He ran the thing under the sink for some time, before spinning the cap off with a strong twist that left the thing spinning out like a top.*
 
-*He carefully poured out the contents into his left hand, surprised to find a neatly rolled scroll of paper, as well as two small but well cut diamonds. *
+*He carefully poured out the contents into his left hand, surprised to find a neatly rolled scroll of paper, as well as two small but well cut diamonds.*
 
 *He raised it up closer to his eye, examining it against the one large window of his apartment. High quality, no doubt about it.*
 
 *He carefully set the diamonds down onto his table with his right hand, as the left hand unfurled the paper.*
 
-```
+```wire
 SPECIAL ORDER ROMEO BRAVO
 No.1 REQUESTS PHYSICAL AUDIENCE
 FUNDS INCLUDED FOR TRANSPORTATION
@@ -209,7 +209,7 @@ DISPOSE OF PAPER BEFORE DEPARTURE
 
 ![](/media/e-s-u/s2e04-you-know-my-name/image-4.webp)
 
-# SIS Regional Headquarters, Grovingard, Sidanya | September 27th, 1930.
+# SIS Regional Headquarters, Grovingard, Sylesyjo | September 27th, 1930.
 
 ## BLOW!
 
@@ -287,7 +287,7 @@ Garnet: Make sure our hosts know I’m heading out of the country for a bit.
 
 *The smoke from his cigarette floated toward the window with an elegance that this farmhouse hadn’t seen in years. The wallpapers were covered in cobwebs and were actively peeling off, the books on the shelves were largely ruined either by the elements or chewed out by various rodents or birds to repurpose for their nests. Not a place anyone would actively wish to live in, even the armchair he was sitting in smelled of dirt and depression.*
 
-*Then a car pulled up to the front yard. *
+*Then a car pulled up to the front yard.*
 
 *Instinctively, Eric slowed the pace of his breathing, puffing out small amounts of smoke as he exhaled. Soon, footsteps echoed across the creaky floorboards from the outside, then the lobby. The door next to him creaked open, with a man in a simple coat and jeans stepping inside, walking over to the small desk set up just in front of one of the bookcases.*
 
@@ -329,7 +329,7 @@ Informant: Shame we couldn’t shake up a deal of some kin-
 
 *A small spurt of blood painted the peeling wallpaper and rotting bookshelf behind him. Outside, a flock of crows feasting on the wheat still left out in the field flew away, startled by the gunshot from inside the farmhouse.*
 
-*Eric took a proper drag from his cigarette, stowing his revolver back into its holster. *
+*Eric took a proper drag from his cigarette, stowing his revolver back into its holster.*
 
 Eric D'Angelo: The whole thing could’ve frankly been easier had you done the deed yourself…
 

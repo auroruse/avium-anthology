@@ -1,5 +1,5 @@
 ---
-title: "It Has To Be This Way"
+title: "It Has to Be This Way"
 series: "the-southern-question"
 season: 1
 episode: 11

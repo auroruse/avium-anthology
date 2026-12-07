@@ -256,7 +256,7 @@ Dr. ■■■■■■: Now then, grab Honey along with you and let's go eat din
 
 Cassie: *Ok…*
 
-*She took Honey back into her arms and walked into step with the doctor. She couldn’t for the life of her remember where the rabbit had gone. *
+*She took Honey back into her arms and walked into step with the doctor. She couldn’t for the life of her remember where the rabbit had gone.*
 *Maybe, she pondered, the enemy had attacked and killed it and that's why it needed to be neutralized.*
 *She tried shedding a tear for the poor rabbit, but the only moisture on her face was that from the doctor’s towel.*
 

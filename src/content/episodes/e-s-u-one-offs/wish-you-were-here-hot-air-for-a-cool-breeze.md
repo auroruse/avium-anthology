@@ -1,5 +1,5 @@
 ---
-title: "Wish You Were Here!: Hot Air for a Cool Breeze"
+title: "Wish You Were Here! Hot Air for a Cool Breeze"
 series: "e-s-u-one-offs"
 authors: ["esu"]
 posted: "2026-05-16"

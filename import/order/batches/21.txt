@@ -1,0 +1,13 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/a-thousand-cuts/k2.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/binkowicz/s1e01-the-man-who-truly-hates.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/binkowicz/s1e02-inner-conflict.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/downfall/s1e01-a-new-end.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/false-stars/s1e01-ashes-of-what-once-was.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/false-stars/s1e02-if-i-can-make-it-home-this-winter.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/horace-cobbler/operational-losses.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/s-is-for-survival/s1e01-s-is-for-survival.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/s-is-for-survival/s1e02-s-is-for-survival-ii.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/s-is-for-survival/s1e03-fighting-for-liberty.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/standalone/1812-hrs.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/standalone/exodus.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/what-the-snow-preserves/grigori-orlov.md

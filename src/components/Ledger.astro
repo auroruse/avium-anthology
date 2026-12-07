@@ -1,22 +1,42 @@
 ---
 // Episodes as a ledger. The columns are the same wherever episodes are listed.
-import { still, nation, code, href, of, span, count } from '../lib/catalog.mjs';
-const { episodes, showSeries = false, seriesName = () => '' } = Astro.props;
+// With `grouped`, meetings that are one run stand as one row that opens to them (catalog.mjs: sets).
+import { still, nation, code, href, of, span, years, count, sets } from '../lib/catalog.mjs';
+const { episodes, showSeries = false, seriesName = () => '', grouped = false } = Astro.props;
+const items = grouped ? sets(episodes) : episodes.map((e) => ({ e }));
+const runs = items.some((x) => x.set);
 ---
 {episodes.length ? (
   <div class="ledger">
-    <div class="row heads"><span></span><span>{showSeries ? '' : 'No.'}</span><span>Title</span><span>Nation</span><span>Set</span><span class="end">Words</span></div>
-    {episodes.map((e) => {
-      const d = e.data, pic = still(d.banner);
+    <div class="row heads"><span></span><span>{showSeries ? '' : runs ? 'Meetings' : 'No.'}</span><span>Title</span><span>Nation</span><span>Set</span><span class="end">Words</span></div>
+    {items.map(({ e, set }) => {
+      const line = (e, inside) => {
+        const d = e.data, pic = still(d.banner);
+        return (
+          <a class:list={['row', inside && 'member']} href={href(e)} data-season={d.season ?? ''} data-in={inside || undefined} hidden={!!inside}>
+            <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+            <span class="num">{code(d)}</span>
+            <span class="name"><span>{showSeries && <span class="tag">{seriesName(d.series)}&ensp;</span>}{d.title}</span></span>
+            <span class="of">{of(d).slice(0, 1).map((id) => { const n = nation(id); return <>{n.flag && <img src={n.flag} alt="" />}{n.name}</>; })}</span>
+            <span class="num keep">{span(d.set_from, d.set_to)}</span>
+            <span class="num end">{count(d.words)}</span>
+          </a>
+        );
+      };
+      if (!set) return line(e);
+      const pic = still(set.banner), n = nation(set.nation);
       return (
-        <a class="row" href={href(e)} data-season={d.season ?? ''}>
-          <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" transition:name={`still-${e.id.replace(/\W/g, '-')}`} />}</span>
-          <span class="num">{code(d)}</span>
-          <span class="name"><span>{showSeries && <span class="tag">{seriesName(d.series)}&ensp;</span>}{d.title}</span></span>
-          <span class="of">{of(d).slice(0, 1).map((id) => { const n = nation(id); return <>{n.flag && <img src={n.flag} alt="" />}{n.name}</>; })}</span>
-          <span class="num keep">{span(d.set_from, d.set_to)}</span>
-          <span class="num end">{count(d.words)}</span>
-        </a>
+        <>
+          <button class="row set" type="button" aria-expanded="false" data-set={set.id}>
+            <span class="pic">{pic && <img src={pic.thumb} alt="" width="640" height="360" loading="lazy" />}</span>
+            <span class="num">{set.episodes.length}</span>
+            <span class="name"><span>{set.name}</span></span>
+            <span class="of">{n.flag && <img src={n.flag} alt="" />}{n.name}</span>
+            <span class="num keep">{years(set.from, set.to)}</span>
+            <span class="num end">{count(set.words)}</span>
+          </button>
+          {set.episodes.map((x) => line(x, set.id))}
+        </>
       );
     })}
   </div>

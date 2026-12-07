@@ -16,7 +16,7 @@ words: 1364
 discord: "1482899812771827806"
 ---
 
-# SZERENSCEHELY GEN, 17/11/1929
+# SZERENCSEHELY, TURULIA, 17/11/1929
 
 Jozsef Benedek quietly sits at his desk, reading through file upon file that arrive to his desk. Some mention the resources lost, others hold harsh criticisms and insults sent directly from the grieving families of the dead straight to his desk. Papers are spread out wildly, a rather unfit look for such a key official to the republic, never seen before in a Minister of Defense. 
 
@@ -120,4 +120,4 @@ Kaminiski grabs the mans shoulder for a moment in a stern but empathetic gesture
 
 # ----- FIN -----
 
-GENOSA I | The World That Eats You Alive
+TURULIA I | The World That Eats You Alive

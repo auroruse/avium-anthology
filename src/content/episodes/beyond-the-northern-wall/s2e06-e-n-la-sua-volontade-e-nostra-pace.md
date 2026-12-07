@@ -246,7 +246,7 @@ Kitta sat on warm basalt beside the lake. He wasn't watching the departing group
 
 Rin opened the scroll Kanade had given her. She read the first passage, then set it down and picked up the stack of translation pages. She wrote the date at the top, and beneath it:
 
-```
+```hand
 Interior Caldera. Preliminary Camp. Day 1.
 
 Two personnel.

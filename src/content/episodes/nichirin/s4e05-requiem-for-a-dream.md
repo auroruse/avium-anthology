@@ -559,7 +559,7 @@ Radio Operator: Shinkeisei. The Palace, actually.
 
 She took it and unfolded it and read it.
 
-```
+```wire
 SHINAZUGAWA IS DEAD. DIED THE SEVENTH.
 ```
 

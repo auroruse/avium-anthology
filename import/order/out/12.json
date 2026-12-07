@@ -1,0 +1,305 @@
+{
+ "batch": 12,
+ "episodes": [
+  {
+   "id": "the-southern-question/s1e01-rules-of-nature",
+   "about": "A federal geological survey team led by Dariush Kashani pushes south through the Nabataean Desert while Banu Dakhil scouts and the Ahrar al-Raml Rāwi Layla read it as the start of an old prophecy. Kashani writes that he is being watched.",
+   "needs": [],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": true,
+   "tier": "optional",
+   "why": "A self-contained scene-setter for the desert peoples and the survey; it touches no main-line plot."
+  },
+  {
+   "id": "the-southern-question/s1e02-dark-skies",
+   "about": "The survey is 31 days south; the guide Hussain senses the desert's watchers, Sheikh Jābir orders word sent to Layla, and in Shushabad contractor Hesam Pakdel reads a report showing the survey has gone 47 km past the confirmed oil field.",
+   "needs": [
+    {
+     "what": "Hesam Pakdel built the Qasr-e Tājir survey base under a confidentiality clause without being told its purpose (the cisterns, the extended southern road, the federal inspector watching the south)",
+     "from": "hesam-pakdel/s2e02-i-counted-the-bolts",
+     "hard": false,
+     "where": "Hesam scene, 'He thought about the four cisterns... the confidentiality clause'"
+    },
+    {
+     "what": "Kār-e Mehr Industrial Supply, Hesam's firm, with clients such as Nichirin infrastructure and the National Air Service",
+     "from": "hesam-pakdel",
+     "hard": false,
+     "where": "Hesam scene opening, desk with Nichirin projections and National Air Service specifications"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Hesam Pakdel / Kār-e Mehr / Qasr-e Tājir base",
+     "with": "hesam-pakdel",
+     "how": "appears"
+    },
+    {
+     "name": "Nichirin infrastructure projections",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Establishes the survey and the desert peoples, with a Hesam cameo; nothing in the main line depends on it."
+  },
+  {
+   "id": "the-southern-question/s1e03-the-stains-of-time",
+   "about": "Layla recalls the oldest Riwāya, the navigator who discovered the light-bending Katim al-Nūr and the prophecy of a reckoning when northerners follow what lies beneath the ground. In Nourabad, delegate Latif Bahreini presses the government on why Ahanestan was not consulted about the survey.",
+   "needs": [
+    {
+     "what": "Varahmehr's federal structure: the Federal Compact, Article Seven (provincial coordination), Article One 1.5, the Ostāndār of Ahanestan, parties such as Risheh-dārān and Mardom-e Kār",
+     "from": "unknown (VARAHMEHR series may cover it; the text itself does not explain it)",
+     "hard": false,
+     "where": "Bahreini's questioning of Dāvarzani"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Qasr-e Tājir federal survey base / Dāvarzani as minister",
+     "with": "hesam-pakdel",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Sets up the prophecy and the first political challenge; the same facts are restated later in the series."
+  },
+  {
+   "id": "the-southern-question/s1e04-red-sun",
+   "about": "Minister Mostafa Nassour opens the survey commission's report: seven billion barrels as a conservative estimate, the formation still unmapped southward. He phones the Chancellor's office, knowing the federation is about to change.",
+   "needs": [
+    {
+     "what": "The original Ahanestan oil field (2.8 billion barrels) and the federal survey commission's monthly reports",
+     "from": "unknown (likely VARAHMEHR series, which names Nassour and Ahanestan)",
+     "hard": false,
+     "where": "Nassour's reading of the executive summary"
+    },
+    {
+     "what": "Who Shariati (Chancellor) and Dāvarzani are",
+     "from": "unknown",
+     "hard": false,
+     "where": "Distribution list of three names"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A single-scene reveal of the discovery's scale, useful to the Varahmehr thread but not to the main line."
+  },
+  {
+   "id": "the-southern-question/s1e05-im-my-own-master-now",
+   "about": "Hesam Pakdel receives the Phase Two commission for the Qasr-e Tājir base, recognises it as a forward operating base, and signs it while secretly planning to build it larger and more defensible than specified.",
+   "needs": [
+    {
+     "what": "Hesam's first commission, his suspicions, his habit of keeping the report in the bottom drawer, his wife Shireen and partner Farhad",
+     "from": "hesam-pakdel/s2e01-the-commission and hesam-pakdel/s2e02-i-counted-the-bolts",
+     "hard": true,
+     "where": "Whole episode; the 'four months' of not telling Shireen, the decision to build secretly beyond specification"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Hesam Pakdel, Shireen, Farhad, Kār-e Mehr",
+     "with": "hesam-pakdel",
+     "how": "central"
+    },
+    {
+     "name": "Nichirin infrastructure projections",
+     "with": "nichirin",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "It is Hesam's story from his own series, restated here; it reads thin without it and adds little to the main line. Note it refers to a notebook he closed 'on the right-hand page in May', which is Kashani's habit, not Hesam's."
+  },
+  {
+   "id": "the-southern-question/s1e06-the-war-still-rages-within",
+   "about": "On the night of 26 August 1930 editor Leyla Shirvanli decides to publish the Morning Kestrel article questioning the federal survey, after senior correspondent Reza Khorasani asks what the article is for.",
+   "needs": [
+    {
+     "what": "The Bahreini question in the Assembly, 9 June, and the Phase Two commission",
+     "from": "the-southern-question/s1e03-the-stains-of-time and s1e05-im-my-own-master-now",
+     "hard": false,
+     "where": "Her four sources"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "A newsroom scene for the series' politics, without link to the main line."
+  },
+  {
+   "id": "the-southern-question/s1e07-collective-consciousness",
+   "about": "Chancellor Shariati faces the Assembly on 11 September 1930; party leaders cite Article Three, and he acknowledges a process error, refers the question to the Dīvān-e Adl and promises no frontier demarcation until it rules.",
+   "needs": [
+    {
+     "what": "The Morning Kestrel article and what the survey found",
+     "from": "the-southern-question/s1e06-the-war-still-rages-within",
+     "hard": true,
+     "where": "Shariati and the Assembly keep referring to the article's questions"
+    },
+    {
+     "what": "Varahmehr's parties and Compact articles (HFZ, DSH, KAR, ENS, PAN, AZB, RON; Article Three; the isolationism vote; the first Shivon meeting)",
+     "from": "unknown (VARAHMEHR series, God and Shivon)",
+     "hard": false,
+     "where": "Speaker list and Shariati's recollection of past crises"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "First Shivon meeting / Shivon",
+     "with": "god-and-shivon",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The political centrepiece of the series' first half, but a nation-internal debate."
+  },
+  {
+   "id": "the-southern-question/s1e08-a-soul-cant-be-cut",
+   "about": "Babak reads Advisory Opinion 1930/14: the Dīvān-e Adl rules six to one that the federation may not draw frontiers across inhabited land without good-faith consultation of the communities there; Justice Vakili dissents. Babak announces he will attend the discussion in Nourabad.",
+   "needs": [
+    {
+     "what": "Shariati's referral of the question and promise of no demarcation",
+     "from": "the-southern-question/s1e07-collective-consciousness",
+     "hard": true,
+     "where": "Babak's recollection of the 11 September commitment and Sayyadi's statement"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The legal turning point of the series; no outside links."
+  },
+  {
+   "id": "the-southern-question/s1e09-a-stranger-i-remain",
+   "about": "Translator Tariq Mansour carries Babak's three founding questions to Sheikh Jābir at the consultation tent; Jābir answers the first with a different question and adds four questions of his own, reversing the premise of the consultation. Tariq realises his Arab grandparents came from a people like the Banu Dakhil.",
+   "needs": [
+    {
+     "what": "The Dīvān-e Adl opinion requiring consultation, and who Babak and Jābir are",
+     "from": "the-southern-question/s1e08-a-soul-cant-be-cut and s1e02-dark-skies",
+     "hard": true,
+     "where": "Opening briefing and Babak's speech"
+    },
+    {
+     "what": "Shivon: volunteers from Shushestan are fighting the regime of Shneerson, and Varahmehr is supplying fuel and refuge",
+     "from": "shneerson and god-and-shivon",
+     "hard": false,
+     "where": "Jābir's answer to the second founding question"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Shneerson's regime in Shivon and Shushestani volunteers",
+     "with": "shneerson",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The strongest single hour of the series, but it matters only to the Varahmehr thread."
+  },
+  {
+   "id": "the-southern-question/s1e10-the-only-thing-i-know-for-real",
+   "about": "Layla receives Babak at the Ahrar al-Raml settlement, shows him the bent stars of Katim al-Nūr and tells him the federation knows what things can become while her people know what things are. Babak answers that the Compact is a pretence written down, and carries the lesson back.",
+   "needs": [
+    {
+     "what": "The Katim al-Nūr prophecy and the Riwāya",
+     "from": "the-southern-question/s1e03-the-stains-of-time",
+     "hard": true,
+     "where": "Layla's pointing at the southern dark; the earlier episodes supply what the sky means"
+    },
+    {
+     "what": "Babak's meeting with Jābir",
+     "from": "the-southern-question/s1e09-a-stranger-i-remain",
+     "hard": false,
+     "where": "The questions he asked Jābir 'the day before'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The thematic heart of the series, with nothing the main line needs."
+  },
+  {
+   "id": "the-southern-question/s1e11-it-has-to-be-this-way",
+   "about": "On 1 March 1931 Babak presents his findings to the cabinet. Dāvarzani argues for consultation then demarcation; invoking Esther Bahram and the six-to-one ruling, Babak persuades the cabinet to offer the corridor accession by consent. Babak sees that it is still the federation's door.",
+   "needs": [
+    {
+     "what": "The consultations in the tent and at the Ahrar al-Raml settlement",
+     "from": "the-southern-question/s1e09-a-stranger-i-remain and s1e10-the-only-thing-i-know-for-real",
+     "hard": true,
+     "where": "Babak's account to the cabinet and the closing talk with Shariati"
+    },
+    {
+     "what": "An earlier cabinet meeting the previous spring: a survey note on the table, Ershadi arriving without papers, Nāmdār splitting survey from demarcation, the empty eighth chair, Dāvarzani proposing demarcation 'a year ago'",
+     "from": "unknown (no episode in this batch or a search of the corpus names Ershadi or Nāmdār; probably an unhosted scene or the VARAHMEHR series)",
+     "hard": false,
+     "where": "Several references to 'the previous spring' and 'the first meeting'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The decision scene of the series, without any outside link."
+  },
+  {
+   "id": "the-southern-question/s1e12-return-to-ashes",
+   "about": "In autumn 1931 Babak delivers the accession offer: Jābir accepts for the Banu Dakhil; Layla accepts for the Ahrar al-Raml but tells him that being admitted is not being understood. He rides north changed, though the federation is not.",
+   "needs": [
+    {
+     "what": "The accession decision",
+     "from": "the-southern-question/s1e11-it-has-to-be-this-way",
+     "hard": true,
+     "where": "Babak's description of the offer"
+    },
+    {
+     "what": "Jābir's four questions and Layla's stars",
+     "from": "the-southern-question/s1e09-a-stranger-i-remain and s1e10-the-only-thing-i-know-for-real",
+     "hard": true,
+     "where": "Both acceptance scenes"
+    }
+   ],
+   "gives_away": [],
+   "shares": [],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "The series finale; its outcome (the corridor joins Varahmehr) reaches the main line only in the nation's later status."
+  }
+ ],
+ "series": [
+  {
+   "id": "the-southern-question",
+   "link": "weak",
+   "why": "A Varahmehr-internal story in which the federation annexes its southern desert after the oil discovery; it shares Hesam Pakdel's Qasr-e Tājir base, and Nichirin appears only as one of Hesam's clients.",
+   "breaks": [
+    "the-southern-question/s1e04-red-sun",
+    "the-southern-question/s1e06-the-war-still-rages-within",
+    "the-southern-question/s1e08-a-soul-cant-be-cut",
+    "the-southern-question/s1e10-the-only-thing-i-know-for-real"
+   ],
+   "notes": [
+    "Episodes 1-4 and 6-8 contain no one from another series; episodes 2 and 5 use Hesam Pakdel, whose own series (hesam-pakdel s2e01 and s2e02) tells the same commissions from his side and should be read first.",
+    "Episode 5 says Hesam closed his notebook on the right-hand page in May; that is Kashani's habit from episode 1, probably a slip.",
+    "Figures differ: episode 4 reports seven billion barrels as the conservative estimate, while episode 6's secret source gives six billion; episode 7 says the referral was made on 11 September, episode 8's opinion cites 12 September.",
+    "Episode 11 says Babak was away 'ten weeks'; episodes 9 and 10 (early December) to 1 March is closer to twelve. Its references to a spring cabinet meeting (Ershadi, Nāmdār, the empty chair) are not covered by any episode I read or could find by name in the corpus.",
+    "The sky-bending Katim al-Nūr and the Banu Dakhil/Ahrar al-Raml appear in no other series found by search.",
+    "Episode 12 is posted six weeks after episode 11 and ends the series ('END OF THE SOUTHERN QUESTION'); VARAHMEHR s1e09 'Sāyeh' (1932) is set later."
+   ]
+  }
+ ]
+}

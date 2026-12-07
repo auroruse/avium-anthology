@@ -7,12 +7,10 @@ authors: ["shivon"]
 posted: "2026-03-26"
 tags: ["Sensitive Content"]
 banner: "/media/s-is-for-survival/s1e03-fighting-for-liberty/banner.webp"
-cast: ["Thomas Binkowicz"]
+cast: ["Chief Guardsman", "Guard", "Omar", "Prisoner", "Second Prisoner", "Thomas Binkowicz", "General"]
 words: 1330
 discord: "1486875119337869403"
 ---
-
--# will make tomorrow.
 
 Darkness.
 
@@ -24,9 +22,9 @@ He worked in one of Shivon’s mines, the kind where prisoners were driven to la
 
 Masked guards stalked the camp’s perimeter, making sure no one even thought about running. From the rusted speakers drifted old blues—played as if this were just another shift, not a place where men were ground down until they died.
 
-“Alright, wake up!”
+Chief Guardsman: Alright, wake up!
 
-“Get to work! You know the drill!” the chief guardsman barked every morning.
+Chief Guardsman: Get to work! You know the drill! *every morning*
 
 By now, everyone was numb. Each day bled into the next, the same suffocating loop with no end in sight.
 
@@ -38,21 +36,23 @@ Weapons had been smuggled in by a few sympathetic Shivonites, slipped past the a
 
 Omar was deep in the tunnel, driving his pickaxe into a stubborn wall of granite, when a guard passed by, stopped, and turned toward him. A baton hung ready in the guard’s hand.
 
-“Hey, you there!” The guard yelled. 
+Guard: Hey, you there!
 
-“You’re fucking lousy at your job aren’t ya?”
+Guard: You’re fucking lousy at your job aren’t ya?
 
 Omar stayed locked on the rock, jaw tight, still hammering away with grim determination.
 
-“I’m not lazy,” he muttered. “I’m working exactly as fast as you seem to need.”
+Omar: *muttering* I’m not lazy. I’m working exactly as fast as you seem to need.
 
-“Is that so? Well, clearly we’re not!” The guard swung the baton with brutal force, striking Omar again and again until he was forced to the ground, gasping and coughing.
+Guard: Is that so? Well, clearly we’re not!
+
+The guard swung the baton with brutal force, striking Omar again and again until he was forced to the ground, gasping and coughing.
 
 Omar pushed himself back to his feet, swallowing the pain like it was nothing new. He grabbed his pickaxe, steadied his breath, and went right back to chipping away at the worthless stone as if defiance itself kept him standing.
 
 The guard scoffs.
 
-“You got spunk; I’ll tell you that.”
+Guard: You got spunk; I’ll tell you that.
 
 He kept mining for another four hours, earning nothing but a bowl of watery cabbage soup, a hunk of stale bread, and—soon enough—some dry matzah brought in from Eretz.
 
@@ -62,15 +62,17 @@ However, they had different plans.
 
 The men slit open the new mattresses, peeling back the stuffing to reveal rifles, grenades, and pistols hidden inside.
 
-“Nice. Now we finally stand a chance,” one of them muttered, eyes gleaming.
+Prisoner: Nice. Now we finally stand a chance. *muttering, eyes gleaming*
 
-“They’ll pay for every damn thing,” another growled.
+Second Prisoner: *growling* They’ll pay for every damn thing.
 
 All through the night, Omar and the others hauled bed frames to the entrance and braced them into makeshift barricades. Across the yard, they signaled to the other barracks, letting them know the time had come—they were preparing too.
 
 Dawn broke. The guards barked their usual orders, unlocked the door, and tried to push inside—only to find it jammed solid.
 
-“Goddammit! Open this damn door!” The guards are signaling for more to come, and barge in.
+Guard: Goddammit! Open this damn door!
+
+The guards are signaling for more to come, and barge in.
 
 Eventually, six guards rammed the door until it burst open—only to freeze as dozens of prisoners stood waiting, rifles leveled straight at them.
 
@@ -80,7 +82,7 @@ Gunfire erupted instantly. The guards either crumpled where they stood or were h
 
 Omar burst out of the doorway with his pistol and dove behind a stack of wooden crates for cover. Three more men followed, sliding in beside him.
 
-“Come on, men! This is what we’re fighting for!” he shouted over the gunfire.
+Omar: Come on, men! This is what we’re fighting for! *shouting over the gunfire*
 
 Hashmon curses filled the air as the guards tried to crush the uprising, but it didn’t matter—they were already badly outnumbered, and the tide was turning fast.
 
@@ -100,13 +102,13 @@ Omar, the mastermind of the rebellion, ordered dozens of men to slip out and for
 
 Omar climbed onto a stack of crates, tearing down the Shivonite flag and replacing it with a thin yellow blanket—the symbol of their fledgling resistance. He raised his voice, letting it carry over the camp.
 
-“Today will be a day to remember! Today, the oppressors will finally see themselves for what they are—the monsters in this story, the ones who thought they could break us without consequence!”
+Omar: Today will be a day to remember! Today, the oppressors will finally see themselves for what they are—the monsters in this story, the ones who thought they could break us without consequence!
 
-“Binkowicz and his men will understand, once and for all, that we are not to be stamped out like the dogs they believe us to be. Every blow they struck, every hour of torment, has only made us stronger, sharper, deadlier!”
+Omar: Binkowicz and his men will understand, once and for all, that we are not to be stamped out like the dogs they believe us to be. Every blow they struck, every hour of torment, has only made us stronger, sharper, deadlier!
 
-“Today is the day we reclaim what they tried to steal from us. Today is the day of fire and defiance! Today is the day of SALVATION!”
+Omar: Today is the day we reclaim what they tried to steal from us. Today is the day of fire and defiance! Today is the day of SALVATION!
 
-“Let them come. Let them feel the fury of those they thought powerless. Today, we rise, and from this moment on, they will never forget the name of the Nabataeans!”
+Omar: Let them come. Let them feel the fury of those they thought powerless. Today, we rise, and from this moment on, they will never forget the name of the Nabataeans!
 
 The camp erupted in cheers again, the sound raw and electric. For the first time, they looked forward to the fight instead of dreading it.
 
@@ -120,13 +122,13 @@ Thomas Binkowicz: What's so important that you disturbed the lunch I was in the 
 
 The general was drenched in sweat, hastily wiping his brow.
 
-“Supreme Director, there’s been a revolt at one of our major internment camps. The prisoners have taken control, and our guards were forced to retreat.”
+General: Supreme Director, there’s been a revolt at one of our major internment camps. The prisoners have taken control, and our guards were forced to retreat.
 
 *To the general’s surprise, Binkowicz remained calm, unbothered, and continued eating his meal as if nothing had happened.*
 
 Thomas Binkowicz: "I already expected this to happen, but it was a bit earlier than I anticipated."
 
-"But no matter, we'll begin early."
+Thomas Binkowicz: But no matter, we'll begin early.
 
 *Thomas turns around to face the General.*
 
@@ -134,7 +136,7 @@ Thomas Binkowicz: Oh, and due to the fact that these Nabataeans was armed, this 
 
 *The general nods.*
 
-"I understand, Supreme Director."
+General: I understand, Supreme Director.
 
 Thomas Binkowicz: That is all.
 

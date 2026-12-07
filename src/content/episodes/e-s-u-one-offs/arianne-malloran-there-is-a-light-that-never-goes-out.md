@@ -16,11 +16,13 @@ discord: "1467948204736647382"
 # Ministry of Defense, Nexus, Elysian State of Unity. 16th of January, 1929.
 
 *A strange kind of tension permeated throughout the Ministry. A tension that Elysia hadn't felt for a long time. It hung heavy in the air like a musky summer day.*
-*War loomed on the horizon. Even with Hollosend, there was always the reassurances from the government, the mutual assistance treaties with Vostokiya and Nordmark and ramp up of defense funding that made attacking their home seem like it wouldn't happen, but that was nothing like what they were preparing for now. Elysia would be on the attack.*
+*War loomed on the horizon. Even with Hollosend, there was always the reassurances from the government, the mutual assistance treaties with Rudania and Nordmark and ramp up of defense funding that made attacking their home seem like it wouldn't happen, but that was nothing like what they were preparing for now. Elysia would be on the attack.*
 *Staff scooted by on the hallway, carrying papers and files to the offices of the varying department leads, officers raced to attend briefings for their units, and in the middle of it all walked a woman. Calm and collected.*
 
 *She passed by the small crowds on the hallways and opened a set of large and ornate double doors with her key. The plaque bolted to the wall above the door had three sentences carved onto it.*
-*Arianne Malloran, General of the Army, Minister of Defense.*
+```label
+Arianne Malloran, General of the Army, Minister of Defense.
+```
 
 *She laid her coat to hang from a nearby rack, set her cap neatly on top of a nearby drawer, and took a seat on the large leather chair behind her desk. Her office was minimalist, clean, well organized. Everything most people assume from an officer in her position. At least, that's the idea she wanted to give off to people who visited her office. Gotta keep up some appearance of professionality after all.*
 

@@ -84,7 +84,7 @@ Makinami grinned.
 
 Suiren Makinami: How on-brand.
 
-They passed the main university building, a massive stone structure with columns and inscriptions in Teutonian. Students sat on the steps, smoking and talking.
+They passed the main university building, a massive stone structure with columns and inscriptions in Nordmarker. Students sat on the steps, smoking and talking.
 
 Suiren Makinami: Did you ever think about going to university?
 
@@ -154,7 +154,7 @@ Suiren Makinami: *(In Nichirian)* Do you serve alcohol?
 
 Her grin was massive.
 
-Akane translated without thinking, then added quickly in Teutonian.
+Akane translated without thinking, then added quickly in Nordmarker.
 
 Akane Shikinami-Hoffmann: She's joking.
 
@@ -176,7 +176,7 @@ Suiren Makinami: I've been drinking since nine.
 
 Akane Shikinami-Hoffmann: I know, that's why I said no.
 
-Suiren Makinami: Dictator. You're no better than the fools in Aleksandriya.
+Suiren Makinami: Dictator. You're no better than the fools in Radagorsk.
 
 Akane Shikinami-Hoffmann: You'll survive.
 
@@ -626,7 +626,7 @@ Makinami pulled out her flask, took a drink, and offered it to Akane.
 
 Akane Shikinami-Hoffmann: Still no.
 
-Suiren Makinami: Ishiski didn't influence you much, I see. Your loss.
+Suiren Makinami: Rudania didn't influence you much, I see. Your loss.
 
 Another drink.
 
@@ -842,7 +842,7 @@ They were both screaming now, caught in the pure chaos of it. Around them, peopl
 
 Akane Shikinami-Hoffmann: CHOKE ON IT! YOUR MOTHERS SHOULD'VE SWALLOWED!
 
-A man next to them clapped her on the shoulder, shouting approval in Teutonian, clearly understanding enough Skjarnish to appreciate it.
+A man next to them clapped her on the shoulder, shouting approval in Nordmarker, clearly understanding enough Skjarnish to appreciate it.
 
 Makinami was gasping for air.
 

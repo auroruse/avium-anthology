@@ -1,0 +1,248 @@
+{
+  "batch": 13,
+  "episodes": [
+    {
+      "id": "e-s-u-one-offs/blasphemous-rumours",
+      "about": "Archer Aalto, a Karjanian-Elysian socialist, splits from the Democratic Socialists in 1914, loses his wife Emilie (shot) and son Konrad (taken) to President Stone's crackdown in 1919, survives a firing squad and a body pit at Camp Charlie in 1920, and agrees to lead the guards' revolt planned by Gabriel Snipes.",
+      "needs": [],
+      "gives_away": [
+        { "what": "Emilie Henderson was shot in the Metro Regima round-up of 30 Nov 1919, and Archer's face scars and wounded ear come from the 1920 pyre.", "of": "majesty/s1e05-goodnight-emilie" },
+        { "what": "Archer was a socialist writer who survived the camps; Snipes was the guard who freed him. This is the origin of the Elysian Revolution.", "of": "archer-maine" }
+      ],
+      "shares": [
+        { "name": "Archer Maine (born Aalto)", "with": "archer-maine", "how": "central" },
+        { "name": "Camp Charlie / Moose Pen, 15 Aug 1920 tavern meeting", "with": "archer-maine/s1e01-under-the-north-star", "how": "central" },
+        { "name": "Emilie Henderson", "with": "majesty", "how": "mentioned" },
+        { "name": "Gabriel Snipes", "with": "e-s-u", "how": "appears" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "It is the origin of Archer Maine and the E.S.U., which gives weight to the Supreme Protector, but nothing in the main line needs it."
+    },
+    {
+      "id": "e-s-u-one-offs/everything-counts",
+      "about": "In Oct 1920 Secretary of State Elias Gray is arrested on forged evidence, tried, tortured in a secret prison, and saved from execution when the rebels storm it. In March 1921 Archer Maine recruits him at a Fort Union hospital.",
+      "needs": [
+        { "what": "President Vincent Stone's dictatorship and the Elysian civil war, which Gray lives through", "from": "e-s-u-one-offs/blasphemous-rumours", "hard": false, "where": "Stone consolidating power; Archer's introduction as 'former chairman of the communist party'" }
+      ],
+      "gives_away": [
+        { "what": "Gray survives, defects, and becomes Archer's foreign-policy man.", "of": "e-s-u" }
+      ],
+      "shares": [
+        { "name": "Elias Gray", "with": "e-s-u", "how": "central" },
+        { "name": "Hollosend named as rebel backer by Gray", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Backstory for Gray and the Unity movement; later pieces mention Gray but do not depend on this."
+    },
+    {
+      "id": "e-s-u-one-offs/people-are-people",
+      "about": "On 31 Oct 1926 Supreme Protector Maine briefs Snipes, Col. Elwood and Gen. Malloran on the border standoff with the CSE and Hollosend, northern partisans and the Ishiskian volunteers. Afterward Elwood and Malloran argue about her lost partner and the battle of Nexus.",
+      "needs": [
+        { "what": "Malloran's backstory: her partner Ellen died after being held in a camp, and she blames herself for the 'husk set aflame' at Nexus", "from": "e-s-u-one-offs/precious", "hard": false, "where": "the closing exchange 'you still think about her' and 'her perfume'" },
+        { "what": "Elwood is a defector from Stone's regime, which is the source of Malloran's resentment", "from": "george-elwood", "hard": false, "where": "'you defectors always did have it easy'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "George Elwood", "with": "george-elwood", "how": "appears" },
+        { "name": "Hollosend and the CSE standoff", "with": "e-s-u", "how": "mentioned" },
+        { "name": "Ishiskian volunteer battalions, Prusakov and Valeri Yengalychev", "with": "unknown", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Character piece showing the E.S.U. leadership four years before the main line, with no plot the main story needs."
+    },
+    {
+      "id": "e-s-u-one-offs/precious",
+      "about": "Arianne Malloran's camp diary ends in a prison riot. Archer Maine recruits her to his movement, and on 30 Nov 1922 at Nexus station she learns her partner Ellen died in a field hospital.",
+      "needs": [],
+      "gives_away": [
+        { "what": "Ellen, Malloran's partner, is dead. This fixes the reason she later wants revenge and invasion plans.", "of": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out" }
+      ],
+      "shares": [
+        { "name": "Archer Maine at Griffon Hall", "with": "archer-maine", "how": "appears" },
+        { "name": "Nexus Central Station, 30 Nov 1922 (same day Archer is reunited with Konrad)", "with": "e-s-u-one-offs/blasphemous-rumours", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "recommended",
+      "why": "It explains Malloran, whom the main line later turns toward MAJESTY, and what she was promised."
+    },
+    {
+      "id": "e-s-u-one-offs/black-celebration-july-26th-1927",
+      "about": "At the 3rd Gestaltist Party Congress, five years after the revolution, Maine threatens the 'Elyrian' neighbours and announces a Grand Army. On the balcony Defense Minister Malloran asks for invasion plans against Hollosend and the Confederacy, and Maine allows the drafting.",
+      "needs": [
+        { "what": "Who Malloran is and why she hates Hollosend and the Confederacy", "from": "e-s-u-one-offs/precious", "hard": false, "where": "balcony argument: 'Did you have the same mentality when you watched Stone get executed?'" },
+        { "what": "The Elysian civil war and the Unity State, Gestaltism, Stone", "from": "e-s-u-one-offs/blasphemous-rumours", "hard": false, "where": "the whole speech" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Nichirin as the first ideological bridge ('Nichirin was a start')", "with": "nichirin", "how": "mentioned" },
+        { "name": "Hollosend and the CSE", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "Sets the E.S.U.'s militarism and Archer's conflict before the main line, but the main line does not lean on it."
+    },
+    {
+      "id": "e-s-u-one-offs/the-unknowing",
+      "about": "On 17 Jan 1928 in Shinkensei, E.S.U. agent Langley secretly warns Akane that MAJESTY's Conway is pushing to see what lies under the altar at the Hyperborean site. Langley is killed by a dart mid-meeting, and Makinami and Akane read her note and refuse to follow it.",
+      "needs": [
+        { "what": "The Nichirian expedition to the Hyperborean temple and the E.S.U. team that shadowed it four months earlier, including the cave scene Akane references", "from": "beyond-the-northern-wall", "hard": true, "where": "'what happened up north 4 months ago'; 'you looked livid too, back in that cave'" },
+        { "what": "The first Hyperborea Talks meeting where Tachibana (Kanade) met the E.S.U. delegation and Conway", "from": "The Hyperborea Talks I", "hard": true, "where": "'You've already had your meeting with Tachibana-san... Tachibana pissed off Conway'" },
+        { "what": "Who Akane, Makinami and Masashi are, and that Akane runs Nichirian intelligence with Makinami as her guard", "from": "akane-shikinami-hoffmann", "hard": false, "where": "Akane's disguise and 'old man Miyagi reports to me'" }
+      ],
+      "gives_away": [
+        { "what": "Langley, the E.S.U. agent from the Hyperborea mission, is assassinated in the Nichirian capital.", "of": "beyond-the-northern-wall" },
+        { "what": "The bodies and crystals from Hyperborea reach the imperial archive on this date, with Masashi wanting Akane and Makinami there.", "of": "nichirin/s1e01-june-fifth" }
+      ],
+      "shares": [
+        { "name": "Conway and MAJESTY's interest in the altar", "with": "majesty", "how": "mentioned" },
+        { "name": "Langley and Elwood (head of MIS)", "with": "george-elwood", "how": "mentioned" },
+        { "name": "Akane Shikinami-Hoffmann, Suiren Makinami, Kanade Tachibana", "with": "nichirin", "how": "appears" },
+        { "name": "Hyperborean temple and the Hyperborea Talks", "with": "beyond-the-northern-wall", "how": "central" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "The main-line order hosts it between the two Hyperborea Talks; it shows the first E.S.U.-Nichirin rupture and Conway's drive, but nothing later turns on it plot-wise (guess: Langley's note may be picked up in the Elwood or MAJESTY series)."
+    },
+    {
+      "id": "e-s-u-one-offs/99-red-balloons",
+      "about": "On 25 Jan 1928 Defense Minister Malloran hires physicist Dr. Wallace to head a new Atomics Division, despite his warning about runaway fission. He signs and is moved to an undisclosed site.",
+      "needs": [],
+      "gives_away": [
+        { "what": "The E.S.U. begins a nuclear fission programme in January 1928, led by Wallace.", "of": "e-s-u" }
+      ],
+      "shares": [
+        { "name": "Axiom Institute of Technology", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A self-contained origin for the E.S.U. atomic programme; the main line does not need it (guess: later E.S.U. seasons may refer to it)."
+    },
+    {
+      "id": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness",
+      "about": "On 2 Nov 1928 McCaffrey, a retired MIS officer on phenobarbital, collects his manuscript from the MIS archive and slides through a fever-dream of the Hyperborean temple, a masked entity called Stern, and a blood-red desert gate. Elwood wakes him outside HQ.",
+      "needs": [
+        { "what": "The Hyperborean temple with its altar over a void, and the three figures (Akane, Kanade, Suiren) who explored it", "from": "beyond-the-northern-wall", "hard": true, "where": "the cave, the altar swinging away, the three ghostlike 'Akane?', 'Kanade?', 'Suiren?'" },
+        { "what": "McCaffrey was Langley's/Akane's contact name and an E.S.U. special-operations man injured on the Hyperborea mission", "from": "e-s-u-one-offs/the-unknowing", "hard": false, "where": "'He'd been banged up bad... Special Operations Brigade'" },
+        { "what": "Elwood is the MIS head and McCaffrey's friend", "from": "george-elwood", "hard": false, "where": "closing scene outside MIS HQ" }
+      ],
+      "gives_away": [
+        { "what": "Shows what lies under the Hyperborean altar (a black void leading to a blood-ocean and a gate), told as a dream.", "of": "beyond-the-northern-wall" }
+      ],
+      "shares": [
+        { "name": "Hyperborean temple, altar and the explorers Akane, Kanade, Suiren", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Stern Morgensen (masked entity)", "with": "unknown", "how": "appears" },
+        { "name": "George Elwood", "with": "george-elwood", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A surreal horror piece that touches the Hyperborea mystery lightly; reading it before the Hyperborea material would spoil the interior of the temple."
+    },
+    {
+      "id": "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out",
+      "about": "On 16 Jan 1929 Conway phones Defense Minister Malloran and pitches MAJESTY as a better vehicle for her promise to Ellen than the Unity State. She ends the call by asking what colour Ellen's eyes were, and Malloran cannot remember.",
+      "needs": [
+        { "what": "MAJESTY, Conway, and her past in the Guard with Malloran", "from": "majesty", "hard": true, "where": "'MAJESTY would be an infinitely better suit'; 'You cried about it to me when you were drunk'" },
+        { "what": "Ellen's death and Malloran's promise", "from": "e-s-u-one-offs/precious", "hard": true, "where": "'You made a promise to Her, didn't you?'" }
+      ],
+      "gives_away": [
+        { "what": "Conway recruits (or tries to recruit) Malloran for MAJESTY, with the hook of the promise to Ellen.", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Cassandra Conway and MAJESTY", "with": "majesty", "how": "central" },
+        { "name": "Vostokiya and Nordmark mutual assistance treaties; E.S.U. war preparations", "with": "e-s-u", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It plants the Malloran-Conway link that matters to MAJESTY and the E.S.U. seasons; it ends 'To Be Continued' with a part II not in this batch."
+    },
+    {
+      "id": "e-s-u-one-offs/alyssa-traton-eyes-without-a-face",
+      "about": "On 6 Dec 1928 the Politburo hears that Elwood survived an assassination attempt, Maine vetoes Malloran's proposal to give MAJESTY to the Defense Ministry, and Alyssa Traton asks him on a lunch date. They talk for three hours at the Spike Inn and she realises she may love him.",
+      "needs": [
+        { "what": "MAJESTY as a rogue former E.S.U. intelligence organisation, and Elwood as the investigator", "from": "majesty/s1e01-invisible", "hard": false, "where": "'more news regarding the situation with MAJESTY'" },
+        { "what": "Elwood's attempted assassination in Shinkeisei on 23 Nov 1928", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": false, "where": "'On the 23rd of November... Colonel George Elwood fell victim to an attempt on his life'" },
+        { "what": "Emilie's death and Archer's scars and wedding", "from": "e-s-u-one-offs/blasphemous-rumours", "hard": false, "where": "'He'd had his wife taken from him'; scars visible" }
+      ],
+      "gives_away": [
+        { "what": "Elwood survives the November 1928 attempt and is in recovery under Snipes's care (Ford-Hauer to be administered).", "of": "george-elwood/s1e07-who-will-love-aladdin-sane" }
+      ],
+      "shares": [
+        { "name": "Elwood's assassination attempt, MAJESTY", "with": "george-elwood", "how": "mentioned" },
+        { "name": "Daniel McCaffrey (waiter mistakes Archer for him)", "with": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "how": "mentioned" },
+        { "name": "Blue Moon (album)", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Ford-Hauer treatment", "with": "e-s-u/s1e10-we-call-it-ford-hauer-for-short", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A character piece on Archer and Traton, set in the E.S.U. response to MAJESTY, with no plot the main line needs."
+    },
+    {
+      "id": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues",
+      "about": "On 5 June 1929 at MAJESTY's Vostokiyan base, Kurotowa pitches the Majestic Council a contract from Genosa to destabilise the Thorne and invite invasion, and Conway turns it into a fake Gestaltist uprising. She also marks Nichirin and Elvester as Stage 1 and eyes Ponurvia.",
+      "needs": [
+        { "what": "MAJESTY: that it is a rogue E.S.U. intelligence group run by Conway, with Grimm, Andersen and Foulke as her operational heads", "from": "majesty", "hard": true, "where": "'the organization went AWOL'; 'Majestic Council'; 'Stage 1 nations'" },
+        { "what": "Langley was a chemically-augmented agent killed in Shinkensei", "from": "e-s-u-one-offs/the-unknowing", "hard": false, "where": "closing photograph of Kurotowa and Langley; 'failed to act on his word twice'" },
+        { "what": "Genosa, the Thorne and Mizuhara Pentapartite as world context", "from": "unknown", "hard": false, "where": "the Thorne contract and the Pentapartite map" }
+      ],
+      "gives_away": [
+        { "what": "MAJESTY plans to foment a fake Gestaltist revolution in the Thorne to draw the E.S.U. in.", "of": "majesty" },
+        { "what": "Nichirin and Elvester are classed Stage 1 targets by MAJESTY.", "of": "nichirin" }
+      ],
+      "shares": [
+        { "name": "MAJESTY's Majestic Council and Conway", "with": "majesty", "how": "central" },
+        { "name": "Genosa and the Thorne operation", "with": "the-southern-question", "how": "mentioned" },
+        { "name": "Mizuhara Pentapartite (Nichirin, Elvester)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Albernian intelligence infiltration", "with": "unknown", "how": "mentioned" },
+        { "name": "Langley", "with": "e-s-u-one-offs/the-unknowing", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the clearest look inside MAJESTY's leadership and aims, which matter to the main line's war rooms, and it skips no plot if left out."
+    },
+    {
+      "id": "e-s-u-one-offs/wish-you-were-here-hot-air-for-a-cool-breeze",
+      "about": "On 17 Aug 1930 Konrad Aalto argues with his father Archer at their Lake Skandario summer house about his absence before leaving to study in Nichirin. On 20 Aug he packs the old family photograph and boards a plane.",
+      "needs": [
+        { "what": "Emilie's death and Konrad's years apart from Archer", "from": "e-s-u-one-offs/blasphemous-rumours", "hard": false, "where": "'neither did mom'; 'If only you know how well she did'" },
+        { "what": "Whether 'Konrad' going to Nichirin is picked up in a Nichirin episode; I could not tell which one", "from": "unknown", "hard": false, "where": "Konrad leaving for a year in Nichirin; 'Mr. Takahashi' from there" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Konrad Aalto's trip to Nichirin", "with": "nichirin", "how": "mentioned" },
+        { "name": "Blue Moon ('Let's Dance!')", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Emilie Henderson", "with": "majesty", "how": "mentioned" }
+      ],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A quiet family piece that sets up Konrad's departure for Nichirin; it carries no plot the main line needs."
+    }
+  ],
+  "series": [
+    {
+      "id": "e-s-u-one-offs",
+      "link": "strong",
+      "why": "Standalones from the E.S.U. writers that cover Archer, Malloran, Conway and MAJESTY's origins, with The Unknowing sitting inside the Hyperborea sequence of the main line.",
+      "breaks": [
+        "e-s-u-one-offs/black-celebration-july-26th-1927",
+        "e-s-u-one-offs/the-unknowing",
+        "e-s-u-one-offs/99-red-balloons",
+        "e-s-u-one-offs/arianne-malloran-there-is-a-light-that-never-goes-out",
+        "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues"
+      ],
+      "notes": [
+        "Posted order differs from story order: the four 1920-1926 backstories (Blasphemous Rumours, Everything Counts, Precious, People Are People) were posted Oct-Nov 2025 and are best read as E.S.U. history before Black Celebration.",
+        "Blasphemous Rumours (Moose Pen, 15 Aug 1920) overlaps in date and place with archer-maine/s1e01-under-the-north-star (17 Aug 1920); I did not read the latter.",
+        "Precious and Blasphemous Rumours both end at Nexus Central Station on 30 Nov 1922 and are two sides of one day.",
+        "Arianne Malloran: There Is a Light That Never Goes Out is a 'To Be Continued' with a part II not in this batch; the footer names parts I and II.",
+        "The Unknowing is the only piece here hosted in the hand-made main line, placed between The Hyperborea Talks I and II.",
+        "Daniel McCaffrey: Herald of Darkness reuses the Hyperborean temple as a dream; reading it before beyond-the-northern-wall spoils the temple interior.",
+        "Stern Morgensen in the McCaffrey piece reads as a crossover character; I could not tell which series he belongs to.",
+        "In The Unknowing, Langley is called 'Staff Sergeant Emilie Langley', which may be confused with Archer's wife Emilie Henderson and the majesty episode 'Goodnight Emilie'.",
+        "Konrad Aalto's departure to Nichirin (Wish You Were Here, 1930) comes after the main line's Nichirin S1 (1928) and is set around the E.S.U. S1 finale period."
+      ]
+    }
+  ]
+}

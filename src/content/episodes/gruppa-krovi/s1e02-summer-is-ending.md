@@ -44,7 +44,7 @@ In front of the cliff face, a small set of tents and loading areas are visible, 
 
 A tarp, likely covering a larger entrance. He snuck to the edge of the camp, sliding down carefully down the side of a dune and ducking behind a stack of crates, much longer than they were tall. He took time to study the stenciled markings on its side.
 
-```
+```label
 M12, 122mm, 15pcs
 ```
 

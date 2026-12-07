@@ -132,7 +132,7 @@ Markku Aalto: You're a bright kid Archer, smarter than your old man even. You'll
 
 *It was somehow... familiar...*
 
-"** *ARCHER!* **"
+"***ARCHER!***"
 
 # Camp Charlie, August 17th 1920
 

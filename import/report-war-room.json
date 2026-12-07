@@ -1,0 +1,168 @@
+[
+ {
+  "thread": "OPERATION: War Pig",
+  "file": "war-room/operation-war-pig.md",
+  "authors": [
+   "esu",
+   "alemannia",
+   "hollosend"
+  ],
+  "words": 2013,
+  "ic_dates": [
+   "1929"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [],
+  "unmapped": []
+ },
+ {
+  "thread": "OPERATION: Midnight Lightning/King's Vengeance",
+  "file": "war-room/operation-midnight-lightning.md",
+  "authors": [
+   "esu",
+   "shivon"
+  ],
+  "words": 1508,
+  "ic_dates": [
+   "1930"
+  ],
+  "comments": 0,
+  "unquoted": 6,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [
+   "## TURNS LEFT UNTIL EVACTUATION: 1",
+   "# WE ARE VICTORIOUS"
+  ],
+  "unmapped": []
+ },
+ {
+  "thread": "OPERATION: Götterdämmerung",
+  "file": "war-room/operation-gotterdammerung.md",
+  "authors": [
+   "esu",
+   "nichirin"
+  ],
+  "words": 1242,
+  "ic_dates": [
+   "1930-08"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [
+   "# OPERATION GÖTTERDÄMMERUNG: Casualties"
+  ],
+  "unmapped": []
+ },
+ {
+  "thread": "OPERATION ERBSÜNDE | The Second Genosan War",
+  "file": "war-room/operation-erbsunde.md",
+  "authors": [
+   "nichirin",
+   "alemannia",
+   "salishia"
+  ],
+  "words": 2011,
+  "ic_dates": [
+   "1930-09"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [
+   "# ENTRENCHMENT",
+   "# POZSONY FRONT"
+  ],
+  "unmapped": []
+ },
+ {
+  "thread": "OPERATION MONSOON | The Liberation of Shivon",
+  "file": "war-room/operation-monsoon.md",
+  "authors": [
+   "nichirin",
+   "alemannia",
+   "shivon",
+   "varahmehr",
+   "hollosend"
+  ],
+  "words": 2985,
+  "ic_dates": [
+   "1930-12-01"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [
+   "# Entrench",
+   "# Entrench",
+   "The Sepāh-e Dāvtalab deepens its position in southern Aram. The volunteer corps ",
+   "# Shivon surrenders"
+  ],
+  "unmapped": []
+ },
+ {
+  "thread": "OPERATION: Knightfall | The Fall of MAJESTY",
+  "file": "war-room/operation-knightfall.md",
+  "authors": [
+   "esu",
+   "nichirin"
+  ],
+  "words": 6917,
+  "ic_dates": [
+   "1932-06-06"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 4,
+  "underline": 0,
+  "undatedHeaders": [
+   "## Arctic Sea, off the Rudanian Coast.",
+   "## KABOOM! KABOOM!",
+   "# BANG!",
+   "# BANG!",
+   "*It was pressed hard enough to dig into her skin a little. His right hand shook ",
+   "# WE ARE VICTORIOUS"
+  ],
+  "unmapped": []
+ },
+ {
+  "thread": "The Kadmona Bank Shooting, 1935.",
+  "file": "war-room/the-kadmona-bank-shooting.md",
+  "authors": [
+   "shivon"
+  ],
+  "words": 652,
+  "ic_dates": [
+   "1935"
+  ],
+  "comments": 0,
+  "unquoted": 0,
+  "spoilers": 0,
+  "mentions": 0,
+  "subtext": 0,
+  "underline": 0,
+  "undatedHeaders": [
+   "# TO BE CONTINUED"
+  ],
+  "unmapped": []
+ }
+]

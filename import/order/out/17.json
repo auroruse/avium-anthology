@@ -1,0 +1,391 @@
+{
+ "batch": 17,
+ "episodes": [
+  {
+   "id": "clarity/s1e01-the-impermanent",
+   "about": "May to July 1915: retired war-college teacher General Mayu Kitta is recalled to command the defence of Mizuhara on the Shizuku River against an expected Jiuhean invasion. On the train he meets Commander Suiren Makinami of Naval Intelligence, who hints at a secret Hyperborean ice disaster; the episode ends as the Jiuhean attack is two days off.",
+   "needs": [
+    {
+     "what": "Makinami's Hyperborean expedition: 42 sailed, 22 returned, she took command and signed an NDA. The reader only gets hints here (stuck in ice, 'got creative about survival', 'I made choices').",
+     "from": "nch-fubuki/s1e01-white-claudia",
+     "hard": false,
+     "where": "Train scene: 'We got stuck in the ice and got creative about survival', 'Twenty. We left port with forty-two'"
+    },
+    {
+     "what": "Background of the Nichirin/Jiuhe rivalry in Manshu and the Evrian war of 1915 (Leupont shot in Belgica, Arvernois v Ymiria); explained in dialogue well enough to follow.",
+     "from": "unknown",
+     "hard": false,
+     "where": "Chancellor Takamori's office scene"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Makinami survived the Hyperborean expedition, took command, 20 of 42 died, and she was promoted for it (only the outline; the cannibalism is not stated)",
+     "of": "nch-fubuki"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Suiren Makinami",
+     "with": "nch-fubuki",
+     "how": "central"
+    },
+    {
+     "name": "Hyperborean expedition (NCH Fubuki)",
+     "with": "nch-fubuki",
+     "how": "mentioned"
+    },
+    {
+     "name": "Suiren Makinami (later Admiral)",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Hyperborean Ocean",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It introduces Kitta and shows Makinami as a cynical young officer before she rises to the main-line Admiral, but the main plot does not depend on it."
+  },
+  {
+   "id": "clarity/s1e02-the-unbounding-of-prometheus",
+   "about": "The Jiuheans cross the Shizuku on 19 July 1915 and Kitta's command post is destroyed; he is captured and tortured by Colonel Zhang Wei, then rescued by his former cadet Yoshida, who dies covering him. Makinami is promoted Admiral after Admiral Kurosawa's death; Kitta returns to the line hardened and wanting to kill.",
+   "needs": [
+    {
+     "what": "Kitta, Makinami, Hayashi and the Mizuhara situation from the first episode",
+     "from": "clarity/s1e01-the-impermanent",
+     "hard": true,
+     "where": "Throughout; Yoshida's rescue only works because he was the bright cadet of ep 1"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Suiren Makinami (promoted Admiral of the Navy)",
+     "with": "nichirin",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It is the wound behind Kitta's later hatred of Jiuhe and the policy fight in the main line, and it contains graphic torture."
+  },
+  {
+   "id": "clarity/s1e03-the-unrepentant",
+   "about": "Kitta shoots seven Jiuhean prisoners on the Mizuhara docks (31 July 1915). In December 1918 Admiral Makinami confronts him with war-crimes findings and warns him to stay out of policy; he calls Jiuheans a disease and himself the cure.",
+   "needs": [
+    {
+     "what": "Kitta's torture by Zhang Wei and Yoshida's death",
+     "from": "clarity/s1e02-the-unbounding-of-prometheus",
+     "hard": true,
+     "where": "The executions and the 'Zhang Wei taught me' speech"
+    },
+    {
+     "what": "Makinami's own 'things that haunt you' past in the Hyperborean",
+     "from": "nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world",
+     "hard": false,
+     "where": "'I know exactly what it's like to do things that haunt you'"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Suiren Makinami (Admiral)",
+     "with": "nichirin",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It sets up the Kitta-versus-Makinami and Kitta-versus-Shogunate split that drives the next three episodes and the Nichirin/Jiuhe peace policy."
+  },
+  {
+   "id": "clarity/s1e04-introspection",
+   "about": "November 1926: Kitta watches joint Nichirian-Jiuhean border patrols, then erupts at a meeting with Shogun Masashi Miyamoto over economic cooperation with Jiuhe, saying he sees 'clarity' and not hatred. Akane Shikinami-Hoffmann tells him 'they are human'.",
+   "needs": [
+    {
+     "what": "The Niiyama Conference (about eight months earlier, around March 1926) where Masashi met Jiuhean President Sun Jianhe and began the peace; I could not locate the episode that stages it. Possibly the akane-shikinami-hoffmann 1926 episodes (guess).",
+     "from": "unknown",
+     "hard": true,
+     "where": "'eight months since Niiyama... shaken that man's hand'"
+    },
+    {
+     "what": "Who Shogun Masashi Miyamoto, Akane Shikinami-Hoffmann, Hideki Otonashi, Kanade Tachibana and Okamura are, and Masashi's eye patch and dead father Masanori",
+     "from": "unknown",
+     "hard": true,
+     "where": "Conference room scene; Kitta 'took his seat... It used to be Okamura's'"
+    },
+    {
+     "what": "Akane's past in Ishiski under the Aleksandriyan Reds, where she killed one",
+     "from": "akane-shikinami-hoffmann",
+     "hard": true,
+     "where": "'You lived through Ishiski... you even killed one of them yourself'"
+    },
+    {
+     "what": "Kitta's Mizuhara experience",
+     "from": "clarity/s1e03-the-unrepentant",
+     "hard": true,
+     "where": "The torture and the prisoners; Hyperborean mentioned for Makinami"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Masashi Miyamoto (Shogun)",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Akane Shikinami-Hoffmann",
+     "with": "akane-shikinami-hoffmann",
+     "how": "appears"
+    },
+    {
+     "name": "Suiren Makinami",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Hideki Otonashi",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Kanade Tachibana",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Niiyama Conference and President Sun Jianhe",
+     "with": "akane-shikinami-hoffmann",
+     "how": "mentioned"
+    },
+    {
+     "name": "Ishiski",
+     "with": "akane-shikinami-hoffmann",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It shows the Shogunate's Jiuhe peace policy and its first cost, with the main-line court cast in a room together."
+  },
+  {
+   "id": "clarity/s1e05-ambivalence",
+   "about": "Night of 15 November 1926: drunk and alone, Kitta phones Akane, who tells him survival and living are different. He writes goodbye notes (including one to Makinami about the train and 'you lost eighteen') and shoots himself.",
+   "needs": [
+    {
+     "what": "The meeting and Akane's line 'They are human'",
+     "from": "clarity/s1e04-introspection",
+     "hard": true,
+     "where": "The opening replay and the phone call"
+    },
+    {
+     "what": "Akane's trauma in Ishiski and her relationship with Masashi ('Masa- the Shogun helped me')",
+     "from": "akane-shikinami-hoffmann",
+     "hard": true,
+     "where": "Phone call"
+    },
+    {
+     "what": "The Mizuhara history and Yoshida's death",
+     "from": "clarity/s1e02-the-unbounding-of-prometheus",
+     "hard": true,
+     "where": "Photograph of the class of 1914, Yoshida's voice"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Akane Shikinami-Hoffmann",
+     "with": "akane-shikinami-hoffmann",
+     "how": "appears"
+    },
+    {
+     "name": "Suiren Makinami",
+     "with": "nch-fubuki",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "optional",
+   "why": "Its content is a suicide scene that episode 6 repeats in the notes and aftermath, so a reader who skips it loses little plot. Contains suicide on the page."
+  },
+  {
+   "id": "clarity/s1e06-epitaph",
+   "about": "16 to 25 November 1926: Makinami finds Kitta dead, covers it up as a heart attack, and the Shogun's circle reads his note and buries him. Masashi holds the Jiuhe policy, Akane takes it as a lesson about surviving versus living, and Makinami spirals over the names of her Hyperborean dead.",
+   "needs": [
+    {
+     "what": "Kitta's suicide scene and notes",
+     "from": "clarity/s1e05-ambivalence",
+     "hard": true,
+     "where": "Makinami reads the same note; Masashi reads it aloud"
+    },
+    {
+     "what": "Makinami's Hyperborean past: Captain Harada, Hamada, Matayoshi, Koyama, Ito, Sato, the NDA, eating the dead",
+     "from": "nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world",
+     "hard": true,
+     "where": "'Captain Harada's eyes go blank as she stabbed him', 'cooked them to stay alive', Tachibana: 'Didn't Makinami sign an NDA?'"
+    },
+    {
+     "what": "Masashi's dead: Keiko, father Masanori, Okamura; Akane's recovery with Masashi",
+     "from": "unknown",
+     "hard": false,
+     "where": "Masashi's evening scene"
+    }
+   ],
+   "gives_away": [
+    {
+     "what": "Makinami stabbed Captain Harada to death on the Fubuki and ate the dead crew to survive, plus the crew names Hamada, Matayoshi, Koyama, Ito, Sato",
+     "of": "nch-fubuki"
+    },
+    {
+     "what": "Kitta dies by suicide in 1926 and the Shogunate hides it as a heart attack (spends later-told Nichirin-era references to Kitta)",
+     "of": "nichirin"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Masashi Miyamoto",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Akane Shikinami-Hoffmann",
+     "with": "akane-shikinami-hoffmann",
+     "how": "appears"
+    },
+    {
+     "name": "Hideki Otonashi, Kanade Tachibana",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Hyperborean expedition",
+     "with": "nch-fubuki",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It reveals Makinami's Hyperborean guilt as the root of her drinking and her bond with Kitta, and shows the Shogunate choosing peace over his warning."
+  },
+  {
+   "id": "nch-fubuki/s1e01-white-claudia",
+   "about": "October to November 1913: Captain Harada drives the Fubuki north against Lieutenant Suiren Makinami's weather warning and it freezes in the Hyperborean ice. Deaths mount, Harada shoots Petty Officer Nakamura as a thief, a mutiny fails, and Tanaka agrees a false partnership with him.",
+   "needs": [],
+   "gives_away": [
+    {
+     "what": "Makinami's later fate as a hardened Admiral; the reader meets her at nineteen",
+     "of": "clarity"
+    }
+   ],
+   "shares": [
+    {
+     "name": "Suiren Makinami",
+     "with": "clarity",
+     "how": "central"
+    },
+    {
+     "name": "Suiren Makinami",
+     "with": "nichirin",
+     "how": "appears"
+    },
+    {
+     "name": "Hyperborean Ocean",
+     "with": "beyond-the-northern-wall",
+     "how": "mentioned"
+    }
+   ],
+   "stands_alone": true,
+   "tier": "recommended",
+   "why": "It gives Makinami's origin and the injury she carries through the main line; the later series only need its outline. Contains graphic violence."
+  },
+  {
+   "id": "nch-fubuki/s1e02-sincerely-yours",
+   "about": "November to December 1913 and 2 January 1914: food spoils, Harada paranoid and executing crew, Ito hangs himself, Suzuki is shot, Koyama proposes eating the dead. Makinami and others storm Harada, Tanaka and others die, and she stabs Harada to death and takes command.",
+   "needs": [
+    {
+     "what": "Harada's shooting of Nakamura and the failed mutiny and 'partnership'",
+     "from": "nch-fubuki/s1e01-white-claudia",
+     "hard": true,
+     "where": "Partnership broken; second mutiny repeats the first"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Suiren Makinami (kills Harada, takes command)",
+     "with": "clarity",
+     "how": "central"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It shows how Makinami came to be a killer and a captain, the event she mourns in Clarity ep 6. The header lists 1919-01-02 for the last scene, but the text sets it in January 1914 (typo)."
+  },
+  {
+   "id": "nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world",
+   "about": "January to May 1914: the crew votes 15 to option four, eating the dead, and Makinami eats first and runs the practice with Koyama. Sato walks onto the ice, Hayashi and Kobayashi die, and in May naval officers make her sign an NDA and promote her for the secret.",
+   "needs": [
+    {
+     "what": "Harada's death, the 13 dead in the hold, and Makinami in command",
+     "from": "nch-fubuki/s1e02-sincerely-yours",
+     "hard": true,
+     "where": "Opening vote and the hold"
+    }
+   ],
+   "gives_away": [],
+   "shares": [
+    {
+     "name": "Suiren Makinami (NDA, youngest commander in the fleet)",
+     "with": "clarity",
+     "how": "central"
+    },
+    {
+     "name": "Suiren Makinami",
+     "with": "nichirin",
+     "how": "appears"
+    }
+   ],
+   "stands_alone": false,
+   "tier": "recommended",
+   "why": "It is the origin of Makinami's NDA, her promotion and the guilt that surfaces in Clarity and elsewhere. Contains graphic cannibalism and suicide."
+  }
+ ],
+ "series": [
+  {
+   "id": "clarity",
+   "link": "strong",
+   "why": "Tells how General Kitta's hatred of Jiuhe grows from Mizuhara to his 1926 suicide, and shows Makinami and the Shogunate court at the moment the Jiuhe peace policy is tested.",
+   "breaks": [
+    "clarity/s1e03-the-unrepentant"
+   ],
+   "notes": [
+    "Episodes 1 to 3 (1915 to 1918) and 4 to 6 (November 1926) are two separate pieces with an eleven-year jump; stopping after episode 3 loses nothing for the main line, but 4 to 6 must be read together.",
+    "Clarity (posted 1 to 6 Nov 2025) was posted before NCH Fubuki (11 Dec 2025) yet depends on it; episode 6 spoils Fubuki's secrets (Harada stabbed, cannibalism). The hand-made order has Fubuki first, which is correct.",
+    "Crew counts disagree: Clarity ep 1 has 42 sailing and 22 returning (20 dead). Kitta's note says 'you lost eighteen', Fubuki's last scene has a logbook of 'eighteen names', and Epitaph says 'eighteen... now nineteen', 'twenty-one names' and 'nineteen faces'. Fubuki itself counts 20 dead. This reads as unreconciled.",
+    "Epitaph lists Koyama as dead, but Fubuki leaves Koyama alive in late February 1914 and gives no death for him. Epitaph also names Matayoshi and Hamada as both dead, which matches.",
+    "Epitaph says Kitta had 'no family' though ep 1 gives him a daughter Tomoko and grandchildren in Takarazuka.",
+    "Several cast and place names (Niiyama Conference, President Sun Jianhe, Ishiski, Okamura, Keiko, Masanori) are explained elsewhere; I could not find the source episode for Niiyama in this batch (guess: akane-shikinami-hoffmann series, 1926).",
+    "Episodes 5 and 6 depict suicide and episode 2 torture; flag as content warnings."
+   ]
+  },
+  {
+   "id": "nch-fubuki",
+   "link": "strong",
+   "why": "Makinami's origin: the 1913 to 1914 Hyperborean ice disaster that made her an officer, killer and NDA-bound survivor, referred to by Clarity, Beyond the Northern Wall and the Nichirin series.",
+   "breaks": [
+    "nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world"
+   ],
+   "notes": [
+    "The three episodes are one story posted on the same day and should be read straight through; there is no natural break before the end.",
+    "In episode 2 the header lists 1919-01-02 for the Harada storming; the text puts it on 2 January 1914 (consecutive with 30 December 1913 and 3 January 1914).",
+    "The final scene says the logbook holds 'eighteen names', while the story kills about 20; see the crew-count note under Clarity.",
+    "Contains graphic violence, suicide and cannibalism (tagged Sensitive Content)."
+   ]
+  }
+ ]
+}

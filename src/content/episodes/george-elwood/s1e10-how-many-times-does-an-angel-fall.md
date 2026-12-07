@@ -299,7 +299,7 @@ After a long pause, she picked the gun back up and held it out to him, grip firs
 
 Suiren Makinami: Pack it up. Drawer, not your mouth. Say it.
 
-*Elwood carefully took a hold of the pistol's grip with his right hand, inspecting the engraved serial numbers on its side. *
+*Elwood carefully took a hold of the pistol's grip with his right hand, inspecting the engraved serial numbers on its side.*
 
 George Elwood: Had this since I started in the academy... Not fired once.
 

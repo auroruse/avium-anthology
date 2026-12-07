@@ -111,7 +111,7 @@ In the waiting room on the ground floor, a young woman with khaki-colored hair s
 
 Miyagi was already half-seated in the visitor's chair before Masashi looked up, his coat still damp from the courtyard.
 
-Nariyoshi Miyagi: I have report from Polabiny, Shogun-sama. Locomotive on schedule, Toda says. Good news. I also have question. Filing system in Foreign Ministry is broken.
+Nariyoshi Miyagi: I have report too, Shogun-sama. Locomotive on schedule, Toda says. Good news. I also have question. Filing system in Foreign Ministry is broken.
 
 Masashi Miyamoto: It's not broken. Otonashi ran it.
 

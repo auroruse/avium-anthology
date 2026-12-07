@@ -9,7 +9,6 @@ ic_dates: ["1927-08-08", "1927-08-09"]
 set_from: "1927-08-08"
 set_to: "1927-08-09"
 tags: ["Certified Cinema", "PG-16"]
-banner: "/media/beyond-the-northern-wall/s1e04-here-sighs-and-laments/banner.webp"
 cast: ["Suiren Makinami", "Kanade Tachibana", "Lieutenant McCaffrey", "Special Agent Langley", "Col. George Elwood", "Akane Shikinami-Hoffmann", "Sergeant", "Skippy"]
 words: 7108
 discord: "1444757983727714304"
@@ -270,7 +269,7 @@ Akane snatched them without asking where Kanade had been. No time. She loaded th
 
 Elwood and Langley were still firing, but the bear wouldn't stop. Akane raised the rifle and sighted down the barrel. The bear's head was thrashing, McCaffrey still fighting underneath it with his knife buried in one eye socket. One eye left.
 
-She steadied her breathing and let the world narrow to just the shot. Training, Ishiski, all those hours on the range.
+She steadied her breathing and let the world narrow to just the shot. Training, Rudania, all those hours on the range.
 
 Exhale.
 

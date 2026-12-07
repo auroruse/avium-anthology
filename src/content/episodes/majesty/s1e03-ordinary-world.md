@@ -15,7 +15,7 @@ words: 1557
 discord: "1480814397088858184"
 ---
 
-# Site "Volch'ye Logovo", 120km west of Yadrosk, Vostokiya. October 21st, 1929.
+# Site "Volch'ye Logovo", 120km west of Yadrosk, Rudania. October 21st, 1929.
 
 *Grimm paced along the end of the long concrete hallway, cradling his hands behind his back. He'd barely managed to step out onto the airfield when he was escorted into the main building by armed guards. He was still wearing his fatigues, reeking of sweat and dirt.*
 
@@ -54,13 +54,13 @@ Cassandra Conway: Do you know what I have here?
 
 *She tapped her fingers on a small stack of papers on her desk. The signature cubical rose of Rosa Industries sat at the top of the first page.*
 
-Cassandra Conway: Reports from Dunmaris. Specifically regarding our Genosa branch.
+Cassandra Conway: Reports from Dunmaris. Specifically regarding our Turulia branch.
 
 Cassandra Conway: And you know what they say?
 
 Klaus Grimm: I'm not much of a gue-
 
-Cassandra Conway: They say all of our assets in the Thorne have been frozen. Not just some of our assets, not half of our assets, ALL of our assets.
+Cassandra Conway: They say all of our assets in Slytlia have been frozen. Not just some of our assets, not half of our assets, ALL of our assets.
 
 Cassandra Conway: Dunmaris stock exchange reports Rosa Industries has fallen -9% in value since the start of the Operation.
 
@@ -76,7 +76,7 @@ Klaus Grimm: At least allow me to state my case.
 
 *Conway cradled her hands together, tapping her index fingers together in a slow and even rhythm.*
 
-Cassandra Conway: We've lost 270 of some of our finest operatives in the Thorne, majority of which are currently in police custody. We've had all of our operations in the Thorne returned to Stage 1, our assets frozen, because you failed to plan accordingly.
+Cassandra Conway: We've lost 270 of some of our finest operatives in Slytlia, majority of which are currently in police custody. We've had all of our operations in Slytlia returned to Stage 1, our assets frozen, because you failed to plan accordingly.
 
 Cassandra Conway: Our primary shell company is in danger of going under, even possibly exposing us to the world, because you insisted on a large scale operation.
 
@@ -181,7 +181,7 @@ Special Agent Kurotowa: What's your take on all this?
 
 Larry Foulke: On what?
 
-Special Agent Kurotowa: All... this. The secrecy. The fact we're hiding in the middle of nowhere, Vostokiya.
+Special Agent Kurotowa: All... this. The secrecy. The fact we're hiding in the middle of nowhere, Rudania.
 
 Larry Foulke: Necessary I guess...
 
@@ -203,7 +203,7 @@ Special Agent Kurotowa: I'm starting to doubt if we should keep going along with
 
 Larry Foulke: But he did fuck up pretty bad, didn't he?
 
-Special Agent Kurotowa: Everything was completely by chance. The only reason we got exposed was because the Thorne was being nosy.
+Special Agent Kurotowa: Everything was completely by chance. The only reason we got exposed was because Slytlia was being nosy.
 
 *Foulke stared at the floor, clearly deep in thought.*
 

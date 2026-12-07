@@ -158,7 +158,7 @@ She filed one last report to Arlbern.
 
 Arlbern didn't respond. They'd given up on the White Army. Maybe, they'd also given up on her.
 
-In July,  a group of civilian refugees who'd somehow fled communist rule arrived from Ishiski. Nichirian officials processed them, separated the civilians from potential military-age males, and conducted interviews.
+In July,  a group of civilian refugees who'd somehow fled communist rule arrived from Rudania. Nichirian officials processed them, separated the civilians from potential military-age males, and conducted interviews.
 
 Akane acted as translator, and that's when her world turned again on its head.
 
@@ -300,7 +300,7 @@ Akane lived in a small apartment. It was better than a tent, but not better than
 
 She was still alone.
 
-She was still foreign. Too Nichirian for the Ishiskians. Too Ishiskian for the Nichirians. Too Arlbernian for both. Too damaged for proper civilian life.
+She was still foreign. Too Nichirian for the Rudanians. Too Rudanian for the Nichirians. Too Arlbernian for both. Too damaged for proper civilian life.
 
 She existed in the space between belonging.
 
@@ -318,7 +318,7 @@ Suiren Makinami: You're Lieutenant Shikinami, right? The Arlbernian liaison?
 
 Akane Shikinami-Hoffmann: Yes, Admiral.
 
-Suiren Makinami: You were in Ishiski? Okotsk? Satsuno?
+Suiren Makinami: You were in Rudania? Okotsk? Satsuno?
 
 Akane Shikinami-Hoffmann: Yes.
 
@@ -340,7 +340,7 @@ Suiren Makinami: I've arranged more liaison work for you! Exciting, isn't it?
 
 Makinami paused, but Akane didn't respond.
 
-Suiren Makinami: ...I’ve got something new for you. The bakufu’s hosting the Tripartite Conference in May. As you probably know, both Arlbern and Ponurvia are Teutonian-speaking, which makes you our lucky pick. You’ll be working directly with my office. Translating, drafting, smoothing egos, fun stuff.
+Suiren Makinami: ...I’ve got something new for you. The bakufu’s hosting the Tripartite Conference in May. As you probably know, both Arlbern and Ponurvia are Nordmarker-speaking, which makes you our lucky pick. You’ll be working directly with my office. Translating, drafting, smoothing egos, fun stuff.
 
 Suiren Makinami: Should be a nice homecoming, right?
 

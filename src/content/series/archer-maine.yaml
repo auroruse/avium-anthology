@@ -1,3 +1,4 @@
 name: "Archer Maine"
-cloth: "#7a2e25"
-spine: { face: cardo, ink: "#e9d7a6" }
+kind: backstory
+cloth: "#3c5724"
+spine: { face: gothic, ink: "#0d0c0b", caps: true, track: 0.04 }

@@ -1,5 +1,5 @@
 ---
-title: "People are People"
+title: "People Are People"
 series: "e-s-u-one-offs"
 authors: ["esu"]
 posted: "2025-11-05"
@@ -59,15 +59,15 @@ Gen. Arianne Malloran: Thank you comrade minister. However, lets save the small 
 
 *She takes off her wet coat and lays it down on a nearby chair, then grabs a nearby stick to point at the map.*
 
-Gen. Arianne Malloran: As requested by comrade Maine, I've gathered the most up-to-date analysis on the situation relating to the standoff with the CSE and Hollosend. As you all now, since the deployment of our troops on the border with both nations in question some months ago, we've had plenty of time to dig in our positions and begin fortifying many of the strategically important points in the vicinity of the border. This of course includes industrial, civilian and military assets.
+Gen. Arianne Malloran: As requested by comrade Maine, I've gathered the most up-to-date analysis on the situation relating to the standoff with Hollosend. As you all now, since the deployment of our troops on the border some months ago, we've had plenty of time to dig in our positions and begin fortifying many of the strategically important points in the vicinity of the border. This of course includes industrial, civilian and military assets.
 
 *She moves the stick to the center of the country.*
 
-Gen. Arianne Malloran: However, this is mostly near our borders with Hollosend and the CSE. Our northern borders remain largely the same, bar the placement of the Ishiskian volunteer battalions we've stationed in that area. Their task is to be the first on the scene to stop any surprise attacks from the Northwest. However, there are some complications related to that...
+Gen. Arianne Malloran: However, this is mostly near our border with Hollosend. Our northern borders remain largely the same, bar the placement of the Rudanian volunteer battalions we've stationed in that area. Their task is to be the first on the scene to stop any surprise attacks from the Northwest. However, there are some complications related to that...
 
 Gen. Arianne Malloran: As I'm sure you're all well aware, before the decapitation of their command structure, the partisan movements were able to inflict serious damage to our nation's northern infrastructure, particularly around Charlotte, Sehnda and Berun. While their raids have subsided and we've begun to track down their bases of support, the damage is considerable enough that the possibility of a northern attack shouldn't be underestimated. We're of course repairing the damage, but depending if Hollosend decides to make a move on us soon, they might be able to use our damaged logistics to their advantage.
 
-Col. George Elwood: My apologies for interrupting, but you've just reminded me... The Ishiskian volunteers. As of right now, they remain as a possible risk-factor to our international relations.
+Col. George Elwood: My apologies for interrupting, but you've just reminded me... The Rudanian volunteers. As of right now, they remain as a possible risk-factor to our international relations.
 
 Archer Maine: How come?
 

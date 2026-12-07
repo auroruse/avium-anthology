@@ -1,5 +1,5 @@
 ---
-title: "We call it Ford-Hauer for Short"
+title: "We Call It Ford-Hauer for Short"
 series: "e-s-u"
 season: 1
 episode: 10
@@ -19,7 +19,9 @@ discord: "1495871898842562772"
 *Decker jolted up from his bed, always scared half-to-death by that damned machine hooked up to his spine. He spent a couple moments looking around his dingy apartment, trying to focus his thoughts and remember what a telephone was.*
 *He rose just enough to sit on the edge of his bed, glancing at his old watch that he'd left on his nightstand just above an advert for the Sanders-Group.*
 
-**Droid cattle, now with 48-hour battery life! Get yours today!**
+```label
+Droid cattle, now with 48-hour battery life! Get yours today!
+```
 
 *He'd need to tape up a sign telling the postmen not to bother with the ads anymore. He reached for the small bottle sitting next to his lamp, taking a quick spray from it onto his tongue, savouring the strawberry flavour for a few moments before getting up on his two feet. It would take a little more time for the Pick-Me-Up to start pumping through his system, but whoever was calling him at this hour needed to be answered sooner rather than later.*
 *After stumbling through his bedroom and almost toppling a pile of old newspapers, he found his hand's on the telephone's receiver. He quickly brought it up to his ear.*

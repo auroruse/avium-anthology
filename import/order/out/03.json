@@ -1,0 +1,456 @@
+{
+  "batch": 3,
+  "episodes": [
+    {
+      "id": "nichirin/s3e01-beautiful-world",
+      "about": "On 14 February 1930, the day before the Conference of Alemannian Nations, Kriemhilt takes Akane around her home city of Akenau (bakery, thermal baths, wine bar). Akane tells her over dinner that Katsuragi armed Tsujimura's men for the Shiratsuki assault, and Kriemhilt starts planning a procurement-audit trail to prove it.",
+      "needs": [
+        {
+          "what": "Katsuragi (SEELE Director of Intelligence) secretly armed Tsujimura's people and staged the Shiratsuki assault, pulling directors out the night before. Akane is telling Kriemhilt something the audience already knows.",
+          "from": "nichirin/s2e12-escape-to-the-beginning",
+          "hard": true,
+          "where": "Weinstube scene, 'Shiratsuki wasn't what it looked like. Katsuragi arranged it.' Which S2 episode establishes it is a guess; S2E9 to S2E12 are the likeliest."
+        },
+        {
+          "what": "Toda, a SEELE/government colleague and Kamiya's college friend, has died, and an emergency session followed in which Kamiya cracked a chair with his hand.",
+          "from": "unknown",
+          "hard": true,
+          "where": "Baths ('the man whose college buddy just died') and the wine bar ('You sound like Toda... Toda would have found it in a morning'). The death scene is in Nichirin S2, episode not identified."
+        },
+        {
+          "what": "Kyouko Katsuragi found out about her father's role and went to Kamiya on the night of the tenth. A review panel then finished its work.",
+          "from": "unknown",
+          "hard": true,
+          "where": "Wine bar, 'His daughter, Kyouko, found out and she went to Kamiya on the night of the tenth.'"
+        },
+        {
+          "what": "Ogasawara has been drinking through what Katsuragi did to him, and now offers Makinami tea instead of his flask.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Walk back from the baths."
+        },
+        {
+          "what": "Akane is Makinami's partner ('I have the Admiral'). Kriemhilt is the Minister who runs the colonies and cannot go to sea. Both are established in earlier Nichirin.",
+          "from": "nichirin",
+          "hard": false,
+          "where": "Hotel and baths scenes."
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Akenau and the Alemannian conference Kriemhilt and Akane are attending",
+          "with": "unknown (the '1st Conference of Alemannian Nations' meeting named in main-line.yaml)",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is a quiet two-hander that sets up Kriemhilt's audit trail against Katsuragi (paid off in S3E2) and gives Kriemhilt and Akane their closest scene, but no plot is lost if skipped."
+    },
+    {
+      "id": "nichirin/s3e02-life-in-a-glasshouse",
+      "about": "Masashi receives Kriemhilt's audit locating Tsujimura's headquarters and sends Uzume the address, while Kanade arrives at Keter with Kitta to propose crossing the Northern Wall. A late telegram from Kyouko Katsuragi says her imprisoned father is still running operations through a dead-drop notebook.",
+      "needs": [
+        {
+          "what": "SEELE's chain of command broke after Katsuragi's arrest and conviction (28 Feb 1930). Theater leads Uzume, Takemikazuchi, Yachimata and Futsunushi are scattered and out of contact. Makinami 'arranged the chairs' at the end of S2.",
+          "from": "nichirin/s2e12-escape-to-the-beginning",
+          "hard": true,
+          "where": "The three telegrams on Masashi's desk; the empty spaces for Uzume and Takemikazuchi."
+        },
+        {
+          "what": "Katsuragi's trial and conviction, the Mizushima assault, and Tsujimura as the yakuza boss Katsuragi armed.",
+          "from": "nichirin/s3e01-beautiful-world",
+          "hard": true,
+          "where": "Kriemhilt's briefing; 'He may have relocated after the Katsuragi trial... after the assault on Mizushima.' The trial is probably in S2; this episode is a partial source."
+        },
+        {
+          "what": "Mayu Kitta led a twelve-man recon team through the Northern Wall pass and came back. He is a classified war criminal in Shinazugawa's files.",
+          "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust",
+          "hard": true,
+          "where": "Kanade brings Kitta in; Shinazugawa's 'a man whose war crimes I have read about in classified files.'"
+        },
+        {
+          "what": "The Northern Wall, Route Alpha, the RS-09 organism and Rin's Chishima colony data.",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": false,
+          "where": "Rin's 'spectral shift' monologue."
+        },
+        {
+          "what": "Takahashi's earlier advice to Katsuragi ('you're building because the room is there').",
+          "from": "unknown",
+          "hard": false,
+          "where": "Shinazugawa's recollection."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Kitta is alive and in Nichirin's custody or service by June 1930, after BTNW S1.",
+          "of": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust"
+        },
+        {
+          "what": "Katsuragi keeps operating from prison through a dead-drop notebook.",
+          "of": "nichirin"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Mayu Kitta, Kanade Tachibana, Rin Shiragiku, Yui Shinazugawa; the planned crossing of the Northern Wall",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Kyouko Katsuragi",
+          "with": "clair-de-lune",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It sets Uzume loose on Tsujimura (S3E5), launches the Northern Wall expedition that BTNW S2 begins, and establishes that Katsuragi is still dangerous."
+    },
+    {
+      "id": "nichirin/s3e03-you-and-whose-army",
+      "about": "In Prauvenberg, Takemikazuchi, working for Shneerson, rigs the Shivonite Socialist Union headquarters with charges to kidnap its chairman Meyer. Yachimata, who is in the building posing as a journalist to recruit Meyer for protection, meets him in the corridor and lets him go through with it, to keep her wider network. Meyer is taken alive and the building falls.",
+      "needs": [
+        {
+          "what": "Katsuragi's imprisonment collapsed SEELE's coordination. Two theater leads now work in the same country without knowing it. 'Makinami arranged the chairs' refers to the S2 reshuffle that left Katsuragi's notebook as the only link.",
+          "from": "nichirin/s3e02-life-in-a-glasshouse",
+          "hard": true,
+          "where": "Corridor scene and Yachimata's train ride ('the architecture eaten itself the day Makinami arranged the chairs')."
+        },
+        {
+          "what": "Shneerson is the dictator of Shivon, conducting a genocide against Hasmonean and other minorities, and has mass graves. Baruch leads the democratic exile movement (SDF) in Veynach.",
+          "from": "shneerson/s1e01-the-storm-approaches",
+          "hard": true,
+          "where": "Yachimata's pitch to Meyer; 'The genocide, Emeka. The mass graves.'"
+        },
+        {
+          "what": "Takemikazuchi (Emeka) and Yachimata as SEELE theater leads, and their history. Takemikazuchi is contracted to Shneerson.",
+          "from": "unknown",
+          "hard": true,
+          "where": "'I told him to his face. He told me to complete the mission.' How Takemikazuchi came to work for Shneerson is not explained here."
+        },
+        {
+          "what": "Bartek Kaminiski, a Turulia figure, survived anthrax letters, a poisoned bottle and a sniper, then 'threw himself off a balcony'. Yachimata claims to have protected him.",
+          "from": "turulia",
+          "hard": false,
+          "where": "Pitch to Meyer. My read, not confirmed: this is the Turulia storyline."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Bartek Kaminiski's death by falling from a balcony, if this is the Turulia character (guess).",
+          "of": "turulia"
+        },
+        {
+          "what": "Meyer is taken alive to Shivon by Takemikazuchi; the SSU headquarters is destroyed.",
+          "of": "shneerson"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Shneerson, Shlomi Meyer, the SSU, the SDF and Baruch, Shivon's genocide",
+          "with": "shneerson",
+          "how": "central"
+        },
+        {
+          "name": "Shivon's exile politics and Baruch's SDF",
+          "with": "god-and-shivon",
+          "how": "mentioned"
+        },
+        {
+          "name": "Bartek Kaminiski",
+          "with": "turulia",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows why Nichirin's agents are tangled in Shivon before Operation Monsoon, but the S3 Nichirin plot carries on without it."
+    },
+    {
+      "id": "nichirin/s3e04-bodysnatchers",
+      "about": "In Eretz, Takemikazuchi quietly steers Yachimata to where Shneerson will execute Meyer. She breaks Meyer out of the basement with a smoke canister while Shneerson, sharpening his father's sword, nearly kills him. Meyer is hidden in a tailor's shop, and Shneerson drinks the untouched tea and orders her found.",
+      "needs": [
+        {
+          "what": "The bombing of the SSU headquarters and Meyer's abduction. Yachimata's pledge to find him ('Then I'll know where he is').",
+          "from": "nichirin/s3e03-you-and-whose-army",
+          "hard": true,
+          "where": "Opening banter between Yachimata and Takemikazuchi."
+        },
+        {
+          "what": "Shneerson, his regime's mass graves, and his old friendship with Meyer back to 1911 and the printing press. Their ideological split.",
+          "from": "shneerson/s1e02-blood-and-iron",
+          "hard": false,
+          "where": "Execution-room dialogue."
+        },
+        {
+          "what": "Yachimata, the one-eyed kitsune-masked SEELE theater lead, and her tradecraft. Takemikazuchi (Emeka) and their old rapport.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Opening standoff."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Meyer survives Shneerson and is rescued from Eretz by Yachimata.",
+          "of": "shneerson"
+        },
+        {
+          "what": "Shneerson sees Yachimata's mask and orders her hunted.",
+          "of": "shneerson"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Shneerson, Meyer, the Department of Sense, Eretz and the old court building",
+          "with": "shneerson",
+          "how": "central"
+        },
+        {
+          "name": "Hasmonean graves and the Empirate's fall",
+          "with": "god-and-shivon",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A self-contained Yachimata rescue that does not move the main Nichirin plot, though it deepens Shneerson as the later target of Operation Monsoon."
+    },
+    {
+      "id": "nichirin/s3e05-like-spinning-plates",
+      "about": "Uzume, posing as caterer in the Kagatsuchi Ironworks, poisons the complex's water supply on the 21st day. Kujō, who guessed and drank only her own water, confronts her. Uzume wins the fight and sedates her, then meets a collapsing Tsujimura outside and calls him an ambulance.",
+      "needs": [
+        {
+          "what": "Masashi's telegram sending Uzume to Tsujimura's Shizuku Riverfront address, found by Kriemhilt's audit.",
+          "from": "nichirin/s3e02-life-in-a-glasshouse",
+          "hard": true,
+          "where": "Uzume's first paragraph."
+        },
+        {
+          "what": "Katsuragi's arrest in February collapsed Tsujimura's arrangement with the police and his weapons flow. Tsujimura armed the Shiratsuki assault.",
+          "from": "nichirin/s3e01-beautiful-world",
+          "hard": true,
+          "where": "Kujō's confrontation with Tsujimura."
+        },
+        {
+          "what": "Sae Kujō (Tsujimura's sniper) shot Hideki Otonashi on 1 January 1930 (the Otonashi shot is the S2 event). Kitta's bullet grazed her face.",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "Scar from Kitta's bullet, repeated throughout. I have not verified that S2E5 contains the shooting."
+        },
+        {
+          "what": "Kujō fired in the field earlier and was shot by Kitta (the origin of the scar).",
+          "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
+          "hard": false,
+          "where": "Guess about where Kitta wounded her."
+        }
+      ],
+      "gives_away": [],
+      "shares": [
+        {
+          "name": "Mayu Kitta's bullet scar on Kujō",
+          "with": "beyond-the-northern-wall",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It ends Tsujimura's yakuza operation and creates the grudge and capture that put Kujō and Tsujimura into the vanguard (S3E7), but it can be followed from a summary."
+    },
+    {
+      "id": "nichirin/s3e06-how-to-disappear-completely",
+      "about": "On a drive to Tsukeno, Mio and Kyouko trace Otonashi's killer through a clinic record and find Kujō living quietly in a farm cottage. Kujō lets them go ('I'm not working right now') and says a 'Hezhouan girl from Mizuhara' settled things. They visit Mio's father, and Kyouko is quietly shaken by the sight of a loving parent.",
+      "needs": [
+        {
+          "what": "Otonashi was shot dead on Tenjin-dōri on 1 January 1930. Makinami was wounded in the shoulder. Kyouko has been hunting the shooter ever since.",
+          "from": "nichirin/s2e05-thanatos",
+          "hard": true,
+          "where": "Kyouko's account in the car."
+        },
+        {
+          "what": "Kyouko and a 'blondie with one shoe' broke into Mizushima. Kyouko's father Katsuragi is imprisoned and she left him.",
+          "from": "unknown",
+          "hard": true,
+          "where": "Kujō: 'You're the girl who broke into Mizushima... He left [the shoe] in the chain-link fence.' The break-in is in Nichirin S2."
+        },
+        {
+          "what": "Mio and Masashi are lovers. The cello scene, Goëttler's prelude in D minor, and his eye problem.",
+          "from": "unknown",
+          "hard": true,
+          "where": "Car conversation, 'He played cello for me in my apartment.'"
+        },
+        {
+          "what": "Uzume poisoned Tsujimura's complex in Mizuhara and sedated Kujō.",
+          "from": "nichirin/s3e05-like-spinning-plates",
+          "hard": true,
+          "where": "Kujō: 'The Hezhouan girl from Mizuhara already settled things.'"
+        },
+        {
+          "what": "The Shiratsuki piece Mio wrote (about the households, not the building), the Genosan War coverage and the Senpan Bay Earthquake.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Dinner with Mio's father."
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Kujō is alive and free in October 1930, still in her Tsukeno cottage, which is later than the S3E7 commutation deal and the cave expedition that BTNW S3 tells.",
+          "of": "nichirin/s3e07-lucky"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Mio Amemiya and Kyouko Katsuragi; Masashi and Mio's relationship",
+          "with": "clair-de-lune",
+          "how": "appears"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A Story of the Week character piece for Mio and Kyouko that does not advance the main plot, and its dates contradict the surrounding episodes (see series notes)."
+    },
+    {
+      "id": "nichirin/s3e07-lucky",
+      "about": "Kamiya and Ogasawara offer the convicted assassin Kujō a commutation: join eight convicts scouting a cave system under the Northern Wall, or stay in prison. She takes off her prosthetic face to reveal a young woman with older scars, accepts, and meets her squad in the dormitory, including Tsujimura and Hideaki Katsuragi.",
+      "needs": [
+        {
+          "what": "Kujō shot Otonashi (1 Jan 1930) and wounded Makinami, and was beaten by Uzume in Mizuhara three weeks earlier.",
+          "from": "nichirin/s3e05-like-spinning-plates",
+          "hard": true,
+          "where": "Kamiya reading the file in Room 6."
+        },
+        {
+          "what": "Kujō worked for two years under Tsujimura, the yakuza boss, who is now in custody and appears as one of the eight.",
+          "from": "nichirin/s3e05-like-spinning-plates",
+          "hard": true,
+          "where": "Dormitory scene, Kujō recognises Tsujimura."
+        },
+        {
+          "what": "Katsuragi built the 'weapon' (Kujō) and is serving a sentence. Kamiya and Ogasawara's disagreement with the SEELE-driven deal (the Kakugi of 29 July 1930).",
+          "from": "Kakugi of 29 July 1930, not hosted as an episode",
+          "hard": true,
+          "where": "Corridor, 'The Kakugi was the 29th.'"
+        },
+        {
+          "what": "The Northern Wall and the Hyperborean cave system, and the indigenous population in the tunnels.",
+          "from": "beyond-the-northern-wall/s2e01-whats-past-is-prologue",
+          "hard": false,
+          "where": "Kamiya's briefing on the map."
+        },
+        {
+          "what": "Kamiya and Shizuhata are close friends, and Ogasawara has noticed Kamiya's feelings for her.",
+          "from": "nichirin/s3e01-beautiful-world",
+          "hard": false,
+          "where": "Corridor, 'it runs highest when ... you know it'll get back to Shizuhata.'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Hideaki Katsuragi, Tsujimura and Mako are in the eight-person vanguard that enters the caves (BTNW S3).",
+          "of": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka"
+        }
+      ],
+      "shares": [
+        {
+          "name": "The eight-person vanguard: Mikumo, Hanagata, Tsubaki, Mako Yūgao, Tsujimura, Hideaki Katsuragi and Kujō",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It assembles the cave vanguard that BTNW S3 follows and decides Kujō's and Mako's fate, which S3E8 spends."
+    },
+    {
+      "id": "nichirin/s3e08-no-surprises",
+      "about": "On 13 October Masashi receives Shinazugawa's note that the cave route is open, two people survived, and the rest are 'disposed'. Kriemhilt boards a ship for a conference while Kujō and Mako, the two survivors, join Akane's team, and Takahashi tells Mako her real surname is Murakumo. On 1 December Kyougoku launches Operation Monsoon against Shivon.",
+      "needs": [
+        {
+          "what": "The cave expedition and its outcome: eight convicts go in, two come out. Kujō and Mako Yūgao survive, and Katsuragi (the 'dead architect'), Tsujimura and the others do not. Mako lost her scythe in Hyperborea.",
+          "from": "beyond-the-northern-wall/s3e06-the-purification",
+          "hard": true,
+          "where": "Shinazugawa's transmission; harbour scene; Takahashi's 'one dead architect'. My guess for the exact deaths is based on the wording, not shown on the page."
+        },
+        {
+          "what": "Kujō and her commutation deal.",
+          "from": "nichirin/s3e07-lucky",
+          "hard": true,
+          "where": "Takahashi's offer to Kujō and Mako."
+        },
+        {
+          "what": "The Second Genosan War, which lasted nine days, and the Akenau conference.",
+          "from": "unknown",
+          "hard": false,
+          "where": "Kriemhilt's remarks at the gangplank. The Genosan War is not told in my batch."
+        },
+        {
+          "what": "Operation Monsoon war room and the plan to attack Shivon with the Fifth Fleet.",
+          "from": "Operation Monsoon (War Room, not hosted)",
+          "hard": true,
+          "where": "Taishaku bridge; 'Operation Monsoon is cleared to commence.'"
+        },
+        {
+          "what": "Mio is in a relationship with Masashi and is waiting outside the gates.",
+          "from": "nichirin/s3e06-how-to-disappear-completely",
+          "hard": false,
+          "where": "Aide's line, first scene."
+        },
+        {
+          "what": "Shneerson's genocide as the reason for the attack, and the conference Kriemhilt predicts will end his government.",
+          "from": "shneerson/s1e02-blood-and-iron",
+          "hard": false,
+          "where": "Kriemhilt's remark: 'a conference that will end Mendel Shneerson's government.'"
+        }
+      ],
+      "gives_away": [
+        {
+          "what": "Katsuragi is dead, and Tsujimura and the other vanguard members did not survive the cave.",
+          "of": "beyond-the-northern-wall/s3e06-the-purification"
+        },
+        {
+          "what": "Operation Monsoon begins on 1 December 1930 with eighty-six aircraft in the first wave.",
+          "of": "Operation Monsoon (War Room)"
+        }
+      ],
+      "shares": [
+        {
+          "name": "Kujō and Mako Yūgao/Murakumo leaving the cave expedition",
+          "with": "beyond-the-northern-wall",
+          "how": "central"
+        },
+        {
+          "name": "Shneerson's regime and Shivon as the Monsoon target",
+          "with": "shneerson",
+          "how": "mentioned"
+        }
+      ],
+      "stands_alone": false,
+      "tier": "required",
+      "why": "It closes the cave arc, reorganises SEELE around Kujō and Mako, and launches Operation Monsoon, which the following main-line entries depend on."
+    }
+  ],
+  "series": [
+    {
+      "id": "nichirin",
+      "link": "main",
+      "why": "It is the central series of the main line; Season 3 runs from the Akenau conference through the cave expedition to the launch of Operation Monsoon.",
+      "breaks": [
+        "nichirin/s3e01-beautiful-world",
+        "nichirin/s3e02-life-in-a-glasshouse",
+        "nichirin/s3e04-bodysnatchers",
+        "nichirin/s3e05-like-spinning-plates",
+        "nichirin/s3e07-lucky"
+      ],
+      "notes": [
+        "S3E6 (set 3 Oct 1930) has Kujō sitting free in a Tsukeno cottage and saying she has been there 'in and out' since January. S3E7 (set 5 Aug 1930) recruits her into the cave vanguard, and S3E8 has her return from the caves on 31 Oct. A 3 October scene cannot sit after the 5 August deal and before the 31 October return unless she left the expedition; the text does not explain this. Treat S3E6 as out of place or inconsistent, and consider reading it after S3E5 and before S3E7 if the writer meant it as earlier.",
+        "S3E6 was posted before S3E7 but is set two months later. Story order within my batch is S3E1, S3E2, S3E3, S3E5 (10-12 July), S3E4 (18-19 July), S3E7 (5 Aug), S3E6 (3 Oct), S3E8.",
+        "S3E3 and S3E4 are a Shivon thread (Yachimata, Takemikazuchi, Meyer, Shneerson) that is posted inside the Nichirin series. A reader who has not read the Shneerson series will meet Shneerson as an offstage dictator. Both episodes contain inline Discord links for RP prompts in S3E4 and read as slightly unfinished.",
+        "S3E2 places the Northern Wall expedition (Kanade, Kitta, Rin) on 22 June, while Beyond the Northern Wall S2E1 is set on 28 June. S3E7 and S3E8 depend on BTNW S3 (set 7-11 Oct) for the cave story, which the main line marks optional. A reader who skips it will not know how Katsuragi, Tsujimura and the others die.",
+        "Gap that another series fills: the 1st Conference of Alemannian Nations (Akenau) is told as a meeting, not an episode; Kriemhilt refers to it in S3E8 as past. The Kakugi of 29 July 1930 and Operation Monsoon (war room) are also not hosted.",
+        "The Otonashi shooting and the Mizushima break-in cited in S3E5 and S3E6 come from Nichirin S2. I assumed S2E5 for the shooting from its date (1 Jan 1930) but did not read it."
+      ]
+    }
+  ]
+}

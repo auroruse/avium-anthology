@@ -1,0 +1,9 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e01-the-impermanent.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e02-the-unbounding-of-prometheus.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e03-the-unrepentant.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e04-introspection.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e05-ambivalence.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/clarity/s1e06-epitaph.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nch-fubuki/s1e01-white-claudia.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nch-fubuki/s1e02-sincerely-yours.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nch-fubuki/s1e03-the-beast-that-shouted-i-at-the-heart-of-the-world.md

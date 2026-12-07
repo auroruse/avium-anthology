@@ -21,7 +21,7 @@ discord: "1498453269930840104"
 
 Three telegrams on his desk and two empty spaces where the other two should be. Masashi picked up Yachimata's again. He'd read it twice already. The relay she'd used was most definitely secure. The Evrian sub-relay through the Veynach embassy would be encrypted, routed through three intermediary stations. She knew it was secure. She knew he knew, and she'd written it as though she were passing a note in class.
 
-```
+```wire
 Nichirin's interests in this theater are being looked after.
 ```
 
@@ -67,7 +67,7 @@ Masashi drafted the second telegram. It was short. The Shizuku Riverfront addres
 
 Then, he took a blank card from his desk drawer. It was ream-coloured, with the Miyamoto crest embossed at the top. He wrote four words.
 
-```
+```hand
 Come in.
 
 – M.
@@ -191,7 +191,7 @@ Masashi stared at the name, then opened it.
 
 Three paragraphs. The first was a date. February 28, the day after the conviction. The second and third paragraphs read:
 
-```
+```hand
 Father is still filing. The notebook they inventoried at intake with the telephone numbers was a dead-drop system. Three people can read it and two of them work for him. The architecture didn't stop when he went to prison. I'm not coming in. Respectfully, you have what you need.
 
 – Kyouko
@@ -201,7 +201,7 @@ Masashi read it twice. He set it on the desk beside Yachimata's telegram and Fut
 
 Katsuragi, in a six-tatami cell with a pen and paper the facility had helpfully provided, was still running operations through a dead-drop network embedded in what looked like mundane personal correspondence. Imprisoning Katsuragi and neutralizing Katsuragi were two different things. Masashi had done one. He had not done the other. Kyouko was telling him so from the apartment where she'd gone after leaving the key on her father's kitchen counter, and she was telling him she wasn't coming in to help him do it.
 
-```
+```hand
 You have what you need.
 ```
 

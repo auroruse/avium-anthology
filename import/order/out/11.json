@@ -1,0 +1,223 @@
+{
+  "batch": 11,
+  "episodes": [
+    {
+      "id": "e-s-u/s3e01-when-the-lilacs-bloom",
+      "about": "In the Protectorate Palace on 1 August 1934, Archer Maine and Alyssa Traton edit his Gestalt doctrine and Alyssa repeats a rumour that Malloran, a likely successor, once had a relationship with Conway. Foreign Minister Elias Gray then resigns, and Archer signs the paper reluctantly.",
+      "needs": [
+        { "what": "Archer Maine is the Supreme Protector of the E.S.U. and is about to step down; the Supreme Protector is chosen by election and hand-picks the Politburo", "from": "e-s-u (season 1 and 2) and archer-maine", "hard": true, "where": "'Whoever comes after me...', 'What if Malloran wins?', 'Elections haven't started yet'" },
+        { "what": "Who Arianne Malloran (general, Grand Army) and Cassandra Conway are, and that MAJESTY members 'disappeared in 28'", "from": "majesty; george-elwood", "hard": true, "where": "the Malloran/Conway rumour and 'one of the many thousands who up and disappeared in '28'" },
+        { "what": "Elias Gray as long-serving Foreign Minister, and a past trip to Recolotta while it was still a warzone", "from": "unknown (an earlier E.S.U. or Archer Maine episode; not identified)", "hard": false, "where": "Gray's resignation speech" },
+        { "what": "The Gestalt as the state's guiding doctrine (the 'thinking machine' line)", "from": "unknown (earlier E.S.U. episodes)", "hard": false, "where": "Archer's typing of 'Nature of the Gestalt'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Cassandra Conway", "with": "majesty", "how": "mentioned" },
+        { "name": "MAJESTY disappearances of 1928", "with": "majesty", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It opens the succession (Archer leaving, Malloran as candidate, Gray leaving) that drives the rest of E.S.U. season 3, but it has no plot that the main line needs."
+    },
+    {
+      "id": "e-s-u/s3e02-more-than-a-party",
+      "about": "At a jazz club on 11 August 1934, McCaffrey talks George Elwood into running for Supreme Protector while Malloran, drinking with Williams, calls Elwood too easy to control and a possible Nichirian puppet. The next day Gabriel Snipes stops Mandrake's interrogation of a prisoner about 'Soldiers Without Borders' and starts writing his own campaign plans.",
+      "needs": [
+        { "what": "Elwood went into Hyperborea and was there when MAJESTY was brought down, alongside Nichirin's Kagemusha", "from": "beyond-the-northern-wall; the Fall of MAJESTY (war room, not hosted)", "hard": true, "where": "McCaffrey's pitch: 'you're the guy who was there to take down MAJESTY' / 'The Kagemusha were also there'" },
+        { "what": "Elwood's history as the 'black sheep of the army' and his ties to Nichirin (Malloran's puppet worry)", "from": "george-elwood", "hard": false, "where": "Malloran: 'he's far too... easily controllable' and 'Nichirian puppet'" },
+        { "what": "Who Vincent Stone, Petrova, Torres and the earlier election were; what Rivet (a prison) and 'Soldiers Without Borders' are", "from": "unknown (earlier E.S.U. seasons 1 and 2)", "hard": false, "where": "'Stone was so successful', 'send him to Rivet', 'Soldiers Without Borders'" },
+        { "what": "Blue Moon as a band, and the song 'Fly Me to Selene'", "from": "blue-moon", "hard": false, "where": "the band plays a Blue Moon tune; the singer ends on 'Fly Me to Selene'" }
+      ],
+      "gives_away": [
+        { "what": "That MAJESTY has been taken down, with Elwood and the Kagemusha present", "of": "beyond-the-northern-wall" }
+      ],
+      "shares": [
+        { "name": "Kagemusha", "with": "nichirin", "how": "mentioned" },
+        { "name": "MAJESTY", "with": "majesty", "how": "mentioned" },
+        { "name": "Blue Moon (band and song)", "with": "blue-moon", "how": "mentioned" },
+        { "name": "Williams", "with": "beyond-the-northern-wall", "how": "appears" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It sets up the Supreme Protector race (Elwood, Malloran, Snipes) that decides who runs the E.S.U. in the later episodes."
+    },
+    {
+      "id": "e-s-u/s3e03-walking-in-my-shoes",
+      "about": "On 4 November 1934 Archer Maine, thin and wheezing, visits Shogun Masashi Miyamoto in Shiomachi and tells him he has about fifteen years to live. They talk about their fathers and sons, and Masashi urges him to take Konrad to the World Cup. Masashi's day opens with Hibana's report on a Tōhara furnace banking its fires in mourning, and closes with Kriemhilt von Bismarck walking in at two o'clock.",
+      "needs": [
+        { "what": "Masashi Miyamoto is the Shogun of Nichirin and carries the weight of his father's death and his sister Keiko at the front; he is also close to a girl called Mio", "from": "nichirin (seasons 1 to 4); clair-de-lune (Mio Amemiya)", "hard": true, "where": "'Took my father fourteen months bedridden', 'Keiko went to the front in Manshu', 'start with Mio and do it properly'" },
+        { "what": "The death of a figure called Sun Jianhe and the Tōhara steelworks (Number Two furnace, Hezhouan mourning, Inspector Hata, Ogasawara, Mizuhara's Kagatsuchi)", "from": "sundown/s1e01-red-sorghum (likely; I am guessing from the cast, which includes Hata and Ogasawara)", "hard": true, "where": "the whole first scene between Hibana and Masashi" },
+        { "what": "Kriemhilt von Bismarck rules alongside Masashi and is addressed as 'Your Majesty'; Archer teases her about Mio", "from": "nichirin; sundown", "hard": true, "where": "her entrance at two o'clock and 'Oh, and your Majesty?'" },
+        { "what": "Elwood visited Masashi six years earlier (1928) and the first person who offered to take Masashi's burden was shot", "from": "unknown (George Elwood or Nichirin season 1; the shooting may be in Nichirin season 4)", "hard": false, "where": "'Elwood visited and told me the same thing 6 years ago' and 'the first person who offered... I had shot'" },
+        { "what": "Akane and Makinami met over football", "from": "akane-shikinami-hoffmann; nichirin", "hard": false, "where": "'I heard it's how Akane and Makinami started'" },
+        { "what": "Archer's son Konrad and the death of Konrad's mother", "from": "archer-maine", "hard": false, "where": "'Couldn't even do that for Konrad'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Masashi Miyamoto", "with": "nichirin", "how": "central" },
+        { "name": "Suzu Hibana", "with": "sundown", "how": "appears" },
+        { "name": "Kriemhilt von Bismarck", "with": "sundown", "how": "appears" },
+        { "name": "Munehiro Ogasawara", "with": "sundown", "how": "mentioned" },
+        { "name": "Mio Amemiya", "with": "clair-de-lune", "how": "mentioned" },
+        { "name": "Akane Shikinami-Hoffmann and Suiren Makinami", "with": "nichirin", "how": "mentioned" },
+        { "name": "Eireland memorandum, Williamsby (1 September) and Dunmaris", "with": "nichirin", "how": "mentioned" },
+        { "name": "Senpan Tribune and Masashi's girlfriend who works there", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It is the one E.S.U. episode that sits inside the Nichirin side of the main line, and it gives Archer's illness and the Eireland memo that drive the later crisis."
+    },
+    {
+      "id": "e-s-u/s3e04-the-pretender",
+      "about": "On 14 November 1934 Archer Maine, with bodyguards, turns up unannounced at his son Konrad's flat while Konrad's girlfriend Natalie Bower hides in the bedroom. After a shouting match, Archer says he stayed away to protect Konrad, apologises, and offers him a World Cup ticket. They reconcile.",
+      "needs": [
+        { "what": "Archer was a prisoner in camps and a war leader for four years, left his son in the cold, and Konrad's mother is dead; Alyssa Traton became his partner", "from": "archer-maine; e-s-u (seasons 1 and 2)", "hard": true, "where": "'The people we fought against for 4 years', 'that chairwoman you're in bed with', 'Closest thing to real compassion... 9 years ago'" },
+        { "what": "Archer is dying (hereditary illness, wheezing)", "from": "e-s-u/s3e03-walking-in-my-shoes", "hard": false, "where": "'I might not have a lot of time left here anymore'; his wheezing" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A family scene between Archer and his son that touches no main-line plot."
+    },
+    {
+      "id": "e-s-u/s3e05-psycho-killer",
+      "about": "On 14 April 1935 a sniper shoots Douglas Jenkins, a pharmacist and party Congress representative, through his window in Axiom. Detective Livia Agrippina and SBI Special Agent Eric D'Angelo trace the 30-06 round and learn from her mob-boss contact Marcus Fabius that the case is 'some spooky shit' tied to Nexus.",
+      "needs": [
+        { "what": "Eric D'Angelo as Archer Maine's driver and bodyguard, and as an SBI agent", "from": "e-s-u/s3e03-walking-in-my-shoes and e-s-u/s3e04-the-pretender", "hard": false, "where": "Eric appears as an SBI special agent; the reader may not recognise him as the former driver" },
+        { "what": "Daniel McCaffrey is a famous detective-novel author; Alyssa Traton is the party chairman; Malloran is now Supreme Protector (election 'last December')", "from": "e-s-u/s3e02-more-than-a-party; e-s-u/s3e07-a-heros-tango", "hard": false, "where": "'McCaffrey books moulded your career path?', 'party chairman', 'the election last December'" },
+        { "what": "The SIS and the SBI, and the Grand Army's switch from the 'US Army' (the text calls the M1903 rifle 'US Army' issue)", "from": "unknown (earlier E.S.U.; the 'US Army' wording looks like a leftover from the real world, not Avium lore)", "hard": false, "where": "'30-06. Main caliber used by the Grand Army and the US Army before that'" }
+      ],
+      "gives_away": [],
+      "shares": [],
+      "stands_alone": true,
+      "tier": "optional",
+      "why": "A self-contained detective subplot that only joins the main story when it reaches MAJESTY in episode 8."
+    },
+    {
+      "id": "e-s-u/s3e06-phantom-liberty",
+      "about": "On 8 July 1935 Supreme Protector Malloran threatens military intervention in Eireland after Elvesterians seize a shipment. Interior Minister Gabriel Snipes drives to the palace and blackmails her with a file on her relationship with Cassandra Conway from December 1924 to December 1927, forcing her to retract.",
+      "needs": [
+        { "what": "The Eireland crisis (an Elvesterian seizure of a shipment, Eirish autonomy, Skjarnland and Alemannia as mediators)", "from": "nichirin/s3e03 context (Kriemhilt's Eireland memorandum) and sundown/s1e02-kakugi-v; exact episode not identified, so unknown", "hard": false, "where": "'threatened military intervention in Eireland', 'Elvesterians confiscated the shipment'" },
+        { "what": "Cassandra Conway and the MAJESTY purge (members were 'persecuted' and 'sent somewhere you won't like')", "from": "majesty; die-toteninsel; george-elwood", "hard": true, "where": "the whole blackmail: 'involved intimately with Cassandra Conway'" },
+        { "what": "Snipes has a secret set of superiors, and Eretz was 'flattened by Nichirin and not us'", "from": "unknown (Nichirin season 4 or an earlier E.S.U. episode; I did not find the source)", "hard": false, "where": "'Thats why Eretz was flattened by Nichirin and not us'" },
+        { "what": "Archer Maine retired in January 1935 and Malloran replaced him; her partner Ellen", "from": "e-s-u/s3e03-walking-in-my-shoes", "hard": false, "where": "'the remaining decor left behind by Archer half a year ago'" }
+      ],
+      "gives_away": [
+        { "what": "That Malloran and Conway were lovers from 12 December 1924 to late December 1927 (the rumour in e-s-u/s3e01 is true)", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "Cassandra Conway", "with": "majesty", "how": "central" },
+        { "name": "Eireland dispute", "with": "nichirin", "how": "central" },
+        { "name": "Eretz", "with": "nichirin", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows how close the E.S.U. came to war over Eireland, the crisis Nichirin is also dealing with, and it reveals Malloran's secret."
+    },
+    {
+      "id": "e-s-u/s3e07-a-heros-tango",
+      "about": "On 9 June 1935 friends hold a surprise birthday party at Archer Maine's lakeside cottage, where Konrad meets McCaffrey, whom Elwood has brought. In the bathroom McCaffrey argues with Stern, and the next day he learns that Stern is the part of himself left behind in Hyperborea, takes his phenobarbital, and Stern vanishes.",
+      "needs": [
+        { "what": "Daniel McCaffrey's time in Hyperborea (the cave, 'what was in that cave up north') and who Stern is", "from": "beyond-the-northern-wall (seasons 1 to 3); e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness", "hard": true, "where": "'the part left behind in Hyperborea made manifest' and 'the most paranormal thing on this planet is what was in that cave'" },
+        { "what": "Archer has retired, is ill, and Konrad is now close enough to attend; Malloran is Supreme Protector", "from": "e-s-u/s3e03-walking-in-my-shoes; e-s-u/s3e04-the-pretender", "hard": false, "where": "'Retirement does strange things to a man'; Konrad carries the coffee" },
+        { "what": "McCaffrey and Elwood's friendship", "from": "e-s-u/s3e02-more-than-a-party", "hard": false, "where": "'I took the liberty to bring a friend of mine here'" }
+      ],
+      "gives_away": [
+        { "what": "Stern is McCaffrey's own mind, not a separate man, and McCaffrey is taking medication to suppress him", "of": "e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness" }
+      ],
+      "shares": [
+        { "name": "Stern", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Hyperborea cave", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Blue Moon (song 'I've Got You Under My Skin')", "with": "blue-moon", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It explains what became of McCaffrey after Hyperborea and sets up his death, but the main plot does not depend on it."
+    },
+    {
+      "id": "e-s-u/s3e08-crosseyed-and-painless",
+      "about": "On 16 July 1935 Livia and Eric find a second victim, nurse Cait Kyteler, killed the same way. Her redacted service record leads them to the vanished USS Navarre and to MAJESTY (once 'Special Reconnaissance Service No.12'). Eric then cuts his own service record out of the film and burns it.",
+      "needs": [
+        { "what": "What MAJESTY was, that its members disappeared in 1928, and that it is considered destroyed", "from": "majesty; the Fall of MAJESTY (war room, not hosted)", "hard": true, "where": "'Special Reconnaissance Service No.12 was MAJESTY'; 'That ID expired before the disappearances started'" },
+        { "what": "The previous episode's murder (Jenkins) and the investigators' pairing", "from": "e-s-u/s3e05-psycho-killer", "hard": true, "where": "'Exact same MO as our guy'" },
+        { "what": "Interior Minister Snipes and the SIS as the secret service above the SBI", "from": "e-s-u/s3e02-more-than-a-party", "hard": false, "where": "'Snipes' been asking for more funding' and 'SIS eyes only'" }
+      ],
+      "gives_away": [
+        { "what": "That former MAJESTY staff, including those posted to the USS Navarre in summer 1927, are being hunted", "of": "majesty" }
+      ],
+      "shares": [
+        { "name": "MAJESTY", "with": "majesty", "how": "central" },
+        { "name": "USS Navarre (last seen 1928)", "with": "majesty", "how": "central" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "Part of the Livia/Eric detective plot, which only touches the main line through MAJESTY's afterlife."
+    },
+    {
+      "id": "e-s-u/s3e09-once-in-a-lifetime",
+      "about": "On 12 September 1935 Livia works out from McCaffrey's novel (a ship called USS Grenache, a synonym for Navarre) that he is the killer's next target. A sniper shoots him outside Hispid Studios, Livia chases a masked woman across the rooftops, and Eric D'Angelo, a former secret-programme subject codenamed 'Silvereye', takes the killer's side and shoots Livia. The killer is Williams.",
+      "needs": [
+        { "what": "McCaffrey was in Hyperborea and wrote about it in 'A Land without Shade'", "from": "beyond-the-northern-wall; e-s-u-one-offs/daniel-mccaffrey-herald-of-darkness; e-s-u/s3e07-a-heros-tango", "hard": true, "where": "'The ship in the book where he DOES go to Hyperborea is called the USS Grenache!'" },
+        { "what": "Williams, the Grand Army lieutenant who works for Malloran", "from": "e-s-u/s3e02-more-than-a-party; beyond-the-northern-wall (Williams also appears in that cast list)", "hard": true, "where": "the reveal that the cloaked figure is Williams, and 'tell Nest to give you some time off'" },
+        { "what": "The MAJESTY trail: Navarre crew, Kyteler, Jenkins", "from": "e-s-u/s3e05-psycho-killer; e-s-u/s3e08-crosseyed-and-painless", "hard": true, "where": "'MAJESTY!? But-' / 'the biggest secret in history'" },
+        { "what": "A secret army programme with codenames and a 'stimulant'; Eric's old codename 'Silvereye'", "from": "unknown (possibly the 'Number 4' / 'Number 9' cast entries in earlier E.S.U. seasons; I am guessing)", "hard": false, "where": "'Leave it up to old Silvereye'; Eric's explanation of his glass eye" }
+      ],
+      "gives_away": [
+        { "what": "That the MAJESTY cover-up is still alive and murdering, with Williams as an assassin and Eric D'Angelo working with her", "of": "majesty" },
+        { "what": "Williams's identity as the cloaked killer, if Williams was a known character in Beyond the Northern Wall", "of": "beyond-the-northern-wall" }
+      ],
+      "shares": [
+        { "name": "Williams", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Daniel McCaffrey", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Hyperborea", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "MAJESTY", "with": "majesty", "how": "central" }
+      ],
+      "stands_alone": false,
+      "tier": "recommended",
+      "why": "It shows MAJESTY surviving and killing in 1935 inside the E.S.U., which changes what the main story's 'MAJESTY is over' means."
+    },
+    {
+      "id": "e-s-u/s3e10-nightless-night",
+      "about": "On 28 November 1936, at Sandberg National Cemetery, General Elwood visits the fresh grave of McCaffrey, to whose funeral he was not invited, and walks home with Robyn Tivruski, who has been lighting a candle for her mother. They talk about families and grief.",
+      "needs": [
+        { "what": "McCaffrey is the friend who died, and Elwood was close to him", "from": "e-s-u/s3e02-more-than-a-party; e-s-u/s3e07-a-heros-tango", "hard": true, "where": "'He felt like the brother I'd never had'" },
+        { "what": "How McCaffrey died, and what happened to Livia and Eric after episode 9 (the episode gives no cause and does not mention either)", "from": "unknown (the gap between 1935-09 and 1936-11 is not covered in this batch)", "hard": false, "where": "the grave, 'freshly dug'; the funeral 'only a week ago'" },
+        { "what": "Special Agent Langley (a grave two plots over)", "from": "station-to-station; beyond-the-northern-wall", "hard": false, "where": "'\"Langley\" was the only thing he could make out'" },
+        { "what": "Robyn Tivruski's place in the government and Petrova's role ('Minister' as Petrova calls her)", "from": "unknown (earlier E.S.U. seasons)", "hard": false, "where": "'I've had enough being referred to as \"Minister\" by Petrova'" }
+      ],
+      "gives_away": [],
+      "shares": [
+        { "name": "Daniel McCaffrey (dead)", "with": "beyond-the-northern-wall", "how": "central" },
+        { "name": "Langley (grave)", "with": "station-to-station", "how": "mentioned" },
+        { "name": "Hyperborea", "with": "beyond-the-northern-wall", "how": "mentioned" }
+      ],
+      "stands_alone": false,
+      "tier": "optional",
+      "why": "A short epilogue, set fourteen months after the rest of the batch, with no plot the main line needs."
+    }
+  ],
+  "series": [
+    {
+      "id": "e-s-u",
+      "link": "main",
+      "why": "E.S.U. is a main-line series (it sits at the end of the hand-made order as 'Ongoing'), and season 3 follows the succession after Archer Maine and the E.S.U.'s part in the Eireland crisis that Nichirin also handles.",
+      "breaks": [
+        "e-s-u/s3e04-the-pretender",
+        "e-s-u/s3e07-a-heros-tango",
+        "e-s-u/s3e09-once-in-a-lifetime"
+      ],
+      "notes": [
+        "Season 3 posting order is not story order: s3e07 (9-10 June 1935) is set before s3e06 (8 July 1935) and s3e05 (14 April 1935) is set well before both. The posting order puts s3e06 before s3e07; sundown/s1e02-kakugi-v (29 June 1935) lands between them in story time.",
+        "s3e03 is co-written with Nichirin and carries Nichirin continuity (Hibana's steelworks report is from the Sundown storyline; Sundown s1e01 is set September 1934 and is the likely source for Sun Jianhe's death).",
+        "The hand-made main-line order puts Sundown before e-s-u season 3; s3e03 should be read after sundown/s1e01-red-sorghum.",
+        "The World Cup trip (Archer and Konrad, January 1935 in Skjarnland), promised at the end of s3e03 and s3e04, is never shown in this batch.",
+        "s3e10 jumps to 28 November 1936 and shows McCaffrey's grave, but s3e09 (September 1935) ends with McCaffrey shot and Livia shot, and neither outcome is stated; the 14-month gap is unexplained here. 'Petrova' also seems to hold high office by 1936 while Malloran is Supreme Protector in 1935, so there may be a change of leadership off-page.",
+        "The Livia/Eric detective plot (s3e05, s3e08, s3e09) is a separate thread inside the series and can be skipped by someone who only wants the political storyline, though s3e09 shows MAJESTY still active.",
+        "Continuity slips inside the batch: s3e08 calls the ship Navarre and then Navarro; s3e09 has Eric call McCaffrey 'Dave'; s3e05 and s3e08 refer to the 'US Army' and 'GI', which looks like a real-world leftover in a world whose army is the Grand Army; Livia's surname is spelled Agrippina and Aggripina.",
+        "s3e03's file repeats the paragraph about the Senpan Tribune on the desk twice (a draft duplicate).",
+        "Elwood's rank changes from brigadier general (s3e02) to major general (s3e07) to general (s3e10)."
+      ]
+    }
+  ]
+}

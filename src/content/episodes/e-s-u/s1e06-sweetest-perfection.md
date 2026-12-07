@@ -33,7 +33,8 @@ Cassandra: Gotta clean that up…
 
 *She takes some time to look at herself in the mirror, making sure nothing was out of the ordinary. The bags on her eyes had started to subside, but her eyes were now a much deeper blue than before. She could still faintly remember a time when her eyes were brown, an undisputable fact now muddied by the medication she’d been made to take.*
 
-*She opened her bathroom mirror and reached for the inconspicuous bottle of brownish pills, reading the label as if it were the side of a milk carton. **She took one and washed it down with a glass of water that’d started tasting sweeter the more time she spent in the institute.*
+*She opened her bathroom mirror and reached for the inconspicuous bottle of brownish pills, reading the label as if it were the side of a milk carton. She took one and washed it down with a glass of water that’d started tasting sweeter the more time she spent in the institute.*
+
 *As if by magic, the pain in her muscles began fading away.*
 
 *As she started putting her locker back in order, she glanced at the calendar next to it to see that it was finally a free day. She put on her all-black outfit, pants, shoes, socks and turtleneck. She tucked the sheath of her knife just under the left leg of her pants before stepping out into the hallway.*
@@ -176,8 +177,6 @@ Cassandra: Frankly... I don't know.
 *She ducked, causing her assailant to roll in front of her, knife in hand.*
 
 *When he looked up at her, she realized what should've been obvious all along.*
-
-
 
 *It was going to be a battle between her and Michael.*
 

@@ -179,7 +179,9 @@ The Consultant: Behruz. You know what this programme can be. Not what the Assemb
 
 *At the bottom, in the same neat hand:*
 
-*The third option is within their current tooling. It requires a seventeen percent reduction in mount weight tolerance. I don't know if that's acceptable. I thought you should have the numbers before tomorrow.*
+```hand
+The third option is within their current tooling. It requires a seventeen percent reduction in mount weight tolerance. I don't know if that's acceptable. I thought you should have the numbers before tomorrow.
+```
 
 ![](/media/varahmehr/s1e03-ceiling/image-3.webp)
 

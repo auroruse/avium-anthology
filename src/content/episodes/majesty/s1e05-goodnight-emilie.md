@@ -15,9 +15,9 @@ words: 1964
 discord: "1483411770742673550"
 ---
 
-# Site "Volch'ye Logovo", 120km west of Yadrosk, Vostokiya. November 24th, 1929.
+# Site "Volch'ye Logovo", 120km west of Yadrosk, Rudania. November 24th, 1929.
 
-*Kurotowa sat at his desk, a half-smoked cigarette barely hanging from his fingers. He was going through a stack of intelligence reports from across their operational theaters. Sidanya signing a TMA with Elysia, reports of curious eyes in Dunmaris, hostel bills from Ponurvia.*
+*Kurotowa sat at his desk, a half-smoked cigarette barely hanging from his fingers. He was going through a stack of intelligence reports from across their operational theaters. Sylesyjo signing a TMA with Elysia, reports of curious eyes in Dunmaris, hostel bills from Ponurvia.*
 
 *It wasn’t glamorous, but since Conway had better things to do than engage in bureaucracy, someone had to do it.*
 
@@ -49,7 +49,7 @@ Cassandra Conway: My quarters. 30 minutes sharp… Wear something that looks pre
 
 *Either Conway was drunk during working hours, or she was flustered.*
 
-*Kurotowa put down his pen and walked to the small closet in his office, pulling out a slightly dusty waistcoat and shirt. He hadn’t worn it since Albern. Since Langley’s wedding.*
+*Kurotowa put down his pen and walked to the small closet in his office, pulling out a slightly dusty waistcoat and shirt. He hadn’t worn it since Arlbern. Since Langley’s wedding.*
 *It was the only one he had on hand. It’d have to do.*
 
 ***
@@ -134,9 +134,9 @@ Special Agent Kurotowa: Look, I appreciate the gesture, really I do, but I think
 
 *His words began to slow down and slur. He examined the napkin closer. It smelled awfully sweet for only being some cloth. Was it the wine? No, she’d clearly poured hers from the same bottle.*
 
-*Then, it came to him. He’d only ever experienced this scent once before. Once, back in Albern.*
+*Then, it came to him. He’d only ever experienced this scent once before. Once, back in Arlbern.*
 
-** *Chloroform.* **
+***Chloroform.***
 
 *His vision started blurring, his center of balance heaving all over the place. He tried to stand by instinct, but ended up only falling to the floor. He could barely feel the carpet meeting his head as he stumbled from his seat.*
 

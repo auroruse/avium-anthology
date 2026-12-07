@@ -1,0 +1,488 @@
+{
+ "1372810964214218872": {
+  "title": "Theopolis Convention",
+  "ic_dates": [
+   "1920-01-20"
+  ]
+ },
+ "1373608891832864790": {
+  "title": "Genevieve Convention",
+  "ic_dates": [
+   "1920-01-30"
+  ]
+ },
+ "1377132383052238849": {
+  "title": "Kazimierz's Visit to Turulia",
+  "ic_dates": [
+   "1920-06-11"
+  ]
+ },
+ "1380930418085331167": {
+  "skip": true,
+  "note": "The Dunmaris Convention: removed, Kirin, 7 Dec 2026"
+ },
+ "1381985684570505276": {
+  "title": "Military Tribunal",
+  "ic_dates": [
+   "1920-05-26"
+  ]
+ },
+ "1383123006490148954": {
+  "title": "Elysian Conference",
+  "ic_dates": [
+   "1920-06-11"
+  ]
+ },
+ "1383125545197240361": {
+  "skip": true,
+  "note": "Dunmaris Talks: removed, Kirin, 7 Dec 2026"
+ },
+ "1383713004297785364": {
+  "title": "Staff Conference",
+  "ic_dates": [
+   "1920-06-19"
+  ]
+ },
+ "1383835649546911774": {
+  "skip": true,
+  "note": "Mizuhara Conference, 21 June 1920: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1384172199514210315": {
+  "skip": true,
+  "note": "Mizuhara Conference, 24 June 1920: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1385606237089173636": {
+  "skip": true,
+  "note": "Redport Peace Talks: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1406646029645774929": {
+  "title": "Emergency Meeting",
+  "ic_dates": [
+   "1923-10-01"
+  ]
+ },
+ "1410019316568555790": {
+  "skip": true,
+  "note": "2nd Tripartite Conference: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1410452235669868636": {
+  "skip": true,
+  "note": "a mistaken thread: one line saying to ignore it"
+ },
+ "1410452804774137928": {
+  "title": "Provisional Council Meeting",
+  "ic_dates": [
+   "1924-02-25"
+  ]
+ },
+ "1427277209671962675": {
+  "title": "The Trial of Yuriko Okamura",
+  "ic_dates": [
+   "1924-12-10"
+  ]
+ },
+ "1427412564324913202": {
+  "title": "Shogun's Study",
+  "ic_dates": [
+   "1924-12-10"
+  ]
+ },
+ "1427564100149444709": {
+  "title": "Undisclosed Execution Ground",
+  "ic_dates": [
+   "1924-12-11"
+  ]
+ },
+ "1427750826096595025": {
+  "title": "Griffon Hall",
+  "ic_dates": [
+   "1925-11-13"
+  ],
+  "speakers": {
+   "_": "Archer Maine",
+   "ELWOOD": "George Elwood",
+   "ARCHER": "Archer Maine",
+   "GRAY": "Elias Gray",
+   "SNIPES": "Gabriel Snipes"
+  }
+ },
+ "1427773599045124280": {
+  "title": "Shogun's Quarters",
+  "ic_dates": [
+   "1925-12-27"
+  ]
+ },
+ "1428086991530102925": {
+  "skip": true,
+  "note": "Elysian Regional Assembly: Delvin Conference: removed, Kirin, 7 Dec 2026"
+ },
+ "1428113476961698023": {
+  "skip": true,
+  "note": "Beining, Guandong: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1428123104059723927": {
+  "skip": true,
+  "note": "The High Directorate Assembly: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1429562208022433822": {
+  "title": "Guandong-Furan Summit"
+ },
+ "1429582812503347210": {
+  "skip": true,
+  "note": "Tōhara Conference: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1429592594123329626": {
+  "title": "Protectorate Palace, Nexus",
+  "ic_dates": [
+   "1926-03-08"
+  ]
+ },
+ "1429930468492578816": {
+  "skip": true,
+  "note": "The Interrogation in Eshkarot: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1431060899673804974": {
+  "skip": true,
+  "note": "Szerencsehely, Turulia: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1431379852224626760": {
+  "title": "Marakaya Meeting"
+ },
+ "1431392299568463902": {
+  "title": "3rd Tripartite Conference",
+  "ic_dates": [
+   "1926-05-17"
+  ]
+ },
+ "1431670612467908689": {
+  "title": "Nichirin-E.S.U Meeting",
+  "ic_dates": [
+   "1926-03-20"
+  ]
+ },
+ "1431688400045605026": {
+  "skip": true,
+  "note": "Beining Peace Talks: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1431693251496378468": {
+  "title": "Aschengel",
+  "ic_dates": [
+   "1926-04-17"
+  ]
+ },
+ "1431780050855923814": {
+  "skip": true,
+  "note": "Cahaya-Shivon Summit: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1432838006980612167": {
+  "title": "Outskirts of Aquilla",
+  "ic_dates": [
+   "1922-01-05"
+  ]
+ },
+ "1433584264342933657": {
+  "title": "1st ACP Summit"
+ },
+ "1435437781794160682": {
+  "skip": true,
+  "note": "The Nationale Hotline: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1437247452162953368": {
+  "title": "Lutèce Summit",
+  "ic_dates": [
+   "1926-12-29"
+  ]
+ },
+ "1437618935737614396": {
+  "title": "Nilad Summit",
+  "ic_dates": [
+   "1927-01-12"
+  ]
+ },
+ "1438351028859961374": {
+  "title": "Rēzayama Summit",
+  "ic_dates": [
+   "1927-02-10"
+  ]
+ },
+ "1444729528642441307": {
+  "title": "Pan-Aphirican Summit of Free Nations",
+  "ic_dates": [
+   "1927-10-15"
+  ]
+ },
+ "1446586149618450453": {
+  "title": "4th Quadripartite Conference",
+  "ic_dates": [
+   "1927-12-28"
+  ]
+ },
+ "1446897355172479189": {
+  "skip": true,
+  "note": "E.S.U-Nordmark Berelstein Conference: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1446899635187748894": {
+  "title": "Rudania-Nordmark Berelstein Conference",
+  "ic_dates": [
+   "1928-01-07"
+  ]
+ },
+ "1446922807836409866": {
+  "title": "Nordmarker Government Berelstein Meeting",
+  "ic_dates": [
+   "1928-01-08"
+  ]
+ },
+ "1447245288866713650": {
+  "title": "The Hyperborea Talks I",
+  "ic_dates": [
+   "1928-01-03"
+  ]
+ },
+ "1447416677787766958": {
+  "title": "Prosperous Coast-Nordmarker Berelstein Meeting",
+  "ic_dates": [
+   "1928-01-13"
+  ]
+ },
+ "1449180415720947793": {
+  "title": "Treaty of Kiew",
+  "ic_dates": [
+   "1928-02-18"
+  ]
+ },
+ "1449768369950687232": {
+  "title": "The Hyperborea Talks II",
+  "ic_dates": [
+   "1928-02-03"
+  ]
+ },
+ "1451594757473308882": {
+  "skip": true,
+  "note": "2nd Tōhara Conference: removed (pre-drama, not E.S.U./Nichirin), Kirin, 7 Dec 2026"
+ },
+ "1452071543130689717": {
+  "title": "A Stormy Encounter"
+ },
+ "1454948342046916803": {
+  "title": "Rudania-E.S.U Meeting",
+  "ic_dates": [
+   "1928-06-07"
+  ]
+ },
+ "1457037979792048158": {
+  "title": "SEELE I: After the Knowledge, What Forgiveness"
+ },
+ "1461483434181656678": {
+  "title": "An Unexpected Meeting",
+  "ic_dates": [
+   "1928-09"
+  ]
+ },
+ "1462687157880754420": {
+  "title": "Daedalus I: An Invisible War"
+ },
+ "1463765295750451332": {
+  "title": "George Elwood: Under Pressure"
+ },
+ "1465040862068342845": {
+  "title": "The E.S.U-Askurias Summit"
+ },
+ "1465879455871271004": {
+  "title": "The Danube Conference",
+  "ic_dates": [
+   "1928-12"
+  ]
+ },
+ "1468405450641903780": {
+  "title": "Rosa Industries [...and Subsidiaries] & Turulia"
+ },
+ "1468518295060611186": {
+  "title": "Ambarino Meeting"
+ },
+ "1473219445395816468": {
+  "title": "Icarus-Turulia Meeting",
+  "ic_dates": [
+   "1929-05-23"
+  ]
+ },
+ "1481584523086135436": {
+  "title": "Turulian Invasion of Slytlia: Peace Talks"
+ },
+ "1481745155860987904": {
+  "skip": true,
+  "note": "Nichirian-Polabiny Technical Consultations: removed, Kirin, 7 Dec 2026 (the nation is no longer on the map)"
+ },
+ "1482334568026607826": {
+  "title": "SEELE II: The Four-Headed Dragon"
+ },
+ "1483160278899232869": {
+  "title": "Tugend General Army & Rosa Industries"
+ },
+ "1483938786445623517": {
+  "title": "E.S.U-Sylesyjo Summit"
+ },
+ "1483967123314184422": {
+  "title": "Shivon-Varahmehr Summit"
+ },
+ "1488228406058291280": {
+  "title": "Binkowicz's Interrogation"
+ },
+ "1489873410061504643": {
+  "title": "The First Radagorsk Conference"
+ },
+ "1490145011692601514": {
+  "title": "Kakugi I"
+ },
+ "1490802191840186528": {
+  "title": "VARAHMEHR: The Southern Question"
+ },
+ "1493356553615441930": {
+  "title": "AMBITION"
+ },
+ "1493582356408434728": {
+  "title": "Kakugi II"
+ },
+ "1493686056242118817": {
+  "title": "Trial of the Directorate"
+ },
+ "1495405442623471727": {
+  "title": "The Interview"
+ },
+ "1495452584994017350": {
+  "title": "1st Conference of Alemannian Nations"
+ },
+ "1496298868181041234": {
+  "title": "Shivo-Turulian Summit"
+ },
+ "1496608256947261550": {
+  "title": "An Encounter in the Desert"
+ },
+ "1498087672428761240": {
+  "title": "A Terrible Time for Company"
+ },
+ "1498113010806558932": {
+  "title": "Peacekeepers"
+ },
+ "1498792730934120478": {
+  "title": "Embers"
+ },
+ "1499119742886350914": {
+  "title": "Out for Blood"
+ },
+ "1501331087329198150": {
+  "title": "A Cabin in the Woods"
+ },
+ "1501352827342033078": {
+  "title": "SEELE III: Dead Reckoning"
+ },
+ "1501506864733753364": {
+  "title": "Kakugi III"
+ },
+ "1501684603990183949": {
+  "title": "MAJESTY I: Eyes on the Prize"
+ },
+ "1502904198193352847": {
+  "title": "FRIENDS"
+ },
+ "1503111104446988438": {
+  "title": "The Politburo I",
+  "ic_dates": [
+   "1930-07-26"
+  ]
+ },
+ "1505942650300141598": {
+  "title": "The Exchange of Igo Scetsak",
+  "ic_dates": [
+   "1930-09"
+  ]
+ },
+ "1506062637325226034": {
+  "title": "The Second Turulian War: Peace Talks"
+ },
+ "1507651707453182003": {
+  "title": "MAJESTY II: When Heavens Divide"
+ },
+ "1508768663485026376": {
+  "title": "Dry Season",
+  "ic_dates": [
+   "1930-11-09"
+  ]
+ },
+ "1513978526011883782": {
+  "title": "Shamal"
+ },
+ "1516894733392285696": {
+  "title": "Fifth Pentapartite Conference"
+ },
+ "1518694842727923713": {
+  "title": "2nd Conference of Alemannian Nations"
+ },
+ "1519071670067920966": {
+  "title": "Shogunate Delegation to Perovska, Aktau and Kyakhta",
+  "ic_dates": [
+   "1931-05"
+  ]
+ },
+ "1523328303413334076": {
+  "title": "POINT OF NO RETURN: 1931"
+ },
+ "1526223568734523595": {
+  "title": "POINT OF NO RETURN: 1932"
+ },
+ "1528104469915635893": {
+  "title": "POINT OF NO RETURN: Confrontation"
+ },
+ "1529594052880760873": {
+  "title": "Alemannian-Elysian Summit"
+ },
+ "1532523952113451068": {
+  "title": "The First Concord of Nabataea",
+  "ic_dates": [
+   "1933-04-25"
+  ]
+ },
+ "1537166459212538017": {
+  "title": "The Plowshare Talks"
+ },
+ "1541172188877692989": {
+  "skip": true,
+  "note": "Recolottan-Elysian Talks: removed, Kirin, 7 Dec 2026 (the nation is no longer on the map)"
+ },
+ "1542160886687338516": {
+  "title": "An Audience with the King",
+  "ic_dates": [
+   "1934-04-20"
+  ]
+ },
+ "1544871243646509056": {
+  "title": "Daedalus II: The Conspiracy of the Ages"
+ },
+ "1549532876993863711": {
+  "title": "Government Meeting, Delvin"
+ },
+ "1552803180541382850": {
+  "title": "Soldiers Defying Borders",
+  "ic_dates": [
+   "1934-11"
+  ]
+ },
+ "1559638507851620458": {
+  "title": "The Politburo II",
+  "ic_dates": [
+   "1935-01-05"
+  ]
+ },
+ "1567928035523563621": {
+  "title": "Meeting of the Three",
+  "ic_dates": [
+   "1935-07-16"
+  ]
+ },
+ "1573408231647350844": {
+  "title": "The Greyholm Summit",
+  "ic_dates": [
+   "1935-01-07"
+  ]
+ }
+}

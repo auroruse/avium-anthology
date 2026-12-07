@@ -105,7 +105,7 @@ Gendo Takahashi: Your Kagemusha detachment at Satsuno harbor has tripled since S
 
 Hideaki Katsuragi: Mm.
 
-Gendo Takahashi: Every major port of entry on the northern coast. Rail termini here, in Kazehana, and in Mizuhara. Expanded signals intelligence at the relay stations in Kabagishi and Ayanami.
+Gendo Takahashi: Every major port of entry on the northern coast. Rail termini here, in Genkai, and in Mizuhara. Expanded signals intelligence at the relay stations in Kabagishi and Ayanami.
 
 Hideaki Katsuragi: The Shogun asked me to make it difficult for foreign operatives to move freely on Nichirian soil. I'm making it difficult.
 

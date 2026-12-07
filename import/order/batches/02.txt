@@ -1,0 +1,12 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e01-air-on-the-g-string.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e02-the-end-of-midsummer.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e03-false-regeneration.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e04-barefoot-in-the-park.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e05-thanatos.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e06-borderline-case.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e07-good-or-dont-be.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e08-a-step-forward-into-terror.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e09-normal-blood.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e10-komm-susser-tod.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e11-splitting-of-the-breast.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/nichirin/s2e12-escape-to-the-beginning.md

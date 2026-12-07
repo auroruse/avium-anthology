@@ -9,7 +9,6 @@ ic_dates: ["1928-05-13"]
 set_from: "1928-05-13"
 set_to: "1928-05-13"
 tags: ["Certified Cinema"]
-banner: "/media/in-my-beginning-is-my-end/s1e02-not-known-because-not-looked-for/banner.webp"
 cast: ["Suiren Makinami", "Akane Shikinami-Hoffmann"]
 words: 1558
 discord: "1453744002342977586"
@@ -193,4 +192,4 @@ She should practice, which is what she'd come here for, ostensibly, but her body
 
 Akane pulled herself out of the pool. Water streamed off her body, pooling on the tile. She stood there dripping, looking at the empty lane where Makinami had been.
 
-## [TO BE CONTINUED](https://discord.com/channels/1044699897103929394/1453843105861337230/1453843105861337230)
+## TO BE CONTINUED

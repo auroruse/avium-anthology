@@ -1,3 +1,4 @@
 name: "Clair de Lune"
+kind: side
 cloth: "#b9bccb"
 spine: { face: caslon, ink: "#2b2f4a", italic: true }

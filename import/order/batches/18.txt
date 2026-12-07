@@ -1,0 +1,14 @@
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e01-mother-are-you-listening.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e03-baptism-of-ice.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/akane-shikinami-hoffmann/s1e06-schwanengesang.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/archer-maine/s1e01-under-the-north-star.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/archer-maine/s1e02-the-unknown-soldier.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/archer-maine/s1e03-who-murdered-mrs-skrof.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/archer-maine/s1e04-comet-in-moominland.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/archer-maine/s1e05-tales-of-ensign-aalto.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/arlbern-1926/s1e01-a-moveable-feast.md
+/Users/zli/Documents/NICHIRIN/Programs/Avium Anthology/src/content/episodes/arlbern-1926/s1e02-for-the-love-of-the-game.md

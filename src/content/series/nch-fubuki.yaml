@@ -1,3 +1,4 @@
 name: "NCH Fubuki"
-cloth: "#cfd5d8"
-spine: { face: mono, ink: "#1d2f52", caps: true }
+kind: backstory
+cloth: "#f3f3f1"
+spine: { face: grotesk, ink: "#1b2d5a", caps: true, track: 0.06 }

@@ -12,7 +12,7 @@ words: 1748
 discord: "1436109944590958723"
 ---
 
-** *The following is a record of a diary discovered near Camp Quebec, a labour camp operated by the former USE government.* **
+***The following is a record of a diary discovered near Camp Quebec, a labour camp operated by the former USE government.***
 
 ## Entry 1:
 To whoever finds this, it means I'm finally free. Whether it be release from this prison camp by more kindhearted people, or the sweet release of death, is ultimately of no consequence.
@@ -46,7 +46,7 @@ They've started executing people.
 There's no telling if I'll survive long.
 
 ## Entry 5:
-** *The entry is nothing but two pages filled with a single sentence scrawled frantically all over:* **
+***The entry is nothing but two pages filled with a single sentence scrawled frantically all over:***
 
 REMEMBER WHAT YOU PROMISED HER
 

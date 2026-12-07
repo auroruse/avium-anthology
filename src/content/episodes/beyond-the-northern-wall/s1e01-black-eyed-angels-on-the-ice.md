@@ -9,7 +9,6 @@ ic_dates: ["1927-07-15", "1927-07-16", "1927-07-17", "1927-07-19", "1927-07-21",
 set_from: "1927-07-15"
 set_to: "1927-08-01"
 tags: ["Certified Cinema", "PG-16", "Story of the Week"]
-banner: "/media/beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice/banner.webp"
 cast: ["Masashi Miyamoto", "Akane Shikinami-Hoffmann", "Suiren Makinami", "Captain"]
 words: 5582
 discord: "1442248957458649228"
@@ -964,7 +963,5 @@ She'd come out alive, but something had been left behind on the ice, or maybe no
 [PART I END]
 
 Beyond the Northern Wall | I. Black-Eyed Angels on the Ice
-
-Read from the top: https://discord.com/channels/1044699897103929394/1442248957458649228/1442248957458649228
 
 Beyond the Northern Wall | S1E1: Black-Eyed Angels on the Ice

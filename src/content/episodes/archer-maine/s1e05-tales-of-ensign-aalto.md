@@ -19,7 +19,7 @@ discord: "1460587650439315540"
 
 *A black staff car bearing the Eye of Providence drove calmly through the streets of Axiom, its concrete spires and skyscrapers rising high into the sky, the flags and banners of the Unity State lining the avenues. In the backseat were two figures. The Supreme Protector and his son.*
 
-*They'd set off for this journey a day ago from Nexus. Archer had received a phonecall during a staff meeting regarding the Unity State's accession into the Elyrian Doctrine.*
+*They'd set off for this journey a day ago from Nexus. Archer had received a phonecall during a staff meeting regarding the Unity State's accession into the Elysian Doctrine.*
 *It was about his father, he'd become gravely ill and there was no guarantee on how long he had left.*
 
 *Archer, despite the tumoltous relationship with his father, set off for Axiom immediately, with Konrad along with him. All throughout the trip, he'd stayed practically completely quiet. Konrad didn't know if it was smart to disturb his thinking, especially at a time like this.*

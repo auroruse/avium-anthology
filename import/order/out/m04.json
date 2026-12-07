@@ -1,0 +1,318 @@
+{
+  "batch": 4,
+  "episodes": [
+    {
+      "id": "meetings/nichirian-polabiny-technical-consultations",
+      "about": "Nichirin's Minister of Economy, Trade and Industry Kishibe Toda hosts Polabiny's Transport Minister Ludvík Kovář over gyokuro and agrees that Nichirian firms will supply diesel engine components for Polabiny's Laurin locomotive program. A joint venture is left optional until the supply deal works; Toda promises a proposal in three weeks and a signing before the year ends.",
+      "date_note": "",
+      "needs": [],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Nichirian engine components for Polabiny's locomotives (components mid-1930, full batch by autumn 1930), IP protections as the condition for any joint factory", "used_by": "unknown" },
+        { "what": "Toda alive and in command of his ministry, three months before he is killed in the SEELE headquarters assault", "used_by": "nichirin/s2e10-komm-susser-tod" }
+      ],
+      "after": "majesty/s1e03-ordinary-world",
+      "before": "",
+      "place_why": "Dated 28 October 1929, between Ordinary World (21 October) and Friends of Mine (5 November), and it leans on nothing in the main story.",
+      "tier": "optional",
+      "why": "A self-contained trade scene between Nichirin and a side nation; its only weight for the main story is that it is the one long scene of Toda alive before Kakugi II and Komm, Süsser Tod."
+    },
+    {
+      "id": "meetings/e-s-u-sidanya-summit",
+      "about": "Elias Gray, Archer Maine and General Arianne Malloran receive Sidanya's Foreign Minister Drusilan Ingrad in Nexus, and Ingrad signs the E.S.U. Treaty of Mutual Assistance. He asks whether Elysia would help suppress a revolution and Maine promises they will be first on the scene; Malloran presses him to crack down on the Nationalists early and Maine cuts her off.",
+      "date_note": "The header gives 15 November 1929, which sharpens the 'set in' of 1929-11. Ingrad mentions a Senatorial election on the 24th.",
+      "needs": [
+        { "what": "Who Archer Maine and Arianne Malloran are (the Supreme Protector and the Minister of Defense)", "from": "archer-maine/s1e01-under-the-north-star", "hard": false, "where": "the introductions in Maine's office" },
+        { "what": "The Genosan invasion of the Thorne that unsettled Sidanya", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": false, "where": "Ingrad: 'The Genosan war greatly unsettled us'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Sidanya signs the full Treaty of Mutual Assistance with Elysia, with Maine's promise of Elysian help against an internal revolt", "used_by": "meetings/the-first-radagorsk-conference" },
+        { "what": "The Nationalist Party and Chairman Scetsak as a coup threat to the Triarchs; this is the revolt that collapses on 15 January 1930", "used_by": "meetings/kakugi-i" }
+      ],
+      "after": "e-s-u/s1e02-thats-life",
+      "before": "meetings/the-first-radagorsk-conference",
+      "place_why": "Same date as That's Life (15 November 1929), and it must come before the Sidanyan civil war is reported in Kakugi I and before Radagorsk where Elysian troops are already in Sidanya.",
+      "tier": "optional",
+      "why": "A treaty signing with a side nation; the main story only meets its consequences later, through Kakugi I and Radagorsk."
+    },
+    {
+      "id": "meetings/seele-ii-the-four-headed-dragon",
+      "about": "Katsuragi and Takahashi receive four SEELE theatre leads (Uzume, Futsunushi, Yachimata, Takemikazuchi) in the headquarters and lay out three pieces of intelligence: Rosa Industries as the smuggler behind the Thornean false flag, two matching car bombs (Gyula, Elwood), and Cassandra Conway as the masked leader of Icarus and MAJESTY. He assigns each a task, and admits to Takahashi that he will tell the Shogun only afterwards.",
+      "date_note": "The header gives 10 November 1929. Katsuragi says the Blue Moon operation was 'this past August', which does not fit blue-moon/s1e02 set in August 1928 (see notes).",
+      "needs": [
+        { "what": "What SEELE is, the chamber and its three pillars, and who Katsuragi, Takahashi and Shinazugawa are", "from": "meetings/seele-i-after-the-knowledge-what-forgiveness", "hard": true, "where": "'The chamber's geometry was built for three'; 'Doctor Shinazugawa sends her regards'" },
+        { "what": "The Thornean false-flag attack, the Icarus PMC, Gyula's killing and the Rozai peace conference", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": true, "where": "'Gyula, killed by car bomb en route to the Rozai peace conference'; 'Kaminiski identified the leader of the PMC'" },
+        { "what": "What MAJESTY is and why the Supreme Protector named it publicly", "from": "majesty/s1e01-invisible", "hard": true, "where": "'the organization known to us as MAJESTY is led by Cassandra Conway'" },
+        { "what": "The car bomb outside the Elysian embassy that nearly killed Elwood in November 1928", "from": "george-elwood/s1e07-who-will-love-aladdin-sane", "hard": false, "where": "'Elwood, nearly killed by car bomb outside the Elysian embassy November of last year'" },
+        { "what": "The SEELE operation against Blue Moon and the man in the dressing room", "from": "blue-moon/s1e02-fly-me-to-selene", "hard": false, "where": "'During our operation against Blue Moon this past August, a third man was present'" }
+      ],
+      "gives_away": [
+        { "what": "Cassandra Conway, a former Elysian Office of Naval Intelligence agent who faked her death, leads MAJESTY and is the white-masked woman who runs Icarus", "of": "majesty" },
+        { "what": "Gyula was killed by a car bomb on the way to the Rozai peace conference, with the same signature as the Elwood bomb", "of": "meetings/genosan-invasion-of-the-thorne-peace-talks" }
+      ],
+      "sets_up": [
+        { "what": "Yachimata is told to keep the incoming Genosan head of state Kaminiski alive; the next time Takemikazuchi speaks of him, Kaminiski is dead and he credits Yachimata", "used_by": "meetings/an-encounter-in-the-desert" },
+        { "what": "Takemikazuchi is put to watching the Elysian fleet off Shivon, and is still in the Nabataean desert when the MAJESTY base falls", "used_by": "meetings/an-encounter-in-the-desert" },
+        { "what": "Katsuragi runs SEELE operations behind the Shogun and tells him only afterwards ('He will.' 'After.'); Takahashi warns him the leash exists because he needs one", "used_by": "meetings/kakugi-ii" },
+        { "what": "Kaji Yanagawa, the Kyowa University researcher who was in Blue Moon's dressing room, is put under surveillance", "used_by": "unknown" },
+        { "what": "Uzume to map Rosa's finances through Guandong's banks; Futsunushi on standby in the Hadean Sea; Yachimata to get the Icarus interrogation transcripts and Rosa's records", "used_by": "unknown" }
+      ],
+      "after": "majesty/s1e04-friends-of-mine",
+      "before": "",
+      "place_why": "Dated 10 November 1929, after the Genosan peace talks (27 October) and SEELE I it continues; Friends of Mine (5 November) is the nearest listed entry before it.",
+      "tier": "recommended",
+      "why": "It is the room where SEELE's off-the-books operations and Conway's identity are set, which Kakugi II and the Nichirin episodes of early 1930 then treat as background."
+    },
+    {
+      "id": "meetings/shivon-varahmehr-summit",
+      "about": "Varahmehr's Vazir-e Azam Nozar Shariati receives Shivon's Foreign Minister Shlomi Meyer in Nourabad over tea. They agree in principle a treaty of mutual security guarantees with economic cooperation (Shivon gets discounts on Varahmehr's oil) and a Shivonite cultural centre in the capital, all subject to the Assembly's ratification.",
+      "date_note": "",
+      "needs": [
+        { "what": "Shivon under Binkowicz, 'our dark past', and the Golden Legion and KUA escort", "from": "god-and-shivon/s1e03-nationalist-heart", "hard": false, "where": "Meyer: 'given our... dark past'; the KUA agents and Golden Legionnaires at his back" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "A Shivon-Varahmehr treaty of security and trade, put to Varahmehr's Assembly within the week; the cultural centre in Nourabad", "used_by": "varahmehr/s1e01-thirty-three-to-twenty-four" },
+        { "what": "Shlomi Meyer as Binkowicz's foreign minister; by spring 1930 he is the Shivonite Socialist Union's leader whom Shneerson wants brought home in chains", "used_by": "meetings/out-for-blood" }
+      ],
+      "after": "e-s-u-one-offs/wish-you-were-here-hot-air-for-a-cool-breeze",
+      "before": "hesam-pakdel/s1e01-the-letter-on-the-desk",
+      "place_why": "It opens the Varahmehr side series (Hesam Pakdel, The Southern Question, VARAHMEHR) that start in December 1929, so it sits directly before them; I am guessing that Thirty-Three to Twenty-Four (13 December) is the ratification vote.",
+      "tier": "optional",
+      "why": "A treaty between two side nations; the main story touches it only through Operation Monsoon and Shamal, where Shivon and Varahmehr sit at the table together."
+    },
+    {
+      "id": "meetings/tugend-general-army-rosa-industries",
+      "about": "E.S.U. Special Agent Kurotowa, posing as an arms salesman, is met at Port Neu-Komicragen by Daniel Derfflinger of the Tugend General Army, blindfolded and taken by fishing boat to an island meeting place, Unit 160. The text stops when the blindfold comes off.",
+      "date_note": "",
+      "needs": [
+        { "what": "Who Kurotowa is and why he is undercover", "from": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues", "hard": true, "where": "'The salesperson, I assume?'; 'I assume you're a friend of the general?'" },
+        { "what": "Rosa Industries and its cubical rose logo as the MAJESTY front company", "from": "meetings/seele-ii-the-four-headed-dragon", "hard": false, "where": "'That all too familiar cubical rose'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "Kurotowa's penetration of the Tugend General Army (Ponurvia) through a Rosa Industries contact; nothing is decided in the text", "used_by": "unknown" }
+      ],
+      "after": "e-s-u/s1e03-from-now-on-a-couple-pennies-to-my-name",
+      "before": "e-s-u/s1e04-heaven-knows-im-miserable-now",
+      "place_why": "Dated 6 December 1929, a few days before From Now On (10 December), and it needs Kurotowa's own episode and the Rosa material in SEELE II first.",
+      "tier": "optional",
+      "why": "A 392-word fragment that ends before anything is said; it touches the main story only through the Rosa Industries thread."
+    },
+    {
+      "id": "war-room/operation-midnight-lightning",
+      "about": "With Binkowicz in custody, the Elysian 2nd Ranger Regiment and General Moshe Cohen's Shivonite army (two infantry divisions, a mechanized division, the Golden Legion) assault MAJESTY's desert base. Dice give the Elysians a failed bombardment but a breakthrough, one B-26 Scimitar escapes with senior staff, and the base surrenders; Eric D'Angelo lands afterward and takes only the senior prisoners.",
+      "date_note": "The 'set in' is only 1930. The text puts it after Binkowicz's arrest (23 January 1930) and 'months of staging', so no earlier than spring 1930; An Encounter in the Desert then shows Katsuragi already jailed (nichirin/s2e12, February 1930).",
+      "needs": [
+        { "what": "Binkowicz's arrest and extradition, and the Elysian expeditionary force in Shivon", "from": "meetings/binkowiczs-interrogation", "hard": true, "where": "'With Thomas Binkowicz in their custody, the Elysians move to eliminate the last pockets of major resistance of MAJESTY'" },
+        { "what": "What MAJESTY is", "from": "majesty/s1e01-invisible", "hard": true, "where": "'the last pockets of major resistance of MAJESTY'" }
+      ],
+      "gives_away": [
+        { "what": "The MAJESTY desert base in Shivon falls, with some leadership escaping by air and the senior staff taken for Elysian interrogation", "of": "majesty" }
+      ],
+      "sets_up": [
+        { "what": "The fallen base, the Scimitar's escape and D'Angelo's interrogation of the high-ranking prisoners are watched by Takemikazuchi from the oasis", "used_by": "meetings/an-encounter-in-the-desert" }
+      ],
+      "after": "nichirin/s3e04-bodysnatchers",
+      "before": "meetings/shivo-genosan-summit",
+      "place_why": "It opens the spring 1930 Shivon run (this, the Genosan summit, the desert encounter, Out for Blood) that leads straight into Shneerson, and it must follow Binkowicz's interrogation.",
+      "tier": "recommended",
+      "why": "It ends the MAJESTY-in-Shivon thread the Elysian stories carry, but the main story does not hang on how the base fell."
+    },
+    {
+      "id": "meetings/ambition",
+      "about": "A one-line stub: 'A meeting with the Head of the KUA, and Supreme Director Mendel Shneerson...' with no scene after it.",
+      "date_note": "Nothing beyond 'Supreme Director' to date it; Shneerson holds that title after Binkowicz's arrest (January 1930).",
+      "needs": [],
+      "gives_away": [],
+      "sets_up": [],
+      "after": "meetings/out-for-blood",
+      "before": "shneerson/s1e01-the-storm-approaches",
+      "place_why": "If it is kept at all, it reads as a title card for the Shneerson series, so it sits right before The Storm Approaches.",
+      "tier": "optional",
+      "why": "Thirteen words and no scene; I would leave it out of the order."
+    },
+    {
+      "id": "meetings/shivo-genosan-summit",
+      "about": "Shneerson (Supreme Director of Shivon) meets Genosa's new leader Marcell Gyula in Szarzatony over wine and agrees a non-aggression pact and a trade deal (Shivon's metals from its colony for Genosan lumber). In private he advises Gyula to fight any future war without firing a shot, by cunning and opportunism; Gyula rolls his eyes, and Shneerson pulls his hand toward the cameras at the handshake.",
+      "date_note": "The 'set in' is only 1930. The text shows Marcell's father dead and his predecessor (Kaminiski) gone, so it is after Kaminiski's death; An Encounter in the Desert has Cohen say the Director is away at this summit, so it falls just after the MAJESTY base falls.",
+      "needs": [
+        { "what": "Gyula's father and Kaminiski both dead, and why the Genosan leadership turned over", "from": "meetings/seele-ii-the-four-headed-dragon", "hard": false, "where": "'Condolences to your father'; 'the same mistake as your predecessor'" },
+        { "what": "Binkowicz's fall and Shneerson in his place", "from": "meetings/binkowiczs-interrogation", "hard": false, "where": "'We do not want to end up like your father... or like Binkowicz'" }
+      ],
+      "gives_away": [
+        { "what": "Marcell Gyula holds power in Genosa; Kaminiski is gone", "of": "unknown" }
+      ],
+      "sets_up": [
+        { "what": "A Shivon-Genosa non-aggression and trade pact, and Shneerson's 'war without firing a shot' advice to Gyula", "used_by": "meetings/the-second-genosan-war-peace-talks" }
+      ],
+      "after": "war-room/operation-midnight-lightning",
+      "before": "meetings/an-encounter-in-the-desert",
+      "place_why": "Cohen's line in the desert scene puts this summit just after the base falls, so the encounter should follow it.",
+      "tier": "optional",
+      "why": "A pact between two side nations; its link to the main story is Genosa's later war with Nichirin's allies, which is a guess on my part."
+    },
+    {
+      "id": "meetings/an-encounter-in-the-desert",
+      "about": "Takemikazuchi, stranded by the fall of the MAJESTY base with his reporting chain jailed, is found at an oasis by General Cohen, tells him the artillery missed for twenty minutes and takes a place on Shivon's payroll after a test. Under his mask he murmurs 'Nice work, Yachimata' when he learns Kaminiski is dead.",
+      "date_note": "Set 'in 1930'. It is after the base falls and after Katsuragi's jailing (February 1930), and during Shneerson's summit with Genosa's new leader.",
+      "needs": [
+        { "what": "Takemikazuchi, his task of watching the Elysian fleet, and that he reports to Katsuragi", "from": "meetings/seele-ii-the-four-headed-dragon", "hard": true, "where": "'The reporting chain ran to Katsuragi'; 'Nice work, Yachimata'" },
+        { "what": "The attack on the MAJESTY base that Takemikazuchi watched and Cohen led", "from": "war-room/operation-midnight-lightning", "hard": true, "where": "'I watched your artillery miss for twenty minutes before your infantry fixed the problem'" },
+        { "what": "Katsuragi in a cell", "from": "nichirin/s2e12-escape-to-the-beginning", "hard": true, "where": "'Katsuragi was in a cell'; 'The man I report to is in a prison cell on the other side of the world'" }
+      ],
+      "gives_away": [
+        { "what": "Katsuragi is imprisoned and his SEELE network is cut off", "of": "nichirin/s2e12-escape-to-the-beginning" },
+        { "what": "Kaminiski is dead and Genosa has a new leader", "of": "unknown" }
+      ],
+      "sets_up": [
+        { "what": "Takemikazuchi leaves SEELE's chain for Shivon's service after a test", "used_by": "meetings/out-for-blood" }
+      ],
+      "after": "meetings/shivo-genosan-summit",
+      "before": "meetings/out-for-blood",
+      "place_why": "It follows the base's fall and the summit Cohen mentions, and it is the scene that leads to Shneerson hiring Takemikazuchi.",
+      "tier": "optional",
+      "why": "One SEELE operative changes sides on a Shivonite subplot; I did not find a main-story episode that retells it, but SEELE III and Kakugi III (29 July 1930) may use it."
+    },
+    {
+      "id": "meetings/out-for-blood",
+      "about": "Supreme Director Shneerson briefs Takemikazuchi, who has passed his test, to seize Shlomi Meyer, leader of the Shivonite Socialist Union, in Prauvenberg, Arlbern, and blow up the headquarters with everyone in it. Takemikazuchi says the genocide allegations against the SDF's Baruch are true; Shneerson ignores that and says the motive is also personal.",
+      "date_note": "Set 'in 1930'; the SDF 'only formed fifteen days ago'. It precedes shneerson/s1e01 (July 1930), which opens with Takemikazuchi already sent.",
+      "needs": [
+        { "what": "How Takemikazuchi came into Shivon's service", "from": "meetings/an-encounter-in-the-desert", "hard": true, "where": "'you excelled in that test we set up for you, remember?'" },
+        { "what": "Shlomi Meyer as Shivon's former foreign minister", "from": "meetings/shivon-varahmehr-summit", "hard": false, "where": "'the leader of the SSU, Shlomi Meyer'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "The mission to capture Meyer alive and destroy the SSU headquarters in Prauvenberg", "used_by": "shneerson/s1e01-the-storm-approaches" }
+      ],
+      "after": "meetings/an-encounter-in-the-desert",
+      "before": "shneerson/s1e01-the-storm-approaches",
+      "place_why": "The Storm Approaches opens with Takemikazuchi already dispatched on this mission and Shneerson brooding over Meyer.",
+      "tier": "optional",
+      "why": "It briefs a mission inside the Shneerson side series and does not touch the main story."
+    },
+    {
+      "id": "meetings/binkowiczs-interrogation",
+      "about": "In a Shivonite chophouse, Colonel George Elwood questions Thomas Binkowicz: a woman in white came to his house on 12 April 1928, gave him stolen schematics in exchange for a desert base about 80 km from Mohonon, and Joseph Krul was the point of contact. Elwood then arrests him in the Supreme Protector's name for extradition to Elysia and tapes the record.",
+      "date_note": "The header gives 23 January 1930 and the text agrees; Binkowicz dates MAJESTY's approach to 12 April 1928.",
+      "needs": [
+        { "what": "What MAJESTY is and the killings Binkowicz is accused of sheltering", "from": "majesty/s1e01-invisible", "hard": true, "where": "'a terrorist organization responsible for the killing of multiple government officials, Elysian and foreign'" },
+        { "what": "Elwood's wish for revenge on 'those that did this to him'", "from": "george-elwood/s1e10-how-many-times-does-an-angel-fall", "hard": false, "where": "'if he was ever to get revenge on those that did this to him'" },
+        { "what": "Who Binkowicz is and how Shivon came to host the base", "from": "binkowicz/s1e01-the-man-who-truly-hates", "hard": false, "where": "'Well, we finally meet'" }
+      ],
+      "gives_away": [
+        { "what": "Binkowicz and Krul are arrested and extradited to Elysia, leaving Shivon without its Director", "of": "resistance" }
+      ],
+      "sets_up": [
+        { "what": "Binkowicz in Elysian custody; the Shivonite leadership vacant", "used_by": "meetings/kakugi-i" },
+        { "what": "The MAJESTY desert base near Mohonon, which Elysia and Shivon storm", "used_by": "war-room/operation-midnight-lightning" }
+      ],
+      "after": "nichirin/s2e08-a-step-forward-into-terror",
+      "before": "nichirin/s2e09-normal-blood",
+      "place_why": "Dated 23 January 1930, a fortnight into the January run, and it is the arrest that Kakugi I and Midnight Lightning treat as known.",
+      "tier": "recommended",
+      "why": "It is where Binkowicz's role and the base's location come out, and the cabinet and the war room both take it for granted afterwards."
+    },
+    {
+      "id": "meetings/kakugi-i",
+      "about": "Shogun Miyamoto's full cabinet meets in the Chamber of High Ordinance in the first session since Makinami's wounding. Kamiya, Shiraishi and Ogasawara attack Katsuragi's sealed autopsies and widened mandate (Saionji defends it); the ministers then review Binkowicz's arrest, the Sidanyan civil war, Operation Bullshark, Rudanian posturing, Ymiria's colonial literacy program and the Arunyan canal.",
+      "date_note": "The header gives 13:00, 5 February 1930, two days before the SEELE headquarters assault.",
+      "needs": [
+        { "what": "Chief of Staff Otonashi killed and Makinami wounded on 1 January", "from": "nichirin/s2e05-thanatos", "hard": true, "where": "'Chief of Staff Otonashi was killed on January 1st. Marshal-Admiral Makinami was wounded.'" },
+        { "what": "The two men dropping dead outside Shiratsuki and Katsuragi's expanded authority", "from": "nichirin/s2e08-a-step-forward-into-terror", "hard": false, "where": "'Two men drop dead outside of Shiratsuki, simultaneously'" },
+        { "what": "Binkowicz's arrest by Elysia", "from": "meetings/binkowiczs-interrogation", "hard": false, "where": "'Binkowicz arrested. Shivon leadership vacant.'" },
+        { "what": "Sidanya's nationalist rebellion and Elysian backing for its government", "from": "meetings/e-s-u-sidanya-summit", "hard": false, "where": "'Sidanyan Nationalist rebellion, collapsed January 15th'" }
+      ],
+      "gives_away": [
+        { "what": "Otonashi's death on 1 January and Makinami's wound", "of": "nichirin/s2e05-thanatos" }
+      ],
+      "sets_up": [
+        { "what": "Katsuragi's expanded mandate is questioned by Justice, Health and Interior, to be reviewed after the assault", "used_by": "meetings/kakugi-ii" },
+        { "what": "Miyagi to send a formal inquiry to Arverne through Pentapartite channels over Sidanya's canal incursion; Arverne does not answer", "used_by": "meetings/1st-conference-of-alemannian-nations" },
+        { "what": "Saionji's treaty assessment of the Pentapartite after Operation Bullshark; Toda's proposed customs treaty with Arunya", "used_by": "unknown" }
+      ],
+      "after": "nichirin/s2e09-normal-blood",
+      "before": "nichirin/s2e10-komm-susser-tod",
+      "place_why": "Dated 5 February 1930, two days before the headquarters assault of Komm, Süsser Tod, and it shows Toda alive at his last full cabinet meeting.",
+      "tier": "recommended",
+      "why": "It introduces the whole cabinet and the dispute over Katsuragi that Kakugi II, Nichirin series 2 and 3 and the later Kakugi sessions turn on; it loses no plot if skipped."
+    },
+    {
+      "id": "meetings/kakugi-ii",
+      "about": "In an emergency session after the armed assault on the SEELE headquarters, Kamiya accuses Katsuragi of having pulled his directors and theatre leads out the night before and left everyone else to die, including Minister Toda. Saionji withdraws his support for Katsuragi's mandate and Miyamoto convenes a review panel under Kamiya, while Katsuragi continues under observation.",
+      "date_note": "The header gives 8 February 1930. The text calls the assault 'yesterday' (7 February), while Komm, Süsser Tod is indexed 6 February.",
+      "needs": [
+        { "what": "The assault on the SEELE headquarters, Toda's death and Katsuragi's pre-emptive withdrawal", "from": "nichirin/s2e10-komm-susser-tod", "hard": true, "where": "'The subject is the armed assault on the SEELE Headquarters in Shiratsuki Ward yesterday'" },
+        { "what": "The earlier session where Katsuragi's mandate was defended", "from": "meetings/kakugi-i", "hard": false, "where": "'I supported the expanded mandate in January'; Toda's squid strips" }
+      ],
+      "gives_away": [
+        { "what": "Toda is dead, killed in the headquarters assault, and Katsuragi withdrew his own people the night before", "of": "nichirin/s2e10-komm-susser-tod" }
+      ],
+      "sets_up": [
+        { "what": "A cabinet review panel on Katsuragi (Kamiya chair, Saionji and Ogasawara members, two weeks to report) and Saionji's withdrawn support", "used_by": "nichirin/s2e12-escape-to-the-beginning" },
+        { "what": "Ogasawara and Makinami: the tea and the 'kiddo' friendship", "used_by": "unknown" }
+      ],
+      "after": "nichirin/s2e10-komm-susser-tod",
+      "before": "nichirin/s2e11-splitting-of-the-breast",
+      "place_why": "It reacts to the assault of Komm, Süsser Tod and the panel it creates is what produces the arraignment summons in Escape to the Beginning.",
+      "tier": "recommended",
+      "why": "It is the room where the cabinet turns on Katsuragi after Toda's death, which gives weight to the next two episodes but adds no plot."
+    },
+    {
+      "id": "meetings/1st-conference-of-alemannian-nations",
+      "about": "King Klaus II of Ymiria hosts Arlbern's Archduke Leopold IV and Nordmark's Chancellor Wagner in Akenau. They agree in principle an economic and political union with a mutual defense clause that acknowledges existing treaties (Akane's compatibility provision), intelligence-sharing against MAJESTY, ministries in Franmark and a name from Kriemhilt, the Akenauer Bund.",
+      "date_note": "The header gives 15 February 1930, the day after Beautiful World, as in the list.",
+      "needs": [
+        { "what": "Akane Shikinami-Hoffmann and Kriemhilt von Bismarck", "from": "nichirin/s2e12-escape-to-the-beginning", "hard": false, "where": "their banter, 'Fräulein Hoffmann', the High Alemannian" },
+        { "what": "The Mizuhara Pentapartite and its mutual defense clause", "from": "meetings/mizuhara-conference-24-june-1920", "hard": false, "where": "'Arlbern is a signatory of the Mizuhara Pentapartite'" },
+        { "what": "Sidanya's canal incursion into Arvernois land and the Pentapartite inquiry", "from": "meetings/kakugi-i", "hard": false, "where": "'attempted construction of a canal in sovereign Arvernois territory'" }
+      ],
+      "gives_away": [
+        { "what": "Cassandra Conway, ex-Elysian naval intelligence agent who faked her death, leads MAJESTY; she tried to blackmail the Shogunate over Hyperborean archaeological findings", "of": "beyond-the-northern-wall" },
+        { "what": "Emilie Langley was assassinated on Nichirian soil by MAJESTY", "of": "majesty/s1e05-goodnight-emilie" }
+      ],
+      "sets_up": [
+        { "what": "The Akenauer Bund: free travel and trade, mutual defense with a compatibility clause, shared intelligence, ministries in Franmark, a flag of three interlocked rings", "used_by": "meetings/2nd-conference-of-alemannian-nations" }
+      ],
+      "after": "nichirin/s3e01-beautiful-world",
+      "before": "nichirin/s3e02-life-in-a-glasshouse",
+      "place_why": "The existing placement is right: it is dated the day after Beautiful World and builds on Kakugi I's Arverne inquiry.",
+      "tier": "recommended",
+      "why": "It founds the Alemannian union that the 1931 conferences continue and it repeats the Pentapartite's briefing on MAJESTY, but the main story loses no plot without it."
+    },
+    {
+      "id": "meetings/the-first-radagorsk-conference",
+      "about": "In the Hall of Martyrs in Radagorsk, Orlov hosts the delegations of Elysia (Maine, Malloran), Sidanya (Ingrad, Sumil), the Thorne (Alardescu) and Gothidonia (the Chosen) to draft a charter for an international socialist alliance. Maine objects to the gaps on foreign policy, Alardescu to Article 5's mutual defense clause, which Orlov agrees to strike or make optional; Sumil asks for Thornean naval bases and everyone agrees to sign.",
+      "date_note": "The header gives 22 February 1930. The signing is promised for the next day and is not shown.",
+      "needs": [
+        { "what": "The E.S.U.-Sidanya treaty and the Elysian troops in Sidanya", "from": "meetings/e-s-u-sidanya-summit", "hard": false, "where": "'On the contrary, they've been a help maintaining order after the rebellion was put down'" },
+        { "what": "The Genosan invasion of the Thorne and its peace terms", "from": "meetings/genosan-invasion-of-the-thorne-peace-talks", "hard": false, "where": "Alardescu: 'Genosa's not keeping me up at night right now. They took a proper hiding'" }
+      ],
+      "gives_away": [],
+      "sets_up": [
+        { "what": "The Third Internationale: a socialist alliance with economic cooperation, optional mutual aid and Maine's soft-power plan (expos, observer status, aid to new socialist states)", "used_by": "unknown" },
+        { "what": "Sidanya's request for Thornean naval bases in Drobetava (and Raza Lunga) in exchange for bases at Grestopol and Morensk", "used_by": "unknown" },
+        { "what": "Gothidonia's Chosen, who names Igo Scetsak as a wanted traitor and an underground nationalist", "used_by": "meetings/the-exchange-of-igo-scetsak" }
+      ],
+      "after": "meetings/1st-conference-of-alemannian-nations",
+      "before": "",
+      "place_why": "It follows the Alemannian conference by a week, and Maine's presence with Malloran without Elwood fits after the E.S.U. series 1 run that already precedes it.",
+      "tier": "recommended",
+      "why": "It founds the socialist bloc Elysia joins, which later E.S.U. episodes probably take as given; I could not confirm that from the index alone."
+    }
+  ],
+  "notes": [
+    "Spring 1930 Shivon run: Operation Midnight Lightning, Shivo-Genosan Summit, An Encounter in the Desert, Out for Blood and AMBITION chain into each other and into shneerson/s1e01-the-storm-approaches, which opens with Takemikazuchi already sent after Meyer. Their 'set in' is only '1930' (estimated from posting dates); the Shneerson series is indexed 1930-07 while Shneerson is already Supreme Director in these meetings, so the Shneerson series dates are probably the later of the two.",
+    "Shlomi Meyer is Binkowicz's Foreign Minister in the 1 December 1929 Shivon-Varahmehr Summit, yet Out for Blood and shneerson/s1e01 describe him as the long-standing 'festering' leader of the Shivonite Socialist Union in Prauvenberg, Arlbern, and Shneerson's old friend. The text does not explain the defection between December 1929 and spring 1930.",
+    "Kakugi I calls the arrested Shivonite leader 'Joseph Binkowicz'; the interrogation (and the rest of the corpus) says Thomas Binkowicz, with Joseph Krul as his right-hand man.",
+    "SEELE II has Katsuragi tell Yachimata to keep Kaminiski alive; An Encounter in the Desert has Takemikazuchi say, once he learns Kaminiski is dead, 'Nice work, Yachimata'. The text implies she had a hand in his death without saying how.",
+    "SEELE II places the Blue Moon operation 'this past August' in a November 1929 meeting, but blue-moon/s1e02-fly-me-to-selene is indexed August 1928. One of the two dates is wrong; the Elwood car bomb 'November of last year' fits 1928.",
+    "Kakugi II says the SEELE headquarters assault was 'yesterday' (7 February); nichirin/s2e10-komm-susser-tod is indexed 6 February. Kakugi II should follow that episode and precede s2e11 (10 February).",
+    "Katsuragi's arrest is in nichirin/s2e12-escape-to-the-beginning (a review panel recommendation and arraignment summons), so An Encounter in the Desert, in which he is already 'in a cell', gives that away if read earlier.",
+    "meetings/ambition is a 13-word title card and meetings/tugend-general-army-rosa-industries stops when a blindfold is removed (392 words); both are fragments.",
+    "meetings/1st-conference-of-alemannian-nations is already in main-line.yaml after nichirin/s3e01-beautiful-world; my reading supports that placing. The Pentapartite briefing in it (Conway, Rosa's successor, Gyula, Langley, the Hyperborean blackmail) overlaps Katsuragi's briefing in SEELE II.",
+    "Dates not checked against the corpus beyond the batch: I read nichirin/s2e10-komm-susser-tod, s2e12-escape-to-the-beginning and shneerson/s1e01 only far enough to confirm the Toda assault, the arraignment of Katsuragi and the Takemikazuchi dispatch."
+  ]
+}

@@ -237,7 +237,7 @@ After dinner, she sat on the bed upstairs and took out a blank telegram form. Sh
 
 Masashi's telegrams went to the wrong people. The right people were silent, or imprisoned, or embedded in places that made this corridor look like a disagreement over tea. She took out the SSU organizational chart. Meyer's name was circled at the top. She wrote beneath it in her own shorthand:
 
-```
+```wire
 Alive. Location: Shivon. Timeline: TBD.
 ```
 
@@ -249,7 +249,7 @@ A prisoner has an address. An address can be found. Yachimata doesn't take days 
 
 Takemikazuchi sat in the passenger carriage, window seat, returning east as Adekunle Mensah. The crate in the freight car rocked with the train. At the next station, he bought a telegram form and wrote in a cipher Shneerson's intelligence chief would decode within the hour.
 
-```
+```wire
 SCHILLERSTRASSE COMPLETE. PERSONNEL ELIMINATED. TARGET ACQUIRED. RETURNING VIA SOUTHERN ROUTE.
 ```
 

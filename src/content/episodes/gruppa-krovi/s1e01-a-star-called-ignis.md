@@ -146,7 +146,7 @@ He slung the radiopack back, before turning towards the door next to him, one ha
 
 The handle turned slowly, the door creaking open enough for Kurotowa to peek through. A simple locker room, likely originally used by the warehouse employees. He opened the door further, enough for him to slip inside. There were worn metal lockers set up in four different rows, each with a small bench between them. His attention immediately shot to the olive green wooden boxes set up in front of the lockers. The size profile told him that they likely weren’t for weapons storage, but definitely something that required space. He inspected them closer, quietly reading the stenciled label on the top.
 
-```
+```label
 40kg nitroglycerin, sld. Rqst No.2257EL, M12
 ```
 
