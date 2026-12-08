@@ -27,7 +27,7 @@ const cast = [...counted.characters, ...counted.minor].map((p) => {
   const by = {};
   for (const [id, lines] of Object.entries(p.eps)) { const s = id.split('/')[0]; by[s] = (by[s] || 0) + lines; }
   const face = p.pictures[0] || p.face || (p.portrait ? p.portrait.replace(/portrait\.webp$/, 'portrait-480.webp') : null);
-  return { name: p.name, bracket: p.bracket, also: p.also, lines: p.lines, series: by, nation: p.nation || null, face, pics: p.pictures };
+  return { name: p.name, bracket: p.bracket, also: p.also, lines: p.lines, series: by, nation: p.nation || null, tier: p.tier || null, face, pics: p.pictures };
 });
 // A nation no episode names yet is called by its id, set as a name.
 const names = { ...Object.fromEntries(Object.keys(accounts).map((id) => [id, id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')])), ...Object.fromEntries(Object.entries(nations).map(([id, n]) => [id, n.name])) };
@@ -58,8 +58,8 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
     </div>
     <button class="where" id="ed-where" type="button" aria-expanded="false" aria-controls="ed-scenes" aria-label="Scenes"></button>
     <span class="ed-state" id="ed-state" role="status"></span>
-    <button type="button" class="tool live-only" id="live-hand" aria-pressed="false">Raise Hand</button>
-    <select class="live-only" id="live-then" aria-label="Ping On Post"></select>
+    <!-- A live session's own: Copy Link, Raise Hand, Leave Session and End Session, made by live.js. -->
+    <div class="live-acts live-only" id="live-acts"></div>
     <button type="button" class="tool primary" id="save">Save</button>
   </div>
 

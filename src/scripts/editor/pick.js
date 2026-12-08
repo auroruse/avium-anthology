@@ -3,7 +3,9 @@
 // pressed, a list in the editor's own look, with a search field where the list is long or asks for one. The <select> stays
 // in the page and keeps its value and its change event, so whatever reads or sets it goes on working.
 //   an option with data-top stands first, over a rule (New Series); one with data-none is only what the button says when
-//   nothing is chosen, and is not in the list.
+//   nothing is chosen, and is not in the list. Options in an <optgroup> stand under its label as a heading. An option with
+//   data-face is set with that picture before its words (an empty one, with the place of a picture), data-note is said small
+//   after them, and data-find is more to find it by than its words (a character's bracket and other names).
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
 const own = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
 let open = null;
@@ -39,12 +41,20 @@ export function dress(sel) {
     list.dataset.lenisPrevent = '';
     let at = -1, shown = [];
     const draw = () => {
-      const want = (find?.value || '').trim().toLowerCase(), hit = (o) => !want || o.textContent.toLowerCase().includes(want);
+      const want = (find?.value || '').trim().toLowerCase(), hit = (o) => !want || `${o.textContent} ${o.dataset.find || ''}`.toLowerCase().includes(want);
       const a = top.filter(hit), b = rest.filter(hit);
       shown = [...a, ...b];
       at = Math.max(0, shown.findIndex((o) => o.value === own.get.call(sel) && !want));
-      const row = (o) => { const r = el('button', { type: 'button', textContent: o.textContent }); r.setAttribute('role', 'option'); if (o.value === own.get.call(sel)) r.setAttribute('aria-selected', 'true'); r.onclick = () => pick(o); return r; };
-      items.replaceChildren(...[...a.map(row), a.length && b.length ? el('span', { className: 'sel-rule' }) : null, ...b.map(row), shown.length ? null : el('p', { className: 'sel-none', textContent: 'None' })].filter(Boolean));
+      const row = (o) => {
+        const r = el('button', { type: 'button' });
+        if (o.dataset.face == null) r.textContent = o.textContent;
+        else { r.className = 'faced'; r.append(o.dataset.face ? el('img', { src: o.dataset.face, alt: '', loading: 'lazy' }) : el('i'), el('span', { textContent: o.textContent }), ...(o.dataset.note ? [el('small', { textContent: o.dataset.note })] : [])); }
+        r.setAttribute('role', 'option'); if (o.value === own.get.call(sel)) r.setAttribute('aria-selected', 'true'); r.onclick = () => pick(o); return r;
+      };
+      // The rest stand under the headings of their groups, where they have them.
+      const under = []; let group = null;
+      for (const o of b) { const g = o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : ''; if (g !== group) { group = g; if (g) under.push(el('span', { className: 'sel-head', textContent: g })); } under.push(row(o)); }
+      items.replaceChildren(...[...a.map(row), a.length && b.length ? el('span', { className: 'sel-rule' }) : null, ...under, shown.length ? null : el('p', { className: 'sel-none', textContent: 'None' })].filter(Boolean));
       mark();
     };
     const mark = () => { [...items.querySelectorAll('button')].forEach((r, i) => { r.classList.toggle('on', i === at); if (i === at) r.scrollIntoView({ block: 'nearest' }); }); };

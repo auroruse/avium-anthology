@@ -104,7 +104,7 @@
 
 /* A live session: the beats posted so far stand above this writer's own, and the side shows who is here. */
 .beat { position: relative; }
-.beat-by { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; margin: 2.2em 0 0.9em; font: 500 12px/1.3 var(--ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); font-style: normal; }
+.beat-by { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; margin: 2.2em 0 0.9em; font: 500 13px/1.3 var(--ui); color: var(--text-3); font-style: normal; }
 .beat:first-child .beat-by { margin-top: 0; }
 .beat-tools { display: flex; gap: 6px; opacity: 0; }
 .beat:hover .beat-tools, .beat:focus-within .beat-tools { opacity: 1; }
@@ -115,22 +115,62 @@
 .live-title { display: grid; gap: 10px; }
 .live-title b { font: 400 20px/1.2 var(--read); }
 .live-sub { margin-top: 4px; color: var(--text-3); }
+/* Who is here: each writer's picture and name, then whether they host (a crown, in gold) or write, their flag and nation,
+   and what they are doing now; under that their cast, opened by its own row. */
 .live-here { display: grid; margin: 20px 0 14px; border-top: 1px solid var(--line); }
-.live-here li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.live-here .w-name { display: grid; gap: 2px; min-width: 0; }
-.live-here .w-name b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.live-here small { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.live-here .w-marks { grid-column: 1; min-height: 15px; font-size: 12px; color: var(--ignis); }
-.live-here .w-tools { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 6px; }
-.live-here .away .w-name b { color: var(--text-3); }
-.live-here .away .w-marks { color: var(--text-3); }
+.live-here li { display: grid; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.live-here .w-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.live-here .w-face { width: 40px; height: 40px; object-fit: cover; background: #1f2228; }
+.live-here .w-who { display: grid; gap: 4px; min-width: 0; }
+.live-here .w-who b { font: 500 15px/1.2 var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-here .w-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--text-2); }
+.live-here .w-role, .live-here .w-nation { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.live-here .w-role.host { color: #d9b45a; }
+.live-here .w-role svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.live-here .w-nation img { width: 20px; height: 13px; object-fit: cover; outline: 1px solid #ffffff1f; }
+.live-here .w-marks { font-size: 12px; color: var(--ignis); }
+.live-here .w-tools { display: flex; gap: 6px; }
+.live-here .away .w-who b, .live-here .away .w-marks { color: var(--text-3); }
+.live-here .away .w-face { opacity: 0.45; }
+.live-panel .w-more { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0; border: 0; font: 500 12px/1 var(--ui); color: var(--text-3); }
+.live-panel .w-more:hover { color: var(--text); }
+.live-panel .w-more small { font: inherit; color: var(--text-2); }
+.live-panel .w-more .caret { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-2px) rotate(45deg); }
+.live-panel .w-more[aria-expanded='true'] .caret { transform: translateY(1px) rotate(225deg); }
+.live-here .w-none { font-size: 13px; color: var(--text-3); }
+/* A cast in the panel: the chips the opening has. */
+.live-panel .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.live-panel .chip { display: inline-flex; align-items: center; min-width: 0; color: var(--text); }
+.live-panel .chip .chip-open { display: inline-flex; align-items: center; gap: 7px; min-width: 0; height: 26px; padding: 0; border: 0; color: var(--text); font: 400 14px/1 var(--ui); }
+.live-panel .chip b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-panel .chip i { font-style: normal; color: var(--text-3); }
+.live-panel .chip button.chip-open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.live-panel .chip .chip-open img, .live-panel .chip .chip-open .no-face { flex: none; width: 20px; height: 20px; object-fit: cover; object-position: 50% 20%; background: #1f2228; }
+/* Who is typing, under what has been posted. */
+.live-typing { display: flex; align-items: center; gap: 10px; margin: 2.2em 0 0; padding: 10px 14px; border: 1px solid var(--line); background: #0b0c0e; font: 400 13px/1.3 var(--ui); font-style: normal; color: var(--text-2); }
+.live-typing .dots { display: inline-flex; gap: 4px; }
+.live-typing .dots i { width: 4px; height: 4px; background: var(--text-2); animation: live-dot 1.2s infinite both; }
+.live-typing .dots i:nth-child(2) { animation-delay: 0.2s; }
+.live-typing .dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes live-dot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .live-typing .dots i { animation: none; opacity: 0.6; } }
+/* A session's bar: Copy Link, Raise Hand, Leave Session and End Session as buttons with their marks, then Post, then the
+   writer's own picture at the edge of the screen, over the panel's edge. The bar runs the width of the screen for it. */
+.live-on .bar { padding: 0 20px 0 var(--gutter); gap: 12px; }
+.live-on #ed-where, .live-on #ed-state { display: none; }
+.live-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.live-acts svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.live-acts .tool.danger { color: #e0655c; }
+.live-acts .tool[hidden] { display: none; }
+.live-acts .tool[aria-pressed='true'] { border-color: var(--ignis); color: var(--ignis); background: #0000; }
+.live-acts .ed-menu { left: auto; right: 0; min-width: 180px; }
+@media (max-width: 1180px) { .live-acts .tool > span:not(.caret) { display: none; } .live-acts .tool { padding: 0 9px; } }
 .live-panel button { height: 28px; padding: 0 10px; border: 1px solid var(--line); font: 500 12px/1 var(--ui); color: var(--text-2); }
 .live-panel button:hover:not(:disabled) { color: var(--text); border-color: var(--text-2); }
 .live-panel button:disabled { opacity: 0.35; cursor: default; }
 .live-panel button.danger { color: #e0655c; }
 .live-panel button.primary { background: var(--text); border-color: var(--text); color: var(--black); }
 .live-panel select { width: 100%; height: var(--ctl); padding: 0 28px 0 10px; background-color: #0b0c0e; border: 1px solid var(--line); color: var(--text-2); font: 400 14px/1 var(--ui); }
-.live-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 /* A session being set up is its episode's opening alone: no page under it yet, no cast, and the series' banner is left for
    when it is published. */
 .live-setup #ed-rail, .live-setup #ed-page, .live-setup #f-still, .live-setup .open .cast-row { display: none; }
@@ -160,7 +200,6 @@
 #menu-file { min-width: 240px; }
 .ed-menu button.check::after { content: ''; flex: none; width: 12px; height: 12px; border: 1px solid var(--text-3); align-self: center; }
 .ed-menu button.check[aria-pressed='true']::after { background: var(--text); border-color: var(--text); }
-#live-then { height: var(--ctl); padding: 0 28px 0 10px; background-color: #0b0c0e; border: 1px solid var(--line); color: var(--text-2); font: 400 14px/1 var(--ui); max-width: 190px; }
 html:not(.live-on) .live-only { display: none !important; }
 .live-on .desk-only { display: none !important; }
 .ed-menu[hidden] { display: none; }
@@ -381,5 +420,11 @@ html:not(.live-on) .live-only { display: none !important; }
 .sel-items button:hover, .sel-items button.on { background: #1f2228; color: var(--text); }
 .sel-items button[aria-selected='true'] { color: var(--text); }
 .sel-rule { flex: none; height: 1px; margin: 6px 0; background: var(--line); }
+/* A list in groups, and one of people: each under their group's heading, with their face before the name and their bracket after it. */
+.sel-head { flex: none; padding: 14px 14px 6px; font: 500 12px/1.3 var(--ui); color: var(--text-3); }
+.sel-items button.faced { display: flex; align-items: center; gap: 10px; padding-block: 4px; }
+.sel-items .faced img, .sel-items .faced i { flex: none; width: 24px; height: 24px; object-fit: cover; object-position: 50% 20%; background: #1f2228; }
+.sel-items .faced span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-items .faced small { flex: none; font-size: 12px; color: var(--text-3); }
 .sel-none { padding: 8px 14px; color: var(--text-3); }
 

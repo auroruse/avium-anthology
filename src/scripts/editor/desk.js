@@ -1,7 +1,7 @@
 // The editor's desk (DESIGN.md section 5): the tool row, the details beside the page, opening and saving an episode, the
 // pictures added to it, and the draft kept in the browser while it is being written. The page itself is view.js.
 import { make, namelike } from './view.js';
-import { index, resolve as find, exact as same, entry as one, offer, ranked, tag as tagOf, fold } from './cast.js';
+import { index, resolve as find, exact as same, entry as one, offer, tag as tagOf, fold } from './cast.js';
 import { dressAll } from './pick.js';
 import { LABEL } from './schema.js';
 import { readHead } from '../../lib/heads.mjs';
@@ -19,6 +19,9 @@ const hex = () => Math.random().toString(16).slice(2, 8).padEnd(6, '0');
 const NEW = '+new';
 
 let data, scope, page, cur, ix, all, timer = 0, bound = false;
+// In a live session the cast is this writer's own: it is drawn in their row of the session's panel (castBox) and told to
+// the session whenever it changes (onCast).
+let castBox = null, onCast = null;
 // all: every character of the site (cast.js). ix: the ones in the cast of the episode on the desk, whose brackets work in it.
 // cur: the episode on the desk. { was, front, pictures: Map(name -> { blob, type, url }), still, newSeries, key, dirty, dates,
 //        roster: its cast, [{ name, bracket, face, is }] (cast.js), made: the characters made for it and not yet on the site }
@@ -113,8 +116,8 @@ const base64 = (blob) => new Promise((done, fail) => { const r = new FileReader(
 // characters. Only then do their brackets register for the episode."). The episode has a cast (cur.roster); each of the cast
 // has a name, a bracket and a face; "makinami: " at the head of a line gives it to whoever has that bracket (cast.js). A
 // character may be in the cast again under another name or another face, with a bracket of its own, and that is how either
-// changes in mid-story. A live session has no cast of its own: there every character's own bracket works.
-const cast = () => (document.documentElement.classList.contains('live-on') || !cur ? all : ix);
+// changes in mid-story. In a live session each writer has a cast of their own, set in their row of the session's panel.
+const cast = () => (cur ? ix : all);
 const lower = (s) => s.toLowerCase();
 const speech = (list) => { const seen = new Set(), out = []; for (const w of list) { const k = `${w.name} ~${w.tag}`; if (!seen.has(k)) { seen.add(k); out.push(w); } } return out; };
 /** Who has spoken above `pos`, latest first: [{ name, tag }]. */
@@ -155,7 +158,7 @@ function onSpeaker(who) {
   enter(who.make || who.add);
   // The line is being made as this is told: the cast is ready for it now, and the row is drawn once it stands.
   ix = index(cur.roster, data.labels);
-  setTimeout(() => { drawCast(); changed(); }, 0);
+  setTimeout(() => { drawCast(); changed(); onCast?.(); }, 0);
 }
 const exact = (name) => { const who = same(cast(), name, { said: names(spoken()) }); return who ? { name: who.name, tag: who.tag || '' } : { name }; };
 const known = (name) => !!same(cast(), name, { said: names(spoken()) }) || !!whoIs(name, cur?.front.as);
@@ -166,7 +169,7 @@ function face(name, tag) {
 }
 
 /* ---------- the cast ---------- */
-function recast() { ix = index(cur.roster, data.labels); drawCast(); page?.refresh(); }
+function recast() { ix = index(cur.roster, data.labels); drawCast(); page?.refresh(); onCast?.(); }
 /** Puts a character in the cast as themselves, with their own bracket and first picture. */
 function enter(p) {
   const had = cur.roster.find((e) => !e.is && e.name === p.name);
@@ -273,10 +276,20 @@ function openEntry(e) {
 }
 /** The cast in the opening: each with their face, name and bracket, pressed to change them, and the list to add another from. */
 function drawCast() {
-  const box = $('#f-cast');
+  const box = castBox || $('#f-cast');
   if (!box || !cur) return;
-  const rest = ranked(all, { series: $('#f-series').value }).filter((p) => !cur.roster.some((e) => !e.is && e.name === p.name));
-  const add = el('select', {}, el('option', { value: '', textContent: cur.roster.length ? 'Add' : 'Cast' }), el('option', { value: NEW, textContent: 'New Character' }), ...rest.map((p) => el('option', { value: p.name, textContent: p.name })));
+  // The list to add from is in order (Kirin, 8 December 2026, of the plain run of names it was: "a disorganized ass browser
+  // dropdown"): New Character, then who speaks in this series, most lines first, then everyone else by nation, this
+  // writer's own first, each nation's major characters before its supporting and minor ones and by name within those. Each
+  // is shown with their face and bracket, and is found by name, bracket or any other name they go by.
+  const sid = $('#f-series').value, TIER = { major: 0, supporting: 1, minor: 2 }, mine = (n) => (scope.nations.includes(n) ? 0 : 1), called = (n) => data.nations[n] || n || 'Other';
+  const rest = all.cast.filter((p) => !cur.roster.some((e) => !e.is && e.name === p.name));
+  const here = rest.filter((p) => p.series?.[sid]).sort((a, b) => b.series[sid] - a.series[sid] || a.name.localeCompare(b.name)), others = rest.filter((p) => !here.includes(p));
+  const option = (p) => { const o = el('option', { value: p.name, textContent: p.name }); o.dataset.face = p.face ? show(p.face) : ''; o.dataset.note = p.bracket; o.dataset.find = [p.bracket, ...(p.also || [])].join(' '); return o; };
+  const group = (label, list) => (list.length ? el('optgroup', { label }, ...list.map(option)) : null);
+  const add = el('select', {}, el('option', { value: '', textContent: cur.roster.length ? 'Add' : 'Cast' }), el('option', { value: NEW, textContent: 'New Character' }), group('This Series', here),
+    ...[...new Set(others.map((p) => p.nation || ''))].sort((a, b) => mine(a) - mine(b) || called(a).localeCompare(called(b)))
+      .map((n) => group(called(n), others.filter((p) => (p.nation || '') === n).sort((a, b) => (TIER[a.tier] ?? 3) - (TIER[b.tier] ?? 3) || a.name.localeCompare(b.name)))));
   add.setAttribute('aria-label', 'Cast'); add.dataset.search = ''; add.options[0].dataset.none = ''; add.options[1].dataset.top = '';
   add.onchange = async () => {
     const v = add.value;
@@ -598,6 +611,7 @@ function put({ was = null, front = {}, blocks = [], pictures = [], still = null,
   // A session being set up shows its opening alone; one being written in shows its opening to be read, not set.
   document.documentElement.classList.toggle('live-setup', setup);
   $('#ed-form').inert = !!live;
+  if (!live) { castBox = null; onCast = null; }
   // Its cast: the one it was saved with, and whoever else speaks in it.
   page.load(castOf(front, blocks));
   fill(front);
@@ -757,7 +771,8 @@ export async function start() {
 
   // A live session's address opens the session; an episode's opens that episode; else what was last on the desk, or a new one.
   const q = new URLSearchParams(location.search);
-  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put, staged: (name) => cur?.pictures.get(name) || null })).catch(() => note('Server Required', true)); return; }
+  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put, show, staged: (name) => cur?.pictures.get(name) || null,
+    cast: { into(box) { castBox = box; drawCast(); }, get: () => ({ cast: cur?.roster || [], made: cur?.made || [] }), watch(fn) { onCast = fn; } } })).catch(() => note('Server Required', true)); return; }
   // The page was loaded again in the middle of a save (the dev server does that): if the episode is there, it was saved.
   const saving = JSON.parse(sessionStorage.getItem('aa:editor-saving') || 'null');
   sessionStorage.removeItem('aa:editor-saving');

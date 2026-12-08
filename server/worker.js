@@ -283,6 +283,8 @@ export default {
  * A session is opened with its episode's details (meta.front: number, authors, marks, banner), set by the host before it
  * begins. Its pictures are kept with it until it is an episode: POST /live/<id>/picture/<name> from a writer, GET by anyone;
  * a beat or the banner names one as "live:<name>".
+ * From a writer:  { t: 'cast', cast, made } their own cast, kept for them and shown to the other writers; a beat is posted
+ *                 with the ones of it who speak in the beat ({ t: 'post', blocks, cast })
  * From a writer:  { t: 'post', blocks, ping? }   { t: 'ping', to }   { t: 'hand', up }   { t: 'writing', on }
  *                 { t: 'fix', n, blocks }   { t: 'drop', n }
  * From the host:  { t: 'move', n, to }   { t: 'writers', add | remove }   { t: 'title', title }   { t: 'end' }   { t: 'resume' }
@@ -297,6 +299,18 @@ const BEAT_MAX = 400_000, BEATS_MAX = 4000;
 // A session's pictures are kept with it until it is an episode: each in pieces, since one stored value has a size it may not pass.
 const PIC_MAX = 9_000_000, PIC_PART = 1_000_000, PICS_MAX = 80, PIC_TYPES = ['image/webp', 'image/jpeg', 'image/png'];
 // A picture in a beat is one of the session's own (live:name) or one the site already has.
+// One of a writer's cast as it is kept: the name their lines stand under, the bracket, the face, and who they are.
+const faceOk = (f) => f == null || (typeof f === 'string' && (/^live:[a-z0-9][a-z0-9-]{0,40}$/.test(f) || (/^\/(?:cast|media)\/[\w./-]+\.webp$/.test(f) && !f.includes('..'))));
+const short = (s, n) => typeof s === 'string' && s.trim().length > 0 && s.length <= n && !/[\n:~]/.test(s);
+function castOf(list, max = 60) {
+  if (!Array.isArray(list) || list.length > max) return null;
+  const out = [];
+  for (const e of list) {
+    if (!e || !short(e.name, 60) || !short(e.bracket, 40) || !faceOk(e.face) || (e.is != null && !short(e.is, 60))) return null;
+    out.push({ name: e.name, bracket: e.bracket, ...(e.face ? { face: e.face } : {}), ...(e.is ? { is: e.is } : {}) });
+  }
+  return out;
+}
 const srcOk = (src) => typeof src === 'string' && (/^live:[a-z0-9][a-z0-9-]{0,40}$/.test(src) || (/^\/media\/[\w./-]+$/.test(src) && !src.includes('..')));
 
 export class Room {
@@ -310,7 +324,7 @@ export class Room {
   /** Who is in the session now, for the writers' list: each writer once, with whether they are writing and whether their hand is up. */
   here() {
     const seats = this.ctx.getWebSockets().map((ws) => this.seat(ws)).filter((s) => s.login);
-    return (this.meta?.writers || []).map((w) => { const mine = seats.filter((s) => s.login === w.login); return { login: w.login, nation: w.nation, on: mine.length > 0, writing: mine.some((s) => s.writing), hand: mine.some((s) => s.hand) }; });
+    return (this.meta?.writers || []).map((w) => { const mine = seats.filter((s) => s.login === w.login), kept = this.meta.casts?.[w.login.toLowerCase()] || {}; return { login: w.login, nation: w.nation, on: mine.length > 0, writing: mine.some((s) => s.writing), hand: mine.some((s) => s.hand), cast: kept.cast || [], made: kept.made || [] }; });
   }
   told() { this.all({ t: 'here', here: this.here() }, (s) => !!s.login); }
   /** What a watcher may know of the session. */
@@ -379,7 +393,7 @@ export class Room {
       const writer = login && meta.writers.find((w) => w.login.toLowerCase() === login.toLowerCase());
       const mine = writer ? { login: writer.login, nation: writer.nation, writing: false, hand: false } : {};
       ws.serializeAttachment(mine);
-      this.send(ws, { t: 'state', meta: writer ? { ...this.open(), host: meta.host, newSeries: meta.newSeries, front: meta.front || {} } : this.open(), beats: (await this.beats()).map((b) => (writer ? b : { n: b.n, blocks: b.blocks })),
+      this.send(ws, { t: 'state', meta: writer ? { ...this.open(), host: meta.host, newSeries: meta.newSeries, front: meta.front || {} } : this.open(), beats: (await this.beats()).map((b) => (writer ? b : { n: b.n, blocks: b.blocks, cast: b.cast || [] })),
         you: writer ? { login: writer.login, nation: writer.nation, host: writer.login.toLowerCase() === meta.host.toLowerCase() } : null, here: writer ? this.here() : null, asked: login && !writer ? login : null });
       if (writer) this.told();
       return;
@@ -390,16 +404,25 @@ export class Room {
 
     if (m.t === 'writing') { ws.serializeAttachment({ ...seat, writing: !!m.on }); this.told(); }
     else if (m.t === 'hand') { ws.serializeAttachment({ ...seat, hand: !!m.up }); this.told(); }
+    else if (m.t === 'cast') {
+      // A writer's own cast: kept for them, and shown to the other writers.
+      const cast = castOf(m.cast), made = castOf((Array.isArray(m.made) ? m.made : []).map((p) => ({ name: p?.name, bracket: p?.bracket })), 40);
+      if (!cast || !made) return;
+      meta.casts = { ...(meta.casts || {}), [seat.login.toLowerCase()]: { cast, made } };
+      await save();
+      this.told();
+    }
     else if (m.t === 'ping') { if (typeof m.to === 'string') this.all({ t: 'pinged', by: seat.login }, (s) => s.login?.toLowerCase() === m.to.toLowerCase()); }
     else if (m.t === 'post') {
       if (meta.ended || !blocksOk(m.blocks) || meta.order.length >= BEATS_MAX) return this.send(ws, { t: 'refused', why: meta.ended ? 'Session Ended' : 'Post Failed' });
-      const beat = { n: meta.next++, by: seat.login, nation: seat.nation, at: Date.now(), blocks: m.blocks };
+      // A beat keeps the ones of its writer's cast who speak in it, so its faces stay as they were when it was posted.
+      const beat = { n: meta.next++, by: seat.login, nation: seat.nation, at: Date.now(), blocks: m.blocks, cast: castOf(m.cast) || [] };
       meta.order.push(beat.n);
       await this.ctx.storage.put({ [`b:${pad(beat.n)}`]: beat, meta });
       // Posting puts the writer's hand down and ends their writing.
       ws.serializeAttachment({ ...seat, writing: false, hand: false });
       this.all({ t: 'beat', beat }, (s) => !!s.login);
-      this.all({ t: 'beat', beat: { n: beat.n, blocks: beat.blocks } }, (s) => !s.login);
+      this.all({ t: 'beat', beat: { n: beat.n, blocks: beat.blocks, cast: beat.cast } }, (s) => !s.login);
       this.send(ws, { t: 'posted', n: beat.n });
       if (typeof m.ping === 'string') this.all({ t: 'pinged', by: seat.login }, (s) => s.login?.toLowerCase() === m.ping.toLowerCase());
       this.told();
@@ -407,10 +430,10 @@ export class Room {
     else if (m.t === 'fix') {
       const beat = await this.ctx.storage.get(`b:${pad(m.n)}`);
       if (!mayTouch(beat) || !blocksOk(m.blocks)) return;
-      beat.blocks = m.blocks; beat.fixed = Date.now();
+      beat.blocks = m.blocks; beat.fixed = Date.now(); if (m.cast) beat.cast = castOf(m.cast) || beat.cast || [];
       await this.ctx.storage.put(`b:${pad(beat.n)}`, beat);
       this.all({ t: 'fixed', beat }, (s) => !!s.login);
-      this.all({ t: 'fixed', beat: { n: beat.n, blocks: beat.blocks } }, (s) => !s.login);
+      this.all({ t: 'fixed', beat: { n: beat.n, blocks: beat.blocks, cast: beat.cast || [] } }, (s) => !s.login);
     }
     else if (m.t === 'drop') {
       const beat = await this.ctx.storage.get(`b:${pad(m.n)}`);

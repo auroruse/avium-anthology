@@ -165,7 +165,7 @@ function stressed(tree) {
   const turn = (n) => { if (!n.children) return; for (const c of n.children) { if (c.type === 'emphasis' && !c.data) c.type = 'strong'; turn(c); } };
   for (const p of tree.children) if (SLANTED.has(p.data?.hProperties?.className?.[0])) turn(p);
 }
-export default function remarkScript({ media = {}, attendees = {}, kinds = {}, faces = {}, base = '' } = {}) {
+export default function remarkScript({ media = {}, attendees = {}, kinds = {}, faces = {}, base = '', live = '' } = {}) {
   // Where the site is served from: every picture's address begins with it.
   const BASE = base.replace(/\/$/, '');
   const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
@@ -179,6 +179,8 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
       const plain = straight(name), mine = roster.filter((e) => e.name === name || e.name === plain);
       const entry = (tag && mine.find((e) => e.bracket === tag)) || mine[0];
       const face = entry ? entry.face : known[front.as?.[name] || front.as?.[plain] || name] || known[plain];
+      // In a live session a face may be one of the session's own pictures ("live:name"), kept where `live` says.
+      if (live && /^live:[a-z0-9][a-z0-9-]{0,40}$/.test(face || '')) return { style: `--face: url("${live}${face.slice(5)}")`, dataFaced: '' };
       return face && /^\/[\w./-]+$/.test(face) ? { style: `--face: url("${BASE}${face}")`, dataFaced: '' } : {};
     };
     const breaks = (node, at = '\n') => {
