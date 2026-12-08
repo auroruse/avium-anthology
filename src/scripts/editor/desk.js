@@ -579,10 +579,30 @@ async function desk() {
   const kept = (await drafts.all() || []).sort((a, b) => b.at - a.at);
   ledger($('#desk-drafts'), 'Drafts', kept.map((d) => ({ code: code(d.front), title: d.front.title || 'Untitled', series: seriesOf(d.front.series)?.name || d.newSeries || '', state: day(d.at), go: () => openDraft(d) })));
   listOpen('');
-  if (!LIVE) return;
-  const rooms = await fetch(`${LIVE}/live`).then((r) => r.json()).catch(() => []);
+  const { mine } = await liveNow($('#desk-live'));
   if ($('#ed-desk').hidden) return;
-  ledger($('#desk-live'), 'Live', (Array.isArray(rooms) ? rooms : []).map((r) => ({ title: r.title, series: r.name || '', state: 'Live', go: () => { location.href = `${url('/editor/')}?live=${r.id}`; } })));
+  // This person's sessions that are not running: kept until one is made an episode or deleted, and apart from the drafts.
+  ledger($('#desk-sessions'), 'Sessions', mine.filter((r) => r.ended).map((r) => ({ code: code(r), title: r.title, series: r.name || '', state: 'Ended', go: () => { location.href = `${url('/editor/')}?live=${r.id}`; } })));
+}
+/**
+ * The sessions being written now, at the head of the editor's page for anyone (Kirin, 8 December 2026: "display it at the
+ * top of editor list as a live event that's watchable for everyone"): each with its banner, title and series, Watch, and
+ * Write for one of its writers. Answers what the server said.
+ */
+async function liveNow(box) {
+  box.replaceChildren();
+  if (!LIVE) return { live: [], mine: [] };
+  const found = await import('./live.js').then((m) => m.sessions()).catch(() => ({ live: [], mine: [] }));
+  if (!box.isConnected) return found;
+  box.replaceChildren(...found.live.map((r) => {
+    const writes = found.mine.some((m) => m.id === r.id), banner = r.banner?.startsWith('live:') ? `${LIVE}/live/${r.id}/picture/${r.banner.slice(5)}` : r.banner ? url(r.banner) : '';
+    const watch = el('a', { className: `tool ${writes ? 'line' : 'primary'}`, href: `${url('/live/')}?id=${r.id}`, textContent: 'Watch' });
+    const write = writes ? el('a', { className: 'tool primary', href: `${url('/editor/')}?live=${r.id}`, textContent: 'Write' }) : null;
+    return el('article', { className: 'live-event ed-ui' }, banner ? el('img', { src: banner, alt: '', loading: 'lazy' }) : el('span', { className: 'no-pic' }),
+      el('div', { className: 'ev-words' }, el('span', { className: 'live-dot', textContent: 'Live' }), el('b', { textContent: r.title }), el('span', { className: 'ev-sub', textContent: [r.name, code(r)].filter(Boolean).join(' · ') })),
+      el('p', { className: 'ev-acts' }, watch, write));
+  }));
+  return found;
 }
 /** The episodes a person may open: the ones whose title or series holds what is typed. */
 function listOpen(q) {
@@ -760,6 +780,7 @@ export async function start() {
     // The editor is shut to this person: who is signed in, or Sign In.
     if (s) who.replaceChildren(el('span', { className: 'who', textContent: s.login }), el('span', { textContent: standing(s.login).label }));
     else { const go = el('button', { type: 'button', className: 'signin', textContent: 'Sign In' }); go.onclick = signIn; who.replaceChildren(go); }
+    liveNow($('#shut-live'));
     return;
   }
   shut.hidden = true;
@@ -771,7 +792,7 @@ export async function start() {
 
   // A live session's address opens the session; an episode's opens that episode; else what was last on the desk, or a new one.
   const q = new URLSearchParams(location.search);
-  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put, show, staged: (name) => cur?.pictures.get(name) || null,
+  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put, show, ask, staged: (name) => cur?.pictures.get(name) || null,
     cast: { into(box) { castBox = box; drawCast(); }, get: () => ({ cast: cur?.roster || [], made: cur?.made || [] }), watch(fn) { onCast = fn; } } })).catch(() => note('Server Required', true)); return; }
   // The page was loaded again in the middle of a save (the dev server does that): if the episode is there, it was saved.
   const saving = JSON.parse(sessionStorage.getItem('aa:editor-saving') || 'null');

@@ -122,7 +122,10 @@
 .live-here .w-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
 .live-here .w-face { width: 40px; height: 40px; object-fit: cover; background: #1f2228; }
 .live-here .w-who { display: grid; gap: 4px; min-width: 0; }
-.live-here .w-who b { font: 500 15px/1.2 var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-here .w-who .w-name { justify-self: start; max-width: 100%; height: auto; padding: 0; border: 0; font: 500 15px/1.2 var(--ui); color: var(--text); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-here .w-who .w-name.out:hover, .live-here .w-who .w-name.out:focus-visible { text-decoration: line-through; color: #e0655c; }
+.live-panel .w-ping { display: inline-flex; align-items: center; gap: 6px; }
+.live-panel .w-ping svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .live-here .w-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--text-2); }
 .live-here .w-role, .live-here .w-nation { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .live-here .w-role.host { color: #d9b45a; }
@@ -130,8 +133,7 @@
 .live-here .w-nation img { width: 20px; height: 13px; object-fit: cover; outline: 1px solid #ffffff1f; }
 .live-here .w-marks { font-size: 12px; color: var(--ignis); }
 .live-here .w-tools { display: flex; gap: 6px; }
-.live-here .away .w-who b, .live-here .away .w-marks { color: var(--text-3); }
-.live-here .away .w-face { opacity: 0.45; }
+.live-here .away .w-who .w-name { color: var(--text-3); }
 .live-panel .w-more { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0; border: 0; font: 500 12px/1 var(--ui); color: var(--text-3); }
 .live-panel .w-more:hover { color: var(--text); }
 .live-panel .w-more small { font: inherit; color: var(--text-2); }
@@ -353,6 +355,16 @@ html:not(.live-on) .live-only { display: none !important; }
 .drow .name { font: 400 17px/1.3 var(--read); color: var(--text); }
 .drow .num { color: var(--text-3); font-size: 13px; }
 .drow .num:last-child { text-align: right; }
+/* A session being written now, at the head of the editor's page: its banner, its title and series, and Watch (Write for its writers). */
+.live-now { display: grid; gap: 12px; }
+.live-now:not(:empty) { margin-top: 36px; }
+.live-event { display: grid; grid-template-columns: 176px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 14px; border: 1px solid var(--line); background: #0b0c0e; }
+.live-event img, .live-event .no-pic { width: 176px; aspect-ratio: 16 / 9; object-fit: cover; background: #15171b; }
+.live-event .ev-words { display: grid; gap: 8px; min-width: 0; }
+.live-event .ev-words b { font: 400 24px/1.2 var(--read); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-event .ev-sub { font: 400 14px/1.3 var(--ui); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-event .ev-acts { display: flex; gap: 8px; }
+@media (max-width: 700px) { .live-event { grid-template-columns: 96px minmax(0, 1fr); gap: 12px 14px; } .live-event img, .live-event .no-pic { width: 96px; } .live-event .ev-words b { font-size: 19px; white-space: normal; } .live-event .ev-acts { grid-column: 1 / -1; } }
 .desk-none { padding: 16px 0; border-top: 1px solid var(--line); color: var(--text-3); font: 400 14px/1.3 var(--ui); }
 
 /* ---------- a live session: the beats stand above this writer's own, and the side shows who is here ---------- */

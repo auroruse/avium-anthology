@@ -197,6 +197,8 @@ async function handle(req, env) {
   const login = await loginOf(env, (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
   if (!login) return json({ errors: ['Sign In Required'] }, 401);
   if (path === '/me') return json({ login, ...scopeOf(login, await accountsOf(env), overseers(env)) });
+  // The sessions this person hosts or writes in, running or ended: they are kept until one is made an episode or deleted.
+  if (path === '/live/mine' && req.method === 'GET') return env.ROOMS.get(env.ROOMS.idFromName('index')).fetch(`https://room/index?login=${encodeURIComponent(login)}`);
   if (pic && req.method === 'POST') {
     const bytes = await req.arrayBuffer();
     if (bytes.byteLength > PIC_MAX) return json({ errors: ['Too Large'] }, 413);
@@ -288,6 +290,8 @@ export default {
  * From a writer:  { t: 'post', blocks, ping? }   { t: 'ping', to }   { t: 'hand', up }   { t: 'writing', on }
  *                 { t: 'fix', n, blocks }   { t: 'drop', n }
  * From the host:  { t: 'move', n, to }   { t: 'writers', add | remove }   { t: 'title', title }   { t: 'end' }   { t: 'resume' }
+ *                 { t: 'done' } it has been made an episode   { t: 'delete' }
+ * A session is kept, and listed for its writers (GET /live/mine), until it is done or deleted; GET /live lists the running ones.
  * To everyone:    { t: 'state', meta, beats, you, here }   { t: 'beat', beat }   { t: 'fixed', beat }   { t: 'dropped', n }
  *                 { t: 'order', order }   { t: 'meta', meta }
  * To writers:     { t: 'here', here }   { t: 'pinged', by }
@@ -329,12 +333,18 @@ export class Room {
   told() { this.all({ t: 'here', here: this.here() }, (s) => !!s.login); }
   /** What a watcher may know of the session. */
   open() { const m = this.meta, f = m.front || {}; return { id: m.id, title: m.title, series: m.series, name: m.name, ended: !!m.ended, started: m.started, season: f.season ?? null, episode: f.episode ?? null, banner: f.banner || null }; }
-  async listed(on) { await this.env.ROOMS.get(this.env.ROOMS.idFromName('index')).fetch('https://room/list', { method: 'POST', body: JSON.stringify({ on, room: this.open() }) }); }
+  /** Keeps the list of sessions right about this one: it is listed, ended or not, until it is made an episode or deleted. */
+  async listed(on = !this.meta.done) { const m = this.meta; await this.env.ROOMS.get(this.env.ROOMS.idFromName('index')).fetch('https://room/list', { method: 'POST', body: JSON.stringify({ on, room: { ...this.open(), host: m.host, writers: m.writers.map((w) => w.login) } }) }); }
 
   async fetch(req) {
     const url = new URL(req.url);
     // The index: the sessions running now.
-    if (url.pathname === '/index') return json(Object.values((await this.ctx.storage.get('rooms')) || {}).sort((a, b) => b.started - a.started));
+    // Asked by nobody in particular: the ones running, as a watcher may know them. Asked by a writer: theirs, ended ones too.
+    if (url.pathname === '/index') {
+      const all = Object.values((await this.ctx.storage.get('rooms')) || {}).sort((a, b) => b.started - a.started), login = (url.searchParams.get('login') || '').toLowerCase();
+      if (login) return json(all.filter((r) => [r.host, ...(r.writers || [])].some((w) => String(w || '').toLowerCase() === login)));
+      return json(all.filter((r) => !r.ended).map(({ host, writers, ...seen }) => seen));
+    }
     if (url.pathname === '/list') { const { on, room } = await req.json(), rooms = (await this.ctx.storage.get('rooms')) || {}; if (on) rooms[room.id] = room; else delete rooms[room.id]; await this.ctx.storage.put('rooms', rooms); return json({}); }
 
     if (url.pathname === '/open') {
@@ -395,7 +405,8 @@ export class Room {
       ws.serializeAttachment(mine);
       this.send(ws, { t: 'state', meta: writer ? { ...this.open(), host: meta.host, newSeries: meta.newSeries, front: meta.front || {} } : this.open(), beats: (await this.beats()).map((b) => (writer ? b : { n: b.n, blocks: b.blocks, cast: b.cast || [] })),
         you: writer ? { login: writer.login, nation: writer.nation, host: writer.login.toLowerCase() === meta.host.toLowerCase() } : null, here: writer ? this.here() : null, asked: login && !writer ? login : null });
-      if (writer) this.told();
+      // A session from before the list kept ended ones is put back on it when one of its writers comes in.
+      if (writer) { this.told(); if (!meta.done) await this.listed(); }
       return;
     }
     if (!seat.login) return;   // a watcher says nothing
@@ -459,16 +470,27 @@ export class Room {
         for (const s of this.ctx.getWebSockets()) if (this.seat(s).login?.toLowerCase() === m.remove.toLowerCase()) { s.serializeAttachment({}); this.send(s, { t: 'removed' }); }
       }
       await save();
+      await this.listed();
       this.told();
       // Someone added while they watch becomes a writer where they sit.
       for (const s of this.ctx.getWebSockets()) if (!this.seat(s).login) this.send(s, { t: 'writers' });
     }
-    else if (m.t === 'title') { if (typeof m.title === 'string' && m.title.trim() && m.title.length <= 200) { meta.title = m.title.trim(); await save(); this.all({ t: 'meta', meta: this.open() }); if (!meta.ended) await this.listed(true); } }
+    else if (m.t === 'title') { if (typeof m.title === 'string' && m.title.trim() && m.title.length <= 200) { meta.title = m.title.trim(); await save(); this.all({ t: 'meta', meta: this.open() }); await this.listed(); } }
     else if (m.t === 'end' || m.t === 'resume') {
       meta.ended = m.t === 'end';
       await save();
-      await this.listed(!meta.ended);
+      await this.listed();
       this.all({ t: 'meta', meta: this.open() });
+    }
+    // Made an episode: it is done with and leaves the lists, with what was written in it still kept.
+    else if (m.t === 'done') { meta.done = true; meta.ended = true; await save(); await this.listed(false); this.all({ t: 'meta', meta: this.open() }); }
+    // Deleted: everything it held goes, its pictures too.
+    else if (m.t === 'delete') {
+      await this.listed(false);
+      this.all({ t: 'gone' });
+      await this.ctx.storage.deleteAll();
+      this.meta = null;
+      for (const s of this.ctx.getWebSockets()) { try { s.close(); } catch { /* closed */ } }
     }
   }
   async webSocketClose(ws) { const was = this.seat(ws); try { ws.close(); } catch { /* closed */ } if (was.login) { await this.load(); this.told(); } }

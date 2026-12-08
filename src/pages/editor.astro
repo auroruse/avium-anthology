@@ -71,6 +71,8 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
     <header class="head wrap ed-shut" id="ed-shut">
       <h1>Editor</h1>
       <p class="facts" id="desk"></p>
+      <!-- A session being written now, for anyone to watch. -->
+      <div class="live-now" id="shut-live"></div>
     </header>
 
     <!-- The desk: with no episode open, what this person can open, as a ledger. -->
@@ -79,7 +81,9 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
         <h1>Editor</h1>
         <p class="desk-acts"><button type="button" class="tool primary" data-do="new">New Episode</button><button type="button" class="tool line" data-do="live">New Live Session</button><button type="button" class="tool line" data-do="import">Import</button></p>
       </header>
-      <div id="desk-live"></div>
+      <!-- The sessions being written now, then this person's sessions that are not running, then the drafts kept in this browser. -->
+      <div class="live-now" id="desk-live"></div>
+      <div id="desk-sessions"></div>
       <div id="desk-drafts"></div>
       <div class="desk-find"><h2>Episodes</h2><input type="search" id="open-q" placeholder="Search" autocomplete="off" aria-label="Search" /></div>
       <div class="desk-list" id="open-list"></div>

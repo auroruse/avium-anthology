@@ -33,6 +33,17 @@ async function upload(id, name, p) {
 }
 
 /**
+ * The sessions there are: `live`, the ones running now, which anyone may watch; `mine`, the ones this person hosts or writes
+ * in, ended ones too. A session is kept until it is made an episode or deleted.
+ */
+export async function sessions() {
+  if (!LIVE) return { live: [], mine: [] };
+  const list = (r) => (r?.ok ? r.json().then((x) => (Array.isArray(x) ? x : []), () => []) : []), t = await ticket();
+  const [live, mine] = await Promise.all([fetch(`${LIVE}/live`).then(list, () => []), t ? fetch(`${LIVE}/live/mine`, { headers: { Authorization: `Bearer ${t}` } }).then(list, () => []) : []]);
+  return { live, mine };
+}
+
+/**
  * Opening a session. The host has set the episode up on its own opening first (desk.js): its series, number, title, banner
  * and authors. body is { series, name, title, writers, front }; pictures are the ones its details name, [{ name, blob, type }].
  * Answers the session's id.
@@ -57,11 +68,13 @@ const ICON = {
   end: 'M6 6h12v12H6z',
   resume: 'M7 4l13 8-13 8z',
   episode: 'M14 3H5v18h14V8zM14 3v5h5M9 13h6M9 17h6',
+  bin: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
   crown: 'M3 18h18M4 15 2.5 7l5.5 4L12 4l4 7 5.5-4L20 15z',
+  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0',
 };
 
 /** Joining a session as one of its writers. */
-export async function join(id, { data, note, page, put, staged, show, cast }) {
+export async function join(id, { data, note, page, put, staged, show, cast, ask }) {
   if (!LIVE) return note('Server Required', true);
   const root = $('#ed-open'), beatsBox = $('#live-beats'), panel = $('#live-panel'), post = $('#save'), acts = $('#live-acts');
   const watchAt = `${location.origin}${url('/live/')}?id=${id}`, writeAt = `${location.origin}${url('/editor/')}?live=${id}`;
@@ -126,15 +139,17 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
     if (!me) return;
     const rows = here.map((w) => {
       const host = same(w.login, meta.host), own = same(w.login, me.login), on = opened.has(low(w.login));
-      const marks = [w.writing && 'Typing', w.hand && 'Hand Raised', !w.on && 'Away'].filter(Boolean).join(' · ');
+      // Someone who is not in is known by their name being grey, and by nothing else.
+      const marks = [w.writing && 'Typing', w.hand && 'Hand Raised'].filter(Boolean).join(' · ');
       const face = el('img', { className: 'w-face', src: `https://github.com/${encodeURIComponent(w.login)}.png?size=80`, alt: '', loading: 'lazy' });
       const flag = w.nation ? el('img', { src: url(`/flags/${w.nation}.webp`), alt: '' }) : null;
       if (flag) flag.onerror = () => flag.remove();
       const role = el('span', { className: `w-role${host ? ' host' : ''}` }, host ? icon(ICON.crown) : null, host ? 'Host' : 'Writer');
-      const ping = el('button', { type: 'button', textContent: 'Ping', disabled: own || !w.on });
+      const ping = el('button', { type: 'button', className: 'w-ping', title: 'Ping', disabled: own || !w.on }, icon(ICON.bell), 'Ping');
       ping.onclick = () => { say({ t: 'ping', to: w.login }); note(`Pinged ${w.login}`); };
-      const out = me.host && !host ? el('button', { type: 'button', textContent: 'Remove' }) : null;
-      if (out) out.onclick = () => say({ t: 'writers', remove: w.login });
+      // The host takes a writer out by pressing their name, which is struck through under the pointer.
+      const name = me.host && !host ? el('button', { type: 'button', className: 'w-name out', title: 'Remove', textContent: w.login }) : el('b', { className: 'w-name', textContent: w.login });
+      if (me.host && !host) name.onclick = () => say({ t: 'writers', remove: w.login });
       const theirs = own ? cast.get().cast : w.cast || [];
       const more = el('button', { type: 'button', className: 'w-more' }, 'Cast', el('small', { textContent: String(theirs.length) }), el('span', { className: 'caret' }));
       more.setAttribute('aria-expanded', String(on));
@@ -142,8 +157,8 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
       const box = !on ? null : el('div', { className: 'w-cast' }, own ? mineBox : theirs.length ? el('span', { className: 'chips' }, ...theirs.map(chip)) : el('span', { className: 'w-none', textContent: 'No Cast' }));
       return el('li', { className: `${w.writing ? 'writing' : ''}${w.hand ? ' hand' : ''}${w.on ? '' : ' away'}` },
         el('div', { className: 'w-row' }, face,
-          el('div', { className: 'w-who' }, el('b', { textContent: w.login }), el('span', { className: 'w-sub' }, role, w.nation ? el('span', { className: 'w-nation' }, flag, nation(w.nation)) : null), marks ? el('span', { className: 'w-marks', textContent: marks }) : null),
-          el('span', { className: 'w-tools' }, ping, out)),
+          el('div', { className: 'w-who' }, name, el('span', { className: 'w-sub' }, role, w.nation ? el('span', { className: 'w-nation' }, flag, nation(w.nation)) : null), marks ? el('span', { className: 'w-marks', textContent: marks }) : null),
+          el('span', { className: 'w-tools' }, ping)),
         more, box);
     });
     const others = Object.entries(data.accounts).filter(([, login]) => !here.some((w) => same(w.login, login)));
@@ -158,7 +173,7 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
   /* the bar: Copy Link, Raise Hand, Leave Session, End Session, then Post */
   const tool = (label, d, cls = '') => el('button', { type: 'button', className: `tool line ${cls}`.trim(), title: label }, icon(d), el('span', { textContent: label }));
   const copy = (text) => navigator.clipboard?.writeText(text).then(() => note('Copied'), () => note(text)) ?? note(text);
-  const hand = tool('Raise Hand', ICON.hand), leaveB = tool('Leave Session', ICON.leave), end = tool('End Session', ICON.end, 'danger'), take = tool('Convert To Episode', ICON.episode);
+  const hand = tool('Raise Hand', ICON.hand), leaveB = tool('Leave Session', ICON.leave), end = tool('End Session', ICON.end, 'danger'), take = tool('Convert To Episode', ICON.episode), bin = tool('Delete Session', ICON.bin, 'danger');
   function build() {
     const link = tool('Copy Link', ICON.link), forWriters = el('button', { type: 'button', textContent: 'Editor Link' }), forWatchers = el('button', { type: 'button', textContent: 'Viewer Link' });
     const menu = el('div', { className: 'ed-menu', hidden: true }, forWriters, forWatchers);
@@ -171,7 +186,8 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
     leaveB.onclick = () => { left = true; ws?.close(); location.href = location.pathname; };
     end.onclick = () => say({ t: meta.ended ? 'resume' : 'end' });
     take.onclick = finish;
-    acts.replaceChildren(...[el('div', { className: 'drop-wrap' }, link, menu), hand, leaveB, me.host ? end : null, me.host ? take : null].filter(Boolean));
+    bin.onclick = async () => { if (await ask(`Delete ${meta.title}`, 'Confirm Delete')) say({ t: 'delete' }); };
+    acts.replaceChildren(...[el('div', { className: 'drop-wrap' }, link, menu), hand, leaveB, me.host ? end : null, me.host ? take : null, me.host ? bin : null].filter(Boolean));
   }
   function drawTools() {
     post.textContent = fixing != null ? 'Save' : 'Post';
@@ -179,7 +195,7 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
     hand.setAttribute('aria-pressed', String(!!here.find((w) => same(w.login, me?.login))?.hand));
     const label = meta?.ended ? 'Resume Session' : 'End Session';
     end.title = label; end.classList.toggle('danger', !meta?.ended); end.replaceChildren(icon(meta?.ended ? ICON.resume : ICON.end), el('span', { textContent: label }));
-    take.hidden = !meta?.ended;
+    take.hidden = !meta?.ended; bin.hidden = !meta?.ended;
     document.querySelectorAll('.beat').forEach((b) => b.classList.toggle('fixing', Number(b.dataset.n) === fixing));
   }
   /** A ping: a message over the page, the tab's title, and the browser's own notice when the tab is not being looked at. */
@@ -206,6 +222,8 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
     try { pictures = await Promise.all([...names].map(async (name) => { const r = await fetch(pictureAt(id, `live:${name}`), { cache: 'no-store' }); if (!r.ok) throw new Error('Image Unreachable'); const blob = await r.blob(); return { name, type: blob.type, blob }; })); }
     catch (e) { return note(e instanceof TypeError ? 'Server Unreachable' : e.message, true); }
     const authors = [...new Set([...(front.authors || []), me.nation, ...beats.map((b) => b.nation)].filter(Boolean))];
+    // It is done with as a session: it leaves the lists, and what was written in it is still kept there.
+    say({ t: 'done' });
     left = true; ws?.close();
     root.classList.remove('live'); document.documentElement.classList.remove('live-on');
     history.replaceState(history.state, '', location.pathname);
@@ -243,6 +261,7 @@ export async function join(id, { data, note, page, put, staged, show, cast }) {
     else if (m.t === 'pinged') pinged(m.by);
     else if (m.t === 'posted') { page.load([]); wrote = false; page.focus(); }
     else if (m.t === 'refused') note(m.why, true);
+    else if (m.t === 'gone') { left = true; note('Session Deleted'); setTimeout(() => { location.href = location.pathname; }, 900); }
     else if (m.t === 'removed') { note('Removed By Host', true); left = true; ws.close(); location.href = watchAt; }
   }
   async function connect() {
