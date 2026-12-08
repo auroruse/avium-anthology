@@ -77,10 +77,13 @@ export async function catalog() {
     s.episodes.push(e); s.words += e.data.words;
     for (const n of of(e.data)) s.tally[n] = (s.tally[n] || 0) + 1;
   }
+  // A series that is announced and has nothing out yet (its record says how many episodes are `planned`) is a series all the same.
+  for (const [id, r] of Object.entries(records)) if (r.planned && !series[id]) series[id] = { id, name: r.name, episodes: [], words: 0, tally: {} };
   for (const s of Object.values(series)) {
-    // A series belongs to a nation when most of it is that nation's; a volume of many hands belongs to none.
+    // A series belongs to a nation when most of it is that nation's; a volume of many hands belongs to none. One with nothing out yet is its owner's.
     const [lead, share] = Object.entries(s.tally).sort((a, b) => b[1] - a[1])[0] || [];
-    s.nation = share * 2 > s.episodes.length ? lead : null;
+    s.nation = share * 2 > s.episodes.length ? lead : s.episodes.length ? null : records[s.id]?.owner || null;
+    s.planned = records[s.id]?.planned || 0;
     const dated = s.episodes.filter((e) => e.data.set_from);
     s.from = dated.map((e) => e.data.set_from).sort()[0];
     s.to = dated.map((e) => e.data.set_to).sort().at(-1);

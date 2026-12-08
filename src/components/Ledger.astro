@@ -3,14 +3,18 @@
 // With `grouped`, meetings that are one run stand as one row that opens to them (catalog.mjs: sets).
 import Marks from './Marks.astro';
 import { still, nation, code, href, of, span, years, count, sets } from '../lib/catalog.mjs';
-const { episodes, showSeries = false, seriesName = () => '', grouped = false } = Astro.props;
-const items = grouped ? sets(episodes) : episodes.map((e) => ({ e }));
+// With `planned`, the series is to have that many episodes: each one not yet out has a row of its own, in its place, that opens nothing.
+const { episodes, showSeries = false, seriesName = () => '', grouped = false, planned = 0 } = Astro.props;
+const out = new Set(episodes.map((e) => e.data.episode)), season = episodes.find((e) => e.data.season != null)?.data.season ?? 1;
+const soon = Array.from({ length: planned }, (_, i) => i + 1).filter((n) => !out.has(n)).map((n) => ({ soon: n }));
+const items = grouped ? sets(episodes) : [...episodes.map((e) => ({ e })), ...soon].sort((a, b) => (a.soon ?? a.e.data.episode ?? 0) - (b.soon ?? b.e.data.episode ?? 0));
 const runs = items.some((x) => x.set);
 ---
-{episodes.length ? (
+{items.length ? (
   <div class="ledger">
     <div class="row heads"><span></span><span>{showSeries ? '' : runs ? 'Meetings' : 'No.'}</span><span>Title</span><span>Nation</span><span>Set</span><span class="end">Words</span></div>
-    {items.map(({ e, set }) => {
+    {items.map(({ e, set, soon }) => {
+      if (soon) return <div class="row soon"><span class="pic"></span><span class="num">{`S${season}E${soon}`}</span><span class="what"><span class="name"><span>Unreleased</span></span></span><span></span><span></span><span></span></div>;
       const line = (e, inside) => {
         const d = e.data, pic = still(d.banner);
         return (

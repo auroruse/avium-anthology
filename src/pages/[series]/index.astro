@@ -3,6 +3,7 @@ import { url } from '../../lib/base.mjs';
 import Base from '../../layouts/Base.astro';
 import Ledger from '../../components/Ledger.astro';
 import Foot from '../../components/Foot.astro';
+import Notice from '../../components/Notice.astro';
 import { catalog, nation, years, count, href } from '../../lib/catalog.mjs';
 
 export async function getStaticPaths() {
@@ -20,10 +21,11 @@ const n = nation(s.nation);
       <p class="facts">
         {n.id && <span class="who">{n.flag && <img src={n.flag} alt="" />}{n.name}</span>}
         {s.from && <span class="num">{years(s.from, s.to)}</span>}
-        <span class="num">{s.episodes.length} {s.episodes.length === 1 ? 'EPISODE' : 'EPISODES'}</span>
-        <span class="num">{count(s.words)} WORDS</span>
+        <span class="num">{s.planned > s.episodes.length ? `${s.episodes.length} OF ${s.planned} EPISODES` : `${s.episodes.length} ${s.episodes.length === 1 ? 'EPISODE' : 'EPISODES'}`}</span>
+        {s.words > 0 && <span class="num">{count(s.words)} WORDS</span>}
       </p>
-      <p class="go"><a class="read" href={href(s.episodes[0])} data-read={JSON.stringify(s.episodes.map((e) => [e.id, href(e)]))}>Read</a></p>
+      <Notice series={s.id} />
+      {s.episodes.length > 0 && <p class="go"><a class="read" href={href(s.episodes[0])} data-read={JSON.stringify(s.episodes.map((e) => [e.id, href(e)]))}>Read</a></p>}
     </header>
     <section class="wrap" data-seasons>
       {s.seasons.length > 1 && (
@@ -31,7 +33,7 @@ const n = nation(s.nation);
           {s.seasons.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-season={k}>Season {k}</button>)}
         </div>
       )}
-      <Ledger episodes={s.episodes} grouped={s.id === 'meetings'} />
+      <Ledger episodes={s.episodes} grouped={s.id === 'meetings'} planned={s.planned} />
     </section>
     <Foot />
   </main>

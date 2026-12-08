@@ -1,0 +1,16 @@
+[
+  {
+    "by": "rebuild-of-nichirin",
+    "name": "REBUILD OF NICHIRIN",
+    "text": "{name}, a complete remastering of Nichirian stories from 1926 to 1930, is in the works, and will supersede the events of {this arc} when it is released. Certain portions of {this story arc} may no longer be canon to the main storyline in the future. Stay tuned!",
+    "own": "{name} is a work-in-progress complete remastering of Nichirian stories from 1926 to 1930 and will supersede the events of the following story arcs when it is released. Stay tuned!",
+    "where": {
+      "akane-shikinami-hoffmann": true,
+      "arlbern-1926": true,
+      "clarity": true,
+      "nch-fubuki": true,
+      "nichirin": [1, 2],
+      "in-my-beginning-is-my-end": true
+    }
+  }
+]

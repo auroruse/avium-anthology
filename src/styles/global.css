@@ -148,6 +148,8 @@ main > .backdrop ~ *, .backdrop.top ~ main { position: relative; }
 .row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 20px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 14px; position: relative; transition: background 0.2s; }
 a.row:hover, a.row:focus-visible { background: var(--panel); color: var(--text); }
 .row[hidden] { display: none; }
+/* An episode that is not out yet (a series' `planned`): its number and nothing to open. */
+.row.soon { color: var(--text-3); }
 /* A run of meetings as one row: it opens to the meetings in it, which stand a step in under it. */
 button.row { width: 100%; text-align: left; }
 button.row:hover, button.row:focus-visible { background: var(--panel); color: var(--text); }

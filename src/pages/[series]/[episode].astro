@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Foot from '../../components/Foot.astro';
 import Marks from '../../components/Marks.astro';
+import Notice from '../../components/Notice.astro';
 import '../../styles/text.css';
 import { catalog, still, nation, code, href, of, span, count } from '../../lib/catalog.mjs';
 
@@ -43,6 +44,7 @@ const who = of(d).map(nation);
       </p>
       <Marks d={d} />
     </header>
+    <Notice series={d.series} season={d.season ?? null} episode />
     <div class="text" id="text"><Content /></div>
     <nav class="turn" aria-label="Episode">
       {prev ? <a href={href(prev)}>Previous</a> : <span></span>}
