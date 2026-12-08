@@ -33,6 +33,13 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 // A move that starts from rest: it gathers speed early, then takes most of its time to come to a stop.
 const sweep = (t) => 1 - (1 - t ** 1.7) ** 3;
+// The fastest the row is ever shown moving, in books a second (Kirin, 8 December 2026: "The animations for side-scrolling fast on
+// the shelf is goofy. Add a speed cap."): past it the books turn faster than they can be seen turning. Whatever asks the row to go
+// faster (a hard swipe, a throw, a name pressed at its far end) is followed on a curve ("It's not smooth enough, there's no curve"):
+// the row gathers speed over about half a second, holds FAST, and takes about a second to come to rest, as a weight would.
+// LEAD is how far ahead of what is shown a wheel or swipe may ask: far enough to reach FAST, and no further, so the row comes to
+// rest soon after the hand does.
+const FAST = 9, SOFT = 0.4, LEAD = FAST * SOFT, GATHER = 20;   // GATHER: how fast it may gather speed, in books a second each second
 /** Moves s[key] toward `to` so it would arrive in about `time` seconds, keeping its speed in s[key + 'v']: it starts from rest,
     never overshoots, and takes the same time on every screen. Says whether it is still moving. */
 function damp(s, key, to, time, dt) {
@@ -309,7 +316,7 @@ async function make(root) {
   tidy.push({ dispose: () => books.forEach(strip) });
 
   // The stage: where the books stand on the screen, and how many pixels a unit of shelf is.
-  let unit = 300, away = 4, edge = 0, reach = 4, focus = 0, shown = -1, f = 0, lit = 0, dim = 0, gone = 0;
+  let unit = 300, away = 4, edge = 0, reach = 4, focus = 0, shown = -1, f = 0, lit = 0, dim = 0, gone = 0, placed = false, behind = false, fv = 0;
   const eye = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   // The pointer: where it is, the book it is on (and where on that book), and the name it is on in the title row.
   const at = { x: 0, y: 0, in: false }, hot = { i: -1, x: 0, u: 0.5, v: 0.5 }, tilt = { x: 0, y: 0 };
@@ -364,7 +371,23 @@ async function make(root) {
   let tw = [], tg = 60;
 
   function place() {
-    f = hold(pos.f);
+    // Where the row is shown is where it has been asked to be, unless that would mean moving faster than FAST. Then it follows
+    // as a weight would (the same motion as `damp`, with its pull held to what FAST allows): from the speed it has, up to FAST on
+    // a curve, and down to rest on a longer one, never past where it was asked to be. Once there it is on its place again.
+    const want = hold(pos.f);
+    if (!placed) { f = want; fv = 0; placed = true; }
+    else if (!behind && Math.abs(want - f) <= FAST * step) { fv = (want - f) / step; f = want; }
+    else {
+      behind = true;
+      const w = 2 / SOFT, x = w * step, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), off = clamp(f - want, -FAST * SOFT, FAST * SOFT), t = (fv + w * off) * step;
+      let v = (fv - w * t) * e, next = f - off + (off + t) * e;
+      // It gathers speed no faster than GATHER allows, so a move begins gently; slowing is left to the pull, which never overshoots.
+      if (Math.abs(v) > Math.abs(fv) + GATHER * step) { v = fv + Math.sign(v - fv) * GATHER * step; next = f + v * step; }
+      fv = v;
+      if ((want > f) === (next > want)) { next = want; fv = 0; }
+      f = next;
+      if (Math.abs(want - f) < 0.001 && Math.abs(fv) < 0.02) { f = want; fv = 0; behind = false; } else wake();
+    }
     feel();
     const facing = hot.i >= 0 && books[hot.i].e > 0.5;
     const tx = facing ? (hot.v - 0.5) * 2 * FACE[1] : 0, ty = facing ? (hot.u - 0.5) * 2 * FACE[0] : 0;
@@ -507,7 +530,8 @@ async function make(root) {
   on(stage, 'wheel', (ev) => {
     if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
     ev.preventDefault(); ev.stopPropagation();
-    gsap.killTweensOf(pos); pos.f = hold(pos.f + ev.deltaX / (pace * unit)); wake();
+    // It may ask no further ahead of what is shown than LEAD: a hard swipe moves the row at its fastest and no further than it was pushed.
+    gsap.killTweensOf(pos); pos.f = hold(clamp(pos.f + ev.deltaX / (pace * unit), f - LEAD, f + LEAD)); wake();
     clearTimeout(idle); idle = setTimeout(settle, 140);
   }, { passive: false });
   on(document, 'keydown', (ev) => {
