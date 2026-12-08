@@ -9,6 +9,7 @@ import media from '../data/media.json';
 import covers from '../data/covers.json';
 import attendees from '../data/attendees.json';
 import kinds from '../data/kinds.json';
+import posted from '../data/posted.json';
 import labels from '../data/unnamed.json';
 import { tally } from '../lib/characters.mjs';
 import { TAGS } from '../lib/saving.mjs';
@@ -37,7 +38,8 @@ for (const e of [...all].sort((a, b) => (a.data.season ?? 1e6) - (b.data.season 
   const own = [e.data.banner, ...[...(e.body || '').matchAll(/!\[[^\]]*\]\((\/media\/[^)\s]+)\)/g)].map((m) => m[1])].filter((src) => src && media[src]);
   if (own.length) (pics[e.data.series] ||= []).push({ at: e.data.episode != null ? `S${e.data.season}E${e.data.episode}` : '', title: e.data.title, pics: [...new Set(own)] });
 }
-const data = { pics, episodes, series, nations: names, accounts, cast, labels, media, attendees, kinds, tags: TAGS, dev: import.meta.env.DEV };
+// posted: the pictures each past episode was posted under, by its thread (scripts/pictures.mjs --posted).
+const data = { pics, episodes, series, nations: names, accounts, cast, labels, media, attendees, kinds, posted, tags: TAGS, dev: import.meta.env.DEV };
 ---
 <Base title="Editor" at="/editor/">
   <!-- With an episode open the bar is the reader's bar: where the caret is, and on the right what state the work is in and Save. -->

@@ -7,6 +7,7 @@ import { LABEL } from './schema.js';
 import { readHead } from '../../lib/heads.mjs';
 import { LIVE } from '../../lib/server.mjs';
 import { read, details, file as fileText } from '../../lib/script.mjs';
+import { lineKey } from '../../lib/lines.mjs';
 import { scopeOf, mayEdit, mayAdd, maySet, slug, episodeSlug } from '../../lib/rules.mjs';
 import { session, standing, signIn } from '../account.js';
 import { SERVER } from '../../lib/server.mjs';
@@ -178,18 +179,33 @@ function enter(p) {
   cur.roster.push(e);
   return e;
 }
-/** The cast an episode opens with: the one it was saved with, and whoever else speaks in it. Its lines are told whose they are. */
+/** The cast an episode opens with: the one it was saved with, and whoever else speaks in it. Its lines are told whose they are.
+ *  One posted before it had a cast opens with the pictures it was posted under (data.posted), so saving it keeps them: a
+ *  character who changed picture part way through is in the cast once for each picture, and each line is given to the one it had. */
 function castOf(front, blocks) {
   cur.roster = (Array.isArray(front.roster) ? front.roster : []).map((e) => ({ name: e.name, bracket: e.bracket, face: e.face || null, ...(e.is ? { is: e.is } : {}) }));
+  const then = (!cur.roster.length && front.discord && data.posted?.[front.discord]) || {}, given = new Map(), met = {};
+  const words = (b) => (Array.isArray(b.text) ? b.text.map((r) => r.t ?? r.text ?? '').join('') : String(b.text || ''));
   for (const b of blocks) {
-    if (b.type !== 'speech' || !b.speaker || cur.roster.some((e) => e.name === b.speaker)) continue;
-    const p = whoIs(b.speaker, front.as);
+    if (b.type !== 'speech' || !b.speaker) continue;
+    const p = whoIs(b.speaker, front.as), pin = p && then[p.name], most = pin && (pin.most || pin);
     if (!p) continue;
-    if (p.name === b.speaker) enter(p);
-    else cur.roster.push({ name: b.speaker, bracket: unique(suggest(b.speaker, (w) => free(w)) || b.speaker), face: p.face || null, is: p.name });
+    if (!cur.roster.some((e) => e.name === b.speaker)) {
+      if (p.name === b.speaker) { const e = enter(p); if (most) e.face = most; }
+      else cur.roster.push({ name: b.speaker, bracket: unique(suggest(b.speaker, (w) => free(w)) || b.speaker), face: most || p.face || null, is: p.name });
+    }
+    if (!pin?.lines) continue;
+    // The picture this line had, where it is not the one most of them had: lines that begin alike are told apart by their order.
+    const key = lineKey(words(b)), at = `${b.speaker} ${key}`, other = pin.lines[key];
+    const face = Array.isArray(other) ? other[Math.min((met[at] = (met[at] ?? -1) + 1), other.length - 1)] : other;
+    if (!face || face === most) continue;
+    const first = cur.roster.find((e) => e.name === b.speaker);
+    let e = cur.roster.find((x) => x.name === b.speaker && x.face === face);
+    if (!e) { e = { name: b.speaker, bracket: unique(first.bracket), face, ...(first.is ? { is: first.is } : {}) }; cur.roster.splice(cur.roster.indexOf(first) + 1, 0, e); }
+    given.set(b, e.bracket);
   }
   ix = index(cur.roster, data.labels);
-  return blocks.map((b) => { const e = b.type === 'speech' && b.speaker ? one(ix, b.speaker, b.tag) : null; return e && b.tag !== e.bracket ? { ...b, tag: e.bracket } : b; });
+  return blocks.map((b) => { const e = b.type === 'speech' && b.speaker ? one(ix, b.speaker, given.get(b) || b.tag) : null; return e && b.tag !== e.bracket ? { ...b, tag: e.bracket } : b; });
 }
 /** Words were pasted in: whoever speaks in them by name joins the cast. */
 function pasted() {

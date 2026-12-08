@@ -26,6 +26,7 @@
  */
 import { readHead, readLoose, isSound } from './heads.mjs';
 import { block, sheets, KINDS } from './blocks.mjs';
+import { lineKey } from './lines.mjs';
 
 // A line break counts as one, so two lines of a paragraph are never read as run together ("JUNE 13TH, 1929" over "0603 Hours").
 const text = (node) => (node.type === 'break' ? '\n' : node.value ?? (node.children || []).map(text).join(''));
@@ -165,7 +166,7 @@ function stressed(tree) {
   const turn = (n) => { if (!n.children) return; for (const c of n.children) { if (c.type === 'emphasis' && !c.data) c.type = 'strong'; turn(c); } };
   for (const p of tree.children) if (SLANTED.has(p.data?.hProperties?.className?.[0])) turn(p);
 }
-export default function remarkScript({ media = {}, attendees = {}, kinds = {}, faces = {}, base = '', live = '' } = {}) {
+export default function remarkScript({ media = {}, attendees = {}, kinds = {}, faces = {}, posted = null, base = '', live = '' } = {}) {
   // Where the site is served from: every picture's address begins with it.
   const BASE = base.replace(/\/$/, '');
   const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
@@ -173,15 +174,40 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
     const sizes = typeof media === 'function' ? media() : media;
     const front = file.data?.astro?.frontmatter || {}, cast = new Set(front.cast || []);
     // The face a line is spoken under (Kirin, 8 December 2026): the one its cast entry names (`roster`, set in the editor);
-    // where the episode names none, the character's own first picture. It is handed to the page as the line's `--face`.
+    // where the episode names none, the picture the character's lines in it were posted under (`posted`), and failing that
+    // the character's own first picture. It is handed to the page as the line's `--face`.
     const known = typeof faces === 'function' ? faces() : faces, roster = Array.isArray(front.roster) ? front.roster : [];
+    const past = typeof posted === 'function' ? posted() : posted, then = (front.discord && past?.of?.[front.discord]) || null;
+    const pinned = (who) => (then && who ? then[who] || then[past.who?.[who]] : null);
+    const drawn = (face) => (face && /^\/[\w./-]+$/.test(face) ? `--face: url("${BASE}${face}")` : '');
+    // A character who changed picture part way through is recorded as the picture most lines had and the lines that had
+    // another, by their first words (lines.mjs). Those are looked up once the whole text is read (`turn` below).
+    const turning = [];
     const faced = (name, tag = '') => {
       const plain = straight(name), mine = roster.filter((e) => e.name === name || e.name === plain);
       const entry = (tag && mine.find((e) => e.bracket === tag)) || mine[0];
-      const face = entry ? entry.face : known[front.as?.[name] || front.as?.[plain] || name] || known[plain];
+      const pin = entry ? null : pinned(front.as?.[name] || front.as?.[plain] || name) || pinned(plain);
+      const face = entry ? entry.face : (pin && (pin.most || pin)) || known[front.as?.[name] || front.as?.[plain] || name] || known[plain];
       // In a live session a face may be one of the session's own pictures ("live:name"), kept where `live` says.
       if (live && /^live:[a-z0-9][a-z0-9-]{0,40}$/.test(face || '')) return { style: `--face: url("${live}${face.slice(5)}")`, dataFaced: '' };
-      return face && /^\/[\w./-]+$/.test(face) ? { style: `--face: url("${BASE}${face}")`, dataFaced: '' } : {};
+      const style = drawn(face);
+      return style ? { style, dataFaced: '', ...(pin?.lines ? { dataTurn: String(turning.push(pin) - 1) } : {}) } : {};
+    };
+    const turn = () => {
+      if (!turning.length) return;
+      const met = {};
+      const words = (n) => (n.data?.hProperties?.className?.includes('who') ? '' : n.value ?? (n.children || []).map(words).join(''));
+      const walk = (n) => {
+        const h = n.data?.hProperties;
+        if (h?.dataTurn != null) {
+          const pin = turning[h.dataTurn], key = lineKey(words(n)), at = `${h.dataTurn} ${key}`, other = pin.lines[key];
+          const style = drawn(Array.isArray(other) ? other[Math.min((met[at] = (met[at] ?? -1) + 1), other.length - 1)] : other);
+          if (style) h.style = style;
+          delete h.dataTurn;
+        }
+        (n.children || []).forEach(walk);
+      };
+      walk(tree);
     };
     const breaks = (node, at = '\n') => {
       if (!node.children) return;
@@ -191,7 +217,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
       node.children.forEach((c) => breaks(c, at));
     };
     breaks(tree);
-    if (front.format === 2) { strict(tree, cast, sizes, BASE, faced); tree.children = tree.children.filter((p) => !['close', 'after'].includes(p.data?.hProperties?.className?.[0])); stressed(tree); if (BASE) based(tree); return; }
+    if (front.format === 2) { strict(tree, cast, sizes, BASE, faced); turn(); tree.children = tree.children.filter((p) => !['close', 'after'].includes(p.data?.hProperties?.className?.[0])); stressed(tree); if (BASE) based(tree); return; }
     sheets(tree, (file.path || '').split('/').pop().replace(/\.md$/, ''), attendees);
     // Several quotations stacked in one paragraph, a line each, are several people speaking: each becomes its own line.
     tree.children = tree.children.flatMap((p) => {
@@ -362,6 +388,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
     while (tree.children.at(-1)?.type === 'thematicBreak') tree.children.pop();
     for (const p of tree.children) if (p.data?.scene) { p.data.hProperties.id = `scene-${++n}`; delete p.data.scene; }
     stressed(tree);
+    turn();
     if (BASE) based(tree);
   };
 }
