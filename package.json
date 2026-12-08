@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "astro dev --port 4330",
     "build": "node scripts/media.mjs && astro build",
-    "check": "node scripts/check-format.mjs && node scripts/check-rules.mjs",
+    "check": "node scripts/check-format.mjs && node scripts/check-rules.mjs && node scripts/check-labels.mjs",
     "sync-accounts": "node scripts/sync-accounts.mjs",
     "covers": "node scripts/covers.mjs",
+    "characters": "node scripts/characters.mjs",
+    "pictures": "node scripts/pictures.mjs",
     "import": "node scripts/import-discord.mjs && node scripts/overlay.mjs"
   },
   "dependencies": {

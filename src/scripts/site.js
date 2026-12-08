@@ -34,7 +34,7 @@ function size(name) {
   name.style.setProperty('--dur', `${Math.max(8, ((over + 32) / 18) * 2 / 0.72).toFixed(1)}s`);
 }
 function fit(root) {
-  for (const name of root.querySelectorAll('.row .name, .cell .name')) { size(name); sized.observe(name); }
+  for (const name of root.querySelectorAll('.row .name')) { size(name); sized.observe(name); }
 }
 // A run of meetings is one row; pressing it shows the meetings in it, pressing again puts them away.
 document.addEventListener('click', (ev) => {

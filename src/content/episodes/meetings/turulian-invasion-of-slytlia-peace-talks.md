@@ -8,7 +8,7 @@ ic_dates: ["1929-10-27"]
 set_from: "1929-10-27"
 set_to: "1929-10-27"
 tags: []
-cast: ["Bartek Kaminiski", "Samuil Alardescu", "Georgii Alexeev", "Archduke Leopold IV von Falkenried", "Maiden in White"]
+cast: ["Bartek Kaminski", "Samuil Alardescu", "Georgii Alexeev", "Archduke Leopold IV von Falkenried", "Maiden in White"]
 words: 2203
 discord: "1481584523086135436"
 ---
@@ -20,21 +20,21 @@ TDF Headquarters, Centrul Civic, Rětny
 
 **Attendees**
 Slytlia (President Samuil Alardescu)
-Turulia (MoFA Bartek Kaminiski)
+Turulia (MoFA Bartek Kaminski)
 Arlbern (Archduke Leopold IV von Falkenried)
 Rudania (MoFA Georgii Alexeev)
 
-The group of people already seated wait awhile longer than anticipated for the Turulian leader, growing hushed whispers among them. Eventually a motor can be heard dying outside and within minutes the doors open and then the Minister of Foreign Affairs, Bartek Kaminiski, enters the room and sits down quietly. A briefcase by his side; he seems rather disheveled but he keeps his maturity.
+The group of people already seated wait awhile longer than anticipated for the Turulian leader, growing hushed whispers among them. Eventually a motor can be heard dying outside and within minutes the doors open and then the Minister of Foreign Affairs, Bartek Kaminski, enters the room and sits down quietly. A briefcase by his side; he seems rather disheveled but he keeps his maturity.
 
-Bartek Kaminiski: Apologies for our delay, there has been some... Unfortunate events.
+Bartek Kaminski: Apologies for our delay, there has been some... Unfortunate events.
 
-Samuil Alardescu: Mr. Kaminiski. Unlucky with the traffic, were you? What's gone on?
+Samuil Alardescu: Mr. Kaminski. Unlucky with the traffic, were you? What's gone on?
 
-Bartek Kaminiski: I wish I could say I was. Earlier this day as he was travelling in his personal vehicle, General Gyula was killed.
+Bartek Kaminski: I wish I could say I was. Earlier this day as he was travelling in his personal vehicle, General Gyula was killed.
 
 Samuil Alardescu: Killed? Bloody hell. How?
 
-Bartek Kaminiski: We are unsure at this point in time, but his vehicle was blown up with him and his security inside. We suspect a possible assassination.
+Bartek Kaminski: We are unsure at this point in time, but his vehicle was blown up with him and his security inside. We suspect a possible assassination.
 
 Alardescu sat in stunned silence for a while before speaking.
 
@@ -46,9 +46,9 @@ Samuil Alardescu: Who's running the show in Szerencsehely now?
 
 Georgii Alexeev: Da… truly an interesting event. Very unfortunate timing for the peace talks.
 
-Kaminiski gave a slow nod to the Rudanian man.
+Kaminski gave a slow nod to the Rudanian man.
 
-Bartek Kaminiski: I am unable to give a definite answer regarding our leadership, but I do know I am here to now discuss our terms.
+Bartek Kaminski: I am unable to give a definite answer regarding our leadership, but I do know I am here to now discuss our terms.
 
 Samuil Alardescu: Well, sorry for your loss, Minister. That makes 101,001 Turulian casualties.
 
@@ -64,13 +64,13 @@ Archduke Leopold IV von Falkenried: Don't worry I'm wide awake, was just listeni
 
 Samuil Alardescu: Steady on, Archduke. The man's not cold yet.
 
-He turned to Kaminiski.
+He turned to Kaminski.
 
 Samuil Alardescu: It's a fair question, Minister. Who are we actually making this agreement with?
 
-Kaminiski finishes his glare at the Archduke before clearing his throat to speak.
+Kaminski finishes his glare at the Archduke before clearing his throat to speak.
 
-Bartek Kaminiski: I can grant you some assurance, despite our lack of high authority at the moment. And I hate to be grim, especially with my national loyalty, but we understand the consequences if we do not abide by the terms.
+Bartek Kaminski: I can grant you some assurance, despite our lack of high authority at the moment. And I hate to be grim, especially with my national loyalty, but we understand the consequences if we do not abide by the terms.
 
 Alardescu reached into his breast pocket, producing a pair of reading glasses. He squinted at them like he's never seen them before, breathed on both lenses, wiped them on his tie, and settled them crookedly on his nose. Finally, he unfolded a single sheet of paper.
 
@@ -86,57 +86,57 @@ Archduke Leopold IV von Falkenried: Sure, just give me a moment
 
 Archduke Leopold IV von Falkenried: From our side the Archduchy of Arlbern demands the following. The Retention of Fehervaros and Sombathar with the surrounding areas that we currently occupy, War reparations, A Limitation on the Turulian military size going forward and the complete stop of any taxing of Arlbernian Vessels on the Donau
 
-*He glanced to Samuil and Kaminiski*
+*He glanced to Samuil and Kaminski*
 
 Archduke Leopold IV von Falkenried: That would be all from our side
 
-Kaminiski quietly grimaced, frowning for a moment before returning to his stern expression he often wears.
+Kaminski quietly grimaced, frowning for a moment before returning to his stern expression he often wears.
 
-Bartek Kaminiski: Perhaps Archduke, we can unify on another idea regarding the cities and surrounding territories of Fehervaros and Sombathar rather than retention.
+Bartek Kaminski: Perhaps Archduke, we can unify on another idea regarding the cities and surrounding territories of Fehervaros and Sombathar rather than retention.
 
-Kaminiski then opens his briefcase, full of quickly scrambled sheets and records. Excusable due to the circumstances.
+Kaminski then opens his briefcase, full of quickly scrambled sheets and records. Excusable due to the circumstances.
 
-Bartek Kaminiski: Perhaps similar to the terms proposed by Alardescu, we can demilitarize the territories but keep them under Turulian authority?
+Bartek Kaminski: Perhaps similar to the terms proposed by Alardescu, we can demilitarize the territories but keep them under Turulian authority?
 
-Archduke Leopold IV von Falkenried: Mister Kaminiski, before we go an talk about possible compromises I will state the facts of the occupation first. The Annexation of those territories will not be completely permanent, the main point of it is that we have the industrial output of the cities as an additional reparation over time besides the War Reparations. We plan to rebuild those regions with the Reparations you will give us and when the situation in your Nation turns to the better in the future where stability and peace is a certainty we will be more than open to then represent an option of those regions to vote if they want to stay with Arlbern or Rejoin with your Nation
+Archduke Leopold IV von Falkenried: Mister Kaminski, before we go an talk about possible compromises I will state the facts of the occupation first. The Annexation of those territories will not be completely permanent, the main point of it is that we have the industrial output of the cities as an additional reparation over time besides the War Reparations. We plan to rebuild those regions with the Reparations you will give us and when the situation in your Nation turns to the better in the future where stability and peace is a certainty we will be more than open to then represent an option of those regions to vote if they want to stay with Arlbern or Rejoin with your Nation
 
-Kaminiski takes a moment to think on what the man said.
+Kaminski takes a moment to think on what the man said.
 
-Bartek Kaminiski: That does sound feasible. Will you allow for the citizens already living there to leave before the annexation, if they wish to remain in Turulia?
+Bartek Kaminski: That does sound feasible. Will you allow for the citizens already living there to leave before the annexation, if they wish to remain in Turulia?
 
 Archduke Leopold IV von Falkenried: That we do
 
-Bartek Kaminiski: I suppose with those details voiced, we could agree to those terms.
+Bartek Kaminski: I suppose with those details voiced, we could agree to those terms.
 
 Archduke Leopold IV von Falkenried: That is fortunate to hear, we can proceed with the formalities then.
 
-Samuil Alardescu: Right, good. You don't have any grievances with our terms, do you, Mr. Kaminiski?
+Samuil Alardescu: Right, good. You don't have any grievances with our terms, do you, Mr. Kaminski?
 
-Bartek Kaminiski: Not necessarily. However I would like to be given a possible estimate on how far the military limit will go, aswell as the estimated reparations.
+Bartek Kaminski: Not necessarily. However I would like to be given a possible estimate on how far the military limit will go, aswell as the estimated reparations.
 
 Samuil Alardescu: Army's capped at three hundred thousand total. Navy and air force, substantially reduced as well. The Archduke can give you the specifics there. As for reparations, we'll need to sit down with the accountants properly, but you're probably looking at around $6,300,000,000, split 50/50 between Slytlia and Arlbern.
 
 Samuil Alardescu: The restrictions will come off when we're happy. Simple as that.
 
-Kaminiski frowns, but he understands theres not much he can do to resist it.
+Kaminski frowns, but he understands theres not much he can do to resist it.
 
-Bartek Kaminiski: I suppose that'll be acceptable.
+Bartek Kaminski: I suppose that'll be acceptable.
 
 Alardescu took his glasses off and folded them back into his pocket.
 
 Samuil Alardescu: I think we're nearly there, then. Mr. Alexeev, anything from Rudania before we put pen to paper?
 
-*Suddenly, an aide in a Turulian military uniform walks up to Kaminiski and whispers something in his ear.*
+*Suddenly, an aide in a Turulian military uniform walks up to Kaminski and whispers something in his ear.*
 
 "*Sir, there's an important phone call from Szerencsehely.*"
 
-Kaminiski nods, glancing towards the other leaders who still sat discussing the proposed treaty. Kaminiski follows the aide, eventually picking up the phone.
+Kaminski nods, glancing towards the other leaders who still sat discussing the proposed treaty. Kaminski follows the aide, eventually picking up the phone.
 
-*The other side is mute, only the background static audible to Kaminiski.*
+*The other side is mute, only the background static audible to Kaminski.*
 
-Kaminiski looks towards the aide to see if this is some joke but the aide has walked off, leaving Kaminiski to speak into the phone, confusion etched across his expression.
+Kaminski looks towards the aide to see if this is some joke but the aide has walked off, leaving Kaminski to speak into the phone, confusion etched across his expression.
 
-Bartek Kaminiski: Hello?
+Bartek Kaminski: Hello?
 
 Maiden in White: Have you signed anything yet?
 
@@ -144,39 +144,39 @@ Maiden in White: Have you signed anything yet?
 
 *It was that Maiden in White.*
 
-Kaminiski rubs his temple, infuriated and stressed.
+Kaminski rubs his temple, infuriated and stressed.
 
-Bartek Kaminiski: And why should it matter to you?
+Bartek Kaminski: And why should it matter to you?
 
 Maiden in White: I'm sure the victorious would be all too curious to find out who, or what, was behind the terror attacks on Turulian minorities within their borders.
 
 Maiden in White: ...but I'm sure you remember that we signed a deal that you wouldn't do that to us.
 
-Bartek Kaminiski: ..I'd like to bet Rose is just your corporation that you use to do your dirty work correct? Who really are you?
+Bartek Kaminski: ..I'd like to bet Rose is just your corporation that you use to do your dirty work correct? Who really are you?
 
 Maiden in White: Quite the assumptions you're making... Has it ever occurred to you that private companies are willing to do quite a few things for the right price?
 
-Bartek Kaminiski: Didn't answer my question..
+Bartek Kaminski: Didn't answer my question..
 
 Maiden in White: The less you know about me, the better. Though I do know quite a few things about you. Care to allow me to elaborate, or do you want to dig yourself into an even deeper hole than your country is already in?
 
-Bartek Kaminiski: Please do elaborate.
+Bartek Kaminski: Please do elaborate.
 
-Maiden in White: Bartek Kaminiski, soon to be head of the Republic, and its second unfortunate martyr. Do you think Slytlia isn't going to salivate over this call?
+Maiden in White: Bartek Kaminski, soon to be head of the Republic, and its second unfortunate martyr. Do you think Slytlia isn't going to salivate over this call?
 
 Maiden in White: By the by, heard about what happened to the General. My most heartfelt condolences to you.
 
 *She said this in the same tone as if she were reading an instruction manual.*
 
-Bartek Kaminiski: Doesnt sound so heartfelt in my opinion.
+Bartek Kaminski: Doesnt sound so heartfelt in my opinion.
 
 Maiden in White: Death is a mundane presence in my line of work. I had no strong feelings about him one way or the other.
 
-Bartek Kaminiski: Get to the point, why did you want to contact me?
+Bartek Kaminski: Get to the point, why did you want to contact me?
 
 Maiden in White: You are still at the venue of the negotiations, correct?
 
-Bartek Kaminiski: Correct, why?
+Bartek Kaminski: Correct, why?
 
 Maiden in White: "Then they're likely listening in on this."
 
@@ -184,25 +184,25 @@ Maiden in White: "Then they're likely listening in on this."
 
 Maiden in White: Oh, and congratulations on your promotion!
 
-*The line then goes dead with a small buzz, leaving Kaminiski alone with only the dialtone's flat monotone beep.*
+*The line then goes dead with a small buzz, leaving Kaminski alone with only the dialtone's flat monotone beep.*
 
-Kaminiski annoyingly puts the phone away and returns to the conference room.
+Kaminski annoyingly puts the phone away and returns to the conference room.
 
-Alardescu was leaning back in his chair with his arms folded when Kaminiski returned, watching him as he sat back down.
+Alardescu was leaning back in his chair with his arms folded when Kaminski returned, watching him as he sat back down.
 
 Samuil Alardescu: Good call, was it?
 
-Bartek Kaminiski: Not particularly. The calls here would be recorded, correct?
+Bartek Kaminski: Not particularly. The calls here would be recorded, correct?
 
 Samuil Alardescu: Every single one. Who were you talking to, mate.
 
-Bartek Kaminiski: Good to hear. You said you wanted more depth on the War Pig Operation; I believe I just took a call from the PMC that contributed to us, the false flag.
+Bartek Kaminski: Good to hear. You said you wanted more depth on the War Pig Operation; I believe I just took a call from the PMC that contributed to us, the false flag.
 
 Samuil Alardescu: You mentioned 'Rose'. That's Rosa Industries, isn't it?? Just a front for whoever ran your operation. And, whoever was on that phone just told you you'd be the next martyr.
 
 Samuil Alardescu: Before we talk names, who's truly behind Rosa Industries, Minister?
 
-Bartek Kaminiski: "I cannot tell you that in a truthful and honest manner, they gave the name "Icarus" to us once. As we understand, they work across the globe as a PMC."
+Bartek Kaminski: "I cannot tell you that in a truthful and honest manner, they gave the name "Icarus" to us once. As we understand, they work across the globe as a PMC."
 
 Samuil Alardescu: Icarus. Does that ring a bell, anyone?
 
@@ -210,7 +210,7 @@ He glanced around the table.
 
 Samuil Alardescu: We've got about a hundred and twenty of their agents in custody. Do you know who called you, specifically?
 
-Bartek Kaminiski: I do not have names, but they have a strikable appearance. A woman dressed in full white, cloak and all.
+Bartek Kaminski: I do not have names, but they have a strikable appearance. A woman dressed in full white, cloak and all.
 
 Samuil Alardescu: That's helpful. Half the women in Evria own a white coat.
 
@@ -224,17 +224,17 @@ Archduke Leopold IV von Falkenried: Mhh we haven't heard of any Organization cal
 
 Archduke Leopold IV von Falkenried: Send a Telegraph to Veynach with all gathered information today so we can inform the Pentapartite about it
 
-Samuil Alardescu: Is that all, Kaminiski? What do you know about Icarus's specific capabilities? They've just admitted to sending Gyula down under, so we have to assume the worst.
+Samuil Alardescu: Is that all, Kaminski? What do you know about Icarus's specific capabilities? They've just admitted to sending Gyula down under, so we have to assume the worst.
 
-Bartek Kaminiski: They didnt share too much during our talks, but their associates seem highly trained and disciplined.
+Bartek Kaminski: They didnt share too much during our talks, but their associates seem highly trained and disciplined.
 
 Samuil Alardescu: The organization, Minister. Not their representatives.
 
-Bartek Kaminiski: Dont expect much different in my answer, they've remained ambiguous. We can however launch an investigation of their branch they've established in Szerencsehely.
+Bartek Kaminski: Dont expect much different in my answer, they've remained ambiguous. We can however launch an investigation of their branch they've established in Szerencsehely.
 
 Samuil Alardescu: No. You hired them, mate. Before you signed anything, before a single operative crossed the border, someone probably sat across a table from Icarus and were convinced that they were worth the money. What did that conversation look like?
 
-Bartek Kaminiski: Well then, I can recall; they are not fully capable of overthrowing a government by themselves. They also require naval vessels it seems, yet with the circumstances, we have been unable to give them ours, which was part of the original deal.
+Bartek Kaminski: Well then, I can recall; they are not fully capable of overthrowing a government by themselves. They also require naval vessels it seems, yet with the circumstances, we have been unable to give them ours, which was part of the original deal.
 
 Alardescu slapped the table and stood.
 
@@ -244,4 +244,4 @@ He looked around the table.
 
 Samuil Alardescu: We done?
 
-Kaminiski frowns, holding himself off from giving a spiteful remark.
+Kaminski frowns, holding himself off from giving a spiteful remark.

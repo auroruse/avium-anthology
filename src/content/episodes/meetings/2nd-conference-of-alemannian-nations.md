@@ -8,7 +8,7 @@ set_from: "1931-04-05"
 set_to: "1931-04-05"
 tags: []
 banner: "/media/meetings/2nd-conference-of-alemannian-nations/banner.webp"
-cast: ["Oskar Wagner", "Kriemhilt von Bismarck", "Leopold IV", "Klaus II von Aken-Louzilbourg", "Alexander von Bismarck"]
+cast: ["Oskar Wagner", "Kriemhilt von Bismarck", "Leopold IV", "Klaus II von Aken-Luzilbourg", "Alexander von Bismarck"]
 words: 3291
 discord: "1518694842727923713"
 ---
@@ -17,7 +17,7 @@ discord: "1518694842727923713"
 
 __Attendees__
 
-King of Ymiria **Klaus II von Aken-Louzilbourg**
+King of Ymiria **Klaus II von Aken-Luzilbourg**
 Vice Chief of the Supreme General Staff **Alexander von Bismarck**
 Chancellor of Nordmark **Oskar Wagner**
 Archduke of Arlbern **Leopold IV von Falkenried**
@@ -43,13 +43,13 @@ Kriemhilt von Bismarck: Shockingly not. I've written a letter.
 
 Leopold IV: Shall we begin? I believe the agenda today is somewhat larger than last time.
 
-Klaus II von Aken-Louzilbourg: Greeting and Welcome Chancellor Wagner, Miss von Bismark and your Majesty Leopold. We indeed have a bit of a bigger agenda today than last time we met around a year ago so lets begin and not waste any more time.
+Klaus II von Aken-Luzilbourg: Greeting and Welcome Chancellor Wagner, Miss von Bismark and your Majesty Leopold. We indeed have a bit of a bigger agenda today than last time we met around a year ago so lets begin and not waste any more time.
 
 Klaus shuffles some documents around.
 
-Klaus II von Aken-Louzilbourg: As this time it was a meeting request from all three sides I think we all know about what this Conference is about.
+Klaus II von Aken-Luzilbourg: As this time it was a meeting request from all three sides I think we all know about what this Conference is about.
 
-Klaus II von Aken-Louzilbourg: The last Year was a massive success for the Akenauer Bund not only internally to the point where our Foreign Affairs is already uniform but also in a international basis with us not only ousting Gyula Jr., but also the tyrannical regime of Shivon that was led by Mendel Shneerson. With unity and cooperation between our nations on an all time high and the unfortunate disbandment of the Pentapartite I say it is time we discuss our next steps of deeper cooperation.
+Klaus II von Aken-Luzilbourg: The last Year was a massive success for the Akenauer Bund not only internally to the point where our Foreign Affairs is already uniform but also in a international basis with us not only ousting Gyula Jr., but also the tyrannical regime of Shivon that was led by Mendel Shneerson. With unity and cooperation between our nations on an all time high and the unfortunate disbandment of the Pentapartite I say it is time we discuss our next steps of deeper cooperation.
 
 Leopold IV: I'll be direct. The Pentapartite's dissolution leaves Arlbern without a multilateral defense framework for the first time in eleven years. The Bund's mutual defense clause is now our only binding security agreement, which was drafted as a supplement to the Pentapartite. The language is vague as it stands. If we're serious about what this alliance means, those gaps need to close before someone tests them.
 
@@ -61,7 +61,7 @@ A glance was thrown at Klaus.
 
 Oskar Wagner: Are we here to strengthen an alliance, Your Majesty, or are we here to discuss something else?
 
-Klaus II von Aken-Louzilbourg: I will be fully direct with you all as there is no need to beat around the bush. We are suggesting the unification of our three nations into one and this Conference is for discussing how we can work it out so no one has any doubts of it not succeeding.
+Klaus II von Aken-Luzilbourg: I will be fully direct with you all as there is no need to beat around the bush. We are suggesting the unification of our three nations into one and this Conference is for discussing how we can work it out so no one has any doubts of it not succeeding.
 
 Oskar Wagner: Unification.
 
@@ -73,11 +73,11 @@ Leopold looked at Klaus, then at Wagner. He hadn't expected Klaus to say it that
 
 Leopold IV: What does the structure look like?
 
-Klaus II von Aken-Louzilbourg: I convened experts in the fields of politics and administration and they gave me some documents for suggestions of what they think is the best and stable structure of that new state if things succeed.
+Klaus II von Aken-Luzilbourg: I convened experts in the fields of politics and administration and they gave me some documents for suggestions of what they think is the best and stable structure of that new state if things succeed.
 
 Klaus takes out a decently sized pile of documents and start reading over them to give a general summary of what those documents say.
 
-Klaus II von Aken-Louzilbourg: The State would be a Democratic with Federal Structure where the States, or however we will call them, have a certain degree of autonomy in stuff like Education, Police and local minor legislation while the Central Government has the say for important things like foreign policy, defense, citizenship, and national currency. For the Government type the suggestion is nicknamed the Helvetien model where the legislative branch is a Federal Assembly made up of two parts: a Council which represents the public and another Council that represents the States of the Nation. The Executive Branch instead of being a singular person would be made up of a smaller council, somewhere between seven to sixteen members that are elected by the Federal Assembly and are representatives of the Nation's major parties and the language regions. The Head Council would have a Chancellor who acts as the general staff of the council, a President that acts as the primus inter pares and a Vice-President. All Members of the Council would also each head one of the major ministries/departments of the nation. The Position of President would not exercise any particular authority but rather the position being of a first among equals and rotates between the councilors annually.
+Klaus II von Aken-Luzilbourg: The State would be a Democratic with Federal Structure where the States, or however we will call them, have a certain degree of autonomy in stuff like Education, Police and local minor legislation while the Central Government has the say for important things like foreign policy, defense, citizenship, and national currency. For the Government type the suggestion is nicknamed the Helvetien model where the legislative branch is a Federal Assembly made up of two parts: a Council which represents the public and another Council that represents the States of the Nation. The Executive Branch instead of being a singular person would be made up of a smaller council, somewhere between seven to sixteen members that are elected by the Federal Assembly and are representatives of the Nation's major parties and the language regions. The Head Council would have a Chancellor who acts as the general staff of the council, a President that acts as the primus inter pares and a Vice-President. All Members of the Council would also each head one of the major ministries/departments of the nation. The Position of President would not exercise any particular authority but rather the position being of a first among equals and rotates between the councilors annually.
 
 Oskar Wagner: This is a Helvetican model.
 
@@ -85,11 +85,11 @@ It wasn't a complaint. Wagner had studied the Genéveau's systems of old before 
 
 Oskar Wagner: I have questions. The first one is the obvious one, and I suspect I'm not the only person at this table thinking it. Your Majesty is a king. His Grace is an archduke. What happens to the Crown?
 
-Klaus II von Aken-Louzilbourg: At that point I would say that the Crowns loses all authoritative powers but how the current system in Ymiria and Arlbern are we already are pretty much constitutional monarchs and only a Ceremonial Role so there wouldn't be much that would change. The Crowns would keep their local Ceremonial titles and are allowed to keep their personal holdings which are treated almost the same as you would treat the owner of a big mansion. Also the Monarchs and their children are allowed to enter politics or other National important positions if they want to.
+Klaus II von Aken-Luzilbourg: At that point I would say that the Crowns loses all authoritative powers but how the current system in Ymiria and Arlbern are we already are pretty much constitutional monarchs and only a Ceremonial Role so there wouldn't be much that would change. The Crowns would keep their local Ceremonial titles and are allowed to keep their personal holdings which are treated almost the same as you would treat the owner of a big mansion. Also the Monarchs and their children are allowed to enter politics or other National important positions if they want to.
 
 Oskar Wagner: That addresses the Crown. My next question is representation. Equal seats per state, or proportional?
 
-Klaus II von Aken-Louzilbourg: It would be Proportional.
+Klaus II von Aken-Luzilbourg: It would be Proportional.
 
 Leopold IV: I have no personal objection to the ceremonial arrangement, but I would ask that the retention of personal holdings be written into the founding charter explicitly, not left to subsequent legislation. Subsequent legislatures have short memories.
 
@@ -99,7 +99,7 @@ Leopold IV: Proportional representation concerns me. Ymiria has fifty-six millio
 
 Oskar Wagner: Read me like a book, your grace. The state council must be equal, or the smaller members become provinces in everything but name.
 
-Klaus II von Aken-Louzilbourg: Then the State Council will have Equal seats per state.
+Klaus II von Aken-Luzilbourg: Then the State Council will have Equal seats per state.
 
 Wagner's fingers drummed the table once.
 
@@ -131,7 +131,7 @@ Kriemhilt tucked a strand of hair behind her ear and closed the portfolio.
 
 Kriemhilt von Bismarck: That's not for me to say, natürlich. I'm just an observer. His Majesty can answer that. I wouldn't dream of setting the agenda.
 
-Klaus II von Aken-Louzilbourg: Who decides what constitutes will depend on the situation. if it's a local crisis occurs then it is the Local state or the Ministry of the Interior id it threatens domestic security. For External Crisis its either then the Ministry of Foreign Affairs or the Ministry of Defense who decides.
+Klaus II von Aken-Luzilbourg: Who decides what constitutes will depend on the situation. if it's a local crisis occurs then it is the Local state or the Ministry of the Interior id it threatens domestic security. For External Crisis its either then the Ministry of Foreign Affairs or the Ministry of Defense who decides.
 
 Oskar Wagner: Your Majesty, the military framework you've described is sensible. I would want the activation criteria codified in the charter rather than left to ministerial discretion, as well.
 
@@ -147,7 +147,7 @@ Alexander von Bismarck: Excuse me Mister Wagner but comments like those really d
 
 Klaus clears his throat audibly to get the attention to him.
 
-Klaus II von Aken-Louzilbourg: Anyways, to continue the topic. The State will be called the United Federated States of Alemannia, the capital city will be Franmark and the Nordmarker Bundestag can either keep their parties as is and apply as a National Party for the first National Elections or merge with like-minded parties from Ymiria and Arlbern and form new Political Parties for the Elections.
+Klaus II von Aken-Luzilbourg: Anyways, to continue the topic. The State will be called the United Federated States of Alemannia, the capital city will be Franmark and the Nordmarker Bundestag can either keep their parties as is and apply as a National Party for the first National Elections or merge with like-minded parties from Ymiria and Arlbern and form new Political Parties for the Elections.
 
 Wagner's jaw tightened.
 
@@ -161,7 +161,7 @@ Kriemhilt had been examining her fingernails. She stopped.
 
 Kriemhilt von Bismarck: The Chancellor is right about the redundancy, which I realize may be the first time I've said that sentence aloud. The name needs to be shorter. I named the Bund in twenty seconds during your opening remarks last year and it's held for thirteen months. May I suggest the Alemannian Confederation? It matches the Helvetican model His Majesty proposed and it fits on a coin. Everything else is committee language.
 
-Klaus II von Aken-Louzilbourg: hmm that is true now that think about the name more, I like the sound of the Alemannian Confederation so let us use that then instead.
+Klaus II von Aken-Luzilbourg: hmm that is true now that think about the name more, I like the sound of the Alemannian Confederation so let us use that then instead.
 
 Kriemhilt examined the word *Confederation* on the page where it was just written. She was pleased with it, and pleased with herself for being pleased with it.
 
@@ -177,7 +177,7 @@ Oskar Wagner: Three weeks is not serious, Your Grace. We requires a parliamentar
 
 Leopold IV: Six months of what? Of Arlbern sitting without a security guarantee from anyone other than Nichirin, which is a continent away, while Nordmark's parliamentarians hold committee hearings?
 
-Klaus II von Aken-Louzilbourg: Calm down Gentleman, surely we can find a compromise on that. How about we unify the easier stuff first and handle the bureaucratic afterwards when its time to address them.
+Klaus II von Aken-Luzilbourg: Calm down Gentleman, surely we can find a compromise on that. How about we unify the easier stuff first and handle the bureaucratic afterwards when its time to address them.
 
 Oskar Wagner: Acceptable, I suppose. The necessities first, since those are already functionally unified through the Bund, but I will not have the charter presented to my parliament as a fait accompli.
 
@@ -187,9 +187,9 @@ Another pause settled over the table. Leopold looked at Klaus.
 
 Leopold IV: I believe we have the foundations. Unless His Majesty has further items, I'd suggest we appoint a drafting committee and set a date for a third conference as members of the Alemannian Confederation to review the charter.
 
-Klaus II von Aken-Louzilbourg: I have no further items on my side so we can go to the next step.
+Klaus II von Aken-Luzilbourg: I have no further items on my side so we can go to the next step.
 
-Klaus II von Aken-Louzilbourg: Any suggestions for the date of the third conference?
+Klaus II von Aken-Luzilbourg: Any suggestions for the date of the third conference?
 
 Wagner counted backward from ratification requirements.
 
@@ -221,11 +221,11 @@ Oskar Wagner: Do not put words in my mouth.
 
 Kriemhilt von Bismarck: You put them there yourself. Loudly and repeatedly.
 
-Klaus II von Aken-Louzilbourg: I personally would take document written by Miss von Bismarck but if Chancellor Wagner has to insist then I can quickly summon some Ymirian Civil Servants to write a new Document, the Akenauer Town Hall is only five minutes away after all.
+Klaus II von Aken-Luzilbourg: I personally would take document written by Miss von Bismarck but if Chancellor Wagner has to insist then I can quickly summon some Ymirian Civil Servants to write a new Document, the Akenauer Town Hall is only five minutes away after all.
 
 Leopold IV: Klaus, you're the one who called this conference. Stop offering alternatives and pick yourself.
 
-Klaus II von Aken-Louzilbourg: As I said, I personally would take Miss von Bismarck's Document, it would be a waste of time and nerces to completely create a new one when we already have one that works more than perfectly.
+Klaus II von Aken-Luzilbourg: As I said, I personally would take Miss von Bismarck's Document, it would be a waste of time and nerces to completely create a new one when we already have one that works more than perfectly.
 
 Oskar Wagner: Then I will review the draft before it goes out. Not negotiable.
 
@@ -233,13 +233,13 @@ Reluctantly, Kriemhilt slid the page across to him without comment. His pen move
 
 Oskar Wagner: It's... acceptable.
 
-Klaus II von Aken-Louzilbourg: That is good to hear, we can proceed and wrap things up then?
+Klaus II von Aken-Luzilbourg: That is good to hear, we can proceed and wrap things up then?
 
 Leopold IV: We can.
 
 He stood, which was itself a closing statement. Wagner gathered his briefcase. The document with Kriemhilt's draft and his two amendments sat at the center of the table, waiting for three signatures.
 
-Klaus II von Aken-Louzilbourg: Let us sign it then.
+Klaus II von Aken-Luzilbourg: Let us sign it then.
 
 Oskar Wagner: After you.
 
@@ -249,13 +249,13 @@ Leopold signed second, without ceremony. Wagner signed last.
 
 Kriemhilt retrieved the page before the ink on Wagner's signature had fully dried. It disappeared into her portfolio alongside whatever else she'd been writing while the room thought she was observing.
 
-Klaus II von Aken-Louzilbourg: Well then Gentlemen, now that we're done with it are you all in the mood for some wine or do we rather want to save it up for the 3rd Conference?
+Klaus II von Aken-Luzilbourg: Well then Gentlemen, now that we're done with it are you all in the mood for some wine or do we rather want to save it up for the 3rd Conference?
 
 Kriemhilt von Bismarck: No thanks. Father, Hofgasse. Now. I saw a tailor from the car and I've been thinking about it for the entire military discussion.
 
 Alexander's chair scraped backward across the floor. The rest of Alexander followed.
 
-Klaus II von Aken-Louzilbourg: I will also slowly be one my way then. I wish you all safe and comfortable travels back home and I am already looking forward to the next Conference.
+Klaus II von Aken-Luzilbourg: I will also slowly be one my way then. I wish you all safe and comfortable travels back home and I am already looking forward to the next Conference.
 
 Oskar Wagner: Your Majesty. Your Grace. Safe travels. I look forward to June.
 

@@ -1,11 +1,84 @@
 {
  "Suiren Makinami": {
   "also": [
-   "Suiren Makinami\u17b5"
+   "Suiren Makinami឵",
+   "Suiren?"
   ]
  },
- "\"Williams\"": {
+ "Akane Shikinami-Hoffmann": {
   "also": [
+   "Akane?"
+  ]
+ },
+ "Kanade Tachibana": {
+  "also": [
+   "Kanade?"
+  ]
+ },
+ "George Elwood": {
+  "also": [
+   "Col. George Elwood"
+  ]
+ },
+ "Arianne Malloran": {
+  "also": [
+   "Gen. Arianne Malloran"
+  ]
+ },
+ "Mayu Kitta": {
+  "also": [
+   "Prosecutor Mayu Kitta",
+   "Shuten"
+  ]
+ },
+ "Yuriko Okamura": {
+  "also": [
+   "MoFA Yuriko Okamura"
+  ]
+ },
+ "Horace Cobbler": {
+  "also": [
+   "Major Horace Cobbler",
+   "Major General Horace Cobbler"
+  ]
+ },
+ "Cassandra Conway": {
+  "also": [
+   "Maiden in White",
+   "Agent Conway",
+   "Cassandra",
+   "Cassie"
+  ]
+ },
+ "Goro Kurotowa": {
+  "also": [
+   "Special Agent Kurotowa"
+  ]
+ },
+ "Daniel McCaffrey": {
+  "also": [
+   "Lieutenant McCaffrey"
+  ]
+ },
+ "Eric D'Angelo": {
+  "also": [
+   "Cpt. D'Angelo"
+  ]
+ },
+ "Emilie Langley": {
+  "also": [
+   "Special Agent Langley"
+  ]
+ },
+ "Leopold IV von Falkenried": {
+  "also": [
+   "Leopold IV",
+   "Archduke Leopold IV von Falkenried"
+  ]
+ },
+ "Avery Williams": {
+  "also": [
+   "\"Williams\"",
    "Williams"
   ]
  },
@@ -14,9 +87,234 @@
    "LT. Colonel Markovsky"
   ]
  },
- "Cassandra Conway": {
+ "Archer Maine": {
   "also": [
-   "Maiden in White"
+   "Archer Aalto"
+  ]
+ },
+ "Shireen Pakdel": {
+  "also": [
+   "Shireen"
+  ]
+ },
+ "Nasrin Pakdel": {
+  "also": [
+   "Nasrin"
+  ]
+ },
+ "Dariush Pakdel": {
+  "also": [
+   "Dariush"
+  ]
+ },
+ "Thomas Rook": {
+  "also": [
+   "Sergeant Thomas Rook"
+  ]
+ },
+ "Ernest Rowan": {
+  "also": [
+   "Director-General Ernest Rowan"
+  ]
+ },
+ "Ian Wesley": {
+  "also": [
+   "Commodore Ian Wesley"
+  ]
+ },
+ "Cooper Beckett": {
+  "also": [
+   "V.Adm. Cooper Beckett"
+  ]
+ },
+ "Emeric II": {
+  "also": [
+   "Emperor Emeric II"
+  ]
+ },
+ "Johnathan Wallace": {
+  "also": [
+   "Dr. Johnathan Wallace"
+  ]
+ },
+ "Alistair Vaughn-Harrow": {
+  "also": [
+   "Lt Colonel Alistair Vaughn-Harrow"
+  ]
+ },
+ "Jeremiah Whitmer": {
+  "also": [
+   "Baron Jeremiah Whitmer"
+  ]
+ },
+ "Hozumi Yagura": {
+  "also": [
+   "Chief Adjudicator Hozumi Yagura"
+  ]
+ },
+ "Claus Emmerich": {
+  "also": [
+   "Dr. Claus Emmerich"
+  ]
+ },
+ "Emmerich Holden": {
+  "also": [
+   "Dr. Emmerich Holden"
+  ]
+ },
+ "Stanley Montford": {
+  "also": [
+   "Earl Stanley Montford"
+  ]
+ },
+ "Ellis Fenrow": {
+  "also": [
+   "Major Ellis Fenrow"
+  ]
+ },
+ "Kenji Nakamura": {
+  "also": [
+   "Sergeant Kenji Nakamura"
+  ]
+ },
+ "Winston Caerwyn-Halbrecht": {
+  "also": [
+   "Prince Winston Caerwyn-Halbrecht."
+  ]
+ },
+ "Maria Webster": {
+  "also": [
+   "Marchioness Maria Webster"
+  ]
+ },
+ "Jonah Renwick": {
+  "also": [
+   "Sergeant Jonah Renwick"
+  ]
+ },
+ "Haruo Tanaka": {
+  "also": [
+   "Private Haruo Tanaka"
+  ]
+ },
+ "Antony Bell": {
+  "also": [
+   "Lord Antony Bell."
+  ]
+ },
+ "Augusta Hatcher": {
+  "also": [
+   "Ms Augusta Hatcher"
+  ]
+ },
+ "Dewin Harker": {
+  "also": [
+   "Corporal Dewin Harker"
+  ]
+ },
+ "Aaron Harding": {
+  "also": [
+   "Sir Aaron Harding"
+  ]
+ },
+ "Lieutenant Daniels": {
+  "also": [
+   "Liutenant Daniels"
+  ]
+ },
+ "Shlomo": {
+  "also": [
+   "Shlomo & Brachi"
+  ]
+ },
+ "Brachi": {
+  "also": [
+   "Shlomo & Brachi"
+  ]
+ },
+ "Marion Allen": {
+  "also": [
+   "Marion"
+  ]
+ },
+ "Timo Werner": {
+  "also": [
+   "Hauptmann Werner"
+  ]
+ },
+ "Burgundy": {
+  "also": [
+   "Zhang Yan"
+  ],
+  "full": true
+ },
+ "Garnet": {
+  "also": [
+   "Adamska Olenev"
+  ],
+  "full": true
+ },
+ "Uzume": {
+  "also": [
+   "Liang Weixi"
+  ],
+  "full": true
+ },
+ "Yachimata": {
+  "also": [
+   "Kosumi Inari"
+  ],
+  "full": true
+ },
+ "Takemikazuchi": {
+  "also": [
+   "Emeka Okafor"
+  ],
+  "full": true,
+  "tier": "major"
+ },
+ "Futsunushi": {
+  "also": [
+   "Arjun Majumdar"
+  ],
+  "full": true
+ },
+ "Roya Mehrdadian": {
+  "also": [
+   "Assistant Roya"
+  ]
+ },
+ "Bahador": {
+  "also": [
+   "Secretary Bahador"
+  ]
+ },
+ "Scarlet": {
+  "full": true
+ },
+ "Guinevere": {
+  "full": true
+ },
+ "Stern": {
+  "full": true
+ },
+ "Olli": {
+  "full": true
+ },
+ "Max": {
+  "full": true
+ },
+ "Dr. ■■■■■■": {
+  "full": true
+ },
+ "Mako Murakumo": {
+  "also": [
+   "Mako Yūgao"
+  ]
+ },
+ "Bartek Kaminski": {
+  "also": [
+   "Bartek Kaminiski"
   ]
  }
 }

@@ -165,7 +165,7 @@ function read() {
       once(el, 'top 76%').from(parts, { opacity: 0, duration: long ? 0.25 : 0.5, stagger: long ? 0.07 : 0.34, ease: 'power1.out' });
     });
     // A line set large, an epigraph and its credit, and the ending come up out of the dark.
-    ep.querySelectorAll('.text .said, .text .quote, .text .verse').forEach((el) => once(el).from(el, { opacity: 0, y: 14, duration: 1.1, ease: 'power2.out' }));
+    ep.querySelectorAll('.text .said, .text .verse').forEach((el) => once(el).from(el, { opacity: 0, y: 14, duration: 1.1, ease: 'power2.out' }));
     ep.querySelectorAll('.text .credit').forEach((el) => once(el, 'top 90%').from(el, { opacity: 0, duration: 0.9, delay: 0.5 }));
     ep.querySelectorAll('.text .close').forEach((el) => once(el, 'top 88%').from(el, { opacity: 0, letterSpacing: '0.5em', duration: 1.6, ease: 'power2.out' }));
     // A picture rises into its place once, and then stands still.

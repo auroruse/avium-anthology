@@ -17,7 +17,7 @@ import { toDoc, fromDoc } from '../src/scripts/editor/schema.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', name + '.json'), 'utf8'));
-const options = { media: data('media'), attendees: data('attendees') };
+const options = { media: data('media'), attendees: data('attendees'), kinds: data('kinds') };
 const dir = path.join(ROOT, 'src', 'content', 'episodes');
 const only = process.argv[2];
 const ids = only ? [only] : fs.readdirSync(dir).filter((s) => fs.statSync(path.join(dir, s)).isDirectory()).flatMap((s) => fs.readdirSync(path.join(dir, s)).filter((f) => f.endsWith('.md')).map((f) => `${s}/${f.slice(0, -3)}`)).sort();

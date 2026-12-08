@@ -21,45 +21,74 @@ async function ticket() {
 /** A beat's blocks as the reader would set them. */
 export const beatHtml = (blocks) => { try { return render(file({ title: 'Live', series: 'live', authors: [] }, blocks), {}); } catch { return ''; } };
 
-/** Opening a session: its series, its title and who writes in it. */
+/**
+ * Opening a session: a screen in the opening's own look, where a new episode's details are typed. Its series, its title typed
+ * large, and who writes in it as chips with a list beside them, the way an episode's authors are set.
+ */
 export async function host({ data, scope, note }) {
-  if (!LIVE) return note('Live sessions need the server', true);
+  if (!LIVE) return note('Server Required', true);
+  if ($('.live-set')) return;
   const mine = data.series.filter((s) => s.kind !== 'meeting' && s.kind !== 'war' && (scope.role === 'overseer' || (s.owner && scope.nations.includes(s.owner))));
-  const series = el('select', {}, ...mine.map((s) => el('option', { value: s.id, textContent: s.name })), el('option', { value: '', textContent: 'New Series' }));
-  const name = el('input', { type: 'text', placeholder: 'Series Name', maxLength: 80, hidden: mine.length > 0 }), title = el('input', { type: 'text', placeholder: 'Title', maxLength: 200 });
-  series.onchange = () => { name.hidden = series.value !== ''; };
+  const fresh = el('option', { value: '', textContent: 'New Series' });
+  fresh.dataset.top = '';
+  const series = el('select', {}, ...mine.map((s) => el('option', { value: s.id, textContent: s.name })), fresh);
+  series.setAttribute('aria-label', 'Series');
+  const name = el('input', { type: 'text', className: 'set-name', placeholder: 'Series Name', maxLength: 80, hidden: mine.length > 0, spellcheck: false, autocomplete: 'off' });
+  name.setAttribute('aria-label', 'Series Name');
+  const title = el('textarea', { className: 'set-title', rows: 1, maxLength: 200, placeholder: 'Title', spellcheck: false });
+  title.setAttribute('aria-label', 'Title');
+  title.oninput = () => { title.style.height = '0'; title.style.height = `${title.scrollHeight}px`; };
+  series.onchange = () => { name.hidden = series.value !== ''; if (!name.hidden) name.focus(); };
   const me = session()?.login;
-  const writers = Object.entries(data.accounts).filter(([, login]) => !same(login, me)).sort((a, b) => (data.nations[a[0]] || a[0]).localeCompare(data.nations[b[0]] || b[0]))
-    .map(([nation, login]) => { const box = el('input', { type: 'checkbox', value: login }); return el('label', {}, box, el('span', { textContent: data.nations[nation] || nation }), el('small', { textContent: login })); });
-  const go = el('button', { type: 'button', className: 'primary', textContent: 'Open Session' }), no = el('button', { type: 'button', textContent: 'Cancel' });
-  const box = el('div', { className: 'ed-ask' }, el('form', { className: 'ed-ask-box live-open' },
-    el('label', { className: 'row' }, el('span', { textContent: 'Series' }), series), name,
-    el('label', { className: 'row' }, el('span', { textContent: 'Title' }), title),
-    el('fieldset', {}, el('legend', { textContent: 'Writers' }), el('div', { className: 'live-writers' }, ...writers)),
-    el('p', { className: 'ed-ask-row' }, no, go)));
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-  document.body.append(box); title.focus();
-  no.onclick = () => box.remove();
-  box.onkeydown = (ev) => { if (ev.key === 'Escape') box.remove(); };
+  const all = Object.entries(data.accounts).filter(([, login]) => !same(login, me)).map(([nation, login]) => ({ login, name: data.nations[nation] || nation })).sort((x, y) => x.name.localeCompare(y.name));
+  let writers = [];
+  const chips = el('span', { className: 'chips' });
+  const draw = (focus = false) => {
+    const add = el('select', {}, el('option', { value: '', textContent: writers.length ? 'Add' : 'Writers' }), ...all.filter((w) => !writers.includes(w.login)).map((w) => el('option', { value: w.login, textContent: `${w.name} · ${w.login}` })));
+    add.setAttribute('aria-label', 'Writer'); add.options[0].dataset.none = '';
+    add.onchange = () => { if (add.value) { writers.push(add.value); draw(true); } };
+    chips.replaceChildren(...writers.map((login) => {
+      const w = all.find((x) => x.login === login), out = el('button', { type: 'button', textContent: '×' });
+      out.setAttribute('aria-label', `Remove ${w.name}`); out.title = 'Remove';
+      out.onclick = () => { writers = writers.filter((x) => x !== login); draw(true); };
+      return el('span', { className: 'chip' }, el('b', { textContent: w.name }), el('i', { textContent: w.login }), out);
+    }), add);
+    // The new list is dressed as it lands on the page; the caret goes back to it once it is.
+    if (focus) setTimeout(() => add.focus(), 0);
+  };
+  const go = el('button', { type: 'button', className: 'tool primary', textContent: 'Start Session' }), no = el('button', { type: 'button', className: 'tool line', textContent: 'Cancel' });
+  const box = el('section', { className: 'live-set ed-ui' }, el('form', { className: 'open wrap' },
+    el('p', { className: 'over' }, series, name), title, el('p', { className: 'facts' }, chips), el('p', { className: 'desk-acts' }, go, no)));
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'New Live Session');
+  // Inside the editor's page, so its lists are the editor's own and it scrolls as the browser scrolls it.
+  $('#ed').append(box); draw(); title.focus();
+  // Pressing anything outside it (the bar's File, say) puts it away.
+  const away = (ev) => { if (!box.contains(ev.target) && !ev.target.closest?.('.sel-list, .ed-notes')) shut(); };
+  const shut = () => { box.remove(); document.removeEventListener('mousedown', away, true); };
+  document.addEventListener('mousedown', away, true);
+  no.onclick = shut;
+  box.onkeydown = (ev) => { if (ev.key === 'Escape') shut(); };
+  title.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go.click(); } };
+  name.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); title.focus(); } };
   $('form', box).onsubmit = (ev) => ev.preventDefault();
   go.onclick = async () => {
-    if (!title.value.trim()) return note('Give the session a title', true);
-    if (!series.value && !name.value.trim()) return note('Give the new series a name', true);
+    if (!title.value.trim()) return note('Title Required', true);
+    if (!series.value && !name.value.trim()) return note('Series Name Required', true);
     go.disabled = true;
     try {
       const r = await fetch(`${LIVE}/live`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await ticket()}` },
-        body: JSON.stringify({ series: series.value, name: series.value ? '' : name.value.trim(), title: title.value.trim(), writers: writers.map((w) => $('input', w)).filter((i) => i.checked).map((i) => i.value) }) });
+        body: JSON.stringify({ series: series.value, name: series.value ? '' : name.value.trim(), title: title.value.trim(), writers }) });
       const out = await r.json();
-      if (!r.ok) throw new Error((out.errors || ['The session could not be opened']).join('. '));
+      if (!r.ok) throw new Error((out.errors || ['The session Failed']).join('. '));
       const q = new URLSearchParams(location.search); q.set('live', out.id);
       location.href = `${location.pathname}?${q}`;
-    } catch (e) { note(e instanceof TypeError ? 'The server could not be reached' : e.message, true); go.disabled = false; }
+    } catch (e) { note(e instanceof TypeError ? 'Server Unreachable' : e.message, true); go.disabled = false; }
   };
 }
 
 /** Joining a session as one of its writers. */
 export async function join(id, { data, note, page, put }) {
-  if (!LIVE) return note('Live sessions need the server', true);
+  if (!LIVE) return note('Server Required', true);
   const root = $('#ed-open'), beatsBox = $('#live-beats'), panel = $('#live-panel'), post = $('#save'), hand = $('#live-hand'), then = $('#live-then');
   const watchAt = `${location.origin}${url('/live/')}?id=${id}`;
   let ws = null, me = null, meta = null, beats = [], here = [], fixing = null, tries = 0, wrote = false, idle = 0, left = false;
@@ -72,7 +101,7 @@ export async function join(id, { data, note, page, put }) {
     body.innerHTML = beatHtml(b.blocks);
     const mine = me && (me.host || same(b.by, me.login)), tools = el('span', { className: 'beat-tools' });
     if (mine && !meta.ended) {
-      const fix = el('button', { type: 'button', textContent: 'Fix' }), drop = el('button', { type: 'button', textContent: 'Remove' });
+      const fix = el('button', { type: 'button', textContent: 'Edit' }), drop = el('button', { type: 'button', textContent: 'Remove' });
       fix.onclick = () => { fixing = b.n; page.load(b.blocks); page.focus(); drawTools(); $('#pm').scrollIntoView({ block: 'center' }); };
       drop.onclick = () => say({ t: 'drop', n: b.n });
       tools.append(fix, drop);
@@ -84,14 +113,14 @@ export async function join(id, { data, note, page, put }) {
   }
   function drawBeats(stay = false) {
     const near = innerHeight + scrollY > document.documentElement.scrollHeight - 320;
-    beatsBox.replaceChildren(...(beats.length ? beats.map(drawBeat) : [el('p', { className: 'beat-none', textContent: 'Nothing posted yet' })]));
+    beatsBox.replaceChildren(...(beats.length ? beats.map(drawBeat) : [el('p', { className: 'beat-none', textContent: 'None' })]));
     // The newest beat and the writer's own stay on the screen together.
     if (near && !stay) $('#ed-where').scrollIntoView({ block: 'center' });
   }
   /* the side: who is here, and what a writer may do */
   function drawPanel() {
     const rows = here.map((w) => {
-      const marks = [w.writing && 'Writing', w.hand && 'Hand Up', !w.on && 'Away'].filter(Boolean).join(' · ');
+      const marks = [w.writing && 'Writing', w.hand && 'Hand Raised', !w.on && 'Away'].filter(Boolean).join(' · ');
       const ping = el('button', { type: 'button', textContent: 'Ping', disabled: same(w.login, me.login) || !w.on });
       ping.onclick = () => { say({ t: 'ping', to: w.login }); note(`Pinged ${w.login}`); };
       const out = me.host && !same(w.login, meta.host) ? el('button', { type: 'button', textContent: 'Remove' }) : null;
@@ -100,37 +129,37 @@ export async function join(id, { data, note, page, put }) {
     });
     const others = Object.entries(data.accounts).filter(([, login]) => !here.some((w) => same(w.login, login)));
     const add = me.host && others.length ? el('select', {}, el('option', { value: '', textContent: 'Add Writer' }), ...others.map(([n, login]) => el('option', { value: login, textContent: `${nation(n)} · ${login}` }))) : null;
-    if (add) { add.setAttribute('aria-label', 'Add a writer'); add.onchange = () => { if (add.value) say({ t: 'writers', add: add.value }); }; }
+    if (add) { add.setAttribute('aria-label', 'Writer'); add.onchange = () => { if (add.value) say({ t: 'writers', add: add.value }); }; }
     const copy = el('button', { type: 'button', textContent: 'Copy Watch Link' });
     copy.onclick = () => navigator.clipboard?.writeText(watchAt).then(() => note('Copied'), () => note(watchAt));
     const leaveB = el('button', { type: 'button', textContent: 'Leave Session' });
     leaveB.onclick = () => { left = true; ws?.close(); location.href = location.pathname; };
     const end = me.host ? el('button', { type: 'button', className: meta.ended ? '' : 'danger', textContent: meta.ended ? 'Resume Session' : 'End Session' }) : null;
     if (end) end.onclick = () => say({ t: meta.ended ? 'resume' : 'end' });
-    const take = me.host && meta.ended ? el('button', { type: 'button', className: 'primary', textContent: 'Open As Episode' }) : null;
+    const take = me.host && meta.ended ? el('button', { type: 'button', className: 'primary', textContent: 'Convert To Episode' }) : null;
     if (take) take.onclick = finish;
     panel.replaceChildren(...[
       el('p', { className: 'live-title' }, el('span', { className: `live-dot${meta.ended ? ' off' : ''}`, textContent: meta.ended ? 'Ended' : 'Live' }), el('b', { textContent: meta.title })),
       el('p', { className: 'live-sub', textContent: meta.name || 'New Series' }),
       el('ul', { className: 'live-here' }, ...rows),
       add, el('div', { className: 'live-acts' }, copy, end, take, leaveB)].filter(Boolean));
-    then.replaceChildren(el('option', { value: '', textContent: 'Then Ping Nobody' }), ...here.filter((w) => !same(w.login, me.login)).map((w) => el('option', { value: w.login, textContent: `Then Ping ${nation(w.nation) || w.login}` })));
+    then.replaceChildren(el('option', { value: '', textContent: 'No Ping' }), ...here.filter((w) => !same(w.login, me.login)).map((w) => el('option', { value: w.login, textContent: `Ping ${nation(w.nation) || w.login}` })));
   }
   function drawTools() {
-    post.textContent = fixing != null ? 'Save Fix' : 'Post';
+    post.textContent = fixing != null ? 'Save' : 'Post';
     post.disabled = !!meta?.ended && fixing == null;
     hand.setAttribute('aria-pressed', String(!!here.find((w) => same(w.login, me?.login))?.hand));
-    $('#ed-where').textContent = fixing != null ? 'Fixing A Beat' : 'Your Beat';
+    $('#ed-where').textContent = fixing != null ? 'Editing' : 'Beat';
     $('#ed-state').textContent = meta?.ended ? 'Ended' : ws?.readyState === 1 ? 'Live' : 'Reconnecting';
     document.querySelectorAll('.beat').forEach((b) => b.classList.toggle('fixing', Number(b.dataset.n) === fixing));
   }
   /** A ping: a message over the page, the tab's title, and the browser's own notice when the tab is not being looked at. */
   function pinged(by) {
-    note(`${by} passed to you`);
-    const was = document.title; document.title = `Your turn · ${meta.title}`;
+    note(`Ping: ${by}`);
+    const was = document.title; document.title = `Ping · ${meta.title}`;
     const back = () => { document.title = was; removeEventListener('focus', back); };
     if (document.hidden) addEventListener('focus', back); else setTimeout(back, 5000);
-    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(meta.title, { body: `${by} passed to you` });
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(meta.title, { body: `Ping: ${by}` });
     page.focus();
   }
   /** The session as an episode on the desk: everything posted, in order, bylined to everyone who posted. */
@@ -141,12 +170,12 @@ export async function join(id, { data, note, page, put }) {
     history.replaceState(history.state, '', location.pathname);
     $('#save').onclick = joinEnd.save;
     put({ front: { title: meta.title, series: meta.series || undefined, authors, tags: [] }, blocks: beats.flatMap((b) => b.blocks), newSeries: meta.series ? '' : meta.newSeries || meta.name || '', dirty: true });
-    note('The session is on the desk as a draft. Add a banner and publish it.');
+    note('Converted To Draft');
   }
 
   function got(m) {
     if (m.t === 'state') {
-      if (!m.you) { note(m.asked ? `${m.asked} is not one of this session’s writers. Ask the host to add you, or watch it.` : 'Sign in to write in this session, or watch it.', true); $('#ed-state').textContent = ''; const a = el('a', { className: 'tool', href: watchAt, textContent: 'Watch' }); $('.ed-tools .grow').after(a); left = true; ws.close(); return; }
+      if (!m.you) { note(m.asked ? 'Writers Only' : 'Sign In Required', true); $('#ed-state').textContent = ''; const a = el('a', { className: 'tool', href: watchAt, textContent: 'Watch' }); $('#ed-state').after(a); left = true; ws.close(); return; }
       me = m.you; meta = m.meta; beats = m.beats; here = m.here || [];
       root.classList.add('live'); document.documentElement.classList.add('live-on');
       if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
@@ -162,22 +191,22 @@ export async function join(id, { data, note, page, put }) {
     else if (m.t === 'pinged') pinged(m.by);
     else if (m.t === 'posted') { page.load([]); wrote = false; page.focus(); }
     else if (m.t === 'refused') note(m.why, true);
-    else if (m.t === 'removed') { note('The host removed you from the session', true); left = true; ws.close(); location.href = watchAt; }
+    else if (m.t === 'removed') { note('Removed By Host', true); left = true; ws.close(); location.href = watchAt; }
   }
   async function connect() {
     const t = await ticket();
     ws = new WebSocket(`${LIVE.replace(/^http/, 'ws')}/live/${id}/socket`);
     ws.onopen = () => { tries = 0; say({ t: 'hello', session: t }); };
     ws.onmessage = (ev) => { try { got(JSON.parse(ev.data)); } catch { /* not ours */ } };
-    ws.onclose = () => { if (left) return; drawTools(); if (tries++ < 40) setTimeout(connect, Math.min(8000, 800 * tries)); else note('The session could not be reached', true); };
+    ws.onclose = () => { if (left) return; drawTools(); if (tries++ < 40) setTimeout(connect, Math.min(8000, 800 * tries)); else note('Session Unreachable', true); };
   }
 
   // What the tool row does while a session is on.
   const joinEnd = { save: post.onclick };
   post.onclick = () => {
     const blocks = page.blocks();
-    if (!blocks.length) return note('Write something first', true);
-    if (blocks.some((b) => b.type === 'picture')) return note('Pictures are added after the session, when it is an episode', true);
+    if (!blocks.length) return note('Empty Beat', true);
+    if (blocks.some((b) => b.type === 'picture')) return note('No Images In Session', true);
     if (fixing != null) { say({ t: 'fix', n: fixing, blocks }); fixing = null; page.load([]); drawTools(); return; }
     say({ t: 'post', blocks, ...(then.value ? { ping: then.value } : {}) });
     then.value = '';

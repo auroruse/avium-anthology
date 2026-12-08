@@ -25,7 +25,7 @@
  * site is served from are handed in (astro.config.mjs), so the editor runs the same code in the browser.
  */
 import { readHead, readLoose, isSound } from './heads.mjs';
-import { block, sheets } from './blocks.mjs';
+import { block, sheets, KINDS } from './blocks.mjs';
 
 // A line break counts as one, so two lines of a paragraph are never read as run together ("JUNE 13TH, 1929" over "0603 Hours").
 const text = (node) => (node.type === 'break' ? '\n' : node.value ?? (node.children || []).map(text).join(''));
@@ -45,10 +45,16 @@ const STAND_IN = /^Side Character/;
 // Narration is set in italics and speech upright, whichever way a writer typed them.
 const bare = (c) => c.type === 'break' || (c.type === 'text' && !c.value.trim());
 const slant = (nodes) => nodes.filter((c) => c.type === 'emphasis').reduce((n, c) => n + text(c).length, 0);
-/** Narration: a paragraph typed mostly in italics has its italics taken off (the page sets them) and what was typed upright inside it kept upright. */
+const marks = (c) => c.type === 'text' && !/[\p{L}\p{N}]/u.test(c.value);
+/**
+ * Narration: a paragraph typed mostly in italics has its italics taken off (the page sets them). What was typed upright
+ * inside it is plain too: a stressed word there was typed bold, and keeps that. A paragraph that opens upright and goes on
+ * in italics ("She wrote: ...") is narration bringing in words, and its italics stay as stress.
+ */
 function tell(p) {
-  const slanted = slant(p.children) * 2 >= text(p).trim().length;
-  if (slanted) p.children = p.children.flatMap((c) => (c.type === 'emphasis' ? c.children : bare(c) ? [c] : [part('up', [c])]));
+  const first = p.children.find((c) => !bare(c));
+  const slanted = slant(p.children) * 2 >= text(p).trim().length && !(first && first.type !== 'emphasis' && !marks(first));
+  if (slanted) p.children = p.children.flatMap((c) => (c.type === 'emphasis' ? c.children : [c]));
   p.data = { slanted, hProperties: { className: ['tell'] } };
 }
 /** Speech: a line typed all in italics is set upright like any other. Italics on part of a line stay. */
@@ -79,20 +85,24 @@ function scene(p, { place, time, hour }, links, n) {
 }
 
 // The pieces an editor-written episode names at the head of a paragraph, "[sound] CRACK!", and the class each is set in.
-export const NAMED = { tell: 'tell', says: 'line', aside: 'aside', sound: 'sound', sfx: 'sfx', large: 'said', epigraph: 'quote', credit: 'credit', end: 'close', after: 'after', small: 'small', verse: 'verse' };
+/** What told a forum reader that a thread stopped there or went on in another. */
+const LEAVING = /^\W*(?:to be continued|continued in\b|the end\b|end\b|fin\b|finis\b|insequenti tempore continuandum)|\bwill return\b|^\?+$/i;
+const ENDS = /^\W*(?:to be continued|the end|fin|finis|end(?: of [\w' ]{1,30}| part \w+)?)\W*$/i;
+export const NAMED = { tell: 'tell', says: 'line', aside: 'thought', thought: 'thought', sound: 'sound', sfx: 'sfx', large: 'said', epigraph: 'verse', credit: 'credit', end: 'close', after: 'after', small: 'small', verse: 'verse' };
 const NAME = new RegExp(`^\\[(${Object.keys(NAMED).join('|')})\\](?: |$)`);
 /**
  * An episode the editor saved, read by the letter (the forms are written by script.mjs):
  *   # Place | Time            a scene; either side of the bar may be empty
- *   Name: line                speech, where the name is in the episode's cast; "Name: -# line" is said under the breath
+ *   Name: line                speech, where the name is in the episode's cast; "Name: -# line" is said under the breath;
+ *                             "Name ~bracket: line" where two of the episode's cast (`roster`) share the name
  *   [says] line               speech with no name
  *   [sound] [sfx] [large] [epigraph] [credit] [end] [after] [small] [verse] [aside]   each what it says
  *   [tell] ...                narration that would otherwise read as one of the above
  *   ```wire and the other kinds, ```roll, ```forces, ```attendees; a picture alone; --- for a break
- * Anything else is narration. Inside a line *this* is stress and ~~this~~ stands upright.
+ * Anything else is narration. **This** is stress, wherever it stands; inside upright words (a line, a thought, a document) *this* is italic.
  */
-function strict(tree, cast, media, BASE) {
-  const up = (node) => { if (!node.children) return; node.children = node.children.map((c) => (c.type === 'delete' ? part('up', c.children) : c.type === 'html' && node.type !== 'root' ? word(c.value) : c)); node.children.forEach(up); };
+function strict(tree, cast, media, BASE, faced) {
+  const up = (node) => { if (!node.children) return; node.children = node.children.flatMap((c) => (c.type === 'delete' ? c.children : c.type === 'html' && node.type !== 'root' ? word(c.value) : c)); node.children.forEach(up); };
   up(tree);
   let last = null, n = 0;
   for (const p of tree.children) {
@@ -118,14 +128,16 @@ function strict(tree, cast, media, BASE) {
       last = null;
       continue;
     }
-    const m = first.type === 'text' && first.value.match(/^([^:\n]{1,40}): /);
+    const m = first.type === 'text' && first.value.match(/^([^:\n~]{1,40})(?: ~([^:\n~]{1,40}))?: /);
     if (!m || !(cast.has(m[1]) || cast.has(straight(m[1])))) { p.data = { hProperties: { className: ['tell'] } }; last = null; continue; }
     first.value = first.value.slice(m[0].length);
     const hush = SMALL.test(first.value);
     if (hush) first.value = first.value.replace(SMALL, '');
+    // Who says it, and which of the cast: a name two of them share is told apart by the bracket after it.
+    const tag = m[2] || '', as = `${m[1]} ~${tag}`;
     p.children = [{ type: 'strong', data: { hProperties: { className: ['who'] } }, children: [word(m[1])] }, part('say', hush ? [part('low', p.children)] : p.children)];
-    p.data = { hProperties: { className: ['line', ...(m[1] === last ? ['same'] : []), ...(hush ? ['hush'] : [])] } };
-    last = m[1];
+    p.data = { ...(tag ? { tag } : {}), hProperties: { className: ['line', ...(as === last ? ['same'] : []), ...(hush ? ['hush'] : [])], ...faced(m[1], tag) } };
+    last = as;
   }
 }
 
@@ -143,13 +155,32 @@ function placed(place, links) {
   return parts;
 }
 
-export default function remarkScript({ media = {}, attendees = {}, base = '' } = {}) {
+/** A paragraph's words as the record of kinds keeps them (src/data/kinds.json): quotation marks straight, spaces single, small letters. */
+export const keyOf = (s) => s.replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...').replace(/[–—]|--+/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+const flat = (nodes) => nodes.flatMap((c) => (c.type === 'emphasis' || c.type === 'strong' ? flat(c.children) : [c]));
+
+/** Where the words are already italic (narration, a one-liner, verse, a quiet sound), italics typed inside them are stress, and stress is bold. */
+const SLANTED = new Set(['tell', 'small', 'said', 'verse', 'sfx']);
+function stressed(tree) {
+  const turn = (n) => { if (!n.children) return; for (const c of n.children) { if (c.type === 'emphasis' && !c.data) c.type = 'strong'; turn(c); } };
+  for (const p of tree.children) if (SLANTED.has(p.data?.hProperties?.className?.[0])) turn(p);
+}
+export default function remarkScript({ media = {}, attendees = {}, kinds = {}, faces = {}, base = '' } = {}) {
   // Where the site is served from: every picture's address begins with it.
   const BASE = base.replace(/\/$/, '');
   const based = (node) => { if (node.type === 'image' && node.url.startsWith('/')) node.url = BASE + node.url; (node.children || []).forEach(based); };
   return (tree, file) => {
     const sizes = typeof media === 'function' ? media() : media;
-    const cast = new Set(file.data?.astro?.frontmatter?.cast || []);
+    const front = file.data?.astro?.frontmatter || {}, cast = new Set(front.cast || []);
+    // The face a line is spoken under (Kirin, 8 December 2026): the one its cast entry names (`roster`, set in the editor);
+    // where the episode names none, the character's own first picture. It is handed to the page as the line's `--face`.
+    const known = typeof faces === 'function' ? faces() : faces, roster = Array.isArray(front.roster) ? front.roster : [];
+    const faced = (name, tag = '') => {
+      const plain = straight(name), mine = roster.filter((e) => e.name === name || e.name === plain);
+      const entry = (tag && mine.find((e) => e.bracket === tag)) || mine[0];
+      const face = entry ? entry.face : known[front.as?.[name] || front.as?.[plain] || name] || known[plain];
+      return face && /^\/[\w./-]+$/.test(face) ? { style: `--face: url("${BASE}${face}")`, dataFaced: '' } : {};
+    };
     const breaks = (node, at = '\n') => {
       if (!node.children) return;
       node.children = node.children.flatMap((c) => (c.type === 'text' && c.value.includes(at)
@@ -158,7 +189,7 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
       node.children.forEach((c) => breaks(c, at));
     };
     breaks(tree);
-    if (file.data?.astro?.frontmatter?.format === 2) { strict(tree, cast, sizes, BASE); if (BASE) based(tree); return; }
+    if (front.format === 2) { strict(tree, cast, sizes, BASE, faced); tree.children = tree.children.filter((p) => !['close', 'after'].includes(p.data?.hProperties?.className?.[0])); stressed(tree); if (BASE) based(tree); return; }
     sheets(tree, (file.path || '').split('/').pop().replace(/\.md$/, ''), attendees);
     // Several quotations stacked in one paragraph, a line each, are several people speaking: each becomes its own line.
     tree.children = tree.children.flatMap((p) => {
@@ -191,12 +222,18 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
     const head = (p, read, inner = p.children) => {
       before = read.kind; last = null;
       if (read.kind === 'rule') { p.type = 'thematicBreak'; delete p.children; return; }
+      if (read.kind === 'close') {
+        // "To be continued", "Fin" and the like told a forum reader where a thread stopped. The page does that itself, so they are
+        // left out (Kirin, 7 December 2026). A card an episode ends on that says something else is a line set large.
+        if (LEAVING.test(text(p).trim())) { closed = true; p.data = { gone: true }; return; }
+        read = { kind: 'said' };
+      }
       if (read.kind !== 'scene') {
-        if (read.kind === 'close') closed = true;
         // A sound, a line set large and an ending are set by the page: bold typed on them is taken off.
         const unbold = (nodes) => nodes.flatMap((c) => (c.type === 'strong' ? unbold(c.children) : c.children ? [{ ...c, children: unbold(c.children) }] : [c]));
         p.type = 'paragraph'; p.children = unbold(inner);
-        p.data = { hProperties: { className: [read.kind] } };
+        // An epigraph is verse: a poem, a lyric and a line quoted at the head are one kind, with one look.
+        p.data = { hProperties: { className: [read.kind === 'quote' ? 'verse' : read.kind] } };
         return;
       }
       closed = false;
@@ -212,6 +249,8 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
       }
       if (p.type === 'code') fenced(p);
       if (p.type !== 'paragraph') { last = null; before = null; continue; }
+      // The same typed as a plain line or in brackets ("[END PART II]", "[THE END]") is left out too.
+      if (ENDS.test(text(p).trim())) { p.data = { gone: true }; closed = true; last = null; before = null; continue; }
       const first = p.children[0];
       if (first.type === 'image' && p.children.length === 1) { still(p, sizes, BASE); last = null; before = null; continue; }
       // A paragraph set all in bold (or bold and italic together, or underlined) is not left bold: it is what it is.
@@ -239,7 +278,7 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
         const t = text(p).trim();
         let kind = 'small';
         if (before === 'quote' && /^[-–—]/.test(t)) { kind = 'credit'; first.value = first.value.replace(/^[-–—]\s*/, ''); }
-        else if (closed) kind = 'after';
+        else if (closed) { p.data = { gone: true }; last = null; before = null; continue; }
         else if (isSound(t)) kind = 'sfx';
         // A dice roll names its player and nation with a slash between ("Kirin / Nichirin rolls 18"): that is not verse.
         else if (t.includes(' / ') && !/\brolls \d/.test(t)) { kind = 'verse'; breaks(p, ' / '); }
@@ -272,14 +311,36 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
       // A stand-in with no name inside the line is nobody in particular: the line stands without a name.
       const named = !STAND_IN.test(who);
       if (named) p.children.unshift({ type: 'strong', data: { hProperties: { className: ['who'] } }, children: [word(who)] });
-      p.data = { hProperties: { className: ['line', ...(named ? [] : ['anon']), ...(named && who === last ? ['same'] : []), ...(hush ? ['hush'] : [])] } };
+      p.data = { hProperties: { className: ['line', ...(named ? [] : ['anon']), ...(named && who === last ? ['same'] : []), ...(hush ? ['hush'] : [])], ...(named ? faced(who) : {}) } };
       last = named ? who : null;
     }
-    // A writer who types narration plain and now and then a paragraph in italics has set that paragraph apart on purpose:
-    // a letter, a thought, a voice on the wire. It stands upright and inset. In an episode typed in italics throughout, the italics mean nothing.
-    const told = tree.children.filter((p) => p.data?.slanted != null), odd = told.filter((p) => p.data.slanted).length;
-    // Where several people wrote an episode, one of them typing in italics is a habit and means nothing.
-    if ((file.data?.astro?.frontmatter?.authors || []).length < 2 && told.length >= 8 && odd && odd / told.length <= 0.2) for (const p of told) if (p.data.slanted) p.data.hProperties.className = ['aside'];
+    // What a paragraph set apart is was settled by reading it (src/data/kinds.json, by episode; Kirin, 7 December 2026: a letter is
+    // handwriting, a poem or a lyric is verse, a thought is narration standing upright). A paragraph typed in italics that is not
+    // in the record is narration like the rest.
+    const mine = kinds[(file.path || '').split('/').slice(-2).join('/').replace(/\.md$/, '')] || [];
+    if (mine.length) {
+      const kept = [];
+      for (const p of tree.children) {
+        const k = p.type === 'paragraph' ? keyOf(text(p)) : '', hit = k && mine.find(([at]) => k === at || (at.length >= 60 && k.startsWith(at)));
+        const prev = kept.at(-1);
+        if (!hit) { kept.push(p); continue; }
+        const kind = hit[1];
+        if (kind === 'thought') { p.children = flat(p.children); p.data = { hProperties: { className: ['thought'] } }; }
+        else if (kind === 'verse') {
+          p.children = flat(p.children); breaks(p, ' / '); breaks(p);
+          if (prev?.data?.made === 'verse') { prev.children.push({ type: 'break' }, ...p.children); continue; }
+          p.data = { made: 'verse', hProperties: { className: ['verse'] } };
+        } else if (KINDS.includes(kind)) {
+          // A thing written is set as typed, as every such block is: its quotation marks stay straight.
+          const value = text(p).trim().replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+          if (prev?.data?.made === kind) { prev.data.value += '\n\n' + value; continue; }
+          p.data = { made: kind, value };
+        } else { p.children = flat(p.children); p.data = { hProperties: { className: [kind] } }; }
+        kept.push(p);
+      }
+      for (const p of kept) if (KINDS.includes(p.data?.made)) { const { made, value } = p.data; delete p.children; p.type = 'code'; p.lang = made; p.value = value; delete p.data; fenced(p); }
+      tree.children = kept;
+    }
     // One scene header posted as several, a line each ("WYNDHAM ABBEY", "DIRECTOR GENERAL'S OFFICE", "22nd May 1929"): where headers
     // stand one straight after another and each is a place alone or a time alone, they are one header. A header that has both
     // already is whole, and a second time begins another.
@@ -295,8 +356,10 @@ export default function remarkScript({ media = {}, attendees = {}, base = '' } =
       prev.data.hProperties = { className: ['scene'], id: prev.data.hProperties.id, 'data-where': [q.where, q.time].filter(Boolean).join(', '), ...(q.hour == null ? {} : { 'data-hour': q.hour }) };
       prev.children = [q.time && part('time', [word(q.time)]), q.time && word(' '), part('place', q.place)].filter(Boolean);
     }
-    tree.children = out;
-    for (const p of out) if (p.data?.scene) { p.data.hProperties.id = `scene-${++n}`; delete p.data.scene; }
+    tree.children = out.filter((p) => !p.data?.gone);
+    while (tree.children.at(-1)?.type === 'thematicBreak') tree.children.pop();
+    for (const p of tree.children) if (p.data?.scene) { p.data.hProperties.id = `scene-${++n}`; delete p.data.scene; }
+    stressed(tree);
     if (BASE) based(tree);
   };
 }

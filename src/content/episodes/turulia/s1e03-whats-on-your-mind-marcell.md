@@ -29,7 +29,7 @@ Marcell Gyula: ..Who will have the damn guts to fucking annihilate them?!
 
 He asked the quiet room, he'd return his gaze to the portrait of his father.
 
-Marcell Gyula: Surely not damn Kaminiski.
+Marcell Gyula: Surely not damn Kaminski.
 
 He closed his eyes and pictured their face under the mask, their calm, calculated arrogance. Their undying confidence... They underestimate us. They believe themselves untouchable, a force to be reckoned with. Their audacity to kill the man who saved our great nation! The AUDACITY! Those few words ran across his mind like wildfire, acting as though pouring gasoline further into the flames.
 

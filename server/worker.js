@@ -173,7 +173,7 @@ function cors(req, env, res) {
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 async function body(req) {
   const text = await req.text();
-  if (text.length > MAX_BODY) throw Object.assign(new Error('Too large'), { status: 413 });
+  if (text.length > MAX_BODY) throw Object.assign(new Error('Too Large'), { status: 413 });
   return JSON.parse(text || '{}');
 }
 const ID = /^[a-z0-9-]+\/[a-z0-9-]+$/;
@@ -192,36 +192,36 @@ async function handle(req, env) {
   if (path === '/trial-session' && env.TRIAL === '1') return json({ session: await sign(env.SESSION_SECRET, { login: url.searchParams.get('login') || 'auroruse', exp: Math.floor(Date.now() / 1000) + 86400 }) });
 
   const login = await loginOf(env, (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
-  if (!login) return json({ errors: ['Sign in first'] }, 401);
+  if (!login) return json({ errors: ['Sign In Required'] }, 401);
   if (path === '/me') return json({ login, ...scopeOf(login, await accountsOf(env), overseers(env)) });
 
   if (path === '/live' && req.method === 'POST') {
     const b = await body(req), accounts = await accountsOf(env), scope = scopeOf(login, accounts, overseers(env));
-    if (scope.role === 'reader') return json({ errors: ['Sign in as a writer to host a session'] }, 422);
-    if (typeof b.title !== 'string' || !b.title.trim() || b.title.length > 200) return json({ errors: ['Give the session a title'] }, 422);
+    if (scope.role === 'reader') return json({ errors: ['Writers Only'] }, 422);
+    if (typeof b.title !== 'string' || !b.title.trim() || b.title.length > 200) return json({ errors: ['Title Required'] }, 422);
     let series = null;
     if (!env.ACCOUNTS || env.PRIVATE_KEY) {
       const text = /^[a-z0-9-]+$/.test(b.series || '') ? await (await main(env)).read(`src/content/series/${b.series}.yaml`) : null;
       series = record(text);
-      if (b.series && !series) return json({ errors: ['Choose a series'] }, 422);
+      if (b.series && !series) return json({ errors: ['Series Required'] }, 422);
     }
     // A session is hosted by whoever owns its arc; in a new series, by whoever opens it.
-    if (series && !mayAdd(scope, series)) return json({ errors: ['That series is not yours to add to'] }, 422);
-    if (series && (series.kind === 'meeting' || series.kind === 'war')) return json({ errors: ['Meetings and wars are not written live here'] }, 422);
+    if (series && !mayAdd(scope, series)) return json({ errors: ['No Permission'] }, 422);
+    if (series && (series.kind === 'meeting' || series.kind === 'war')) return json({ errors: ['Stories Only'] }, 422);
     const id = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => (x % 36).toString(36)).join('');
     const writers = [...new Set([login, ...(Array.isArray(b.writers) ? b.writers : [])].filter((w) => typeof w === 'string' && w.length <= 60))].slice(0, 16);
     const nationOf = (w) => Object.keys(accounts).find((n) => String(accounts[n]).toLowerCase() === w.toLowerCase()) || null;
     const made = await env.ROOMS.get(env.ROOMS.idFromName(id)).fetch('https://room/open', { method: 'POST', body: JSON.stringify({
       id, host: login, title: b.title.trim(), series: b.series || '', name: series?.name || b.name || '', newSeries: !series && b.name ? String(b.name).slice(0, 80) : '',
       writers: writers.map((w) => ({ login: w, nation: nationOf(w) })) }) });
-    return made.ok ? json({ id }) : json({ errors: ['The session could not be opened'] }, 500);
+    return made.ok ? json({ id }) : json({ errors: ['Failed'] }, 500);
   }
 
   // The editor's saves.
   if (path === '/file' && req.method === 'GET') {
     const id = url.searchParams.get('id') || '';
     const text = ID.test(id) ? await (await main(env)).read(`src/content/episodes/${id}.md`) : null;
-    return text == null ? json({ errors: ['No such episode'] }, 404) : json({ id, text });
+    return text == null ? json({ errors: ['Episode Not Found'] }, 404) : json({ id, text });
   }
   if (path === '/save' && req.method === 'POST') {
     const save = await body(req);
@@ -248,14 +248,14 @@ async function handle(req, env) {
     });
     return out.errors ? json({ errors: out.errors }, 422) : json(out);
   }
-  return json({ errors: ['Nothing here'] }, 404);
+  return json({ errors: ['Not Found'] }, 404);
 }
 
 export default {
   async fetch(req, env) {
     // An answer that came from a session's own object has headers that cannot be added to, so it is made again.
     try { const res = await handle(req, env); return res.webSocket ? res : cors(req, env, new Response(res.body, res)); }
-    catch (e) { return cors(req, env, json({ errors: [e.status === 413 ? 'That is too large to send' : String(e.message || e)] }, e.status && e.status < 600 ? e.status : 500)); }
+    catch (e) { return cors(req, env, json({ errors: [e.status === 413 ? 'Too Large' : String(e.message || e)] }, e.status && e.status < 600 ? e.status : 500)); }
   },
 };
 
@@ -306,7 +306,7 @@ export class Room {
     if (url.pathname === '/list') { const { on, room } = await req.json(), rooms = (await this.ctx.storage.get('rooms')) || {}; if (on) rooms[room.id] = room; else delete rooms[room.id]; await this.ctx.storage.put('rooms', rooms); return json({}); }
 
     if (url.pathname === '/open') {
-      if (await this.load()) return json({ errors: ['Already open'] }, 409);
+      if (await this.load()) return json({ errors: ['Session Exists'] }, 409);
       const b = await req.json();
       this.meta = { ...b, started: Date.now(), ended: false, order: [], next: 1 };
       await this.ctx.storage.put('meta', this.meta);
@@ -314,14 +314,14 @@ export class Room {
       return json({ id: b.id });
     }
     if (url.pathname === '/socket') {
-      if (req.headers.get('Upgrade') !== 'websocket') return json({ errors: ['A socket is expected'] }, 426);
-      if (!await this.load()) return json({ errors: ['No such session'] }, 404);
+      if (req.headers.get('Upgrade') !== 'websocket') return json({ errors: ['WebSocket Required'] }, 426);
+      if (!await this.load()) return json({ errors: ['Session Not Found'] }, 404);
       const pair = new WebSocketPair();
       this.ctx.acceptWebSocket(pair[1]);
       pair[1].serializeAttachment({});
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
-    return json({ errors: ['Nothing here'] }, 404);
+    return json({ errors: ['Not Found'] }, 404);
   }
 
   async webSocketMessage(ws, raw) {
@@ -350,7 +350,7 @@ export class Room {
     else if (m.t === 'hand') { ws.serializeAttachment({ ...seat, hand: !!m.up }); this.told(); }
     else if (m.t === 'ping') { if (typeof m.to === 'string') this.all({ t: 'pinged', by: seat.login }, (s) => s.login?.toLowerCase() === m.to.toLowerCase()); }
     else if (m.t === 'post') {
-      if (meta.ended || !blocksOk(m.blocks) || meta.order.length >= BEATS_MAX) return this.send(ws, { t: 'refused', why: meta.ended ? 'The session has ended' : 'That could not be posted' });
+      if (meta.ended || !blocksOk(m.blocks) || meta.order.length >= BEATS_MAX) return this.send(ws, { t: 'refused', why: meta.ended ? 'Session Ended' : 'Post Failed' });
       const beat = { n: meta.next++, by: seat.login, nation: seat.nation, at: Date.now(), blocks: m.blocks };
       meta.order.push(beat.n);
       await this.ctx.storage.put({ [`b:${pad(beat.n)}`]: beat, meta });

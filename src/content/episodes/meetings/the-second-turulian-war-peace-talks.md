@@ -68,7 +68,7 @@ Kriemhilt von Bismarck: Twelve billion. Yes, father?
 
 Alexander von Bismarck: I agree that the proposed four billion are a bit of a low ball, twelve billion do sound more accurate. Though I think the new State will need the money a bit more than us so I say that we'll be a bit courteous and set the amount to ten billion.
 
-József Imre: I planned to mention that. If we plan for a successful post-war state, we must have something to work with. I do not wish for a cycle like Kaminiski's to happen once again.
+József Imre: I planned to mention that. If we plan for a successful post-war state, we must have something to work with. I do not wish for a cycle like Kaminski's to happen once again.
 
 Alexander von Bismarck: That is true, too harsh of a punishment would just create the breeding grounds for a renewed cycle of hate and violence.
 

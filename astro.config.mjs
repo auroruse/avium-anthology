@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import remarkScript from './src/lib/remark-script.mjs';
+import { faces } from './src/lib/faces.mjs';
 import devEditor from './scripts/dev-editor.mjs';
 
 // What the reader is handed (src/lib/remark-script.mjs): each picture's size and colour, and who is at each meeting.
@@ -14,7 +15,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4331',
   base: process.env.BASE_PATH || '/',
   // A code block in an episode is a telegram or a letter, never code, so nothing highlights it.
-  markdown: { remarkPlugins: [[remarkScript, { media, attendees: data('attendees'), base: process.env.BASE_PATH || '/' }]], syntaxHighlight: false },
+  markdown: { remarkPlugins: [[remarkScript, { media, faces, attendees: data('attendees'), kinds: data('kinds'), base: process.env.BASE_PATH || '/' }]], syntaxHighlight: false },
   // On the dev server the editor saves straight to the files (scripts/dev-editor.mjs).
   integrations: [devEditor()],
   devToolbar: { enabled: false },

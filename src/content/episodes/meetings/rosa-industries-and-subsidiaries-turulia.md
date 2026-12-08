@@ -9,7 +9,7 @@ set_from: "1928-12-04"
 set_to: "1928-12-04"
 tags: []
 banner: "/media/meetings/rosa-industries-and-subsidiaries-turulia/banner.webp"
-cast: ["Maiden in White", "Bartek Kaminiski"]
+cast: ["Maiden in White", "Bartek Kaminski"]
 words: 956
 discord: "1468405450641903780"
 ---
@@ -24,7 +24,7 @@ Maiden in White: Apologies for the holdup gentlemen... we had some issues with t
 
 The Turulian lead diplomat regarding the meeting, the National Advisor of Foreign Politics And Commerce, clenches his fist to signal for the rest of his delegation to silence on their bickering. He cleared his throat as he prepared to speak, aiming to show 0 sign of doubt or concern; weakness.
 
-Bartek Kaminiski: Of course, reasonable excuse for midday like this in our bustling capital city. Now, ill give you the motion to speak on your wishes and goals, specifically regarding Turulia.
+Bartek Kaminski: Of course, reasonable excuse for midday like this in our bustling capital city. Now, ill give you the motion to speak on your wishes and goals, specifically regarding Turulia.
 
 Maiden in White: Direct and to the point. A much more desirable trait compared to your Rudanian colleagues...
 
@@ -36,33 +36,33 @@ Maiden in White: Now, if that's all you really want from us, I'll simply leave t
 
 Maiden in White: Or, I could offer you something that you didn't even know your nation needed, up until now that is.
 
-Kaminiski would furrow his brow, quietly analzying the strange women who dressed unusually across the desk from him. He'd receive quiet whispers from his delegation.
+Kaminski would furrow his brow, quietly analzying the strange women who dressed unusually across the desk from him. He'd receive quiet whispers from his delegation.
 
-Bartek Kaminiski: That is rather misleading yes? We are willing to hear out your offer, however we would like to give a reminder that we will not mindlessly agree to whatever terms or proposition you have. We will take your words of praise on your offer with a grain of salt, as it is in the end our decision.
+Bartek Kaminski: That is rather misleading yes? We are willing to hear out your offer, however we would like to give a reminder that we will not mindlessly agree to whatever terms or proposition you have. We will take your words of praise on your offer with a grain of salt, as it is in the end our decision.
 
 Maiden in White: Very well. I represent a clandestine organization, the name of which you can theorize all you want, it really is of no difference to me. We operate outside most national jurisdiction, borders or national oversight. Our trades are that of espionage, and war. And we are very talented in both.
 
 Maiden in White: We of course work for the highest bidder. Call us mercenaries if you'd like. In the end, we're simply soldiers and spies who see borders as what they really are. Lines on a map.
 
-Kaminiski raised his eyebrow, his expression unreadable. He gave silent talk to his delegation once again.
+Kaminski raised his eyebrow, his expression unreadable. He gave silent talk to his delegation once again.
 
-Bartek Kaminiski: "Interesting. We do however want the difference between you and your organization versus anarchists or terrorists."
+Bartek Kaminski: "Interesting. We do however want the difference between you and your organization versus anarchists or terrorists."
 
 "If we ever did accept our offer and you migrated here, would you bother working with us? How can we know to trust you, if we are unsure of your respect and understanding for our societal and national laws?"
 
 Maiden in White: Biting the hands that feed us is an easy way for our business to shrivel up. We're still a business after all, and business requires a steady stream of capital coming in from somewhere.
 
-Kaminiski nods. Seemingly that answer pleased him, because it seemed correct.
+Kaminski nods. Seemingly that answer pleased him, because it seemed correct.
 
 Maiden in White: However, trust is a two-way street. We can do whatever you wish as long as you pay us the right amount. But, if you were to betray our existence to another foreign power, or try and put your nose somewhere within our business where it simply doesn't belong... Well, I'm sure you know actions always have consequences.
 
-Bartek Kaminiski: "Indeed they do, although we are unsure of your full capabilities... We would not like to bother finding out."
+Bartek Kaminski: "Indeed they do, although we are unsure of your full capabilities... We would not like to bother finding out."
 
 "This is a rather interesting ordeal and ill be truthful, it is catching my eye. But tell me, what is it you are looking for? A deal to move here? Guns? Something had to draw you here and we'd like to speak on that now."
 
 Maiden in White: "As of right now, we do have an adequate base of operations relatively close by. However, to best make use of our services, setting up a sort of "branch office" in Turulia would be best. We are still a relatively nascent organization, so having more locations to base off of is always useful.
 
-Bartek Kaminiski: "Well then, from what i've been told, we would benefit from your services when needed. We are open to a branch office being established here."
+Bartek Kaminski: "Well then, from what i've been told, we would benefit from your services when needed. We are open to a branch office being established here."
 
 "And to help ensure mutual trust, i'd like to mention the fact that as I said, your services can benefit us. It would do us more harm to sell you out to foreign powers, losing the offered services and opportunities your organiziation brings to the table."
 

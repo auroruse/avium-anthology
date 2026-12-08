@@ -14,7 +14,7 @@ import { plan, planDelete } from '../src/lib/saving.mjs';
 import { finish } from './media.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const at = (p) => { const full = path.resolve(ROOT, p); if (!full.startsWith(ROOT + path.sep)) throw new Error('outside the project'); return full; };
+const at = (p) => { const full = path.resolve(ROOT, p); if (!full.startsWith(ROOT + path.sep)) throw new Error('Invalid Path'); return full; };
 const read = async (p) => { try { return fs.readFileSync(at(p), 'utf8'); } catch { return null; } };
 const scope = { role: 'overseer', nations: [] };
 const body = (req) => new Promise((done, fail) => { const parts = []; req.on('data', (c) => parts.push(c)); req.on('end', () => { try { done(JSON.parse(Buffer.concat(parts).toString('utf8') || '{}')); } catch (e) { fail(e); } }); req.on('error', fail); });
@@ -57,7 +57,7 @@ export default function devEditor() {
             if (url.pathname === '/__editor/file' && req.method === 'GET') {
               const id = url.searchParams.get('id') || '';
               const text = /^[a-z0-9-]+\/[a-z0-9-]+$/.test(id) ? await read(`src/content/episodes/${id}.md`) : null;
-              return text == null ? send(res, 404, { errors: ['No such episode'] }) : send(res, 200, { id, text });
+              return text == null ? send(res, 404, { errors: ['Episode Not Found'] }) : send(res, 200, { id, text });
             }
             if (url.pathname === '/__editor/save' && req.method === 'POST') {
               const p = await plan(await body(req), { scope, read, today: new Date().toISOString().slice(0, 10) });
@@ -87,7 +87,7 @@ export default function devEditor() {
               emptied(p.id.split('/')[0]);
               return send(res, 200, { id: p.id });
             }
-            return send(res, 404, { errors: ['Nothing here'] });
+            return send(res, 404, { errors: ['Not Found'] });
           } catch (e) { return send(res, 500, { errors: [String(e.message || e)] }); }
         });
       },

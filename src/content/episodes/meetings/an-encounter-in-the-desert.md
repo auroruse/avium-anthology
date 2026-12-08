@@ -101,7 +101,7 @@ Takemikazuchi: Fine. Set up your test.
 
 Moshe Cohen: We will. We’ll just have to inform the Director once he returns from the summit he’s currently attending with Turulia’s new leader. We’ll carry out the test soon after.
 
-Takemikazuchi: New leader. I take it Kaminiski's dead?
+Takemikazuchi: New leader. I take it Kaminski's dead?
 
 *Cohen nodded, looking unbothered.*
 

@@ -613,16 +613,6 @@
    "why": "misspelling"
   },
   {
-   "find": "Kaminski",
-   "replace": "Kaminiski",
-   "why": "the name is Kaminiski: Kirin, 7 Dec 2026"
-  },
-  {
-   "find": "KAMINSKI",
-   "replace": "KAMINISKI",
-   "why": "the name is Kaminiski"
-  },
-  {
    "find": "Dambova",
    "replace": "Rětny",
    "why": "renamed like Rozai: Kirin, 7 Dec 2026"
@@ -1400,6 +1390,87 @@
     "akane-shikinami-hoffmann/s1e05"
    ],
    "why": "the label that closed the first of the two threads, now the middle of one episode"
+  },
+  {
+   "find": "A pencil note across the top: *Check with Toda",
+   "replace": "A pencil note across the top:\n\n*Check with Toda",
+   "in": [
+    "nichirin/s2e07"
+   ],
+   "why": "Kirin, 7 Dec 2026: the memo stands by itself, as handwriting"
+  },
+  {
+   "find": "*Binkowicz turns to face him*'",
+   "replace": "*Binkowicz turns to face him*",
+   "in": [
+    "god-and-shivon/s1e01"
+   ],
+   "why": "Kirin, 7 Dec 2026: a stray apostrophe"
+  },
+  {
+   "find": "***[Rolling for, how stealthy is the trio in their entrance into the cave?]***\n\nModifiers: \n-4 Exhausted\n\nDot: *Circui / Elysian State of Unity rolls 17, 13, and 13.*",
+   "replace": "```roll\nfor: How stealthy is the trio in their entrance into the cave?\nmod: -4 Exhausted\nby: E.S.U.\ndice: 17, 13, 13\n```",
+   "in": [
+    "station-to-station/s1e04"
+   ],
+   "why": "Kirin, 7 Dec 2026: a dice roll in a story, which the dice bot's name had made a line of speech"
+  },
+  {
+   "find": ", \"Dot\"]",
+   "replace": "]",
+   "in": [
+    "station-to-station/s1e04"
+   ],
+   "why": "Kirin, 7 Dec 2026: the dice bot is not in the cast"
+  },
+  {
+   "find": "Kaminiski",
+   "replace": "Kaminski",
+   "why": "Kirin, 7 Dec 2026: the name is Kaminski (this reverses the ruling of the same day that had it Kaminiski)"
+  },
+  {
+   "find": "KAMINISKI",
+   "replace": "KAMINSKI",
+   "why": "the name is Kaminski"
+  },
+  {
+   "find": "Angtrov",
+   "replace": "Angstrov",
+   "why": "Kirin, 7 Dec 2026: the name is Angstrov"
+  },
+  {
+   "find": "Viktor Fete",
+   "replace": "Viktor Fekete",
+   "in": [
+    "turulia/s2e03"
+   ],
+   "why": "Kirin, 7 Dec 2026: the name is Fekete"
+  },
+  {
+   "find": "Louzilbourg",
+   "replace": "Luzilbourg",
+   "why": "Kirin, 7 Dec 2026: the house is Luzilbourg"
+  },
+  {
+   "pattern": "^(cast: .*\\n)(?!as:)",
+   "replace": "$1as: {\"Assistant\": \"Roya Mehrdadian\"}\n",
+   "flags": "m",
+   "in": [
+    "varahmehr/s1e01",
+    "varahmehr/s1e03",
+    "varahmehr/s1e04",
+    "varahmehr/s1e06"
+   ],
+   "why": "Kirin, 7 Dec 2026: Sepehr's assistant is Roya Mehrdadian, as she tells him in S1E6"
+  },
+  {
+   "pattern": "^(cast: .*\\n)(?!as:)",
+   "replace": "$1as: {\"Secretary\": \"Bahador\"}\n",
+   "flags": "m",
+   "in": [
+    "the-southern-question/s1e07"
+   ],
+   "why": "Kirin, 7 Dec 2026: Shariati's secretary is Bahador, named in the telling beside these lines"
   }
  ]
 }

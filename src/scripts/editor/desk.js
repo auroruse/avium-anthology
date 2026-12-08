@@ -1,7 +1,11 @@
 // The editor's desk (DESIGN.md section 5): the tool row, the details beside the page, opening and saving an episode, the
 // pictures added to it, and the draft kept in the browser while it is being written. The page itself is view.js.
-import { make } from './view.js';
+import { make, namelike } from './view.js';
+import { index, resolve as find, exact as same, entry as one, offer, ranked, tag as tagOf, fold } from './cast.js';
+import { dressAll } from './pick.js';
 import { LABEL } from './schema.js';
+import { readHead } from '../../lib/heads.mjs';
+import { LIVE } from '../../lib/server.mjs';
 import { read, details, file as fileText } from '../../lib/script.mjs';
 import { scopeOf, mayEdit, mayAdd, maySet, slug, episodeSlug } from '../../lib/rules.mjs';
 import { session, standing, signIn } from '../account.js';
@@ -14,8 +18,10 @@ const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.c
 const hex = () => Math.random().toString(16).slice(2, 8).padEnd(6, '0');
 const NEW = '+new';
 
-let data, scope, page, cur, timer = 0, bound = false;
-// cur: the episode on the desk. { was, front, pictures: Map(name -> { blob, type, url }), still, newSeries, key, dirty, dates }
+let data, scope, page, cur, ix, all, timer = 0, bound = false;
+// all: every character of the site (cast.js). ix: the ones in the cast of the episode on the desk, whose brackets work in it.
+// cur: the episode on the desk. { was, front, pictures: Map(name -> { blob, type, url }), still, newSeries, key, dirty, dates,
+//        roster: its cast, [{ name, bracket, face, is }] (cast.js), made: the characters made for it and not yet on the site }
 
 /* ---------- telling the writer ---------- */
 /** A message over the page: an error stays until it is put away, anything else goes after a few seconds. */
@@ -28,12 +34,14 @@ export function note(text, bad = false) {
   box.append(n);
   if (!bad) setTimeout(() => n.remove(), 4200);
 }
+/** A save that cannot go: says what is missing and goes to its field. */
+function need(field, text) { const f = $(field); f?.scrollIntoView({ block: 'center' }); f?.focus(); note(text, true); }
 /** A question over the page, answered by one of two buttons. */
 function ask(text, yes, no = 'Cancel') {
   return new Promise((done) => {
     const a = el('button', { type: 'button', className: 'primary', textContent: yes }), b = el('button', { type: 'button', textContent: no });
     const box = el('div', { className: 'ed-ask' }, el('div', { className: 'ed-ask-box' }, el('p', { textContent: text }), el('p', { className: 'ed-ask-row' }, b, a)));
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.dataset.lenisPrevent = '';
     const end = (v) => { box.remove(); done(v); };
     a.onclick = () => end(true); b.onclick = () => end(false);
     box.onkeydown = (ev) => { if (ev.key === 'Escape') end(false); };
@@ -48,9 +56,9 @@ async function send(path, body) {
     method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
     headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(!dev && s ? { Authorization: `Bearer ${s.token}` } : {}) },
   }).catch(() => null);
-  if (!r) throw new Error('The server could not be reached');
+  if (!r) throw new Error('Server Unreachable');
   const out = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((out.errors || [out.error || 'That could not be done']).join('. '));
+  if (!r.ok) throw new Error((out.errors || [out.error || 'Failed']).join('. '));
   return out;
 }
 
@@ -62,9 +70,9 @@ function keep() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     if (!cur?.dirty) return;
-    await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates,
-      pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null });
-    state('Draft Kept'); $('[data-do="drop-draft"]').disabled = false;
+    await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made,
+      pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null });
+    state('Draft'); $('[data-do="drop-draft"]').disabled = false;
     localStorage.setItem('aa:editor-last', cur.key);
   }, 900);
 }
@@ -72,7 +80,7 @@ function keep() {
 /* ---------- pictures ---------- */
 /** A chosen picture as what is sent: WebP at most 2560 wide where the browser can make one, else the file as it came. */
 async function prepare(f) {
-  if (!f.type.startsWith('image/')) throw new Error('That file is not a picture');
+  if (!f.type.startsWith('image/')) throw new Error('Not An Image');
   try {
     const bmp = await createImageBitmap(f), w = Math.min(2560, bmp.width), h = Math.round(bmp.height * (w / bmp.width));
     const c = el('canvas', { width: w, height: h });
@@ -82,7 +90,7 @@ async function prepare(f) {
     if (['image/jpeg', 'image/png'].includes(f.type) && f.size < 9_000_000) return { blob: f, type: f.type };
     const jpg = await new Promise((done) => c.toBlob(done, 'image/jpeg', 0.9));
     return { blob: jpg, type: 'image/jpeg' };
-  } catch { throw new Error('That picture could not be read'); }
+  } catch { throw new Error('Unreadable Image'); }
 }
 async function stage(f, kind = 'image') {
   const p = await prepare(f), name = `${kind}-${hex()}`;
@@ -99,102 +107,310 @@ async function choosePicture(kind = 'image') {
 const base64 = (blob) => new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(String(r.result).split(',')[1]); r.onerror = () => fail(r.error); r.readAsDataURL(blob); });
 
 /* ---------- who speaks ---------- */
+// It works the way Tupperbox does (Kirin, 8 December 2026: "Rework entire character/dialogue system to be just like
+// Tupperbox, with the cast stuff"; "Before every story, characters need to be added. Either from the existing list, or new
+// characters. Only then do their brackets register for the episode."). The episode has a cast (cur.roster); each of the cast
+// has a name, a bracket and a face; "makinami: " at the head of a line gives it to whoever has that bracket (cast.js). A
+// character may be in the cast again under another name or another face, with a bracket of its own, and that is how either
+// changes in mid-story. A live session has no cast of its own: there every character's own bracket works.
+const cast = () => (document.documentElement.classList.contains('live-on') || !cur ? all : ix);
 const lower = (s) => s.toLowerCase();
-/** The names to offer a line at `pos`: who spoke just before the last speaker (lines alternate), then this episode's, this series', then everyone. */
-function people(q, pos) {
+const speech = (list) => { const seen = new Set(), out = []; for (const w of list) { const k = `${w.name} ~${w.tag}`; if (!seen.has(k)) { seen.add(k); out.push(w); } } return out; };
+/** Who has spoken above `pos`, latest first: [{ name, tag }]. */
+function spoken(pos = Infinity) {
   const here = [];
-  page.view.state.doc.forEach((node, at) => { if (node.type.name === 'speech' && node.attrs.speaker && at < pos) here.push(node.attrs.speaker); });
-  const recent = [...new Set(here.reverse())], turn = recent.length > 1 ? [recent[1], recent[0], ...recent.slice(2)] : recent;
-  const sid = $('#f-series').value, mine = new Set(scope.nations);
-  const rest = data.cast.filter((p) => !recent.includes(p.name)).sort((a, b) => (b.series.includes(sid) - a.series.includes(sid)) || (mine.has(b.nation) - mine.has(a.nation)) || b.n - a.n);
-  const all = [...turn.map((name) => data.cast.find((p) => p.name === name) || { name, n: 0 }), ...rest];
-  const want = lower(q), hit = (p) => lower(p.name).includes(want) || (p.is && lower(p.is).includes(want));
-  const found = want ? [...all.filter((p) => lower(p.name).startsWith(want)), ...all.filter((p) => !lower(p.name).startsWith(want) && hit(p))] : all;
-  return found.map((p) => ({ name: p.name, note: p.is ? `As ${p.is}` : data.nations[p.nation] || '' }));
+  page?.view.state.doc.forEach((node, at) => { if (node.type.name === 'speech' && node.attrs.speaker && at < pos) here.push({ name: node.attrs.speaker, tag: node.attrs.tag || '' }); });
+  return speech(here.reverse());
 }
-const known = (name) => data.cast.some((p) => p.name === name) || page?.blocks().some((b) => b.type === 'speech' && b.speaker === name);
+const names = (list) => [...new Set(list.map((w) => w.name))];
+const around = (pos) => ({ recent: spoken(pos), said: names(spoken()), series: $('#f-series')?.value || '', namelike });
+/** The character one of the cast is. */
+const charOf = (e) => all.name.get(fold(e.is || e.name)) || cur?.made.find((p) => p.name === (e.is || e.name)) || null;
+/** The character a line under this name is, where the name is theirs or one their lines have stood under. A bracket says nothing here. */
+const whoIs = (label, as = {}) => all.name.get(fold(label)) || all.alias.get(fold(label))?.p || (as[label] && all.name.get(fold(as[label]))) || cur?.made.find((p) => p.name === label) || null;
+/** A bracket nobody else in the cast has: the one asked for, or it with a number. */
+const free = (b, but = null) => !cur.roster.some((e) => e !== but && fold(e.bracket) === fold(b));
+function unique(b, but = null) { if (free(b, but)) return b; for (let i = 2; ; i++) if (free(`${b}${i}`, but)) return `${b}${i}`; }
+/** The bracket a name is offered: its last word, its first, any other, then the whole of it; the first that `ok` takes. */
+function suggest(name, ok) {
+  const words = name.trim().split(/\s+/).filter((w) => /^\p{L}/u.test(w)).map((w) => w.replace(/[.,]+$/, ''));
+  return [words.at(-1), words[0], ...words.slice(1, -1), name.trim()].filter(Boolean).find(ok) || '';
+}
+/** Who a name typed at the head of a line is. "+name" puts them in the cast first: a character the site has, or a new one. */
+function resolve(typed, pos) {
+  const c = around(pos);
+  if (!typed.startsWith('+')) return find(cast(), typed, c);
+  const want = typed.slice(1).trim(), here = want && same(cast(), want, c);
+  if (!want || here?.who) return here || null;
+  const who = same(all, want)?.who;
+  if (who) return cur.roster.some((e) => !e.is && e.name === who.name) ? null : { name: who.name, tag: unique(who.bracket), who, add: who };
+  const made = cur && namelike(want) ? character(want, '') : null;
+  return made && typeof made !== 'string' ? { name: made.name, tag: unique(made.bracket), hint: 'New Character', make: made } : null;
+}
+/** A line was given to someone by typing: "+name" has put them in the cast. */
+function onSpeaker(who) {
+  if (!cur || !(who.make || who.add)) return;
+  if (who.make) cur.made.push(who.make);
+  enter(who.make || who.add);
+  // The line is being made as this is told: the cast is ready for it now, and the row is drawn once it stands.
+  ix = index(cur.roster, data.labels);
+  setTimeout(() => { drawCast(); changed(); }, 0);
+}
+const exact = (name) => { const who = same(cast(), name, { said: names(spoken()) }); return who ? { name: who.name, tag: who.tag || '' } : { name }; };
+const known = (name) => !!same(cast(), name, { said: names(spoken()) }) || !!whoIs(name, cur?.front.as);
+/** The picture one of the cast speaks under, as an address the page can show; where the episode has no cast, the character's own. */
+function face(name, tag) {
+  const e = cur && cast() === ix ? one(ix, name, tag) : null;
+  return show(e ? e.face : whoIs(name, cur?.front.as)?.face || '');
+}
+
+/* ---------- the cast ---------- */
+function recast() { ix = index(cur.roster, data.labels); drawCast(); page?.refresh(); }
+/** Puts a character in the cast as themselves, with their own bracket and first picture. */
+function enter(p) {
+  const had = cur.roster.find((e) => !e.is && e.name === p.name);
+  if (had) return had;
+  const e = { name: p.name, bracket: unique(p.bracket), face: p.face || null };
+  cur.roster.push(e);
+  return e;
+}
+/** The cast an episode opens with: the one it was saved with, and whoever else speaks in it. Its lines are told whose they are. */
+function castOf(front, blocks) {
+  cur.roster = (Array.isArray(front.roster) ? front.roster : []).map((e) => ({ name: e.name, bracket: e.bracket, face: e.face || null, ...(e.is ? { is: e.is } : {}) }));
+  for (const b of blocks) {
+    if (b.type !== 'speech' || !b.speaker || cur.roster.some((e) => e.name === b.speaker)) continue;
+    const p = whoIs(b.speaker, front.as);
+    if (!p) continue;
+    if (p.name === b.speaker) enter(p);
+    else cur.roster.push({ name: b.speaker, bracket: unique(suggest(b.speaker, (w) => free(w)) || b.speaker), face: p.face || null, is: p.name });
+  }
+  ix = index(cur.roster, data.labels);
+  return blocks.map((b) => { const e = b.type === 'speech' && b.speaker ? one(ix, b.speaker, b.tag) : null; return e && b.tag !== e.bracket ? { ...b, tag: e.bracket } : b; });
+}
+/** Words were pasted in: whoever speaks in them by name joins the cast. */
+function pasted() {
+  if (!cur) return;
+  const before = cur.roster.length;
+  for (const w of spoken().reverse()) {
+    if (cur.roster.some((e) => e.name === w.name)) continue;
+    const p = whoIs(w.name, cur.front.as);
+    if (p && p.name === w.name) enter(p); else if (p) cur.roster.push({ name: w.name, bracket: unique(suggest(w.name, (b) => free(b)) || w.name), face: p.face || null, is: p.name });
+  }
+  if (cur.roster.length !== before) recast();
+}
+/** A new character, or the reason there cannot be one. Their bracket is theirs on the whole site. */
+function character(name, bracket) {
+  name = name.trim().replace(/\s+/g, ' ');
+  const taken = (b) => all.bracket.has(fold(b)) || cur.made.some((p) => fold(p.bracket) === fold(b));
+  if (!name || name.length > 60 || /[:\n~]/.test(name)) return 'Name Required';
+  if (all.name.has(fold(name)) || all.alias.has(fold(name)) || cur.made.some((p) => fold(p.name) === fold(name))) return 'Name Taken';
+  bracket = bracket.trim() || suggest(name, (w) => !taken(w));
+  if (!bracket || bracket.length > 40 || /[:\n~+]/.test(bracket)) return 'Bracket Required';
+  if (taken(bracket)) return 'Bracket Taken';
+  return { name, bracket, also: [], lines: 0, series: {}, nation: scope.nations[0] || null, face: null, pics: [] };
+}
+const field = (placeholder, value, max) => { const f = el('input', { type: 'text', placeholder, value, maxLength: max, spellcheck: false, autocomplete: 'off' }); f.setAttribute('aria-label', placeholder); return f; };
+/** A box over the page with fields and buttons, shut by Escape: its `end(value)` answers whoever opened it. */
+function dialog(label, kids, { enter: onEnter, cls = '' } = {}) {
+  let end;
+  const done = new Promise((answer) => { end = answer; });
+  const box = el('div', { className: `ed-ask ${cls}` }, el('div', { className: 'ed-ask-box' }, ...kids));
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', label); box.dataset.lenisPrevent = '';
+  const shut = (v) => { box.remove(); end(v); };
+  box.onkeydown = (ev) => { if (ev.key === 'Escape') shut(null); else if (ev.key === 'Enter' && ev.target.tagName === 'INPUT' && onEnter) { ev.preventDefault(); onEnter(); } };
+  document.body.append(box);
+  return { box, shut, done };
+}
+/** Asks for a new character's name and bracket. */
+function newCharacter() {
+  const name = field('Name', '', 60), bracket = field('Bracket', '', 40);
+  const a = el('button', { type: 'button', className: 'primary', textContent: 'Add' }), b = el('button', { type: 'button', textContent: 'Cancel' });
+  // The bracket follows the name until it is typed over.
+  let own = false;
+  name.oninput = () => { if (!own) bracket.value = suggest(name.value, (w) => !all.bracket.has(fold(w)) && !cur.made.some((p) => fold(p.bracket) === fold(w))); };
+  bracket.oninput = () => { own = !!bracket.value.trim(); };
+  const take = () => { const made = character(name.value, bracket.value); if (typeof made === 'string') { note(made, true); (made.startsWith('Name') ? name : bracket).focus(); } else d.shut(made); };
+  const d = dialog('New Character', [el('p', { textContent: 'New Character' }), name, bracket, el('p', { className: 'ed-ask-row' }, b, a)], { enter: take });
+  a.onclick = take; b.onclick = () => d.shut(null);
+  name.focus();
+  return d.done;
+}
+/** One of the cast, opened: the name and bracket their lines go under here, and the face beside them. */
+function openEntry(e) {
+  const who = charOf(e), was = { name: e.name, bracket: e.bracket }, first = cur.roster.find((x) => x.name === e.name) === e;
+  const name = field('Name', e.name, 60), bracket = field('Bracket', e.bracket, 40);
+  let chosen = e.face;
+  const faces = el('div', { className: 'faces' });
+  const draw = () => {
+    const list = [...new Set([...(who?.pics || []), who?.face, chosen].filter(Boolean))];
+    faces.replaceChildren(...list.map((src) => { const b = el('button', { type: 'button' }, el('img', { src: show(src), alt: '', loading: 'lazy' })); b.setAttribute('aria-pressed', String(src === chosen)); b.setAttribute('aria-label', 'Face'); b.onclick = () => { chosen = src; draw(); }; return b; }));
+    faces.hidden = !list.length;
+  };
+  const up = el('button', { type: 'button', textContent: 'Upload' }), twin = el('button', { type: 'button', textContent: 'Add Variant' }), out = el('button', { type: 'button', textContent: 'Remove' }), ok = el('button', { type: 'button', className: 'primary', textContent: 'Done' });
+  /** What the fields say, put on the one opened; false where it cannot stand. */
+  const take = () => {
+    const n = name.value.trim().replace(/\s+/g, ' '), b = bracket.value.trim();
+    if (!n || /[:\n~]/.test(n)) { note('Name Required', true); name.focus(); return false; }
+    if (!b || /[:\n~+]/.test(b)) { note('Bracket Required', true); bracket.focus(); return false; }
+    if (!free(b, e)) { note('Bracket Taken', true); bracket.focus(); return false; }
+    const mine = who?.name || e.is || was.name;
+    Object.assign(e, { name: n, bracket: b, face: chosen || null });
+    if (n !== mine) e.is = mine; else delete e.is;
+    // Their lines follow them: the ones given to this bracket, and those under the name alone where it was the first so named.
+    if (n !== was.name || b !== was.bracket) page.relabel((a) => a.speaker === was.name && (fold(a.tag) === fold(was.bracket) || (!a.tag && first)), { speaker: n, tag: b });
+    return true;
+  };
+  const d = dialog(who?.name || e.name, [el('p', { textContent: who?.name || e.name }), name, bracket, faces, el('p', { className: 'ed-ask-row' }, up, twin, out, ok)], { cls: 'ed-cast', enter: () => ok.click() });
+  up.onclick = async () => { const f = await chooseFile($('#pick-image')); if (!f) return; try { chosen = await stage(f, 'face'); draw(); } catch (err) { note(err.message, true); } };
+  ok.onclick = () => { if (take()) { d.shut(true); recast(); changed(); } };
+  // Another of the same character: the same face and name to begin with, and a bracket of its own.
+  twin.onclick = () => { if (!take()) return; const v = { name: e.name, bracket: unique(e.bracket), face: e.face, ...(e.is ? { is: e.is } : {}) }; cur.roster.splice(cur.roster.indexOf(e) + 1, 0, v); d.shut(true); recast(); changed(); openEntry(v); };
+  out.onclick = () => { cur.roster = cur.roster.filter((x) => x !== e); if (who && !cur.roster.some((x) => charOf(x) === who)) cur.made = cur.made.filter((m) => m !== who); d.shut(true); recast(); changed(); };
+  draw();
+  ok.focus();
+  return d.done;
+}
+/** The cast in the opening: each with their face, name and bracket, pressed to change them, and the list to add another from. */
+function drawCast() {
+  const box = $('#f-cast');
+  if (!box || !cur) return;
+  const rest = ranked(all, { series: $('#f-series').value }).filter((p) => !cur.roster.some((e) => !e.is && e.name === p.name));
+  const add = el('select', {}, el('option', { value: '', textContent: cur.roster.length ? 'Add' : 'Cast' }), el('option', { value: NEW, textContent: 'New Character' }), ...rest.map((p) => el('option', { value: p.name, textContent: p.name })));
+  add.setAttribute('aria-label', 'Cast'); add.dataset.search = ''; add.options[0].dataset.none = ''; add.options[1].dataset.top = '';
+  add.onchange = async () => {
+    const v = add.value;
+    if (!v) return;
+    if (v === NEW) { add.value = ''; const p = await newCharacter(); if (!p) return; cur.made.push(p); enter(p); } else enter(all.name.get(fold(v)));
+    recast(); changed();
+  };
+  box.replaceChildren(...cur.roster.map((e) => {
+    const open = el('button', { type: 'button', className: 'chip-open' }, e.face ? el('img', { src: show(e.face), alt: '' }) : el('span', { className: 'no-face' }), el('b', { textContent: e.name }), el('i', { textContent: e.bracket }));
+    open.setAttribute('aria-label', `${e.name}, ${e.bracket}`);
+    open.onclick = () => openEntry(e);
+    return el('span', { className: 'chip' }, open);
+  }), add);
+}
+/** Those the list under a line offers at `pos`: the cast, and with nothing typed whoever spoke before the last speaker first (lines alternate). */
+function people(q, pos) {
+  const c = around(pos), typed = q.trim(), want = fold(typed), ix = cast();
+  const row = (p) => ({ name: p.name, tag: p.bracket, note: p.bracket === p.name ? '' : p.bracket, face: show(p.face || '') });
+  const role = (name) => ({ name, tag: '', note: '', face: '' });
+  const named = (w) => { const p = one(ix, w.name, w.tag); return p ? row(p) : role(w.name); };
+  const turn = (c.recent.length > 1 ? [c.recent[1], c.recent[0], ...c.recent.slice(2)] : c.recent).map(named);
+  const offered = offer(ix, typed, c).map(row);
+  const rows = want
+    ? [...offered, ...c.said.filter((name) => fold(name).startsWith(want) && !one(ix, name)).map(role), ...data.labels.filter((name) => fold(name).startsWith(want)).map(role), ...(same(ix, typed, c) ? [] : [{ name: typed, tag: '', note: 'New', face: '' }])]
+    : [...turn, ...offered];
+  return rows.filter((r, i) => rows.findIndex((x) => x.name === r.name && x.tag === r.tag) === i);
+}
 
 /* ---------- the details beside the page ---------- */
 const seriesOf = (id) => data.series.find((s) => s.id === id) || null;
 /** What the details say, as an episode's front matter. */
 function collect() {
   const sid = $('#f-series').value, fresh = sid === NEW, name = $('#f-new-series').value.trim();
-  const num = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+  const num = (id) => { const v = $(id).value.replace(/\D/g, ''); return v === '' ? null : Number(v); };
   const season = num('#f-season'), episode = num('#f-episode');
-  const as = Object.fromEntries([...document.querySelectorAll('#f-cast input')].filter((i) => i.value.trim() && i.value.trim() !== i.dataset.name).map((i) => [i.dataset.name, i.value.trim()]));
+  // Who a line is, where it is under another name: the ones of the cast who are, and what the file said of anyone else.
+  const said = new Set(names(spoken()));
+  const as = { ...Object.fromEntries(Object.entries(cur.front.as || {}).filter(([shown, who]) => said.has(shown) && who && who !== shown && !cur.roster.some((e) => e.name === shown))), ...Object.fromEntries(cur.roster.filter((e) => e.is && said.has(e.name)).map((e) => [e.name, e.is])) };
   return {
     ...cur.front,
     title: $('#f-title').value.trim(), series: fresh ? slug(name) : sid,
     season: season != null || episode != null ? season ?? 1 : undefined, episode: episode ?? (season != null ? 1 : undefined),
     authors: [...document.querySelectorAll('#f-authors [data-id]')].map((c) => c.dataset.id),
     nation: $('#f-nation').value || undefined,
-    tags: [...document.querySelectorAll('#f-tags input:checked')].map((c) => c.value),
+    tags: [...document.querySelectorAll('#f-tags input:checked')].map((c) => c.value),   // a held mark is disabled and still counted
     banner: cur.banner || undefined, as: Object.keys(as).length ? as : undefined,
+    roster: cur.roster.length ? cur.roster.map((e) => ({ name: e.name, bracket: e.bracket, ...(e.face ? { face: e.face } : {}), ...(e.is ? { is: e.is } : {}) })) : undefined,
     ...(cur.dates ? {} : { ic_dates: undefined, set_from: undefined, set_to: undefined }),
   };
 }
 function drawAuthors(ids) {
   const box = $('#f-authors');
-  const add = el('select', {}, el('option', { value: '', textContent: 'Add' }), ...Object.entries(data.nations).filter(([id]) => !ids.includes(id)).sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => el('option', { value: id, textContent: name })));
-  add.setAttribute('aria-label', 'Add an author');
+  // More than one author is a crossover: the mark is on and cannot be taken off.
+  const cross = $('#f-tags input[value="Crossover"]');
+  if (cross) { if (ids.length > 1) cross.checked = true; cross.disabled = ids.length > 1; cross.closest('label')?.classList.toggle('held', ids.length > 1); }
+  const add = el('select', {}, el('option', { value: '', textContent: ids.length ? 'Add' : 'Author' }), ...Object.entries(data.nations).filter(([id]) => !ids.includes(id)).sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => el('option', { value: id, textContent: name })));
+  add.setAttribute('aria-label', 'Author'); add.options[0].dataset.none = '';
   add.onchange = () => { if (add.value) { drawAuthors([...ids, add.value]); changed(); } };
   box.replaceChildren(...ids.map((id) => {
-    const out = el('button', { type: 'button', textContent: 'Remove' });
-    out.setAttribute('aria-label', `Remove ${data.nations[id] || id}`);
+    const out = el('button', { type: 'button', textContent: '×' });
+    out.setAttribute('aria-label', `Remove ${data.nations[id] || id}`); out.title = 'Remove';
     out.onclick = () => { drawAuthors(ids.filter((x) => x !== id)); changed(); };
     const chip = el('span', { className: 'chip' }, el('b', { textContent: data.nations[id] || id }), out);
     chip.dataset.id = id;
     return chip;
   }), add);
 }
-/** The speakers in the text, each with who they are when they speak under another name. */
-function drawCast() {
-  const box = $('#f-cast'), names = details(page.blocks()).cast, typed = Object.fromEntries([...box.querySelectorAll('input')].map((i) => [i.dataset.name, i.value]));
-  if (!names.length) { box.replaceChildren(el('em', { textContent: 'None' })); return; }
-  if (names.join('\n') === [...box.querySelectorAll('input')].map((i) => i.dataset.name).join('\n')) return;
-  const list = el('datalist', { id: 'cast-names' }, ...data.cast.filter((p) => !p.is).map((p) => el('option', { value: p.name })));
-  box.replaceChildren(list, ...names.map((name) => {
-    const who = el('input', { type: 'text', placeholder: 'Themself', value: typed[name] ?? cur.front.as?.[name] ?? data.cast.find((p) => p.name === name)?.is ?? '' });
-    who.dataset.name = name; who.setAttribute('list', 'cast-names'); who.setAttribute('aria-label', `Who ${name} is`);
-    who.oninput = changed;
-    return el('label', { className: 'cast-row' }, el('span', { textContent: name, title: name }), who);
-  }));
+/** The still behind the opening, and what can be done with it and with the series' own. */
+function drawPics() {
+  const img = $('#shot-img'), src = show(cur.banner);
+  img.hidden = !src; if (src) img.src = src; else img.removeAttribute('src');
+  $('#ed-shot').classList.toggle('none', !src);
+  $('[data-pic="remove"]', $('#f-banner')).disabled = !cur.banner;
+  $('[data-pic="choose"]', $('#f-banner')).textContent = cur.banner ? 'Replace' : 'Upload';
+  // The series' banner as it stands (its own, else its first episode's), or the one chosen here.
+  const sid = $('#f-series').value, s = seriesOf(sid), was = $('#still-img');
+  const now = cur.still?.src || (cur.still ? `staged:${cur.still.name}` : s?.cover || data.pics[sid]?.[0]?.pics[0] || '');
+  was.hidden = !now; if (now) was.src = now.startsWith('staged:') ? show(now) : url(now.replace(/\.webp$/, '-800.webp')); else was.removeAttribute('src');
+  $('[data-pic="remove"]', $('#f-still')).disabled = !cur.still;
+  $('[data-pic="pick"]', $('#f-still')).disabled = !data.pics[sid]?.length;
 }
-function drawPic(box, src, none) {
-  const img = $('img', box), em = $('em', box);
-  img.hidden = !src; em.hidden = !!src; em.textContent = none;
-  if (src) img.src = show(src);
-  $('[data-pic="remove"]', box).disabled = !src;
+/** The pictures a series already has, by season and episode and then down each episode: one is pressed to choose it. */
+function pickPicture(sid) {
+  return new Promise((done) => {
+    const shut = el('button', { type: 'button', textContent: 'Cancel' });
+    // One grid, in reading order: each picture under its episode and its place in it.
+    const tiles = (data.pics[sid] || []).flatMap((g) => g.pics.map((src, n) => {
+      const b = el('button', { type: 'button' }, el('img', { src: url(src.replace(/\.webp$/, '-800.webp')), alt: '', loading: 'lazy' }), el('span', { textContent: `${g.at || g.title} (${n + 1})` }));
+      b.title = g.title;
+      b.onclick = () => end(src);
+      return b;
+    }));
+    const box = el('div', { className: 'ed-ask ed-pics' }, el('div', { className: 'ed-ask-box' }, el('div', { className: 'pics-head' }, el('b', { textContent: seriesOf(sid)?.name || '' }), shut), el('div', { className: 'pics-body pick-grid' }, ...tiles)));
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Series Banner');
+    box.dataset.lenisPrevent = '';
+    const end = (v) => { box.remove(); done(v); };
+    shut.onclick = () => end(null);
+    box.onmousedown = (ev) => { if (ev.target === box) end(null); };
+    box.onkeydown = (ev) => { if (ev.key === 'Escape') end(null); };
+    document.body.append(box); shut.focus();
+  });
 }
+/** The title is typed as it will stand: the field is as tall as its lines. */
+function fit() { const t = $('#f-title'); t.style.height = '0'; t.style.height = `${t.scrollHeight}px`; }
 /** What follows from the details and the text: the address, when it is set, how long it is, and what may be done. */
 function drawFacts() {
   const front = collect(), said = details(page.blocks());
   const id = front.series && (front.title || front.episode != null) ? `${front.series}/${episodeSlug(front)}` : '';
-  $('#d-address').textContent = id || 'None';
+  $('#d-address').textContent = id ? `/${id}/` : '';
   const from = cur.dates ? front.set_from : said.set_from, to = cur.dates ? front.set_to : said.set_to;
-  $('#d-set').textContent = from ? span(from, to) : 'None';
+  $('#d-set').textContent = from ? span(from, to).toUpperCase() : ''; $('#d-set').hidden = !from;
   $('#d-words').textContent = said.words.toLocaleString('en');
   const s = seriesOf(front.series), code = front.episode != null ? `S${front.season}E${front.episode}` : '';
-  $('#ed-where').textContent = [[s?.name || $('#f-new-series').value.trim(), code].filter(Boolean).join(' '), front.title].filter(Boolean).join(' · ') || 'New Episode';
-  $('#row-new-series').hidden = $('#f-series').value !== NEW;
-  $('#row-still').hidden = !(s && maySet(scope, s, 'cover')) && $('#f-series').value !== NEW;
-  drawCast();
+  cur.name = [s?.name || $('#f-new-series').value.trim(), code].filter(Boolean).join(' ') || 'New Episode';
+  $('#f-new-series').hidden = $('#f-series').value !== NEW;
+  $('#f-still').hidden = !(s && maySet(scope, s, 'cover')) && $('#f-series').value !== NEW;
+  $('[data-insert="attendees"]').hidden = s?.kind !== 'meeting';
+  drawPics();
+  if (page) where(page);
 }
 /** Fills the details from an episode's front matter. */
 function fill(front) {
-  const open = data.series.filter((s) => mayAdd(scope, s) || s.id === front.series);
-  $('#f-series').replaceChildren(el('option', { value: '', textContent: 'Choose' }), ...open.map((s) => el('option', { value: s.id, textContent: s.name })), el('option', { value: NEW, textContent: 'New Series' }));
+  // Meetings and the War Room are not arcs: they are listed only for an episode already in them.
+  const open = data.series.filter((s) => (mayAdd(scope, s) && s.kind !== 'meeting' && s.kind !== 'war') || s.id === front.series);
+  $('#f-series').replaceChildren(Object.assign(el('option', { value: '', textContent: 'Series' }), { hidden: true }), ...open.map((s) => el('option', { value: s.id, textContent: s.name })), el('option', { value: NEW, textContent: 'New Series' }));
+  $('#f-series').options[0].dataset.none = ''; $('#f-series').querySelector(`option[value="${NEW}"]`).dataset.top = '';
   $('#f-series').value = cur.newSeries ? NEW : front.series || '';
   $('#f-new-series').value = cur.newSeries || '';
   $('#f-season').value = front.season ?? ''; $('#f-episode').value = front.episode ?? '';
   $('#f-title').value = front.title || '';
   drawAuthors(front.authors || []);
-  $('#f-nation').replaceChildren(el('option', { value: '', textContent: 'The Authors’ Own' }), ...Object.entries(data.nations).sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => el('option', { value: id, textContent: name })));
+  $('#f-nation').replaceChildren(el('option', { value: '', textContent: 'Authors’' }), ...Object.entries(data.nations).sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => el('option', { value: id, textContent: name })));
   $('#f-nation').value = [].concat(front.nation || [])[0] || '';
-  $('#f-tags').replaceChildren(...data.tags.map((t) => { const box = el('input', { type: 'checkbox', value: t, checked: (front.tags || []).includes(t) }); return el('label', {}, box, el('span', { textContent: t })); }));
-  $('#f-cast').replaceChildren();
-  drawPic($('#f-banner'), cur.banner, 'None');
-  drawPic($('#f-still'), cur.still ? `staged:${cur.still.name}` : '', 'Unchanged');
+  document.querySelectorAll('#f-tags input').forEach((box) => { box.checked = box.disabled || (front.tags || []).includes(box.value); });
+  drawPics(); fit();
   drawFacts();
 }
 
@@ -202,93 +418,184 @@ function fill(front) {
 function state(text) { const s = $('#ed-state'); if (s) s.textContent = text; }
 let facts = 0;
 /** Something changed. What follows from the text is worked out a moment after the typing stops. */
-function changed(text = false) { if (!cur || document.documentElement.classList.contains('live-on')) return; cur.dirty = true; state('Not Saved'); clearTimeout(facts); if (text) facts = setTimeout(drawFacts, 300); else drawFacts(); keep(); }
+function changed(text = false) { if (!cur || document.documentElement.classList.contains('live-on')) return; cur.dirty = true; state('Unsaved'); clearTimeout(facts); if (text) facts = setTimeout(drawFacts, 300); else drawFacts(); keep(); }
+// The colour of the light at each hour, as the reader has it: the page takes the hour of the scene being written.
+const LIGHT = [[4, '#131a38'], [7, '#4d5f92'], [11, '#5c80b2'], [16, '#7f9fc8'], [19, '#5a69a8'], [22, '#3a3d7c'], [24, '#131a38']];
+/** The bar says where the caret is, and the page takes that scene's hour. */
+function where(api) {
+  if (document.documentElement.classList.contains('live-on')) return;   // a live session says its own
+  const at = api.view.state.selection.from, scenes = api.scenes(), now = scenes.filter((s) => s.pos <= at).at(-1);
+  const scene = now && [now.place, now.time].filter(Boolean).join(', ');
+  $('#ed-where').textContent = [cur?.name, scene].filter(Boolean).join(' · ');
+  $('#ed-where').disabled = !scenes.length;
+  const hour = now?.time ? readHead(now.time).hour : null;
+  $('#ed-ep').style.setProperty('--tint', hour == null ? '#20242c' : LIGHT.find(([until]) => hour < until)[1]);
+}
 function tools(api, docChanged) {
   const kind = api.kind();
-  $('#kind-now').textContent = LABEL[kind] || 'Narration';
-  document.querySelectorAll('.ed-tools [data-mark]').forEach((b) => b.setAttribute('aria-pressed', String(api.marked(b.dataset.mark))));
+  document.querySelectorAll('[data-do="subtext"]').forEach((b) => { b.setAttribute('aria-pressed', String(api.subtext())); b.disabled = !['narration', 'small', 'speech'].includes(kind); });
   $('[data-do="undo"]').disabled = !api.canUndo(); $('[data-do="redo"]').disabled = !api.canRedo();
+  const loud = kind === 'sound' || kind === 'sfx';
+  $('#kind-now').textContent = LABEL[kind] || 'Prose';
+  document.querySelectorAll('#menu-text [data-kind]').forEach((b) => (b.dataset.kind === kind ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+  $('#menu-text [data-sub]').toggleAttribute('aria-current', loud);
+  document.querySelectorAll('#ed-rail [data-mark]').forEach((b) => b.setAttribute('aria-pressed', String(api.marked(b.dataset.mark))));
+  // Italics are for upright words: where the words are italic already, stress is Bold.
+  $('#ed-rail [data-mark="em"]').disabled = ['narration', 'small', 'large', 'verse', 'sfx'].includes(kind);
+  if (cur) where(api);
   if (docChanged) changed(true);
-  if (document.documentElement.classList.contains('live-on')) return;
+}
+/** One list at a time: opening one puts the others away. */
+function shutAll(but) {
+  document.querySelectorAll('.ed-menu').forEach((m) => { if (m !== but) { m.hidden = true; m.previousElementSibling?.setAttribute('aria-expanded', 'false'); } });
+  document.querySelectorAll('.sub-wrap.sub-on').forEach((w) => { w.classList.remove('sub-on'); w.firstElementChild.setAttribute('aria-expanded', 'false'); });
+  for (const [id, by] of [['#ed-details', null], ['#ed-scenes', '#ed-where']]) if ($(id) !== but) { $(id).hidden = true; if (by) $(by).setAttribute('aria-expanded', 'false'); }
+}
+function listScenes() {
+  const at = page.view.state.selection.from, scenes = page.scenes(), now = scenes.filter((s) => s.pos <= at).at(-1);
+  $('#ed-scenes').replaceChildren(...scenes.map((sc, i) => {
+    const b = el('button', { type: 'button' }, el('span', { textContent: String(i + 1) }), el('span', { textContent: [sc.place, sc.time].filter(Boolean).join(', ') || 'Scene Heading' }));
+    if (sc === now) b.setAttribute('aria-current', 'true');
+    b.onclick = () => { shutAll(null); page.goto(sc.pos); };
+    return b;
+  }));
 }
 function menus() {
-  const once = !bound;
-  const shutAll = (but) => document.querySelectorAll('.ed-menu').forEach((m) => { if (m !== but) { m.hidden = true; m.previousElementSibling?.setAttribute('aria-expanded', 'false'); } });
-  document.querySelectorAll('.ed-tools [data-menu]').forEach((b) => {
+  document.querySelectorAll('[data-menu]').forEach((b) => {
     const menu = $(`#menu-${b.dataset.menu}`);
     b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
     b.onmousedown = (ev) => ev.preventDefault();
-    b.onclick = () => { shutAll(menu); menu.hidden = !menu.hidden; b.setAttribute('aria-expanded', String(!menu.hidden)); if (!menu.hidden && b.dataset.menu === 'file') { listOpen(''); $('#open-q').value = ''; } };
+    b.onclick = () => { shutAll(menu); menu.hidden = !menu.hidden; b.setAttribute('aria-expanded', String(!menu.hidden)); };
   });
-  if (once) document.addEventListener('mousedown', (ev) => { if (!ev.target.closest?.('.drop-wrap')) document.querySelectorAll('.ed-menu').forEach((m) => { m.hidden = true; }); });
-  if (once) document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.querySelectorAll('.ed-menu').forEach((m) => { m.hidden = true; }); });
-  $('#ed-open').addEventListener('mousedown', (ev) => { if (ev.target.closest('.ed-tools button:not([data-menu])')) ev.preventDefault(); });
-  $('#ed-open').addEventListener('click', async (ev) => {
-    const b = ev.target.closest('button');
-    if (!b || !page) return;
-    if (b.closest('.ed-menu') && !b.closest('.menu-list')) shutAll(null);
+  const toggle = (drop, by, fill) => { $(by).onmousedown = (ev) => ev.preventDefault(); $(by).onclick = () => { const d = $(drop); shutAll(d); d.hidden = !d.hidden; $(by).setAttribute('aria-expanded', String(!d.hidden)); if (!d.hidden) fill?.(); }; };
+  toggle('#ed-scenes', '#ed-where', listScenes);
+  $('#save').onclick = save;
+  $('#open-q').oninput = () => listOpen($('#open-q').value);
+  document.querySelectorAll('.ed-fields').forEach((box) => { box.oninput = (ev) => { if (ev.target.id === 'f-title') fit(); changed(); }; });
+  // A title is one line of words: Enter goes to the page.
+  $('#f-title').onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); page.focus(); } };
+  $('#f-series').onchange = () => {
+    const s = seriesOf($('#f-series').value);
+    cur.newSeries = $('#f-series').value === NEW ? $('#f-new-series').value : '';
+    // A story in someone's arc is theirs unless the byline says otherwise: the owner is named first.
+    if (s?.owner && !document.querySelector('#f-authors [data-id]')) drawAuthors([s.owner]);
+    // A new episode in a series that is numbered is the next one: the latest season, and the number after its last.
+    // Numbers the writer typed are left alone; the ones put here follow the series as it is changed.
+    const typed = `${$('#f-season').value}/${$('#f-episode').value}`;
+    if (!cur.was && (typed === '/' || typed === cur.numbered)) {
+      const own = data.episodes.filter((e) => e.series === s?.id && e.episode != null), season = Math.max(0, ...own.map((e) => e.season));
+      const next = own.length ? [season, Math.max(...own.filter((e) => e.season === season).map((e) => e.episode)) + 1] : ['', ''];
+      $('#f-season').value = next[0]; $('#f-episode').value = next[1]; cur.numbered = `${next[0]}/${next[1]}`;
+    }
+    drawFacts();
+    if ($('#f-series').value === NEW) $('#f-new-series').focus();
+  };
+  $('#f-new-series').oninput = () => { cur.newSeries = $('#f-new-series').value; drawFacts(); changed(); };
+  const banner = async (f) => { try { cur.banner = await stage(f, 'banner'); drawPics(); changed(); } catch (e) { note(e.message, true); } };
+  for (const [box, kind] of [[$('#f-banner'), 'banner'], [$('#f-still'), 'still']]) box.onclick = async (ev) => {
+    const what = ev.target.closest('button')?.dataset.pic;
+    if (!what) return;
+    if (what === 'remove') { if (kind === 'banner') cur.banner = null; else cur.still = null; }
+    else if (what === 'pick') { const src = await pickPicture($('#f-series').value); if (!src) return; cur.still = { src }; }
+    else if (kind === 'banner') { const src = await choosePicture('banner'); if (!src) return; cur.banner = src; }
+    else { const f = await chooseFile($('#pick-image')); if (!f) return; try { const p = await prepare(f), name = `still-${hex()}`; cur.still = { ...p, name }; cur.pictures.set(name, { ...p, url: URL.createObjectURL(p.blob), still: true }); } catch (e) { return note(e.message, true); } }
+    drawPics();
+    changed();
+  };
+  // A picture dropped on the opening is the banner.
+  const open = $('#ed-form');
+  open.ondragover = (ev) => { if ([...ev.dataTransfer.types].includes('Files')) { ev.preventDefault(); open.classList.add('over-drop'); } };
+  open.ondragleave = () => open.classList.remove('over-drop');
+  open.ondrop = (ev) => { const f = [...ev.dataTransfer.files].find((x) => x.type.startsWith('image/')); open.classList.remove('over-drop'); if (f) { ev.preventDefault(); banner(f); } };
+  if (bound) return;
+  document.addEventListener('mousedown', (ev) => {
+    if (!$('#ed')) return;
+    if (!ev.target.closest?.('.drop-wrap, .drop, #ed-where')) shutAll(null);
+    // A press on a tool leaves the caret and what is selected where they are.
+    if (ev.target.closest?.('.ed-ui button:not([data-menu])') && !ev.target.closest('.ed-desk')) ev.preventDefault();
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('#ed')) shutAll(null); });
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest?.('.ed-ui button');
+    if (!b || !page || !$('#ed')) return;
+    // A row with an arrow opens the list beside it.
+    if (b.hasAttribute('data-sub')) { const w = b.parentElement, on = !w.classList.contains('sub-on'); w.parentElement.querySelectorAll('.sub-wrap.sub-on').forEach((o) => o.classList.remove('sub-on')); w.classList.toggle('sub-on', on); b.setAttribute('aria-expanded', String(on)); return; }
+    if (b.closest('.ed-menu')) shutAll(null);
     if (b.dataset.mark) page.mark(b.dataset.mark);
     else if (b.dataset.kind) page.setKind(b.dataset.kind);
     else if (b.dataset.insert === 'picture') { const src = await choosePicture(); if (src) page.insert('picture', { src }); }
     else if (b.dataset.insert === 'paper') page.insert('paper', { kind: b.dataset.paper });
     else if (b.dataset.insert) page.insert(b.dataset.insert);
+    else if (b.dataset.do === 'subtext') page.setSubtext();
     else if (b.dataset.do === 'undo') page.undo();
     else if (b.dataset.do === 'redo') page.redo();
+    else if (b.dataset.do === 'desk') leave().then(desk);
     else if (b.dataset.do === 'new') leave().then((ok) => ok && fresh());
     else if (b.dataset.do === 'import') importFile();
     else if (b.dataset.do === 'download') download();
     else if (b.dataset.do === 'delete') remove();
     else if (b.dataset.do === 'drop-draft') dropDraft();
-    else if (b.dataset.do === 'live') import('./live.js').then((m) => m.host({ data, scope, note })).catch(() => note('Live sessions need the server', true));
+    else if (b.dataset.do === 'live') import('./live.js').then((m) => m.host({ data, scope, note })).catch(() => note('Server Required', true));
   });
-  $('#save').onclick = save;
-  $('#side-toggle').onclick = () => { const open = $('#ed-open').classList.toggle('side-shut'); $('#side-toggle').setAttribute('aria-expanded', String(!open)); };
-  $('#open-q').oninput = () => listOpen($('#open-q').value);
-  $('#ed-form').addEventListener('input', (ev) => { if (!ev.target.closest('#f-cast')) changed(); });
-  $('#f-series').addEventListener('change', () => {
-    const s = seriesOf($('#f-series').value);
-    cur.newSeries = $('#f-series').value === NEW ? $('#f-new-series').value : '';
-    // A story in someone's arc is theirs unless the byline says otherwise: the owner is named first.
-    if (s?.owner && !document.querySelector('#f-authors [data-id]')) drawAuthors([s.owner]);
-    drawFacts();
-  });
-  $('#f-new-series').addEventListener('input', () => { cur.newSeries = $('#f-new-series').value; });
-  for (const [box, kind] of [[$('#f-banner'), 'banner'], [$('#f-still'), 'still']]) box.onclick = async (ev) => {
-    const what = ev.target.closest('button')?.dataset.pic;
-    if (!what) return;
-    if (what === 'remove') { if (kind === 'banner') cur.banner = null; else cur.still = null; }
-    else if (kind === 'banner') { const src = await choosePicture('banner'); if (!src) return; cur.banner = src; }
-    else { const f = await chooseFile($('#pick-image')); if (!f) return; try { const p = await prepare(f), name = `still-${hex()}`; cur.still = { ...p, name }; cur.pictures.set(name, { ...p, url: URL.createObjectURL(p.blob), still: true }); } catch (e) { return note(e.message, true); } }
-    drawPic($('#f-banner'), cur.banner, 'None'); drawPic($('#f-still'), cur.still ? `staged:${cur.still.name}` : '', 'Unchanged');
-    changed();
-  };
-  if (once) addEventListener('beforeunload', () => { if (cur?.dirty) leave(); });
+  addEventListener('beforeunload', () => { if (cur?.dirty) leave(); });
 }
-/** The episodes a person may open, under File: the ones whose title or series holds what is typed. */
-async function listOpen(q) {
-  const want = lower(q.trim()), box = $('#open-list');
+
+/* ---------- the desk: what can be opened, as a ledger ---------- */
+const code = (e) => (e.episode != null ? `S${e.season}E${e.episode}` : '');
+function ledger(box, heading, rows) {
+  if (!rows.length) { box.replaceChildren(); return; }
+  box.replaceChildren(...(heading ? [el('h2', { textContent: heading })] : []), el('div', { className: 'desk-rows' }, ...rows.map((r) => {
+    const b = el('button', { type: 'button', className: 'drow' }, el('span', { className: 'num', textContent: r.code || '' }), el('span', { className: 'name', textContent: r.title }), el('span', { textContent: r.series || '' }), el('span', { className: 'num', textContent: r.state || '' }));
+    b.onclick = r.go;
+    return b;
+  })));
+}
+/** Shows the desk in place of an episode. */
+async function desk() {
+  cur = null;
+  document.documentElement.classList.remove('editing');
+  $('#ed-open').hidden = true; $('#ed-bar').hidden = true; $('#ed-rail').hidden = true;
+  $('#ed-desk').hidden = false;
+  $('#open-q').value = '';
+  scrollTo(0, 0);
+  const day = (at) => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const kept = (await drafts.all() || []).sort((a, b) => b.at - a.at);
+  ledger($('#desk-drafts'), 'Drafts', kept.map((d) => ({ code: code(d.front), title: d.front.title || 'Untitled', series: seriesOf(d.front.series)?.name || d.newSeries || '', state: day(d.at), go: () => openDraft(d) })));
+  listOpen('');
+  if (!LIVE) return;
+  const rooms = await fetch(`${LIVE}/live`).then((r) => r.json()).catch(() => []);
+  if ($('#ed-desk').hidden) return;
+  ledger($('#desk-live'), 'Live', (Array.isArray(rooms) ? rooms : []).map((r) => ({ title: r.title, series: r.name || '', state: 'Live', go: () => { location.href = `${url('/editor/')}?live=${r.id}`; } })));
+}
+/** The episodes a person may open: the ones whose title or series holds what is typed. */
+function listOpen(q) {
+  const want = lower(q.trim());
   const mine = data.episodes.filter((e) => mayEdit(scope, e, seriesOf(e.series)));
-  const kept = (await drafts.all() || []).filter((d) => !d.was).sort((a, b) => b.at - a.at);
-  const name = (e) => `${seriesOf(e.series)?.name || e.series}${e.episode != null ? ` S${e.season}E${e.episode}` : ''}`;
-  const rows = [
-    ...kept.filter((d) => !want || lower(d.front.title || '').includes(want)).map((d) => ({ label: d.front.title || 'Untitled', sub: 'Draft', go: () => leave().then((ok) => ok && openDraft(d)) })),
-    ...mine.filter((e) => !want || lower(e.title).includes(want) || lower(name(e)).includes(want)).sort((a, b) => name(a).localeCompare(name(b), 'en', { numeric: true })).map((e) => ({ label: e.title, sub: name(e), go: () => leave().then((ok) => ok && open(e.id)) })),
-  ];
-  box.replaceChildren(...(rows.length ? rows.slice(0, 400).map((r) => { const b = el('button', { type: 'button' }, el('span', { textContent: r.label }), el('small', { textContent: r.sub })); b.onclick = () => { $('#menu-file').hidden = true; r.go(); }; return b; }) : [el('p', { className: 'menu-none', textContent: 'None' })]));
+  const name = (e) => seriesOf(e.series)?.name || e.series;
+  const rows = mine.filter((e) => !want || lower(e.title).includes(want) || lower(`${name(e)} ${code(e)}`).includes(want))
+    .sort((a, b) => `${name(a)} ${code(a)}`.localeCompare(`${name(b)} ${code(b)}`, 'en', { numeric: true }) || a.title.localeCompare(b.title))
+    .map((e) => ({ code: code(e), title: e.title, series: name(e), go: () => open(e.id) }));
+  ledger($('#open-list'), '', rows);
+  if (!rows.length) $('#open-list').replaceChildren(el('p', { className: 'desk-none', textContent: 'None' }));
 }
 
 /* ---------- opening, saving, taking down ---------- */
 /** Before what is on the desk is put away: unsaved work is kept as a draft, so nothing is asked and nothing is lost. */
 async function leave() {
-  if (cur?.dirty) { clearTimeout(timer); await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null }); }
+  if (cur?.dirty) { clearTimeout(timer); await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null }); }
   return true;
 }
-function put({ was = null, front = {}, blocks = [], pictures = [], still = null, newSeries = '', key, dirty = false, dates = false }) {
+function put({ was = null, front = {}, blocks = [], pictures = [], still = null, newSeries = '', key, dirty = false, dates = false, made = [] }) {
   for (const p of cur?.pictures?.values() || []) URL.revokeObjectURL(p.url);
-  cur = { was, front, pictures: new Map(pictures.map((p) => [p.name, { blob: p.blob, type: p.type, url: URL.createObjectURL(p.blob) }])), still, newSeries, key: key || was || `new:${hex()}${hex()}`, dirty, banner: front.banner || null, dates };
-  page.load(blocks);
+  cur = { was, front, pictures: new Map(pictures.map((p) => [p.name, { blob: p.blob, type: p.type, url: URL.createObjectURL(p.blob) }])), still, newSeries, key: key || was || `new:${hex()}${hex()}`, dirty, banner: front.banner || null, dates, roster: [], made: [...made] };
+  // The episode takes the desk's place, and the bar becomes its own.
+  $('#ed-desk').hidden = true; $('#ed-open').hidden = false; $('#ed-bar').hidden = false; $('#ed-rail').hidden = false;
+  document.documentElement.classList.add('editing');
+  // Its cast: the one it was saved with, and whoever else speaks in it.
+  page.load(castOf(front, blocks));
   fill(front);
-  state(dirty ? 'Draft Kept' : was ? 'Saved' : '');
+  drawCast();
+  state(dirty ? 'Draft' : was ? 'Saved' : '');
   $('[data-do="delete"]').disabled = !was; $('[data-do="drop-draft"]').disabled = !dirty;
   $('#save').textContent = data.dev && !SERVER ? 'Save' : 'Publish';
   localStorage.setItem('aa:editor-last', cur.key);
@@ -299,13 +606,13 @@ function fresh() {
   put({ front: { authors: own ? [own] : [], tags: [] } });
   page.focus();
 }
-function openDraft(d) { put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates }); }
+function openDraft(d) { put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates, made: d.made || [] }); }
 async function open(id) {
   const draft = await drafts.get(id);
-  if (draft) { openDraft(draft); note('Your unsaved draft of this episode is open. Delete Draft under File goes back to the published one.'); return; }
+  if (draft) { openDraft(draft); note('Draft Open'); return; }
   try {
     const { text } = await send(`file?id=${encodeURIComponent(id)}`);
-    const { front, blocks } = read(text, { media: data.media, attendees: data.attendees, path: `${id.split('/')[1]}.md` });
+    const { front, blocks } = read(text, { media: data.media, attendees: data.attendees, kinds: data.kinds, path: `${id}.md` });
     // When it is set is the text's own unless it was given by hand: it is by hand where the two differ.
     const said = details(blocks), dates = !!front.ic_dates?.length && JSON.stringify(front.ic_dates) !== JSON.stringify(said.ic_dates || []);
     put({ was: id, front, blocks, dates });
@@ -314,15 +621,18 @@ async function open(id) {
 async function save() {
   if (!cur) return;
   const front = collect(), blocks = page.blocks();
-  if (!front.series) return note('Choose a series', true);
-  if (!front.title) return note('Give the episode a title', true);
+  if (!front.series) return need('#f-series', 'Series Required');
+  if (!front.title) return need('#f-title', 'Title Required');
   const id = `${front.series}/${episodeSlug(front)}`, fix = (src) => (src?.startsWith('staged:') ? `/media/${id}/${src.slice(7)}.webp` : src);
-  const used = new Set([front.banner, ...blocks.filter((b) => b.type === 'picture').map((b) => b.src)].filter((s) => s?.startsWith('staged:')).map((s) => s.slice(7)));
+  const used = new Set([front.banner, ...blocks.filter((b) => b.type === 'picture').map((b) => b.src), ...(front.roster || []).map((e) => e.face)].filter((s) => s?.startsWith('staged:')).map((s) => s.slice(7)));
+  // The characters made for this episode who speak in it go to the site with it.
+  const speaks = new Set(cur.roster.filter((e) => names(spoken()).includes(e.name)).map((e) => e.is || e.name)), born = cur.made.filter((p) => speaks.has(p.name));
   const body = {
-    was: cur.was, front: { ...front, banner: fix(front.banner) }, blocks: blocks.map((b) => (b.type === 'picture' ? { ...b, src: fix(b.src) } : b)),
+    ...(born.length ? { characters: born.map(({ name, bracket }) => ({ name, bracket })) } : {}),
+    was: cur.was, front: { ...front, banner: fix(front.banner), ...(front.roster ? { roster: front.roster.map((e) => (e.face ? { ...e, face: fix(e.face) } : e)) } : {}) }, blocks: blocks.map((b) => (b.type === 'picture' ? { ...b, src: fix(b.src) } : b)),
     pictures: await Promise.all([...used].map(async (name) => ({ name, type: cur.pictures.get(name).type, data: await base64(cur.pictures.get(name).blob) }))),
     ...(cur.newSeries ? { series: { name: cur.newSeries.trim() } } : {}),
-    ...(cur.still ? { still: { name: cur.still.name, type: cur.still.type, data: await base64(cur.still.blob) } } : {}),
+    ...(cur.still?.src ? { still: { src: cur.still.src } } : cur.still ? { still: { name: cur.still.name, type: cur.still.type, data: await base64(cur.still.blob) } } : {}),
   };
   const button = $('#save');
   button.disabled = true; state('Saving');
@@ -338,30 +648,32 @@ async function save() {
     data.episodes = [...data.episodes.filter((e) => e.id !== cur.was && e.id !== out.id), entry];
     if (cur.newSeries && !seriesOf(front.series)) data.series.push({ id: front.series, name: cur.newSeries.trim(), kind: 'side', owner: front.authors[0] || null });
     const sel = page.view.state.selection.anchor;
-    put({ was: out.id, front: { ...body.front, banner: moved(body.front.banner) }, blocks: body.blocks.map((b) => (b.type === 'picture' ? { ...b, src: moved(b.src) } : b)), dates: cur.dates });
+    // The characters that went with it are the site's now.
+    if (born.length) { data.cast.push(...born); all = index(data.cast, data.labels); }
+    put({ was: out.id, front: { ...body.front, banner: moved(body.front.banner), ...(body.front.roster ? { roster: body.front.roster.map((e) => (e.face ? { ...e, face: moved(e.face) } : e)) } : {}) }, blocks: body.blocks.map((b) => (b.type === 'picture' ? { ...b, src: moved(b.src) } : b)), dates: cur.dates, made: cur.made.filter((p) => !born.includes(p)) });
     try { page.view.dispatch(page.view.state.tr.setSelection(page.view.state.selection.constructor.near(page.view.state.doc.resolve(Math.min(sel, page.view.state.doc.content.size))))); } catch { /* the caret stays at the top */ }
     state(data.dev && !SERVER ? 'Saved' : 'Published');
-    note(data.dev && !SERVER ? 'Saved' : 'Published. It is on the site in a few minutes.');
-  } catch (e) { state('Not Saved'); note(e.message, true); }
+    note(data.dev && !SERVER ? 'Saved' : 'Published');
+  } catch (e) { state('Unsaved'); note(e.message, true); }
   sessionStorage.removeItem('aa:editor-saving');
   button.disabled = false;
 }
 async function remove() {
   if (!cur?.was) return;
-  if (!await ask(`Delete ${cur.front.title}? Its text and its pictures are taken off the site.`, 'Delete')) return;
+  if (!await ask(`Delete ${cur.front.title}`, 'Confirm Delete')) return;
   try {
     await send('delete', { id: cur.was });
     await drafts.drop(cur.key);
     data.episodes = data.episodes.filter((e) => e.id !== cur.was);
-    cur.dirty = false; fresh(); note('Deleted');
+    cur.dirty = false; desk(); note('Deleted');
   } catch (e) { note(e.message, true); }
 }
 /** The draft on the desk is thrown away: the published episode comes back, or an empty page. */
 async function dropDraft() {
-  if (!cur || !await ask('Delete this draft? What you have written since it was last saved is lost.', 'Delete Draft')) return;
+  if (!cur || !await ask('Delete Draft', 'Confirm Delete')) return;
   await drafts.drop(cur.key);
   const was = cur.was; cur.dirty = false;
-  if (was) open(was); else fresh();
+  if (was) open(was); else desk();
 }
 function download() {
   const front = collect(), text = fileText({ ...front, posted: cur.front.posted || new Date().toISOString().slice(0, 10) }, page.blocks());
@@ -376,9 +688,9 @@ async function importFile() {
   await leave();
   try {
     if (/^---\n[\s\S]*?\n---/.test(text)) { const { front, blocks } = read(text, { media: data.media, attendees: data.attendees }); put({ front: { ...front, banner: undefined }, blocks, dirty: true }); }
-    else { const { textToBlocks } = await import('./view.js'); put({ front: { authors: scope.nations.slice(0, 1), tags: [], title: f.name.replace(/\.\w+$/, '') }, blocks: textToBlocks(text, known), dirty: true }); }
+    else { const { textToBlocks } = await import('./view.js'); put({ front: { authors: scope.nations.slice(0, 1), tags: [], title: f.name.replace(/\.\w+$/, '') }, blocks: textToBlocks(text, known, exact), dirty: true }); }
     changed();
-  } catch { note('That file could not be read', true); }
+  } catch { note('Unreadable File', true); }
 }
 
 /* ---------- starting ---------- */
@@ -386,28 +698,28 @@ export async function start() {
   const root = $('#ed');
   if (!root) { page?.destroy(); page = null; cur = null; return; }
   data = JSON.parse($('#ed-data').textContent);
+  all = index(data.cast, data.labels); ix = index([], data.labels);
   const s = session(), dev = data.dev && !SERVER;
   // Who this is. On this machine the dev server saves as the overseer; on the site the server says.
   scope = dev ? { role: 'overseer', nations: s ? scopeOf(s.login, data.accounts).nations : [] } : { role: 'reader', nations: [] };
   if (!dev && s && SERVER) { try { scope = await send('me'); } catch { /* a reader */ } }
-  const shut = $('#ed-shut'), desk = $('#desk');
+  const shut = $('#ed-shut'), who = $('#desk');
   if (scope.role === 'reader') {
     // The editor is shut to this person: who is signed in, or Sign In.
-    if (s) desk.replaceChildren(el('span', { className: 'who', textContent: s.login }), el('span', { textContent: standing(s.login).label }));
-    else { const go = el('button', { type: 'button', className: 'signin', textContent: 'Sign In' }); go.onclick = signIn; desk.replaceChildren(go); }
+    if (s) who.replaceChildren(el('span', { className: 'who', textContent: s.login }), el('span', { textContent: standing(s.login).label }));
+    else { const go = el('button', { type: 'button', className: 'signin', textContent: 'Sign In' }); go.onclick = signIn; who.replaceChildren(go); }
     return;
   }
-  shut.hidden = true; $('#ed-open').hidden = false;
-  if (innerWidth <= 1040) { $('#ed-open').classList.add('side-shut'); $('#side-toggle').setAttribute('aria-expanded', 'false'); }
-  document.documentElement.classList.add('editing');
+  shut.hidden = true;
   page?.destroy();
-  page = make($('#pm'), { blocks: [], onChange: tools, people, known, show, choosePicture: () => choosePicture(), addPicture: (f) => stage(f).catch((e) => { note(e.message, true); return null; }) });
+  page = make($('#pm'), { blocks: [], onChange: tools, people, known, resolve, exact, spoken, tag: (name, tag) => tagOf(cast(), name, tag), face, onSpeaker, pasted, show, choosePicture: () => choosePicture(), addPicture: (f) => stage(f).catch((e) => { note(e.message, true); return null; }) });
   if (data.dev) window.__desk = { page, get cur() { return cur; }, collect, save, open, stage, fresh, remove };   // for trying things from the console
-  menus();
+  menus(); dressAll();
   if (!bound) { bound = true; document.addEventListener('astro:before-swap', () => { document.documentElement.classList.remove('editing'); }); }
+
   // A live session's address opens the session; an episode's opens that episode; else what was last on the desk, or a new one.
   const q = new URLSearchParams(location.search);
-  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put })).catch(() => note('Live sessions need the server', true)); return; }
+  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put })).catch(() => note('Server Required', true)); return; }
   // The page was loaded again in the middle of a save (the dev server does that): if the episode is there, it was saved.
   const saving = JSON.parse(sessionStorage.getItem('aa:editor-saving') || 'null');
   sessionStorage.removeItem('aa:editor-saving');
@@ -423,13 +735,11 @@ export async function start() {
       await open(saving.id); note('Saved'); return;
     }
     const kept = await drafts.get(saving.key);
-    if (kept) { openDraft(kept); note('The save did not finish. Your draft is open.', true); return; }
+    if (kept) { openDraft(kept); note('Save Failed', true); return; }
   }
-  const want = q.get('open'), last = localStorage.getItem('aa:editor-last');
+  // An episode's address opens that episode; with none, the desk.
+  const want = q.get('open');
   if (want) history.replaceState(history.state, '', location.pathname);
   if (want && data.episodes.some((e) => e.id === want && mayEdit(scope, e, seriesOf(e.series)))) return open(want);
-  const draft = last && await drafts.get(last);
-  if (draft) return openDraft(draft);
-  if (last && data.episodes.some((e) => e.id === last && mayEdit(scope, e, seriesOf(e.series)))) return open(last);
-  fresh();
+  desk();
 }

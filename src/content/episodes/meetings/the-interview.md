@@ -9,7 +9,7 @@ set_from: "1930-05-08"
 set_to: "1930-05-08"
 tags: []
 banner: "/media/meetings/the-interview/banner.webp"
-cast: ["Eric D'Angelo", "Burgundy", "Bartek Kaminiski", "Yachimata"]
+cast: ["Eric D'Angelo", "Burgundy", "Bartek Kaminski", "Yachimata"]
 words: 2929
 discord: "1495405442623471727"
 ---
@@ -18,7 +18,7 @@ discord: "1495405442623471727"
 
 Attendees: 
 "Robert Blake", "Timothy Haddock" [E.S.U]
-Bartek Kaminiski [Turulia]
+Bartek Kaminski [Turulia]
 
 *Eric stood just outside the imposing structure he'd been told to meet the General inside of. He was casually glancing left to right, clearly waiting to see whether or not someone he'd never met before would show up.*
 
@@ -48,29 +48,29 @@ Eric D'Angelo: Then lets get moving. I wanna get out of this city as fast as pos
 
 *After entering the castle and showing their credentials to the guards, the two journalists are guided inside to the arranged meeting room to set up their equipment. Eric sets up two chairs opposite each other, as Burgundy begins setting up the camera and recorder.*
 
-*The double doors then open, The General, Bartek Kaminiski entering. A guard flanks him as he enters. Kaminiski waves off the guard as he stops to get a look at the gentlemen before him.*
+*The double doors then open, The General, Bartek Kaminski entering. A guard flanks him as he enters. Kaminski waves off the guard as he stops to get a look at the gentlemen before him.*
 
-Bartek Kaminiski: Good evening gentlemen.
+Bartek Kaminski: Good evening gentlemen.
 
 Eric D'Angelo: General! Wonderful that you could make this occasion possible.
 
-*He walks up to Kaminiski, hand outstretched to shake his.*
+*He walks up to Kaminski, hand outstretched to shake his.*
 
 Eric D'Angelo: I'm Robert Blake, reporter for the Axiom Times.
 
-*Kaminiski shakes the mans hand, then offering his hand to the other man setting up the camera and recorder.*
+*Kaminski shakes the mans hand, then offering his hand to the other man setting up the camera and recorder.*
 
 *He lifts his hat up a little before shaking his hand as well.*
 
 Burgundy: Timothy Haddock, I'm just the photographer and audio man.
 
-Bartek Kaminiski: Good to hear. You both ready to begin?
+Bartek Kaminski: Good to hear. You both ready to begin?
 
-*Kaminiski sits in the chair opposite side of them without waiting for an answer.*
+*Kaminski sits in the chair opposite side of them without waiting for an answer.*
 
 Eric D'Angelo: As soon as you are.
 
-Bartek Kaminiski: Ready as I'll ever be I suppose..
+Bartek Kaminski: Ready as I'll ever be I suppose..
 
 *"Timothy" flicks on a switch on the recorder setup, the slow whirr of the motors floating in the air as the tapes begin rolling. He then positions himself behind the camera to follow the interview.*
 
@@ -78,41 +78,41 @@ Burgundy: Just relax and act like I'm not here for now, ok? We'll take the heroi
 
 Eric D'Angelo: Right... First things first, you might not be too well known to a lot of people in our Elysian audience, so please tell us a little about yourself. What you do for your job, what you've done in the past, personal passions, those kinds of things.
 
-Bartek Kaminiski: Well, I was once a military general, fought in the civil war. I'd assume this is known news in Elysia, but of course our last leader was... assassinated. I was the foreign affairs minister at the time of his death, I signed the Treaty of Rětny.
+Bartek Kaminski: Well, I was once a military general, fought in the civil war. I'd assume this is known news in Elysia, but of course our last leader was... assassinated. I was the foreign affairs minister at the time of his death, I signed the Treaty of Rětny.
 
-*Kaminiski stopped for a moment, as if in thought of what his next words would be.*
+*Kaminski stopped for a moment, as if in thought of what his next words would be.*
 
-Bartek Kaminiski: Then I was chosen to lead the country.
+Bartek Kaminski: Then I was chosen to lead the country.
 
-*"Robert" quickly jots down some major points on his notepad, shifting his gaze between Kaminiski and the notepad.*
+*"Robert" quickly jots down some major points on his notepad, shifting his gaze between Kaminski and the notepad.*
 
 Eric D'Angelo: Right, right... How do you feel following in the footsteps of someone like Gyula? Especially considering the cultural and social buildup your country had before the war.
 
-Bartek Kaminiski: It is of course difficult, he built such a culture and atmosphere regarding the people and their way of life. Some aspects of such atmosphere mostly certainly did more harm than good. His aggressive policies and hostile nature has left our country tainted on the world scale.
+Bartek Kaminski: It is of course difficult, he built such a culture and atmosphere regarding the people and their way of life. Some aspects of such atmosphere mostly certainly did more harm than good. His aggressive policies and hostile nature has left our country tainted on the world scale.
 
 Eric D'Angelo: If given the chance, what'd be something you would've done differently as foreign minister? And are you going to apply those ideas to your rule as General?
 
-*Kaminiski rubbed his temple in deep thought, first word that comes to mind would be Icarus. But to tell Elysian media and thus eventually the people that... It'd be foolish.*
+*Kaminski rubbed his temple in deep thought, first word that comes to mind would be Icarus. But to tell Elysian media and thus eventually the people that... It'd be foolish.*
 
-Bartek Kaminiski: I suppose if I could've questioned our foreign affairs and actions further. The general gets final say, the ministers are simply advisors. I do believe I will, our aggressive actions, such as the... Taxation of the Danube. All we did was just alienate our friends and anger our foes.
+Bartek Kaminski: I suppose if I could've questioned our foreign affairs and actions further. The general gets final say, the ministers are simply advisors. I do believe I will, our aggressive actions, such as the... Taxation of the Danube. All we did was just alienate our friends and anger our foes.
 
 *"Robert" writes something down again, loudly tapping his pen against his notepad after finishing another sentence.*
 
 Eric D'Angelo: How do you plan to mend these rifts? Turulia did do some rather heinous actions at the start of the war, especially in some of the towns on the former border between Turulia and Slytlia.
 
-Bartek Kaminiski: Thats correct. Of course I cannot repay the women turned widows, the fathers who have lost their sons. Sons who lost their fathers. All I can do is turn our country to the path leading to peace and prosperity.
+Bartek Kaminski: Thats correct. Of course I cannot repay the women turned widows, the fathers who have lost their sons. Sons who lost their fathers. All I can do is turn our country to the path leading to peace and prosperity.
 
 Eric D'Angelo: But you've got quite the opposition forming, no? The recent demonstrations have been growing quite popular.
 
-*Kaminiski sighs, seems he was expecting but also dreading the topic.*
+*Kaminski sighs, seems he was expecting but also dreading the topic.*
 
-Bartek Kaminiski: ..I've said this before, not on record I suppose.. But regardless, the people are blinded by pride. They overlook the details in exchange for a momentary victory.
+Bartek Kaminski: ..I've said this before, not on record I suppose.. But regardless, the people are blinded by pride. They overlook the details in exchange for a momentary victory.
 
 Eric D'Angelo: Right, right... Two more questions and I'd say we're done for today.
 
 Eric D'Angelo: Firstly, what message would you like to ferry on to our readers?
 
-Bartek Kaminiski: I can't think of much I'd want to say.. I suppose tell them not all of Turulia is part of the corrupt system? The General overview of our nation does not depict all of us.
+Bartek Kaminski: I can't think of much I'd want to say.. I suppose tell them not all of Turulia is part of the corrupt system? The General overview of our nation does not depict all of us.
 
 Eric D'Angelo: Good answer General, good answer.
 
@@ -124,32 +124,32 @@ Eric D'Angelo: Lastly, I'm sure you can answer this easily enough...
 
 Eric D'Angelo: What does the name "Icarus" mean to you, general?
 
-Kaminiski's eyes went wide, his gaze constantly swapping between the two.
+Kaminski's eyes went wide, his gaze constantly swapping between the two.
 
-Bartek Kaminiski: This interview is over.
+Bartek Kaminski: This interview is over.
 
 Eric D'Angelo: It's a simple question General. I don't see why you should be so riled up about it.
 
 *Eric maintained his professional calmness the whole time, tapping his fingers against his knee in a rhythmic sequence.*
 *He was doing his best not to smile.*
 
-*Kaminiski stood, glaring at the two men, he should've known.. How could he have though?*
+*Kaminski stood, glaring at the two men, he should've known.. How could he have though?*
 
-Bartek Kaminiski: The guards will see you out.
+Bartek Kaminski: The guards will see you out.
 
-Eric D'Angelo: I think you're taking this the wrong way Mr. Kaminiski.
+Eric D'Angelo: I think you're taking this the wrong way Mr. Kaminski.
 
 Eric D'Angelo: A clandestine organization evacuates all of their assets from your country, likely as a consequence of you possibly pissing them off, they kill your leader... and then somehow leave you alone?
 
 Eric D'Angelo: I'm sure you can do basic logical deduction about the whole thing.
 
-Bartek Kaminiski: Why is that your problem though..? Bit more of a sensitive one you wouldnt expect from reporters..
+Bartek Kaminski: Why is that your problem though..? Bit more of a sensitive one you wouldnt expect from reporters..
 
 Eric D'Angelo: I'm just laying the finer details out for you to piece together. You've got a guardian angel watching you, whether it be to maintain Turulian national interests or not is up for debate.
 
 Eric D'Angelo: You ask me though? I'd say your place was in the slammer alongside Binkowicz.
 
-*Two loud clicks from Burgundy startle Kaminiski, as the camera's shutters open and close, and the recorder turns on once more.*
+*Two loud clicks from Burgundy startle Kaminski, as the camera's shutters open and close, and the recorder turns on once more.*
 
 Eric D'Angelo: Thank you for your time general, do you have somewhere else to be right now, or do you think we'd have time to get a couple pictures of you for the next issue?
 
@@ -157,7 +157,7 @@ Something hit the floor in the corridor outside. A short sound, dense, like a bo
 
 The double doors blew inward.
 
-*Without turning to look, Eric simply smiles at Kaminiski.*
+*Without turning to look, Eric simply smiles at Kaminski.*
 
 Eric D'Angelo: I'm guessing that this means you have places to be.
 
@@ -179,7 +179,7 @@ The woman tilted her head the other way. The fox mask's painted grin caught the 
 
 Yachimata: The general has a guardian angel, Mr. Blake~ You said so yourself just now. Shouldn't act so surprised when she shows up.
 
-She stepped past him, close enough that he had to shift his weight, and positioned herself between the two men and Kaminiski.
+She stepped past him, close enough that he had to shift his weight, and positioned herself between the two men and Kaminski.
 
 Yachimata: Your article isn't my concern. What concerns me is that you walked into a foreign head of state's residence to ask him about a classified paramilitary organization, and neither of you thought to contact the people whose job it is to handle that conversation. We have offices and telephones. We're very easy to reach if you know where to look, and you clearly know where to look.
 
@@ -195,7 +195,7 @@ Eric D'Angelo: Besides, we've been nothing if not open about our side of the ope
 
 Yachimata: The Shogun was referring to 'Icarus' operations on Nichirian soil, Mr. Blake. This is post-war Turulia, under Slytlian and Arlbernian oversight. Your country doesn't have operational authority here.
 
-She held up one finger and glanced back at Kaminiski.
+She held up one finger and glanced back at Kaminski.
 
 Yachimata: And you~ Two men you've never met request a private interview inside your castle, and you just let them in? Sat down and answered their questions? Darling, I could've walked in here with a rifle and a bow on it and you'd have offered me tea. We're going to have a very long conversation about this.
 
@@ -247,21 +247,21 @@ Yachimata: I dream of much more attractive men. Bye now~
 
 *The two exit out on the hallway, taking small leaps to not step on the guards lying on the cold flooring of the castle's halls.*
 
-Yachimata: Stay seated, General Kaminiski. Your guards are fine. Sleeping. They'll wake up with headaches and bruised pride, which is more than they deserve given how easy that was.
+Yachimata: Stay seated, General Kaminski. Your guards are fine. Sleeping. They'll wake up with headaches and bruised pride, which is more than they deserve given how easy that was.
 
-*Kaminiski sighs, his gaze flickers between where the men once sat and the strange woman infront of him now.*
+*Kaminski sighs, his gaze flickers between where the men once sat and the strange woman infront of him now.*
 
-Bartek Kaminiski: Were you listening on all that? How'd you even know this would take place..
+Bartek Kaminski: Were you listening on all that? How'd you even know this would take place..
 
 Yachimata: I've been watching you since Rětny, General. Before you signed, during, and every day after. You didn't know, because that's the point~
 
 She ran a hand through her white hair and frowned at it.
 
-Yachimata: And now I need a new look. New hair, new wardrobe, new everything. That Blake fellow got a good look at me and Elysian intelligence will have a sketch on someone's desk by next week. Do you have any idea how long it took me to grow this out? I'm genuinely upset about the hair, Kaminiski. More upset about the hair than about the two randoms you invited into your living room.
+Yachimata: And now I need a new look. New hair, new wardrobe, new everything. That Blake fellow got a good look at me and Elysian intelligence will have a sketch on someone's desk by next week. Do you have any idea how long it took me to grow this out? I'm genuinely upset about the hair, Kaminski. More upset about the hair than about the two randoms you invited into your living room.
 
-Bartek Kaminiski: I apologize, however this is more or less the standard meeting room in the castle.
+Bartek Kaminski: I apologize, however this is more or less the standard meeting room in the castle.
 
-*Kaminiski grabs a cigar from his breast pocket, glancing at her to see if she'd want it.*
+*Kaminski grabs a cigar from his breast pocket, glancing at her to see if she'd want it.*
 
 The woman looked at the cigar with disinterest.
 

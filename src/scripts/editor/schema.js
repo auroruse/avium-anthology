@@ -4,23 +4,27 @@ import { Schema } from 'prosemirror-model';
 
 // The kinds that are words alone, the class the reader sets each in, and what the menus call it.
 export const WORDS = [
-  ['narration', 'tell', 'Narration'], ['speech', 'line', 'Speech'], ['aside', 'aside', 'Set Apart'], ['large', 'said', 'One-Liner'],
-  ['sound', 'sound', 'Sound'], ['sfx', 'sfx', 'Quiet Sound'], ['epigraph', 'quote', 'Epigraph'], ['credit', 'credit', 'Credit'],
-  ['verse', 'verse', 'Verse'], ['small', 'small', 'Small Text'], ['end', 'close', 'Ending'], ['after', 'after', 'After The Ending'],
+  ['narration', 'tell', 'Prose'], ['speech', 'line', 'Dialogue'], ['thought', 'thought', 'Thought'], ['large', 'said', 'One-Liner'],
+  ['sound', 'sound', 'Onomatopoeia'], ['sfx', 'sfx', 'Onomatopoeia'],
+  ['verse', 'verse', 'Verse'], ['small', 'small', 'Prose'],
 ];
-export const PAPERS = [['wire', 'Telegram'], ['hand', 'Handwriting'], ['document', 'Document'], ['label', 'Sign'], ['radio', 'Transmission']];
-export const LABEL = Object.fromEntries([...WORDS.map(([t, , l]) => [t, l]), ...PAPERS, ['scene', 'Scene'], ['rule', 'Scene Break'], ['picture', 'Picture'], ['attendees', 'Attendees'], ['fixed', 'Roll'], ['raw', 'List']]);
+/** The kinds the menu offers. Onomatopoeia is loud or quiet (sound, sfx) and prose can be subtext (small): those are set beside the menu. */
+export const MENU = ['narration', 'speech', 'thought', 'large', 'verse', 'sound'];
+export const PAPERS = [['wire', 'Telegram'], ['hand', 'Handwriting'], ['document', 'Document'], ['label', 'Signage'], ['radio', 'Transmission']];
+export const LABEL = Object.fromEntries([...WORDS.map(([t, , l]) => [t, l]), ...PAPERS, ['scene', 'Scene Heading'], ['rule', 'Divider'], ['picture', 'Image'], ['attendees', 'Attendees'], ['fixed', 'Roll'], ['raw', 'List']]);
 
 const words = (cls) => ({ content: 'inline*', group: 'block', marks: '_', parseDOM: [{ tag: `p.${cls}` }], toDOM: () => ['p', { class: cls }, 0] });
 const nodes = {
   doc: { content: 'block+' },
   narration: { ...words('tell'), parseDOM: [{ tag: 'p.tell' }, { tag: 'p', priority: 10 }] },
   speech: {
-    content: 'inline*', group: 'block', marks: '_', attrs: { speaker: { default: '' }, hush: { default: false } },
-    parseDOM: [{ tag: 'p.line', contentElement: '.say', getAttrs: (dom) => ({ speaker: dom.dataset.speaker || '', hush: dom.classList.contains('hush') }) }],
-    toDOM: (n) => ['p', { class: `line${n.attrs.hush ? ' hush' : ''}`, 'data-speaker': n.attrs.speaker }, ['span', { class: 'say' }, 0]],
+    content: 'inline*', group: 'block', marks: '_', attrs: { speaker: { default: '' }, hush: { default: false }, tag: { default: '' } },   // tag: the bracket of the one of the cast who says it
+    parseDOM: [{ tag: 'p.line', contentElement: '.say', getAttrs: (dom) => ({ speaker: dom.dataset.speaker || '', tag: dom.dataset.tag || '', hush: dom.classList.contains('hush') }) }],
+    toDOM: (n) => ['p', { class: `line${n.attrs.hush ? ' hush' : ''}`, 'data-speaker': n.attrs.speaker, 'data-tag': n.attrs.tag }, ['span', { class: 'say' }, 0]],
   },
   ...Object.fromEntries(WORDS.slice(2).map(([type, cls]) => [type, words(cls)])),
+  // A poem, a lyric or a line quoted at the head, and who it is by.
+  verse: { ...words('verse'), attrs: { credit: { default: '' } }, parseDOM: [{ tag: 'p.verse', getAttrs: (dom) => ({ credit: dom.dataset.credit || '' }) }], toDOM: (n) => ['p', { class: 'verse', 'data-credit': n.attrs.credit }, 0] },
   scene: {
     group: 'block', atom: true, selectable: true, attrs: { place: { default: '' }, time: { default: '' }, links: { default: null } },
     parseDOM: [{ tag: 'h2.scene', getAttrs: (dom) => ({ place: dom.dataset.place || '', time: dom.dataset.time || '' }) }],
@@ -55,12 +59,11 @@ const nodes = {
 const marks = {
   em: { parseDOM: [{ tag: 'em' }, { tag: 'i' }, { style: 'font-style=italic' }], toDOM: () => ['em', 0] },
   b: { parseDOM: [{ tag: 'strong' }, { tag: 'b', getAttrs: (dom) => dom.style.fontWeight !== 'normal' && null }, { style: 'font-weight', getAttrs: (v) => /^(bold(er)?|[6-9]\d{2,})$/.test(v) && null }], toDOM: () => ['strong', 0] },
-  up: { parseDOM: [{ tag: 'span.up' }], toDOM: () => ['span', { class: 'up' }, 0] },
 };
 export const schema = new Schema({ nodes, marks });
 export const isWords = (type) => WORDS.some(([t]) => t === type.name);
 
-const MARK = ['up', 'b', 'em'];
+const MARK = ['b', 'em'];
 /** A block's words as the page's nodes: a line break in them is a break on the page. */
 function inline(text = []) {
   const out = [];
@@ -76,7 +79,7 @@ const plain = (value) => (value ? [schema.text(value)] : []);
 export function toDoc(blocks) {
   const n = schema.nodes, out = [];
   for (const b of blocks) {
-    if (b.type === 'speech') out.push(n.speech.create({ speaker: b.speaker || '', hush: !!b.hush }, inline(b.text)));
+    if (b.type === 'speech') out.push(n.speech.create({ speaker: b.speaker || '', tag: b.tag || '', hush: !!b.hush }, inline(b.text)));
     else if (b.type === 'scene') out.push(n.scene.create({ place: b.place || '', time: b.time || '', links: b.links || null }));
     else if (b.type === 'break') out.push(n.rule.create());
     else if (b.type === 'picture') out.push(n.picture.create({ src: b.src, alt: b.alt || '' }));
@@ -84,6 +87,7 @@ export function toDoc(blocks) {
     else if (b.type === 'attendees') out.push(n.attendees.create({ venue: b.venue || [], rows: b.rows || [] }));
     else if (b.type === 'roll' || b.type === 'forces') out.push(n.fixed.create({ kind: b.type, value: b.value }));
     else if (b.type === 'raw') out.push(n.raw.create(null, plain(b.value)));
+    else if (b.type === 'verse') out.push(n.verse.create({ credit: b.credit || '' }, inline(b.text)));
     else if (n[b.type]) out.push(n[b.type].create(null, inline(b.text)));
   }
   if (!out.length) out.push(n.narration.create());
@@ -104,7 +108,7 @@ export function fromDoc(doc) {
   const out = [];
   doc.forEach((node) => {
     const t = node.type.name, a = node.attrs;
-    if (t === 'speech') { if (node.textContent.trim()) out.push({ type: 'speech', speaker: a.speaker.trim(), hush: a.hush, text: pieces(node) }); }
+    if (t === 'speech') { if (node.textContent.trim()) out.push({ type: 'speech', speaker: a.speaker.trim(), hush: a.hush, ...(a.tag ? { tag: a.tag } : {}), text: pieces(node) }); }
     else if (t === 'scene') { if (a.place.trim() || a.time.trim()) out.push({ type: 'scene', place: a.place.trim(), time: a.time.trim(), ...(a.links ? { links: a.links } : {}) }); }
     else if (t === 'rule') out.push({ type: 'break' });
     else if (t === 'picture') { if (a.src) out.push({ type: 'picture', src: a.src, alt: a.alt }); }
@@ -112,7 +116,7 @@ export function fromDoc(doc) {
     else if (t === 'attendees') out.push({ type: 'attendees', venue: a.venue, rows: a.rows });
     else if (t === 'fixed') out.push({ type: a.kind, value: a.value });
     else if (t === 'raw') { if (node.textContent.trim()) out.push({ type: 'raw', value: node.textContent }); }
-    else if (node.textContent.trim()) out.push({ type: t, text: pieces(node) });
+    else if (node.textContent.trim()) out.push({ type: t, text: pieces(node), ...(t === 'verse' && a.credit.trim() ? { credit: a.credit.trim() } : {}) });
   });
   return out;
 }

@@ -18,7 +18,7 @@ discord: "1488629904986603610"
 
 # November 3rd, 1929
 
-To now “General” Bartek Kaminiski.
+To now “General” Bartek Kaminski.
 
 While congratulations are certainly in order in regards to your swift ascension to the throne, 
 I would not be remiss to mention your blatant and gross violation of the signed agreement between Icarus and the Republic of Turulia.

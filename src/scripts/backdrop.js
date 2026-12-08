@@ -10,7 +10,7 @@ const KINDS = {
   // The Compendium: the country in contour lines, rising under the pointer.
   topography: [() => import('./backdrops/topography.js'), { color: '#8792a6', lineCount: 20, lineWidth: 1, glow: 0.25, brightness: 0.75, fog: 0.5,
     speed: 0.15, opacity: 0.55, clickEffect: 'none', parallax: 0.3 }, true],
-  // The Timeline: threads running the way the reel runs.
+  // The Characters: threads running across the cast.
   threads: [() => import('./backdrops/threads.js'), { color: [1, 1, 1], angle: 6, speed: 0.35, lineCount: 90, brightness: 1.4, opacity: 0.75, enableMouseInteraction: true }, true],
   // The Editor: a halftone surface, like print, moving like cloth.
   pattern: [() => import('./backdrops/pattern.js'), { preset: 'silk', color: '#c9cfda', backgroundColor: '#000000', opacity: 0.5, fade: 'edges', cursorStrength: 0.4 }, false],

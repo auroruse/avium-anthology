@@ -10,8 +10,9 @@
  *   page(file text, { media, attendees, base }) -> the episode's text as the reader's HTML
  *
  * A block is one of:
- *   { type: 'narration' | 'aside' | 'sound' | 'sfx' | 'large' | 'epigraph' | 'credit' | 'end' | 'after' | 'small' | 'verse', text }
- *   { type: 'speech', speaker, hush, text }        speaker '' is a line with no name; hush is said under the breath
+ *   { type: 'narration' | 'thought' | 'sound' | 'sfx' | 'large' | 'small' | 'verse', text }    sound is loud, sfx quiet; a verse may have a `credit`
+ *   { type: 'speech', speaker, hush, text, tag? }  speaker '' is a line with no name; hush is said under the breath; tag is the
+ *                                                  bracket of the cast entry that says it, where the episode has a cast (`roster`)
  *   { type: 'scene', place, time, links? }         links: the map links a writer gave the place's names, [{ words, url }]
  *   { type: 'break' }
  *   { type: 'picture', src, alt }
@@ -19,7 +20,7 @@
  *   { type: 'attendees', venue: [..], rows: [[occupation, name, nations] | 'a heading'] }
  *   { type: 'roll' | 'forces', value }             as the importer wrote them
  *   { type: 'raw', value }                         Markdown kept as it stands (a list)
- * `text` is a run of pieces, [{ t: 'words', m: ['em', 'b', 'up'] }]: em is stress, b is bold, up stands upright in narration.
+ * `text` is a run of pieces, [{ t: 'words', m: ['b', 'em'] }]: b is stress, em is italic inside upright words.
  * A line break inside a block is a "\n" in its words.
  */
 import { unified } from 'unified';
@@ -36,9 +37,9 @@ import { KINDS, writeSheet, readSheet } from './blocks.mjs';
 
 export { KINDS };
 /** The kinds of block that are words alone, and the name each is written under. */
-export const TEXT = ['narration', 'speech', 'aside', 'sound', 'sfx', 'large', 'epigraph', 'credit', 'end', 'after', 'small', 'verse'];
-const OF_CLASS = { tell: 'narration', line: 'speech', aside: 'aside', sound: 'sound', sfx: 'sfx', said: 'large', quote: 'epigraph', credit: 'credit', close: 'end', after: 'after', small: 'small', verse: 'verse' };
-const TAG = Object.fromEntries(Object.entries(NAMED).map(([tag, cls]) => [OF_CLASS[cls], tag]));   // narration: tell, speech: says, large: large, ...
+export const TEXT = ['narration', 'speech', 'thought', 'sound', 'sfx', 'large', 'small', 'verse'];
+const OF_CLASS = { tell: 'narration', line: 'speech', thought: 'thought', sound: 'sound', sfx: 'sfx', said: 'large', small: 'small', verse: 'verse' };
+const TAG = { narration: 'tell', speech: 'says', thought: 'thought', sound: 'sound', sfx: 'sfx', large: 'large', small: 'small', verse: 'verse' };
 const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
 /** The front matter and the body of an episode file. */
@@ -59,10 +60,7 @@ function pieces(nodes, marks = [], out = []) {
     if (n.type === 'text') { if (n.value) out.push({ t: n.value, m: marks }); }
     else if (n.type === 'break') out.push({ t: '\n', m: marks });
     else if (n.type === 'strong') pieces(n.children, marks.includes('b') ? marks : [...marks, 'b'], out);
-    else if (n.type === 'emphasis') {
-      const c = cls(n)[0], add = c === 'up' ? 'up' : c ? null : 'em';
-      pieces(n.children, add && !marks.includes(add) ? [...marks, add] : marks, out);
-    }
+    else if (n.type === 'emphasis') pieces(n.children, cls(n)[0] || marks.includes('em') ? marks : [...marks, 'em'], out);
     else if (n.type === 'inlineCode') out.push({ t: n.value, m: marks });
     else if (n.children) pieces(n.children, marks, out);
   }
@@ -99,12 +97,16 @@ function blocksOf(tree, body, base = '') {
     } else if (n.type === 'paragraph' && c[0] === 'cut' || (n.type === 'paragraph' && n.children.length === 1 && n.children[0].type === 'image')) {
       const img = n.children[0];
       out.push({ type: 'picture', src: base && img.url.startsWith(base + '/') ? img.url.slice(base.length) : img.url, alt: img.alt || '' });
+    } else if (n.type === 'paragraph' && c[0] === 'credit') {
+      // Who a verse is by belongs to the verse; a credit under anything else is small text.
+      const last = out.at(-1), by = words(n).trim();
+      if (last?.type === 'verse' && !last.credit) last.credit = by; else out.push({ type: 'small', text: trimmed(pieces(n.children)) });
     } else if (n.type === 'paragraph') {
       const type = OF_CLASS[c[0]] || 'narration';
       if (type === 'speech') {
         const who = n.children.find((x) => cls(x)[0] === 'who'), say = n.children.find((x) => cls(x)[0] === 'say');
         const low = say.children.length === 1 && cls(say.children[0])[0] === 'low';
-        out.push({ type, speaker: who ? words(who) : '', hush: low, text: trimmed(pieces(low ? say.children[0].children : say.children)) });
+        out.push({ type, speaker: who ? words(who) : '', hush: low, ...(n.data?.tag ? { tag: n.data.tag } : {}), text: trimmed(pieces(low ? say.children[0].children : say.children)) });
       } else out.push({ type, text: trimmed(pieces(n.children)) });
     } else if (n.position) out.push({ type: 'raw', value: body.slice(n.position.start.offset, n.position.end.offset) });
   }
@@ -136,7 +138,7 @@ export function page(source, options = {}, extra = []) {
 }
 
 /* ---------- writing ---------- */
-const ORDER = ['up', 'b', 'em'], NODE = { b: 'strong', em: 'emphasis', up: 'delete' };
+const ORDER = ['b', 'em'], NODE = { b: 'strong', em: 'emphasis' };
 /** A mark never opens or closes on a space: the space stands outside it. */
 function trimmed(text) {
   let runs = joined(text);
@@ -175,8 +177,11 @@ const NAME = new RegExp(`^\\[(${Object.keys(NAMED).join('|')})\\](?: |$)`);
 /** The speakers of an episode, in order of first line. */
 export const castOf = (blocks) => [...new Set(blocks.filter((b) => b.type === 'speech' && b.speaker).map((b) => b.speaker.trim()))];
 
-/** The body of an episode file, in the forms the reader takes by the letter. */
-export function write(blocks) {
+/**
+ * The body of an episode file, in the forms the reader takes by the letter. `shared` is the names two of the episode's cast
+ * speak under: a line under one says which of them it is ("Name ~bracket: line").
+ */
+export function write(blocks, shared = new Set()) {
   const cast = new Set(castOf(blocks).flatMap((n) => [n, straight(n)]));
   const out = [];
   for (const b of blocks) {
@@ -202,12 +207,15 @@ export function write(blocks) {
       const body = para(b.text || []);
       if (!body) continue;
       if (b.type === 'speech') {
-        const who = (b.speaker || '').trim();
-        out.push(who ? `${down({ type: 'paragraph', children: [{ type: 'text', value: who }] })}: ${b.hush ? '-# ' : ''}${body}` : `[says] ${body}`);
+        const who = (b.speaker || '').trim(), label = who && b.tag && shared.has(who) ? `${who} ~${b.tag}` : who;
+        out.push(who ? `${down({ type: 'paragraph', children: [{ type: 'text', value: label }] })}: ${b.hush ? '-# ' : ''}${body}` : `[says] ${body}`);
       } else if (b.type === 'narration') {
         const t = said(b.text), m = t.match(/^([^:\n]{1,40}): /);
         out.push(NAME.test(t) || (m && cast.has(straight(m[1]))) ? `[tell] ${body}` : body);
-      } else out.push(`[${TAG[b.type]}] ${body}`);
+      } else {
+        out.push(`[${TAG[b.type]}] ${body}`);
+        if (b.type === 'verse' && (b.credit || '').trim()) out.push(`[credit] ${down({ type: 'paragraph', children: [{ type: 'text', value: b.credit.trim() }] })}`);
+      }
     }
   }
   return out.join('\n\n') + '\n';
@@ -216,7 +224,7 @@ export function write(blocks) {
 /* ---------- an episode's details ---------- */
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const two = (n) => String(n).padStart(2, '0');
-/** The in-world date a scene's time names, as the timeline keeps it: 1930-07-19, 1930-07 or 1930. Its time is in the reader's one form. */
+/** The in-world date a scene's time names, as a date is kept: 1930-07-19, 1930-07 or 1930. Its time is in the reader's one form. */
 export function dateOf(time) {
   const month = (w) => two(MONTHS.indexOf(w.toLowerCase().slice(0, 3)) + 1);
   let m;
@@ -239,13 +247,15 @@ export function details(blocks) {
     words: write(blocks).split(/\s+/).filter(Boolean).length,
   };
 }
-const KEYS = ['title', 'series', 'season', 'episode', 'authors', 'nation', 'posted', 'ic_dates', 'set_from', 'set_to', 'tags', 'banner', 'cast', 'as', 'words', 'discord', 'format'];
+const KEYS = ['title', 'series', 'season', 'episode', 'authors', 'nation', 'posted', 'ic_dates', 'set_from', 'set_to', 'tags', 'banner', 'cast', 'as', 'roster', 'words', 'discord', 'format'];
 const value = (v) => (Array.isArray(v) ? `[${v.map((x) => JSON.stringify(x)).join(', ')}]` : JSON.stringify(v));
 /** A whole episode file: the front matter the writer gave, what the text says of itself, and the text. */
 export function file(front, blocks) {
   // Its speakers and its length are always the text's own. When it is set is the text's too, unless the writer gave it by hand.
   const said = details(blocks), dated = front.ic_dates?.length ? {} : { ic_dates: said.ic_dates, set_from: said.set_from, set_to: said.set_to };
   const all = { ...front, ...dated, cast: said.cast, words: said.words, format: 2 };
-  const keys = [...KEYS.filter((k) => all[k] != null && !(k === 'as' && !Object.keys(all.as).length)), ...Object.keys(all).filter((k) => !KEYS.includes(k) && all[k] != null)];
-  return `---\n${keys.map((k) => `${k}: ${value(all[k])}`).join('\n')}\n---\n\n${write(blocks)}`;
+  const keys = [...KEYS.filter((k) => all[k] != null && !(k === 'as' && !Object.keys(all.as).length) && !(k === 'roster' && !all.roster.length)), ...Object.keys(all).filter((k) => !KEYS.includes(k) && all[k] != null)];
+  // A name two of the cast speak under: each line under it says which of them.
+  const names = (all.roster || []).map((e) => e.name), shared = new Set(names.filter((n, i) => names.indexOf(n) !== i));
+  return `---\n${keys.map((k) => `${k}: ${value(all[k])}`).join('\n')}\n---\n\n${write(blocks, shared)}`;
 }

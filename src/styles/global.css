@@ -129,7 +129,7 @@ body:has(main.edge) .bar { padding-inline: var(--gutter); }
 .backdrop canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Behind a whole page: held to the window, so it stays while the page scrolls over it, a little quieter under the list. */
 .backdrop.top { position: fixed; inset: 0; mask-image: linear-gradient(#000 35%, #0009); }
-main > .backdrop ~ *, .backdrop.top ~ main, .tstage > .backdrop ~ * { position: relative; }
+main > .backdrop ~ *, .backdrop.top ~ main { position: relative; }
 
 /* ---- page heads ---- */
 .head { padding: calc(var(--bar) + 72px) 0 40px; }

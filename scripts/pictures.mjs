@@ -1,0 +1,261 @@
+#!/usr/bin/env node
+/**
+ * Brings character pictures into the site (DESIGN.md section 3, Characters).
+ *
+ *   node scripts/pictures.mjs <folder> [<folder> ...]      npm run pictures -- <folder> ...
+ *   node scripts/pictures.mjs --talopedia                  the picture at the head of a character's Talopedia article
+ *   node scripts/pictures.mjs --tuppers                    the pictures each character posted under in the stories channel
+ *
+ * A file is matched to a character by its name: "Suiren Makinami Portrait.jpg", "Suiren Makinami Headshot.jpg",
+ * "[ESU] George Elwood.jpg", "GeorgeElwood_Coat.png", "Conway_Vest.png". A name ending in Portrait is the character's
+ * portrait; every other file is one of their profile pictures, the plain one first and the rest (a coat, a disguise) after
+ * it. A name is looked for whole, then among the other labels the character speaks under, then as a surname or given
+ * name only one character has. NAMES settles the ones a name alone cannot, and leaves out the files that are no one.
+ *
+ * Each picture is written under public/cast/<character>/ as WebP (a portrait at 1200 wide with a 480 for the cards, a
+ * profile picture within 640), and src/data/pictures.json records which belong to whom. A run replaces the portrait, or
+ * the profile pictures, of the characters it brings in and leaves everyone else's alone.
+ *
+ * Every profile picture of a person is framed alike (Kirin, 7 December 2026: "cropped to standard. Chest-up, kind of like
+ * the Nichirin ones"): a square with the face as large and as high in it as in the Nichirin headshots, cut from whatever
+ * was sent, a full figure included. scripts/faces.swift finds the face (macOS); a picture with no face to find (a mask, a
+ * cat) is cut square from its top, and one already framed that way is left as it came. Someone with a portrait and no profile
+ * picture gets one cut from the portrait, for the cards that show a face.
+ *
+ * --tuppers reads what Avium Archivist saved (../Discord Story Export/export/avatars.json, made by `export.py avatars`; and
+ * export-meetings/avatars.json, the meetings channel, for a character with no picture from anywhere else) and
+ * gives every character the pictures their lines were posted under, the most used first, framed like any other profile
+ * picture. A picture that repeats one the character already has is left out (Kirin, 7 December 2026: "don't bring in
+ * redundant ones"): two pictures are the same when, framed and shrunk to a small grey square, they barely differ. These are
+ * kept apart from the pictures that came as files (`tupper` beside `pictures`), so bringing a folder in again leaves them be.
+ *
+ * --talopedia gives a portrait to every character who has an article with a picture and no portrait of their own from
+ * Kirin's files (Kirin, 7 December 2026). A portrait from a file always replaces one from the Talopedia.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
+import { tally } from '../src/lib/characters.mjs';
+import { slug } from '../src/lib/rules.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CAST = path.join(ROOT, 'public', 'cast'), RECORD = path.join(ROOT, 'src', 'data', 'pictures.json');
+const TALOPEDIA = path.resolve(ROOT, '..', 'The Talopedia');
+// A portrait fills a plate three wide and four tall, so it is kept large enough to cover one whatever its own shape.
+const portray = async (from, dir) => {
+  await sharp(from).rotate().resize({ width: 1200, height: 1600, fit: 'outside', withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(dir, 'portrait.webp'));
+  await sharp(from).rotate().resize({ width: 480, height: 640, fit: 'outside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, 'portrait-480.webp'));
+};
+
+// A file's name, lowered to its letters, and whose it is. null is a file that is no character's.
+const NAMES = {
+  katsuragi: 'Hideaki Katsuragi',
+  eric: "Eric D'Angelo", ericbeige: "Eric D'Angelo",
+  miw: 'Cassandra Conway',
+  naandersen: 'Nicholas A. Andersen',
+  robyncoat: 'Robyn Tivruski',
+  redacteddoctor: 'Dr. ■■■■■■',
+  hndel: 'Peter Händel',
+  // Kirin, 7 December 2026: Maxwell the cat is Max, and the lone Dumier and Miller are Richard and Karl.
+  maxwell: 'Max', dumier: 'Richard Dumier', miller: 'Karl Miller',
+  blank: null, esu: null, majestyemblem: null, squire: null, ranger: null,
+};
+
+// Files left out on Kirin's word (7 December 2026: the drawings of Sebastian Henderson and Amber Gripen).
+const LEFT_OUT = new Set(['SebastianHenderson1.png', 'AmberGripen.png']);
+
+const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const { characters, minor } = tally(ROOT);
+const whole = new Map(), part = new Map();
+const put = (map, key, name) => { if (key) (map.get(key) || map.set(key, new Set()).get(key)).add(name); };
+for (const c of [...characters, ...minor]) for (const n of [c.name, ...(c.also || [])]) {
+  put(whole, plain(n), c.name);
+  const words = n.split(/\s+/);
+  if (words.length > 1) { put(part, plain(words.at(-1)), c.name); put(part, plain(words[0]), c.name); }
+}
+const one = (set) => (set?.size === 1 ? [...set][0] : null);
+
+// The standard frame, measured from the Nichirin headshots: the face is this much of the square's side, and its middle sits
+// this far across and down it.
+const FRAME = { face: 0.46, x: 0.5, y: 0.47 };
+/** Where each of these pictures has its face, by file: { w, h, face: { x, y, w, h } }, or nothing where none could be looked for. */
+function faces(files) {
+  if (!files.length || process.platform !== 'darwin') return {};
+  try {
+    const source = path.join(ROOT, 'scripts', 'faces.swift'), tool = path.join(ROOT, 'node_modules', '.cache', 'avium', 'faces');
+    if (!fs.existsSync(tool) || fs.statSync(tool).mtimeMs < fs.statSync(source).mtimeMs) {
+      fs.mkdirSync(path.dirname(tool), { recursive: true });
+      execFileSync('swiftc', ['-O', source, '-o', tool], { stdio: 'ignore' });
+    }
+    const lines = execFileSync(tool, files, { maxBuffer: 1 << 26 }).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    return Object.fromEntries(lines.map((l) => [l.file, l]));
+  } catch (err) { console.error(`The faces could not be looked for (${err.message}); the pictures are left as they came.`); return {}; }
+}
+/** The square to cut from a picture so its face sits as the standard has it, or nothing where it already does. One with no face
+ *  to find (a mask, a cat) is cut square from its top, where a head is. */
+function framed(seen) {
+  if (!seen) return null;
+  if (!seen.face) { const side = Math.min(seen.w, seen.h); return seen.w === seen.h ? null : { left: Math.round((seen.w - side) / 2), top: 0, width: side, height: side }; }
+  const { w, h, face } = seen, cx = face.x + face.w / 2, cy = face.y + face.h / 2;
+  const fits = w === h && Math.abs(face.h / h - FRAME.face) < 0.06 && Math.abs(cx / w - FRAME.x) < 0.04 && Math.abs(cy / h - FRAME.y) < 0.05;
+  if (fits) return null;
+  const side = Math.round(Math.min(face.h / FRAME.face, w, h));
+  const left = Math.round(Math.max(0, Math.min(w - side, cx - FRAME.x * side))), top = Math.round(Math.max(0, Math.min(h - side, cy - FRAME.y * side)));
+  return { left, top, width: side, height: side };
+}
+
+const folders = process.argv.slice(2).filter((a) => !a.startsWith('--')), articles = process.argv.includes('--talopedia'), tuppers = process.argv.includes('--tuppers');
+if (!folders.length && !articles && !tuppers) { console.error('Which folders?'); process.exit(1); }
+const found = {}, left = [];
+for (const folder of folders) for (const file of fs.readdirSync(folder).sort()) {
+  if (file.startsWith('.') || LEFT_OUT.has(file) || !/\.(jpe?g|png|webp)$/i.test(file)) continue;
+  let base = file.replace(/\.[^.]+$/, '').replace(/^\[\w+\]\s*/, ''), variant = '';
+  const portrait = /\sPortrait$/.test(base), headshot = /\sHeadshot$/.test(base);
+  base = base.replace(/\s+(Headshot|Portrait)$/, '');
+  let name = one(whole.get(plain(base)));
+  if (!name) {
+    const cut = base.indexOf('_');
+    if (cut > 0) { variant = base.slice(cut + 1); base = base.slice(0, cut); }
+    const key = plain(base.replace(/[-\d]+$/, ''));
+    if (key in NAMES) { if (!NAMES[key]) continue; name = NAMES[key]; } else name = one(whole.get(key)) || one(part.get(key));
+  }
+  if (!name) { left.push(path.join(path.basename(folder), file)); continue; }
+  (found[name] ||= []).push({ from: path.join(folder, file), file, portrait, order: `${headshot ? 0 : variant ? 2 : 1}${file.toLowerCase()}` });
+}
+
+const record = fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')) : {};
+const seen = faces(Object.values(found).flat().filter((f) => !f.portrait).map((f) => f.from));
+let made = 0, cut = 0;
+const uncut = [];
+for (const [name, files] of Object.entries(found)) {
+  const id = slug(name), dir = path.join(CAST, id), mine = (record[name] ||= {});
+  fs.mkdirSync(dir, { recursive: true });
+  const face = files.find((f) => f.portrait), rest = files.filter((f) => !f.portrait).sort((a, b) => a.order.localeCompare(b.order));
+  if (face) {
+    await portray(face.from, dir);
+    mine.portrait = `/cast/${id}/portrait.webp`; delete mine.from; made++;
+  }
+  if (rest.length) {
+    for (const old of mine.pictures || []) fs.rmSync(path.join(ROOT, 'public', old), { force: true });
+    mine.pictures = [];
+    const taken = new Set(['portrait', 'portrait-480']);
+    for (const f of rest) {
+      const stem = slug(f.file.replace(/\.[^.]+$/, '').replace(/^\[\w+\]\s*/, '')) || 'picture';
+      let as = stem;
+      for (let n = 2; taken.has(as); n++) as = `${stem}-${n}`;
+      taken.add(as); as += '.webp';
+      const square = framed(seen[f.from]);
+      if (square) cut++;
+      if (seen[f.from] && !seen[f.from].face) uncut.push(f.file);
+      await (square ? sharp(f.from).extract(square) : sharp(f.from).rotate()).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
+      mine.pictures.push(`/cast/${id}/${as}`); made++;
+    }
+  }
+}
+// The tuppers' pictures. What a picture looks like, small, and how far two of them are apart: the worst of sixteen patches of
+// the middle of one against the other, at the best of a few small shifts. Two copies of one picture differ a little everywhere,
+// however they were cut; two pictures differ a lot somewhere. Under SAME they are one picture at the size they are shown.
+const look = async (img) => [...await img.clone().flatten({ background: '#808080' }).removeAlpha().resize(40, 40, { fit: 'fill' }).blur(0.8).raw().toBuffer()];
+const apart = (a, b) => {
+  let best = Infinity;
+  for (let dy = -4; dy <= 4; dy += 2) for (let dx = -4; dx <= 4; dx += 2) {
+    let worst = 0;
+    for (let gy = 0; gy < 4 && worst < best; gy++) for (let gx = 0; gx < 4; gx++) {
+      let sum = 0;
+      for (let y = 4 + gy * 8; y < 12 + gy * 8; y++) for (let x = 4 + gx * 8; x < 12 + gx * 8; x++) for (let c = 0; c < 3; c++) sum += Math.abs(a[(y * 40 + x) * 3 + c] - b[((y + dy) * 40 + x + dx) * 3 + c]);
+      worst = Math.max(worst, sum / 192);
+    }
+    best = Math.min(best, worst);
+  }
+  return best;
+};
+const SAME = Number(process.env.SAME || 24);
+let repeats = 0, strangers = 0;
+const fromMeetings = [];
+if (tuppers) {
+  // The stories channel gives everyone their pictures; the meetings channel is asked only for a character who has none from
+  // anywhere (Kirin, 8 December 2026: "Scrape meetings for portraits too actually, just the missing ones").
+  const saved = (folder, count) => {
+    const from = path.resolve(ROOT, '..', 'Discord Story Export', folder), file = path.join(from, 'avatars.json'), out = {};
+    if (!fs.existsSync(file)) return out;
+    for (const [label, pics] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
+      const name = one(whole.get(plain(label)));
+      if (!name) { if (count) strangers++; continue; }
+      for (const [hash, use] of Object.entries(pics)) if (use.local && fs.existsSync(path.join(from, use.local))) (out[name] ||= []).push({ hash, count: use.count, from: path.join(from, use.local) });
+    }
+    return out;
+  };
+  const stories = saved('export', true), meetings = saved('export-meetings', false), mine = {};
+  for (const name of new Set([...Object.keys(stories), ...Object.keys(meetings)])) {
+    const rec = record[name] || {}, bare = !rec.portrait && !(rec.pictures || []).length;
+    const pics = stories[name] || (bare ? meetings[name] : null);
+    if (pics) mine[name] = pics;
+    if (!stories[name] && bare) fromMeetings.push(name);
+  }
+  const seenT = faces(Object.values(mine).flat().map((p) => p.from));
+  const gaps = [];
+  for (const [name, pics] of Object.entries(mine)) {
+    const id = slug(name), dir = path.join(CAST, id), rec = (record[name] ||= {});
+    fs.mkdirSync(dir, { recursive: true });
+    for (const old of rec.tupper || []) fs.rmSync(path.join(ROOT, 'public', old), { force: true });
+    rec.tupper = [];
+    const have = [];
+    for (const p of rec.pictures || []) have.push(await look(sharp(path.join(ROOT, 'public', p))));
+    for (const p of pics.sort((a, b) => b.count - a.count || a.hash.localeCompare(b.hash))) {
+      const square = framed(seenT[p.from]), img = square ? sharp(p.from).extract(square) : sharp(p.from).rotate();
+      const small = await look(sharp(await img.clone().png().toBuffer())), near = Math.min(255, ...have.map((h) => apart(h, small)));
+      gaps.push(near);
+      if (near < SAME) { repeats++; continue; }
+      have.push(small);
+      const as = `t-${p.hash.slice(0, 10)}.webp`;
+      await img.resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
+      rec.tupper.push(`/cast/${id}/${as}`); made++;
+    }
+    if (!rec.tupper.length) delete rec.tupper;
+  }
+  if (process.env.GAPS) console.log('how far each picture was from the nearest one already kept:', [0, 4, 10, 16, 20, 24, 30, 40, 60, 256].map((t, i, all) => i ? `${all[i - 1]}-${t}: ${gaps.filter((g) => g >= all[i - 1] && g < t).length}` : '').filter(Boolean).join('  '));
+}
+
+// The Talopedia's pictures: the one at the head of the article, from its own files or from where the article keeps it.
+const failed = [];
+if (articles) for (const c of [...characters, ...minor]) {
+  const mine = record[c.name] || {};
+  if (!c.article || (mine.portrait && mine.from !== 'talopedia')) continue;
+  const file = path.join(TALOPEDIA, 'src', 'content', 'articles', `${c.article}.md`);
+  const at = fs.existsSync(file) && fs.readFileSync(file, 'utf8').split(/^---$/m)[1]?.match(/image:\s*"([^"]+)"/)?.[1];
+  if (!at) continue;
+  try {
+    let from;
+    if (at.startsWith('/')) from = fs.readFileSync(path.join(TALOPEDIA, 'public', at));
+    else {
+      if (!/^https:\/\/(lh3\.googleusercontent\.com|i\.imgur\.com)\//.test(at)) throw new Error('kept somewhere this does not fetch from');
+      const got = await fetch(at);
+      if (!got.ok || !/^image\//.test(got.headers.get('content-type') || '')) throw new Error(`${got.status} ${got.headers.get('content-type')}`);
+      from = Buffer.from(await got.arrayBuffer());
+    }
+    const dir = path.join(CAST, slug(c.name));
+    fs.mkdirSync(dir, { recursive: true });
+    await portray(from, dir);
+    record[c.name] = { ...mine, portrait: `/cast/${slug(c.name)}/portrait.webp`, from: 'talopedia' }; made++;
+  } catch (err) { failed.push(`${c.name}: ${err.message}`); }
+}
+// A face for the cards of anyone who has a portrait and no profile picture: cut from the portrait.
+const lone = Object.entries(record).filter(([, p]) => p.portrait && !p.pictures?.length && !p.tupper?.length);
+const looked = faces(lone.map(([, p]) => path.join(ROOT, 'public', p.portrait)));
+for (const [name, p] of lone) {
+  const from = path.join(ROOT, 'public', p.portrait), square = framed(looked[from]);
+  if (!looked[from]?.face || !square) { delete p.face; continue; }
+  await sharp(from).extract(square).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(CAST, slug(name), 'face.webp'));
+  p.face = `/cast/${slug(name)}/face.webp`;
+}
+for (const p of Object.values(record)) if (p.pictures?.length || p.tupper?.length) delete p.face;
+const sorted = Object.fromEntries(Object.keys(record).sort((a, b) => a.localeCompare(b)).map((k) => [k, record[k]]));
+fs.writeFileSync(`${RECORD}.tmp`, `${JSON.stringify(sorted, null, 2)}\n`);
+fs.renameSync(`${RECORD}.tmp`, RECORD);
+console.log(`${made} pictures brought in; ${Object.values(sorted).filter((p) => p.portrait).length} characters have a portrait and ${Object.values(sorted).filter((p) => p.pictures?.length || p.tupper?.length).length} have profile pictures`);
+if (cut || uncut.length) console.log(`${cut} profile pictures cut to the standard frame${uncut.length ? `; no face found in ${uncut.length}, cut square from the top: ${uncut.join(', ')}` : ''}`);
+if (tuppers) console.log(`${repeats} tupper pictures left out as repeats; ${strangers} tupper names are no character; ${fromMeetings.length} characters with no other picture took theirs from the meetings: ${fromMeetings.join(', ')}`);
+if (failed.length) console.log(`\nNo picture could be had for ${failed.length}:\n  ${failed.join('\n  ')}`);
+if (left.length) console.log(`\nNo character found for ${left.length}:\n  ${left.join('\n  ')}`);

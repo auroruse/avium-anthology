@@ -200,7 +200,7 @@ Gabriel Snipes: You sure you'll manage?
 
 Scarlet: I don't need a babysitter Gabriel. Just make sure the team you're giving me is actually competent.
 
-Gabriel Snipes: The Shogunate has operatives in that region. With Kaminiski dead and Katsuragi behind bars there's no telling what they might pull.
+Gabriel Snipes: The Shogunate has operatives in that region. With Kaminski dead and Katsuragi behind bars there's no telling what they might pull.
 
 Gabriel Snipes: Especially if they find foreign agents snooping around the place.
 

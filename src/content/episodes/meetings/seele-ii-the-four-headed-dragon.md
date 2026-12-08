@@ -66,7 +66,7 @@ Hideaki Katsuragi: Precisely. Third piece.
 
 The chamber's red light hummed.
 
-Hideaki Katsuragi: At Rětny, Kaminiski identified the leader of the PMC behind the Slytlian false flag. The organization calls itself Icarus. Its leader is a woman who appeared in a white cloak and mask, identity concealed. He had no name for her.
+Hideaki Katsuragi: At Rětny, Kaminski identified the leader of the PMC behind the Slytlian false flag. The organization calls itself Icarus. Its leader is a woman who appeared in a white cloak and mask, identity concealed. He had no name for her.
 
 He paused, longer this time.
 
@@ -122,11 +122,11 @@ Hideaki Katsuragi: First. Slytlia has one hundred and twenty Icarus operatives i
 
 Yachimata: I have someone in the SED who owes me dinner. I'll start there.
 
-Hideaki Katsuragi: Second. Bartek Kaminiski.
+Hideaki Katsuragi: Second. Bartek Kaminski.
 
 Yachimata's visible eye focused.
 
-Hideaki Katsuragi: During the peace conference, the woman in white called Kaminiski directly and referenced his potential assassination. She used the phrase "second unfortunate martyr" in a tone that suggested she'd already made the arrangements. He knows enough to be dangerous to them and not enough to protect himself.
+Hideaki Katsuragi: During the peace conference, the woman in white called Kaminski directly and referenced his potential assassination. She used the phrase "second unfortunate martyr" in a tone that suggested she'd already made the arrangements. He knows enough to be dangerous to them and not enough to protect himself.
 
 Yachimata: You want me to babysit a Turulian politician?
 
@@ -134,7 +134,7 @@ Hideaki Katsuragi: I want you to ensure that Turulia's incoming head of state do
 
 Yachimata: Discreetly, I assume.
 
-Hideaki Katsuragi: If Kaminiski finds out that SEELE is watching him, I'll consider that a professional failure on your part.
+Hideaki Katsuragi: If Kaminski finds out that SEELE is watching him, I'll consider that a professional failure on your part.
 
 The faintest smile crossed her face.
 

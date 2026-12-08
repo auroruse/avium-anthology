@@ -49,6 +49,7 @@ const pageTitle = title ? `Avium Anthology - ${title}` : 'Avium Anthology';
         <img src={url('/brand.webp')} alt="" width="1032" height="96" />
       </a>
       {reading && <button class="where" id="where" type="button" aria-expanded="false" aria-controls="scenes" aria-label="Scenes"></button>}
+      <slot name="bar" />
       <nav>
         {menu.map(([to, name]) => to ? <a href={url(to)} aria-current={at === to ? 'page' : undefined}>{name}</a> : <span class="off" aria-disabled="true">{name}</span>)}
       </nav>

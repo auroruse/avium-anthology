@@ -20,7 +20,8 @@ const episodes = defineCollection({
     words: z.number().default(0),
     discord: z.string().optional(),               // the forum thread it was imported from
     format: z.number().optional(),                // 2: saved by the editor, and read by the letter (src/lib/remark-script.mjs)
-    as: z.record(z.string()).optional(),          // a name someone speaks under here, and who they are: { "The Maiden in White": "Cassandra Conway" }
+    as: z.record(z.string()).optional(),
+    roster: z.array(z.object({ name: z.string(), bracket: z.string(), face: z.string().optional(), is: z.string().optional() })).optional(),   // its cast, as the editor set it: the name each speaks under, the bracket their lines are typed under, their face here, and who they are when the name is not their own          // a name someone speaks under here, and who they are: { "The Maiden in White": "Cassandra Conway" }
   }),
 });
 

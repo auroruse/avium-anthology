@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Foot from '../components/Foot.astro';
+import { catalog, code, href, count } from '../lib/catalog.mjs';
+import { tally, aliases } from '../lib/characters.mjs';
+import { url } from '../lib/base.mjs';
+
+const { episodes, series } = await catalog();
+const { characters } = tally();
+// Every episode once, in the catalog's order (by series, then by season and number), and each character's appearances
+// as places in that list with the lines spoken there.
+const place = new Map(episodes.map((e, i) => [e.id, i]));
+const names = Object.keys(series);
+const eps = episodes.map((e) => [e.data.title, code(e.data), href(e), names.indexOf(e.data.series)]);
+// A character's appearances run arc by arc in the order the arcs happen in the world (Kirin, 7 December 2026), an arc with
+// no date last, and inside an arc in its own order: by number, or by date where its episodes carry no number.
+// Meetings and the War Room are no arc: they come after the arcs, by date.
+const when = names.map((id) => (['meeting', 'war'].includes(series[id].kind) ? 'z' : '') + (series[id].from || '9999'));
+const listed = (p) => Object.entries(p.eps).filter(([id]) => place.has(id)).map(([id, n]) => [place.get(id), n]).sort((a, b) => {
+  const x = episodes[a[0]].data, y = episodes[b[0]].data, s = eps[a[0]][3], t = eps[b[0]][3];
+  if (s !== t) return when[s].localeCompare(when[t]) || s - t;
+  return (x.episode == null || y.episode == null ? (x.set_from || '9999').localeCompare(y.set_from || '9999') : 0) || a[0] - b[0];
+});
+const people = characters.map((p) => ({
+  slug: p.slug, name: p.name, lines: p.lines, at: listed(p), bracket: p.bracket, also: aliases(p),
+  article: p.article ? `https://auroruse.github.io/the-talopedia/${p.article}/` : null,
+  // The tier decides the card (Kirin, 7 December 2026): a major character's is their portrait; a supporting or minor one's is
+  // a face, their first profile picture or one cut from the portrait. A portrait alone is ever shown large.
+  tier: p.tier, face: (p.tier === 'major' && p.portrait ? p.portrait.replace(/\.webp$/, '-480.webp') : p.pictures[0] || p.face || (p.portrait || '').replace(/\.webp$/, '-480.webp')) || null,
+  portrait: p.portrait ? url(p.portrait) : null, pics: p.pictures.map(url),
+})).map((p, i) => ({ ...p, i, face: p.face && url(p.face) }));
+const groups = ['Major', 'Supporting', 'Minor'].map((label) => [label, people.filter((p) => p.tier === label.toLowerCase())]);
+// A character with no portrait yet stands under their initials.
+const initials = (name) => name.replace(/["“”]/g, '').split(/[\s-]+/).filter((w) => /^[\p{Lu}\p{N}■]/u.test(w)).map((w) => [...w][0]).slice(0, 3).join('');
+const data = { eps, series: names.map((id) => series[id].name), people: people.map(({ face, tier, i, ...p }) => p), icon: url('/sites/talopedia.svg') };
+---
+<Base title="Characters" at="/characters/">
+  <main class="edge folk" id="folk">
+    <div class="backdrop top" data-backdrop="threads" aria-hidden="true"></div>
+    <header class="head">
+      <h1>Characters</h1>
+      <div class="tools">
+        <input type="search" id="folk-find" placeholder="Search" aria-label="Search" spellcheck="false" autocomplete="off" />
+        <div class="order" role="group" aria-label="Order">
+          <button type="button" data-order="lines" aria-pressed="true">Lines</button><button type="button" data-order="name" aria-pressed="false">Name</button>
+        </div>
+      </div>
+    </header>
+    <!-- After React Bits' Chroma Grid: every picture is grey until the pointer's light falls on it. -->
+    {groups.map(([label, cast]) => (
+      <section class:list={['group', 'wrap', label.toLowerCase()]}>
+        <h2><span>{label}</span><span class="num">{count(cast.length)}</span><span class="col">Lines</span></h2>
+        <ol class="cast">
+          {cast.map((p) => (
+            <li data-name={p.name.toLowerCase()} data-rank={p.i}>
+              <a class="who" href={`#${p.slug}`} data-i={p.i}>
+                <span class="plate" data-area>
+                  {p.face
+                    ? <Fragment><img class="dim" src={p.face} alt="" loading="lazy" /><img class="lit" src={p.face} alt="" loading="lazy" aria-hidden="true" /></Fragment>
+                    : <Fragment><i class="dim">{initials(p.name)}</i><i class="lit" aria-hidden="true">{initials(p.name)}</i></Fragment>}
+                  <span class="rim" aria-hidden="true"></span>
+                </span>
+                <span class="called">{p.name}</span>
+                <span class="lines num">{count(p.lines)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p class="none wrap" id="folk-none" hidden>None</p>
+    <Foot at="/characters/" />
+  </main>
+  <script type="application/json" id="folk-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+</Base>
+<script>
+  import '../scripts/characters.js';
+</script>
+<style is:global>
+  .folk .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-inline: var(--gutter); padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  .folk .tools { display: flex; align-items: center; gap: 10px; }
+  .folk .tools input { width: 220px; height: 40px; padding: 0 14px; background: #0006; border: 1px solid var(--line); color: var(--text); font: 400 14px/1 var(--ui); outline: 0; }
+  .folk .tools input::placeholder { color: var(--text-3); }
+  .folk .tools input:focus-visible { border-color: var(--ignis); }
+  .folk .order { display: flex; border: 1px solid var(--line); }
+  .folk .order button { height: 38px; padding: 0 16px; color: var(--text-2); font: 500 14px/1 var(--ui); transition: color 0.2s, background 0.2s; }
+  .folk .order button + button { border-left: 1px solid var(--line); }
+  .folk .order button:hover { color: var(--text); }
+  .folk .order button[aria-pressed='true'] { color: var(--black); background: var(--text); }
+
+  /* The cast, in three tiers. Every card reads the same way: the picture, then the name with the lines they speak at its right. */
+  .folk .group { padding-top: 56px; }
+  .folk .group[hidden] { display: none; }
+  .folk .group:last-of-type { padding-bottom: 16svh; }
+  .folk .group h2 { display: flex; gap: 12px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--text); font: 500 14px/1 var(--ui); }
+  .folk .group h2 .num, .folk .group h2 .col { color: var(--text-3); }
+  .folk .group h2 .col { margin-left: auto; font-size: 13px; }
+  .cast { --cx: -9999px; --cy: -9999px; --power: 0; --r: 300px; position: relative; display: grid; padding-top: 24px; -webkit-tap-highlight-color: transparent; }
+  .cast li[hidden] { display: none; }
+  .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; min-width: 0; }
+  .who:focus-visible { outline: 1px solid var(--ignis); outline-offset: 6px; }
+  .who .called { color: var(--text); font: 400 19px/1.25 var(--read); text-wrap: balance; overflow-wrap: break-word; transition: color 0.2s; }
+  .who .lines { color: var(--text-2); font: 400 14px/1.25 var(--ui); }
+  .who:hover .called { color: #fff; }
+  .plate { position: relative; display: block; grid-column: 1 / -1; aspect-ratio: 3 / 4; margin-bottom: 12px; background: var(--panel); overflow: hidden; }
+  .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; user-select: none; -webkit-user-drag: none; }
+  .plate i { position: absolute; inset: 0; display: grid; place-items: center; font: 300 clamp(40px, 4.4vw, 64px)/1 var(--read); font-style: normal; font-variation-settings: 'opsz' 72; letter-spacing: 0.02em; }
+  .plate .dim { filter: grayscale(1) brightness(0.62); }
+  .plate i.dim { filter: none; color: #3a3e47; }
+  .plate i.lit { color: var(--text); }
+  /* The light: what is under the pointer shows as it is, falling off to nothing at its edge. */
+  .plate .lit, .plate .rim { opacity: var(--power); -webkit-mask-image: radial-gradient(circle var(--r) at calc(var(--cx) - var(--ox, 0px)) calc(var(--cy) - var(--oy, 0px)), #000 0%, #000c 32%, #0006 58%, #0000 100%); mask-image: radial-gradient(circle var(--r) at calc(var(--cx) - var(--ox, 0px)) calc(var(--cy) - var(--oy, 0px)), #000 0%, #000c 32%, #0006 58%, #0000 100%); }
+  .plate .rim { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #ffffff59; pointer-events: none; }
+  .who:hover .plate .dim, .who:focus-visible .plate .dim { filter: grayscale(1) brightness(0.8); }
+  .who:hover .plate i.dim, .who:focus-visible .plate i.dim { filter: none; color: var(--text-3); }
+  /* Major: the portrait, four to a row. */
+  .group.major .cast { grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 24vw, 270px), 1fr)); gap: 40px 20px; }
+  /* Supporting: a face, square, six or seven to a row. */
+  .group.supporting .cast { grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 15vw, 196px), 1fr)); gap: 30px 16px; }
+  .group.supporting .plate { aspect-ratio: 1; margin-bottom: 10px; }
+  .group.supporting .plate i { font-size: clamp(28px, 3vw, 40px); }
+  .group.supporting .called { font-size: 16px; }
+  .group.supporting .lines { font-size: 13px; }
+  /* Minor: an index, read down its columns, a small face at the head of each row. */
+  .group.minor .cast { display: block; columns: 4 240px; column-gap: 32px; padding-top: 10px; }
+  .group.minor .cast li { break-inside: avoid; }
+  .group.minor .who { grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; padding: 7px 0; border-bottom: 1px solid #ffffff0d; }
+  .group.minor .plate { grid-column: auto; width: 34px; aspect-ratio: 1; margin: 0; }
+  .group.minor .plate i { font: 400 11px/1 var(--ui); letter-spacing: 0.04em; }
+  /* The light does not reach the index: two hundred small masks redrawn with every move of the pointer made the page stall.
+     A row's face is grey until the row is under the pointer. */
+  .group.minor .plate .lit, .group.minor .plate .rim { display: none; }
+  .group.minor .who:hover .plate img.dim, .group.minor .who:focus-visible .plate img.dim { filter: none; }
+  .group.minor .called { font-size: 15px; }
+  .group.minor .lines { font-size: 13px; }
+  .folk > .none { padding: 44px 0 30svh; color: var(--text-3); }
+  /* Where there is no pointer to carry a light, everything is lit. */
+  @media (hover: none) { .plate .lit, .plate .rim { opacity: 1; -webkit-mask-image: none; mask-image: none; } }
+
+  /* One character, opened: the portrait, and beside it the name, the lines, the article, the pictures and every appearance. */
+  .sheet { position: fixed; inset: var(--bar) 0 0; z-index: 60; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 24px var(--gutter); background: #000; }
+  .sheet[hidden] { display: none; }
+  .sheet-box { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); width: min(1080px, 100%); height: min(760px, 100%); }
+  .sheet-box.lone { grid-template-columns: minmax(0, 1fr); width: min(720px, 100%); }
+  .sheet-plate { position: relative; align-self: center; justify-self: end; aspect-ratio: 3 / 4; height: min(100%, 720px); max-width: 100%; perspective: 1100px; }
+  .sheet-plate .card { position: absolute; inset: 0; background: var(--panel); overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s var(--ease); will-change: transform; }
+  .sheet-plate.held .card { transition: none; }
+  .sheet-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .sheet-plate i { position: absolute; inset: 0; display: grid; place-items: center; font: 300 clamp(72px, 12vw, 150px)/1 var(--read); font-style: normal; font-variation-settings: 'opsz' 72; color: var(--text-3); }
+  /* The card turns to face the pointer and catches the light where it is (after React Bits' Profile Card, without the foil). */
+  .sheet-plate .glare { position: absolute; inset: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff24, #ffffff00 55%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+  .sheet-plate.held .glare { opacity: 1; }
+  .sheet-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .sheet-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+  .sheet-top h2 { font: 300 clamp(30px, 3.6vw, 48px)/1.08 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.015em; text-wrap: balance; }
+  .sheet-shut { flex: none; height: 34px; padding: 0 14px; border: 1px solid var(--line); color: var(--text-2); font: 500 13px/1 var(--ui); transition: color 0.2s, border-color 0.2s; }
+  .sheet-shut:hover { color: var(--text); border-color: var(--text-2); }
+  .sheet-names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-top: 16px; color: var(--text-3); font-size: 13px; }
+  .sheet-names b { margin-left: 7px; color: var(--text); font: 500 15px/1.35 var(--ui); }
+  .sheet-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 18px; color: var(--text-3); font-size: 13px; }
+  .sheet-facts b { margin-right: 7px; color: var(--text); font: 500 15px/1 var(--ui); font-variant-numeric: tabular-nums; }
+  .sheet-facts a { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--text-2); transition: color 0.2s; }
+  .sheet-facts a:hover { color: var(--text); }
+  .sheet-facts a img { width: 18px; height: 18px; }
+  .sheet-pics { display: grid; grid-template-columns: repeat(auto-fill, 64px); gap: 6px; margin-top: 22px; }
+  .sheet-pics img { display: block; width: 64px; height: 64px; object-fit: cover; object-position: 50% 12%; background: var(--panel); }
+  .sheet-list { flex: 1; min-height: 0; margin-top: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; border-top: 1px solid var(--line); }
+  .sheet-list .cols, .sheet-list a { display: grid; grid-template-columns: 58px minmax(0, 1fr) 56px; column-gap: 14px; align-items: baseline; }
+  .sheet-list .cols { position: sticky; top: 0; z-index: 1; padding: 12px 18px 10px 0; background: #000; color: var(--text-3); font-size: 13px; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .sheet-list .cols span:first-child { grid-column: 1 / 3; }
+  .sheet-list .cols span:last-child, .sheet-list a .n { text-align: right; }
+  .sheet-list h3 { padding: 18px 18px 6px 0; color: var(--text-3); font: 500 13px/1.3 var(--ui); }
+  .sheet-list a { padding: 7px 18px 7px 0; color: var(--text-2); font-size: 13px; border-bottom: 1px solid #ffffff0d; transition: color 0.2s; }
+  .sheet-list a .t { color: var(--text); font: 400 16px/1.3 var(--read); text-wrap: pretty; }
+  .sheet-list a:hover { color: var(--text); background: var(--panel); }
+  .sheet-list a .c { color: var(--text-3); }
+
+  @media (max-width: 860px) {
+    .folk .head { flex-direction: column; align-items: flex-start; }
+    .folk .tools { width: 100%; }
+    .folk .tools input { flex: 1; min-width: 0; width: auto; }
+    .sheet-box.lone { grid-template-rows: minmax(0, 1fr); }
+    .sheet { place-items: stretch; padding: 16px var(--gutter) 0; }
+    .sheet-box { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 18px; height: 100%; }
+    .sheet-plate { justify-self: start; height: 26svh; }
+    .sheet-plate i { font-size: 56px; }
+  }
+  @media (max-width: 560px) {
+    .group.major .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+    .group.major .called { font-size: 16px; }
+    .group.supporting .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+    .group.supporting .called { font-size: 15px; }
+    .who { column-gap: 8px; }
+  }
+</style>

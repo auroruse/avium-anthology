@@ -72,7 +72,7 @@ Yachimata: Where would you like me to start, Doctor~?
 
 Yui Shinazugawa: The beginning.
 
-Yachimata: The beginning is Veynach. I've been living in Arlbern for several months under the name Liana Kafka, a foreign correspondent. 'Renting' a room from a very sweet widower who makes excellent schnitzel and doesn't ask questions. My first assignment was Bartek Kaminiski. Katsuragi wanted him protected after the Gyula car bomb. I ran coverage on him through the Revolution, the overthrow, and the transition. And then he jumped off a building.
+Yachimata: The beginning is Veynach. I've been living in Arlbern for several months under the name Liana Kafka, a foreign correspondent. 'Renting' a room from a very sweet widower who makes excellent schnitzel and doesn't ask questions. My first assignment was Bartek Kaminski. Katsuragi wanted him protected after the Gyula car bomb. I ran coverage on him through the Revolution, the overthrow, and the transition. And then he jumped off a building.
 
 She examined her nails.
 
@@ -252,7 +252,7 @@ Uzume: Dead. Rosa Industries was a shell. The financial trail dispersed into Gua
 
 Masashi Miyamoto: Conway?
 
-Uzume: Nothing. Binkowicz was arrested and replaced by Shneerson. Kaminiski is dead. The two people who had direct contact with Conway's organization are no longer with the organization. One in a cell, one off a building. The lead is cold.
+Uzume: Nothing. Binkowicz was arrested and replaced by Shneerson. Kaminski is dead. The two people who had direct contact with Conway's organization are no longer with the organization. One in a cell, one off a building. The lead is cold.
 
 Futsunushi: So the thing we were assembled for in November, the reason I flew nine thousand kilometers and sat in this room and got told to watch the ocean, is dead?
 
