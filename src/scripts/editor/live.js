@@ -1,7 +1,7 @@
 // A live session in the editor (DESIGN.md section 5): several writers writing one episode together while anyone watches.
 // The page shows the beats posted so far; the editor's own page under them is where this writer writes the next one.
 // Nothing is enforced: anyone posts whenever they like. A ping, a raised hand and who is writing now are how writers tell
-// each other who is next. The session itself lives on the server (server/worker.js, Room).
+// each other who is next. The session itself lives on the server (server/worker.js, LiveRoom).
 import { page as render, file } from '../../lib/script.mjs';
 import { LIVE } from '../../lib/server.mjs';
 import { session } from '../account.js';

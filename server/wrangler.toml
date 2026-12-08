@@ -14,11 +14,23 @@ APP_ID = "5241706"
 APP_ORIGINS = "https://auroruse.github.io,http://localhost:4331,http://localhost:4330"
 OVERSEERS = "auroruse"
 
-# A live session is one Durable Object (Room in worker.js); the one named "index" lists the sessions running.
+# A live session is one Durable Object (LiveRoom in worker.js); the one named "index" lists the sessions there are.
 [[durable_objects.bindings]]
 name = "ROOMS"
-class_name = "Room"
+class_name = "LiveRoom"
 
+# These are a record of what has been done and are never taken out or changed: each is applied once, in order.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
+
+# 8 December 2026: every session there was is wiped (Kirin: "Wipe every session"). Sessions are kept by a class of another
+# name from here on (v2), and deleting the old class deletes what all of its objects kept (v3). Two steps, deployed one
+# after the other: a class cannot be deleted while the deployed server still has a binding to it.
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["LiveRoom"]
+
+[[migrations]]
+tag = "v3"
+deleted_classes = ["Room"]

@@ -9,7 +9,7 @@
 //      POST /save               a save (src/lib/saving.mjs)        -> { id, sha } or 422 { errors }
 //      POST /delete             { id }                              -> { id, sha } or 422 { errors }
 //
-// 2. Holds the live sessions (Room, below): one Durable Object for each, with a socket to every writer and watcher.
+// 2. Holds the live sessions (LiveRoom, below): one Durable Object for each, with a socket to every writer and watcher.
 //      GET  /live               the sessions running now: [{ id, title, series, name }]
 //      POST /live               { series, title, writers: [logins] } the arc's owner or the overseer -> { id }
 //      GET  /live/<id>/socket   the session's socket (a writer sends its session first; anyone else watches)
@@ -317,7 +317,7 @@ function castOf(list, max = 60) {
 }
 const srcOk = (src) => typeof src === 'string' && (/^live:[a-z0-9][a-z0-9-]{0,40}$/.test(src) || (/^\/media\/[\w./-]+$/.test(src) && !src.includes('..')));
 
-export class Room {
+export class LiveRoom {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; this.meta = null; }
 
   async load() { this.meta ??= (await this.ctx.storage.get('meta')) || null; return this.meta; }
