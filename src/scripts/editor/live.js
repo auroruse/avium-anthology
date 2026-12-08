@@ -18,87 +18,45 @@ async function ticket() {
   const name = new URLSearchParams(location.search).get('as') || session()?.login || 'auroruse';
   try { return (await (await fetch(`${LIVE}/trial-session?login=${encodeURIComponent(name)}`)).json()).session; } catch { return null; }
 }
+/** Where one of a session's own pictures is: a beat names it "live:name", and the session keeps it until it is an episode. */
+export const pictureAt = (id, src) => (src?.startsWith('live:') ? `${LIVE}/live/${id}/picture/${src.slice(5)}` : src);
 /** A beat's blocks as the reader would set them. */
-export const beatHtml = (blocks) => { try { return render(file({ title: 'Live', series: 'live', authors: [] }, blocks), {}); } catch { return ''; } };
+export const beatHtml = (blocks, id) => { try { return render(file({ title: 'Live', series: 'live', authors: [] }, blocks.map((b) => (b.type === 'picture' ? { ...b, src: pictureAt(id, b.src) } : b))), {}); } catch { return ''; } };
+/** Hands the session one picture ({ blob, type }) under a name. */
+async function upload(id, name, p) {
+  const r = await fetch(`${LIVE}/live/${id}/picture/${name}`, { method: 'POST', headers: { 'Content-Type': p.type, Authorization: `Bearer ${await ticket()}` }, body: p.blob }).catch(() => null);
+  if (!r) throw new Error('Server Unreachable');
+  if (!r.ok) throw new Error(((await r.json().catch(() => ({}))).errors || ['Image Failed']).join('. '));
+}
 
 /**
- * Opening a session: a screen in the opening's own look, where a new episode's details are typed. Its series, its title typed
- * large, and who writes in it as chips with a list beside them, the way an episode's authors are set.
+ * Opening a session. The host has set the episode up on its own opening first (desk.js): its series, number, title, banner
+ * and authors. body is { series, name, title, writers, front }; pictures are the ones its details name, [{ name, blob, type }].
+ * Answers the session's id.
  */
-export async function host({ data, scope, note }) {
-  if (!LIVE) return note('Server Required', true);
-  if ($('.live-set')) return;
-  const mine = data.series.filter((s) => s.kind !== 'meeting' && s.kind !== 'war' && (scope.role === 'overseer' || (s.owner && scope.nations.includes(s.owner))));
-  const fresh = el('option', { value: '', textContent: 'New Series' });
-  fresh.dataset.top = '';
-  const series = el('select', {}, ...mine.map((s) => el('option', { value: s.id, textContent: s.name })), fresh);
-  series.setAttribute('aria-label', 'Series');
-  const name = el('input', { type: 'text', className: 'set-name', placeholder: 'Series Name', maxLength: 80, hidden: mine.length > 0, spellcheck: false, autocomplete: 'off' });
-  name.setAttribute('aria-label', 'Series Name');
-  const title = el('textarea', { className: 'set-title', rows: 1, maxLength: 200, placeholder: 'Title', spellcheck: false });
-  title.setAttribute('aria-label', 'Title');
-  title.oninput = () => { title.style.height = '0'; title.style.height = `${title.scrollHeight}px`; };
-  series.onchange = () => { name.hidden = series.value !== ''; if (!name.hidden) name.focus(); };
-  const me = session()?.login;
-  const all = Object.entries(data.accounts).filter(([, login]) => !same(login, me)).map(([nation, login]) => ({ login, name: data.nations[nation] || nation })).sort((x, y) => x.name.localeCompare(y.name));
-  let writers = [];
-  const chips = el('span', { className: 'chips' });
-  const draw = (focus = false) => {
-    const add = el('select', {}, el('option', { value: '', textContent: writers.length ? 'Add' : 'Writers' }), ...all.filter((w) => !writers.includes(w.login)).map((w) => el('option', { value: w.login, textContent: `${w.name} · ${w.login}` })));
-    add.setAttribute('aria-label', 'Writer'); add.options[0].dataset.none = '';
-    add.onchange = () => { if (add.value) { writers.push(add.value); draw(true); } };
-    chips.replaceChildren(...writers.map((login) => {
-      const w = all.find((x) => x.login === login), out = el('button', { type: 'button', textContent: '×' });
-      out.setAttribute('aria-label', `Remove ${w.name}`); out.title = 'Remove';
-      out.onclick = () => { writers = writers.filter((x) => x !== login); draw(true); };
-      return el('span', { className: 'chip' }, el('b', { textContent: w.name }), el('i', { textContent: w.login }), out);
-    }), add);
-    // The new list is dressed as it lands on the page; the caret goes back to it once it is.
-    if (focus) setTimeout(() => add.focus(), 0);
-  };
-  const go = el('button', { type: 'button', className: 'tool primary', textContent: 'Start Session' }), no = el('button', { type: 'button', className: 'tool line', textContent: 'Cancel' });
-  const box = el('section', { className: 'live-set ed-ui' }, el('form', { className: 'open wrap' },
-    el('p', { className: 'over' }, series, name), title, el('p', { className: 'facts' }, chips), el('p', { className: 'desk-acts' }, go, no)));
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'New Live Session');
-  // Inside the editor's page, so its lists are the editor's own and it scrolls as the browser scrolls it.
-  $('#ed').append(box); draw(); title.focus();
-  // Pressing anything outside it (the bar's File, say) puts it away.
-  const away = (ev) => { if (!box.contains(ev.target) && !ev.target.closest?.('.sel-list, .ed-notes')) shut(); };
-  const shut = () => { box.remove(); document.removeEventListener('mousedown', away, true); };
-  document.addEventListener('mousedown', away, true);
-  no.onclick = shut;
-  box.onkeydown = (ev) => { if (ev.key === 'Escape') shut(); };
-  title.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go.click(); } };
-  name.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); title.focus(); } };
-  $('form', box).onsubmit = (ev) => ev.preventDefault();
-  go.onclick = async () => {
-    if (!title.value.trim()) return note('Title Required', true);
-    if (!series.value && !name.value.trim()) return note('Series Name Required', true);
-    go.disabled = true;
-    try {
-      const r = await fetch(`${LIVE}/live`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await ticket()}` },
-        body: JSON.stringify({ series: series.value, name: series.value ? '' : name.value.trim(), title: title.value.trim(), writers }) });
-      const out = await r.json();
-      if (!r.ok) throw new Error((out.errors || ['The session Failed']).join('. '));
-      const q = new URLSearchParams(location.search); q.set('live', out.id);
-      location.href = `${location.pathname}?${q}`;
-    } catch (e) { note(e instanceof TypeError ? 'Server Unreachable' : e.message, true); go.disabled = false; }
-  };
+export async function open(body, pictures = []) {
+  if (!LIVE) throw new Error('Server Required');
+  const r = await fetch(`${LIVE}/live`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await ticket()}` }, body: JSON.stringify(body) }).catch(() => null);
+  if (!r) throw new Error('Server Unreachable');
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((out.errors || ['Session Failed']).join('. '));
+  for (const p of pictures) await upload(out.id, p.name, p);
+  return out.id;
 }
 
 /** Joining a session as one of its writers. */
-export async function join(id, { data, note, page, put }) {
+export async function join(id, { data, note, page, put, staged }) {
   if (!LIVE) return note('Server Required', true);
   const root = $('#ed-open'), beatsBox = $('#live-beats'), panel = $('#live-panel'), post = $('#save'), hand = $('#live-hand'), then = $('#live-then');
   const watchAt = `${location.origin}${url('/live/')}?id=${id}`;
-  let ws = null, me = null, meta = null, beats = [], here = [], fixing = null, tries = 0, wrote = false, idle = 0, left = false;
+  let ws = null, me = null, meta = null, beats = [], here = [], fixing = null, tries = 0, wrote = false, idle = 0, left = false, shown = false;
   const say = (m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
   const nation = (id2) => data.nations[id2] || id2 || '';
 
   /* the page: the beats so far, each with whose it is and what may be done to it */
   function drawBeat(b) {
     const body = el('div', { className: 'beat-body' });
-    body.innerHTML = beatHtml(b.blocks);
+    body.innerHTML = beatHtml(b.blocks, id);
     const mine = me && (me.host || same(b.by, me.login)), tools = el('span', { className: 'beat-tools' });
     if (mine && !meta.ended) {
       const fix = el('button', { type: 'button', textContent: 'Edit' }), drop = el('button', { type: 'button', textContent: 'Remove' });
@@ -113,7 +71,7 @@ export async function join(id, { data, note, page, put }) {
   }
   function drawBeats(stay = false) {
     const near = innerHeight + scrollY > document.documentElement.scrollHeight - 320;
-    beatsBox.replaceChildren(...(beats.length ? beats.map(drawBeat) : [el('p', { className: 'beat-none', textContent: 'None' })]));
+    beatsBox.replaceChildren(...beats.map(drawBeat));
     // The newest beat and the writer's own stay on the screen together.
     if (near && !stay) $('#ed-where').scrollIntoView({ block: 'center' });
   }
@@ -162,14 +120,20 @@ export async function join(id, { data, note, page, put }) {
     if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(meta.title, { body: `Ping: ${by}` });
     page.focus();
   }
-  /** The session as an episode on the desk: everything posted, in order, bylined to everyone who posted. */
-  function finish() {
-    const authors = [...new Set([me.nation, ...beats.map((b) => b.nation)].filter(Boolean))];
+  /** The session as an episode on the desk: everything posted, in order, with the details it was opened with and its pictures. */
+  async function finish() {
+    const names = new Set(), mine = (src) => { if (!src?.startsWith('live:')) return src; names.add(src.slice(5)); return `staged:${src.slice(5)}`; };
+    const front = meta.front || {}, banner = mine(front.banner), blocks = beats.flatMap((b) => b.blocks).map((b) => (b.type === 'picture' ? { ...b, src: mine(b.src) } : b));
+    let pictures;
+    // The pictures leave the session with it: each is fetched as it was sent (not from the browser's own copy, which a page may not read).
+    try { pictures = await Promise.all([...names].map(async (name) => { const r = await fetch(pictureAt(id, `live:${name}`), { cache: 'no-store' }); if (!r.ok) throw new Error('Image Unreachable'); const blob = await r.blob(); return { name, type: blob.type, blob }; })); }
+    catch (e) { return note(e instanceof TypeError ? 'Server Unreachable' : e.message, true); }
+    const authors = [...new Set([...(front.authors || []), me.nation, ...beats.map((b) => b.nation)].filter(Boolean))];
     left = true; ws?.close();
     root.classList.remove('live'); document.documentElement.classList.remove('live-on');
     history.replaceState(history.state, '', location.pathname);
     $('#save').onclick = joinEnd.save;
-    put({ front: { title: meta.title, series: meta.series || undefined, authors, tags: [] }, blocks: beats.flatMap((b) => b.blocks), newSeries: meta.series ? '' : meta.newSeries || meta.name || '', dirty: true });
+    put({ front: { ...front, title: meta.title, series: meta.series || undefined, authors, tags: front.tags || [], banner: banner || undefined }, blocks, pictures, newSeries: meta.series ? '' : meta.newSeries || meta.name || '', dirty: true });
     note('Converted To Draft');
   }
 
@@ -178,6 +142,9 @@ export async function join(id, { data, note, page, put }) {
       if (!m.you) { note(m.asked ? 'Writers Only' : 'Sign In Required', true); $('#ed-state').textContent = ''; const a = el('a', { className: 'tool', href: watchAt, textContent: 'Watch' }); $('#ed-state').after(a); left = true; ws.close(); return; }
       me = m.you; meta = m.meta; beats = m.beats; here = m.here || [];
       root.classList.add('live'); document.documentElement.classList.add('live-on');
+      // The opening shows what the host set before the session began: read here, not set. Once: a socket that comes back
+      // sends the state again, and the page being written must not be emptied by it.
+      if (!shown) { shown = true; const f = meta.front || {}; put({ front: { ...f, title: meta.title, series: meta.series || undefined, authors: f.authors || [], tags: f.tags || [] }, newSeries: meta.series ? '' : meta.newSeries || meta.name || '', live: id }); }
       if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
       drawBeats(); drawPanel(); drawTools();
     }
@@ -203,10 +170,16 @@ export async function join(id, { data, note, page, put }) {
 
   // What the tool row does while a session is on.
   const joinEnd = { save: post.onclick };
-  post.onclick = () => {
-    const blocks = page.blocks();
+  post.onclick = async () => {
+    let blocks = page.blocks();
     if (!blocks.length) return note('Empty Beat', true);
-    if (blocks.some((b) => b.type === 'picture')) return note('No Images In Session', true);
+    // A picture added to this beat goes to the session first, and the beat names it there.
+    post.disabled = true;
+    try {
+      for (const b of blocks.filter((x) => x.type === 'picture' && x.src?.startsWith('staged:'))) { const name = b.src.slice(7), p = staged(name); if (!p) throw new Error('Image Failed'); await upload(id, name, p); }
+      blocks = blocks.map((b) => (b.type === 'picture' && b.src?.startsWith('staged:') ? { ...b, src: `live:${b.src.slice(7)}` } : b));
+    } catch (e) { drawTools(); return note(e.message, true); }
+    drawTools();
     if (fixing != null) { say({ t: 'fix', n: fixing, blocks }); fixing = null; page.load([]); drawTools(); return; }
     say({ t: 'post', blocks, ...(then.value ? { ping: then.value } : {}) });
     then.value = '';

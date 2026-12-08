@@ -21,7 +21,7 @@ export async function watch() {
     return;
   }
   let beats = [], tries = 0, gone = false;
-  const draw = (b) => { const s = el('section', {}); s.dataset.n = b.n; s.innerHTML = beatHtml(b.blocks); return s; };
+  const draw = (b) => { const s = el('section', {}); s.dataset.n = b.n; s.innerHTML = beatHtml(b.blocks, id); return s; };
   const meta = (m) => { $('w-title').textContent = m.title; $('w-series').textContent = m.name || ''; $('w-dot').textContent = m.ended ? 'Ended' : 'Live'; $('w-dot').classList.toggle('off', !!m.ended); document.title = `Avium Anthology - ${m.title}`; };
   function connect() {
     const sock = ws = new WebSocket(`${LIVE.replace(/^http/, 'ws')}/live/${id}/socket`);

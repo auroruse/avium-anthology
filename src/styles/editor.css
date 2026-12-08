@@ -111,7 +111,6 @@
 .beat-tools button { height: 24px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-2); }
 .beat-tools button:hover { color: var(--text); border-color: var(--text-2); }
 .beat.fixing { outline: 1px solid var(--ignis); outline-offset: 10px; }
-.beat-none { color: var(--text-3); font: 400 15px/1.4 var(--ui); }
 .live-panel { padding: 22px 20px 40px; font: 400 14px/1.3 var(--ui); }
 .live-title { display: grid; gap: 10px; }
 .live-title b { font: 400 20px/1.2 var(--read); }
@@ -132,12 +131,15 @@
 .live-panel button.primary { background: var(--text); border-color: var(--text); color: var(--black); }
 .live-panel select { width: 100%; height: var(--ctl); padding: 0 28px 0 10px; background-color: #0b0c0e; border: 1px solid var(--line); color: var(--text-2); font: 400 14px/1 var(--ui); }
 .live-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-/* Opening a session: a screen in the opening's own look. Its series, its title typed large, and who writes in it as chips. */
-.live-set { position: fixed; inset: var(--bar) 0 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; background: #000; }
-.ed .live-set .open { min-height: 0; justify-content: flex-start; padding: 72px 0 56px; }
-.ed .live-set .open::before { content: none; }
-.live-set .chip i { margin-left: 3px; }
-.live-set .desk-acts { margin-top: 30px; }
+/* A session being set up is its episode's opening alone: no page under it yet, no cast, and the series' banner is left for
+   when it is published. */
+.live-setup #ed-rail, .live-setup #ed-page, .live-setup #f-still, .live-setup .open .cast-row { display: none; }
+/* In a session the opening is read, not set: what the host gave it before it began, with everything that sets it put away.
+   It is as tall as its banner needs, and no taller than its words where it has none. */
+.live-on .open .open-pics, .live-on .open .cast-row, .live-on .open .chips .sel, .live-on .open .chip > button, .live-on .open .addr, .live-on .open #f-tags label:not(:has(:checked)) { display: none; }
+.live-on .ed .open { min-height: 62svh; padding-bottom: 40px; }
+.live-on .ed .open:has(.ed-shot.none) { min-height: 0; padding-top: calc(var(--bar) + 56px); }
+.live-on .ed .open:has(.ed-shot.none)::before, .live-on .ed-shot.none::after { content: none; }
 .ed-ask-row button.primary { height: 32px; padding: 0 16px; font: 500 14px/1 var(--ui); }
 
 /* ---------- the bar ---------- */
@@ -179,13 +181,13 @@ html:not(.live-on) .live-only { display: none !important; }
 .ed .open select:focus-visible, .ed .open input:focus-visible, .ed .open textarea:focus-visible { border-color: var(--ignis); }
 .ed .open #f-series { field-sizing: content; height: var(--ctl); max-width: min(100%, 26em); margin-left: -9px; padding: 0 26px 0 8px; font: inherit; text-overflow: ellipsis; }
 .ed .open #f-series option { background: #131519; color: var(--text); }
-.ed .open #f-new-series, .ed .open .set-name { height: var(--ctl); width: min(100%, 16em); padding: 0 8px; font: inherit; }
+.ed .open #f-new-series { height: var(--ctl); width: min(100%, 16em); padding: 0 8px; font: inherit; }
 .ed .open .code { display: inline-flex; gap: 6px; color: var(--text-2); }
 .ed .open .code label { display: inline-flex; align-items: center; }
 .ed .open .code input { height: var(--ctl); padding: 0 3px; font: inherit; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .ed .open #f-season { width: 1.7em; }
 .ed .open #f-episode { width: 2.4em; }
-.ed .open #f-title, .ed .open .set-title { display: block; width: calc(100% + 10px); max-width: calc(16ch + 10px); margin: 10px 0 0 -9px; padding: 2px 8px; resize: none; overflow: hidden; font: 300 clamp(40px, 7vw, 72px)/1.04 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
+.ed .open #f-title { display: block; width: calc(100% + 10px); max-width: calc(16ch + 10px); margin: 10px 0 0 -9px; padding: 2px 8px; resize: none; overflow: hidden; font: 300 clamp(40px, 7vw, 72px)/1.04 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
 .ed .open ::placeholder { color: var(--text-3); opacity: 1; }
 .ed .open .facts { align-items: center; row-gap: 6px; }
 .ed .open .facts [hidden] { display: none; }
@@ -317,10 +319,12 @@ html:not(.live-on) .live-only { display: none !important; }
 /* ---------- a live session: the beats stand above this writer's own, and the side shows who is here ---------- */
 .ed-side { position: fixed; top: var(--bar); right: 0; bottom: 0; z-index: 30; width: 340px; overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line); background: #0b0c0e; }
 .live-on .ed-side { display: block; }
-.live-on .ed-ep { margin-right: 340px; padding-top: calc(var(--bar) + 48px); }
+.live-on .ed-ep { margin-right: 340px; }
 .live-on #live-beats { display: block; }
 .live-on .ed-page { padding-bottom: 28svh; }
 .live-on .pm { min-height: 22svh; margin-top: 3.2em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+/* Before anything is posted there is nothing above the writer's own page, and no rule over it. */
+.live-on #live-beats:empty + #pm .pm, .live-on #live-beats:empty + .pm { margin-top: 0; padding-top: 0; border-top: 0; }
 
 @media (max-width: 1040px) {
   .live-on .ed-ep { margin-right: 0; }

@@ -186,6 +186,9 @@ async function handle(req, env) {
   const room = path.match(/^\/live\/([a-z0-9]{6,20})\/socket$/);
   if (room) return env.ROOMS.get(env.ROOMS.idFromName(room[1])).fetch(new Request(`https://room/socket?id=${room[1]}`, req));
   if (path === '/live' && req.method === 'GET') return env.ROOMS.get(env.ROOMS.idFromName('index')).fetch('https://room/index');
+  // A session's pictures are read by anyone who can watch it, and added by its writers (below, once it is known who asks).
+  const pic = path.match(/^\/live\/([a-z0-9]{6,20})\/picture\/([a-z0-9][a-z0-9-]{0,40})$/);
+  if (pic && req.method === 'GET') return env.ROOMS.get(env.ROOMS.idFromName(pic[1])).fetch(`https://room/picture?name=${pic[2]}`);
 
   // On this machine only (TRIAL in .dev.vars, never in wrangler.toml): a session for any name, so a live session can be
   // tried with several writers and no GitHub sign-in.
@@ -194,6 +197,11 @@ async function handle(req, env) {
   const login = await loginOf(env, (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
   if (!login) return json({ errors: ['Sign In Required'] }, 401);
   if (path === '/me') return json({ login, ...scopeOf(login, await accountsOf(env), overseers(env)) });
+  if (pic && req.method === 'POST') {
+    const bytes = await req.arrayBuffer();
+    if (bytes.byteLength > PIC_MAX) return json({ errors: ['Too Large'] }, 413);
+    return env.ROOMS.get(env.ROOMS.idFromName(pic[1])).fetch(new Request(`https://room/picture?name=${pic[2]}&login=${encodeURIComponent(login)}`, { method: 'POST', headers: { 'Content-Type': req.headers.get('Content-Type') || '' }, body: bytes }));
+  }
 
   if (path === '/live' && req.method === 'POST') {
     const b = await body(req), accounts = await accountsOf(env), scope = scopeOf(login, accounts, overseers(env));
@@ -211,8 +219,11 @@ async function handle(req, env) {
     const id = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => (x % 36).toString(36)).join('');
     const writers = [...new Set([login, ...(Array.isArray(b.writers) ? b.writers : [])].filter((w) => typeof w === 'string' && w.length <= 60))].slice(0, 16);
     const nationOf = (w) => Object.keys(accounts).find((n) => String(accounts[n]).toLowerCase() === w.toLowerCase()) || null;
+    // The episode's details as the host set them before it began (its number, authors, marks and banner): kept as they
+    // came and handed back when the session becomes an episode, where a save reads them as it reads any episode's.
+    const front = b.front && typeof b.front === 'object' && !Array.isArray(b.front) && JSON.stringify(b.front).length <= 60_000 ? b.front : {};
     const made = await env.ROOMS.get(env.ROOMS.idFromName(id)).fetch('https://room/open', { method: 'POST', body: JSON.stringify({
-      id, host: login, title: b.title.trim(), series: b.series || '', name: series?.name || b.name || '', newSeries: !series && b.name ? String(b.name).slice(0, 80) : '',
+      id, host: login, title: b.title.trim(), series: b.series || '', name: series?.name || b.name || '', newSeries: !series && b.name ? String(b.name).slice(0, 80) : '', front,
       writers: writers.map((w) => ({ login: w, nation: nationOf(w) })) }) });
     return made.ok ? json({ id }) : json({ errors: ['Failed'] }, 500);
   }
@@ -269,6 +280,9 @@ export default {
  * Watchers see the page and nothing else.
  *
  * A socket's first message says who it is: { t: 'hello', session } for a writer, { t: 'hello' } to watch.
+ * A session is opened with its episode's details (meta.front: number, authors, marks, banner), set by the host before it
+ * begins. Its pictures are kept with it until it is an episode: POST /live/<id>/picture/<name> from a writer, GET by anyone;
+ * a beat or the banner names one as "live:<name>".
  * From a writer:  { t: 'post', blocks, ping? }   { t: 'ping', to }   { t: 'hand', up }   { t: 'writing', on }
  *                 { t: 'fix', n, blocks }   { t: 'drop', n }
  * From the host:  { t: 'move', n, to }   { t: 'writers', add | remove }   { t: 'title', title }   { t: 'end' }   { t: 'resume' }
@@ -280,6 +294,10 @@ export default {
  * ================================================================================================================ */
 const pad = (n) => String(n).padStart(6, '0');
 const BEAT_MAX = 400_000, BEATS_MAX = 4000;
+// A session's pictures are kept with it until it is an episode: each in pieces, since one stored value has a size it may not pass.
+const PIC_MAX = 9_000_000, PIC_PART = 1_000_000, PICS_MAX = 80, PIC_TYPES = ['image/webp', 'image/jpeg', 'image/png'];
+// A picture in a beat is one of the session's own (live:name) or one the site already has.
+const srcOk = (src) => typeof src === 'string' && (/^live:[a-z0-9][a-z0-9-]{0,40}$/.test(src) || (/^\/media\/[\w./-]+$/.test(src) && !src.includes('..')));
 
 export class Room {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; this.meta = null; }
@@ -296,7 +314,7 @@ export class Room {
   }
   told() { this.all({ t: 'here', here: this.here() }, (s) => !!s.login); }
   /** What a watcher may know of the session. */
-  open() { const m = this.meta; return { id: m.id, title: m.title, series: m.series, name: m.name, ended: !!m.ended, started: m.started }; }
+  open() { const m = this.meta, f = m.front || {}; return { id: m.id, title: m.title, series: m.series, name: m.name, ended: !!m.ended, started: m.started, season: f.season ?? null, episode: f.episode ?? null, banner: f.banner || null }; }
   async listed(on) { await this.env.ROOMS.get(this.env.ROOMS.idFromName('index')).fetch('https://room/list', { method: 'POST', body: JSON.stringify({ on, room: this.open() }) }); }
 
   async fetch(req) {
@@ -312,6 +330,30 @@ export class Room {
       await this.ctx.storage.put('meta', this.meta);
       await this.listed(true);
       return json({ id: b.id });
+    }
+    if (url.pathname === '/picture') {
+      if (!await this.load()) return json({ errors: ['Session Not Found'] }, 404);
+      const name = url.searchParams.get('name') || '', part = (i) => `q:${name}:${pad(i)}`;
+      if (req.method === 'POST') {
+        const login = (url.searchParams.get('login') || '').toLowerCase(), type = req.headers.get('Content-Type') || '';
+        if (!this.meta.writers.some((w) => w.login.toLowerCase() === login)) return json({ errors: ['Writers Only'] }, 403);
+        if (!PIC_TYPES.includes(type)) return json({ errors: ['Unreadable Image'] }, 422);
+        const bytes = new Uint8Array(await req.arrayBuffer());
+        if (!bytes.length || bytes.length > PIC_MAX) return json({ errors: [bytes.length ? 'Too Large' : 'Unreadable Image'] }, bytes.length ? 413 : 422);
+        const had = await this.ctx.storage.get(`p:${name}`);
+        if (!had && (this.meta.pictures || 0) >= PICS_MAX) return json({ errors: ['Too Many Images'] }, 422);
+        const parts = Math.ceil(bytes.length / PIC_PART);
+        for (let i = 0; i < parts; i++) await this.ctx.storage.put(part(i), bytes.slice(i * PIC_PART, (i + 1) * PIC_PART));
+        await this.ctx.storage.put(`p:${name}`, { type, size: bytes.length, parts });
+        if (!had) { this.meta.pictures = (this.meta.pictures || 0) + 1; await this.ctx.storage.put('meta', this.meta); }
+        return json({ name });
+      }
+      const at = await this.ctx.storage.get(`p:${name}`);
+      if (!at) return json({ errors: ['Not Found'] }, 404);
+      const keys = Array.from({ length: at.parts }, (_, i) => part(i)), got = await this.ctx.storage.get(keys), out = new Uint8Array(at.size);
+      let to = 0;
+      for (const k of keys) { const piece = new Uint8Array(got.get(k) || []); out.set(piece, to); to += piece.length; }
+      return new Response(out, { headers: { 'Content-Type': at.type, 'Cache-Control': 'public, max-age=31536000, immutable' } });
     }
     if (url.pathname === '/socket') {
       if (req.headers.get('Upgrade') !== 'websocket') return json({ errors: ['WebSocket Required'] }, 426);
@@ -337,14 +379,14 @@ export class Room {
       const writer = login && meta.writers.find((w) => w.login.toLowerCase() === login.toLowerCase());
       const mine = writer ? { login: writer.login, nation: writer.nation, writing: false, hand: false } : {};
       ws.serializeAttachment(mine);
-      this.send(ws, { t: 'state', meta: writer ? { ...this.open(), host: meta.host, newSeries: meta.newSeries } : this.open(), beats: (await this.beats()).map((b) => (writer ? b : { n: b.n, blocks: b.blocks })),
+      this.send(ws, { t: 'state', meta: writer ? { ...this.open(), host: meta.host, newSeries: meta.newSeries, front: meta.front || {} } : this.open(), beats: (await this.beats()).map((b) => (writer ? b : { n: b.n, blocks: b.blocks })),
         you: writer ? { login: writer.login, nation: writer.nation, host: writer.login.toLowerCase() === meta.host.toLowerCase() } : null, here: writer ? this.here() : null, asked: login && !writer ? login : null });
       if (writer) this.told();
       return;
     }
     if (!seat.login) return;   // a watcher says nothing
     const mayTouch = (beat) => beat && (host || beat.by.toLowerCase() === seat.login.toLowerCase());
-    const blocksOk = (b) => Array.isArray(b) && b.length > 0 && b.length <= 200 && JSON.stringify(b).length <= BEAT_MAX && b.every((x) => x && typeof x.type === 'string');
+    const blocksOk = (b) => Array.isArray(b) && b.length > 0 && b.length <= 200 && JSON.stringify(b).length <= BEAT_MAX && b.every((x) => x && typeof x.type === 'string' && (x.type !== 'picture' || srcOk(x.src)));
 
     if (m.t === 'writing') { ws.serializeAttachment({ ...seat, writing: !!m.on }); this.told(); }
     else if (m.t === 'hand') { ws.serializeAttachment({ ...seat, hand: !!m.up }); this.told(); }

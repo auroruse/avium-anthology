@@ -155,4 +155,6 @@
 /* A picture is half again as wide as the text and stands still; a tall one is held to the height of the screen. */
 .text .cut { width: var(--out); margin: 3.4em 0 3.4em calc(50% - var(--out) / 2); }
 .text .cut img { display: block; width: min(100%, calc(84svh * var(--ar))); height: auto; margin-inline: auto; outline: 1px solid #ffffff14; outline-offset: -1px; }
+/* A picture in a live session's beat is set from the beat as posted, with no measure of it known: it keeps inside the column and the screen. */
+.text p > img:only-child { display: block; max-width: 100%; max-height: 84svh; width: auto; height: auto; margin-inline: auto; outline: 1px solid #ffffff14; outline-offset: -1px; }
 @media (max-width: 700px) { .text { --out: 100vw; } .text .sound { padding-inline: var(--gutter); } }

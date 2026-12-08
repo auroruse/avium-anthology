@@ -6,6 +6,7 @@ import '../styles/editor.css';
 import nations from '../data/nations.json';
 import accounts from '../data/accounts.json';
 import media from '../data/media.json';
+import covers from '../data/covers.json';
 import attendees from '../data/attendees.json';
 import kinds from '../data/kinds.json';
 import labels from '../data/unnamed.json';
@@ -18,7 +19,7 @@ import { MENU, LABEL, PAPERS } from '../scripts/editor/schema.js';
 // open; the nations and whose they are; and the characters, so a line of speech is given to one by their bracket.
 const episodes = (await getCollection('episodes')).map((e) => ({ id: e.id, title: e.data.title, series: e.data.series, season: e.data.season ?? null, episode: e.data.episode ?? null, authors: e.data.authors }));
 const all = await getCollection('episodes');
-const series = (await getCollection('series')).map((s) => ({ id: s.id, name: s.data.name, kind: s.data.kind, owner: s.data.owner || null, cover: s.data.cover || null })).sort((a, b) => a.name.localeCompare(b.name));
+const series = (await getCollection('series')).map((s) => ({ id: s.id, name: s.data.name, kind: s.data.kind, owner: s.data.owner || null, cover: s.data.cover || null, book: covers[s.id]?.still?.src || null })).sort((a, b) => a.name.localeCompare(b.name));
 // The characters, one each (src/lib/characters.mjs): the bracket a line is given to them by, the names they also go by, the
 // lines they speak in each series, their first picture, and all of them for the cast to choose a face from.
 const counted = tally();
@@ -88,7 +89,7 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
       <article class="ed-ep" id="ed-ep">
         <div class="ed-glow" aria-hidden="true"></div>
         <!-- The opening is the episode's own, and is where its details are set: the title is typed on the still. -->
-        <header class="open wrap ed-fields desk-only" id="ed-form">
+        <header class="open wrap ed-fields" id="ed-form">
           <div class="ed-shot none" id="ed-shot" aria-hidden="true"><img id="shot-img" alt="" hidden /></div>
           <p class="over">
             <select id="f-series" aria-label="Series" data-search></select>
@@ -102,7 +103,7 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
             <span class="num"><span id="d-words">0</span> WORDS</span>
             <span class="num addr" id="d-address"></span>
           </p>
-          <p class="facts"><span class="chips" id="f-cast"></span></p>
+          <p class="facts cast-row"><span class="chips" id="f-cast"></span></p>
           <div class="marks pick-marks" id="f-tags" role="group" aria-label="Tags">
             {MARKS.filter(([m]) => TAGS.includes(m)).map(([m, kind, path]) => <label class={kind}><input type="checkbox" value={m} /><svg viewBox="0 0 16 16" aria-hidden="true"><path d={path} /></svg>{m}</label>)}
           </div>
@@ -112,8 +113,8 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
           </div>
         </header>
 
-        <!-- The tools: a row that starts under the opening and stays under the bar as the page is scrolled. -->
-        <div class="ed-strip ed-ui desk-only" id="ed-rail" role="toolbar" aria-label="Tools">
+        <!-- The tools: a row that starts under the opening and stays under the bar as the page is scrolled. A live session has it too. -->
+        <div class="ed-strip ed-ui" id="ed-rail" role="toolbar" aria-label="Tools">
           <button type="button" class="icon" data-do="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h7a3.5 3.5 0 0 1 0 7H7"/><path d="M5.5 4.5 3 7l2.5 2.5"/></svg></button>
           <button type="button" class="icon" data-do="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7H6a3.5 3.5 0 0 0 0 7h3"/><path d="M10.5 4.5 13 7l-2.5 2.5"/></svg></button>
           <span class="div"></span>

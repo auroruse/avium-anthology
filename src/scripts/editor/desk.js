@@ -70,7 +70,7 @@ function keep() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     if (!cur?.dirty) return;
-    await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made,
+    await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, session: cur.session,
       pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null });
     state('Draft'); $('[data-do="drop-draft"]').disabled = false;
     localStorage.setItem('aa:editor-last', cur.key);
@@ -97,7 +97,8 @@ async function stage(f, kind = 'image') {
   cur.pictures.set(name, { ...p, url: URL.createObjectURL(p.blob) });
   return `staged:${name}`;
 }
-const show = (src) => (!src ? '' : src.startsWith('staged:') ? cur.pictures.get(src.slice(7))?.url || '' : url(src));
+// A picture is shown from where it is: one added here and not yet sent, one a live session keeps, or one the site has.
+const show = (src) => (!src ? '' : src.startsWith('staged:') ? cur.pictures.get(src.slice(7))?.url || '' : src.startsWith('live:') ? (cur.live ? `${LIVE}/live/${cur.live}/picture/${src.slice(5)}` : '') : url(src));
 const chooseFile = (input) => new Promise((done) => { input.value = ''; input.onchange = () => done(input.files[0] || null); input.oncancel = () => done(null); input.click(); });
 async function choosePicture(kind = 'image') {
   const f = await chooseFile($('#pick-image'));
@@ -351,11 +352,14 @@ function drawPics() {
   $('[data-pic="remove"]', $('#f-banner')).disabled = !cur.banner;
   $('[data-pic="choose"]', $('#f-banner')).textContent = cur.banner ? 'Replace' : 'Upload';
   // The series' banner as it stands (its own, else its first episode's), or the one chosen here.
-  const sid = $('#f-series').value, s = seriesOf(sid), was = $('#still-img');
-  const now = cur.still?.src || (cur.still ? `staged:${cur.still.name}` : s?.cover || data.pics[sid]?.[0]?.pics[0] || '');
-  was.hidden = !now; if (now) was.src = now.startsWith('staged:') ? show(now) : url(now.replace(/\.webp$/, '-800.webp')); else was.removeAttribute('src');
+  const sid = $('#f-series').value, s = seriesOf(sid), was = $('#still-img'), own = s?.book || '';
+  // A series with a book cover of its own takes its picture from that cover (Kirin, 8 December 2026): nothing is set here.
+  if (own) cur.still = null;
+  const now = own || cur.still?.src || (cur.still ? `staged:${cur.still.name}` : s?.cover || data.pics[sid]?.[0]?.pics[0] || '');
+  was.hidden = !now; if (now) was.src = now.startsWith('staged:') ? show(now) : own ? url(own) : url(now.replace(/\.webp$/, '-800.webp')); else was.removeAttribute('src');
   $('[data-pic="remove"]', $('#f-still')).disabled = !cur.still;
-  $('[data-pic="pick"]', $('#f-still')).disabled = !data.pics[sid]?.length;
+  $('[data-pic="pick"]', $('#f-still')).disabled = !!own || !data.pics[sid]?.length;
+  $('[data-pic="choose"]', $('#f-still')).disabled = !!own;
 }
 /** The pictures a series already has, by season and episode and then down each episode: one is pressed to choose it. */
 function pickPicture(sid) {
@@ -535,7 +539,7 @@ function menus() {
     else if (b.dataset.do === 'download') download();
     else if (b.dataset.do === 'delete') remove();
     else if (b.dataset.do === 'drop-draft') dropDraft();
-    else if (b.dataset.do === 'live') import('./live.js').then((m) => m.host({ data, scope, note })).catch(() => note('Server Required', true));
+    else if (b.dataset.do === 'live') leave().then((ok) => ok && sessionSetup());
   });
   addEventListener('beforeunload', () => { if (cur?.dirty) leave(); });
 }
@@ -553,7 +557,7 @@ function ledger(box, heading, rows) {
 /** Shows the desk in place of an episode. */
 async function desk() {
   cur = null;
-  document.documentElement.classList.remove('editing');
+  document.documentElement.classList.remove('editing', 'live-setup');
   $('#ed-open').hidden = true; $('#ed-bar').hidden = true; $('#ed-rail').hidden = true;
   $('#ed-desk').hidden = false;
   $('#open-q').value = '';
@@ -582,22 +586,25 @@ function listOpen(q) {
 /* ---------- opening, saving, taking down ---------- */
 /** Before what is on the desk is put away: unsaved work is kept as a draft, so nothing is asked and nothing is lost. */
 async function leave() {
-  if (cur?.dirty) { clearTimeout(timer); await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null }); }
+  if (cur?.dirty) { clearTimeout(timer); await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, session: cur.session, pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null }); }
   return true;
 }
-function put({ was = null, front = {}, blocks = [], pictures = [], still = null, newSeries = '', key, dirty = false, dates = false, made = [] }) {
+function put({ was = null, front = {}, blocks = [], pictures = [], still = null, newSeries = '', key, dirty = false, dates = false, made = [], session: setup = false, live = null }) {
   for (const p of cur?.pictures?.values() || []) URL.revokeObjectURL(p.url);
-  cur = { was, front, pictures: new Map(pictures.map((p) => [p.name, { blob: p.blob, type: p.type, url: URL.createObjectURL(p.blob) }])), still, newSeries, key: key || was || `new:${hex()}${hex()}`, dirty, banner: front.banner || null, dates, roster: [], made: [...made] };
+  cur = { was, front, pictures: new Map(pictures.map((p) => [p.name, { blob: p.blob, type: p.type, url: URL.createObjectURL(p.blob) }])), still, newSeries, key: key || was || `new:${hex()}${hex()}`, dirty, banner: front.banner || null, dates, roster: [], made: [...made], session: setup, live };
   // The episode takes the desk's place, and the bar becomes its own.
   $('#ed-desk').hidden = true; $('#ed-open').hidden = false; $('#ed-bar').hidden = false; $('#ed-rail').hidden = false;
   document.documentElement.classList.add('editing');
+  // A session being set up shows its opening alone; one being written in shows its opening to be read, not set.
+  document.documentElement.classList.toggle('live-setup', setup);
+  $('#ed-form').inert = !!live;
   // Its cast: the one it was saved with, and whoever else speaks in it.
   page.load(castOf(front, blocks));
   fill(front);
   drawCast();
   state(dirty ? 'Draft' : was ? 'Saved' : '');
   $('[data-do="delete"]').disabled = !was; $('[data-do="drop-draft"]').disabled = !dirty;
-  $('#save').textContent = data.dev && !SERVER ? 'Save' : 'Publish';
+  $('#save').textContent = setup ? 'Start Session' : data.dev && !SERVER ? 'Save' : 'Publish';
   localStorage.setItem('aa:editor-last', cur.key);
   scrollTo(0, 0);
 }
@@ -606,7 +613,37 @@ function fresh() {
   put({ front: { authors: own ? [own] : [], tags: [] } });
   page.focus();
 }
-function openDraft(d) { put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates, made: d.made || [] }); }
+/**
+ * A live session is set up as its episode is (Kirin, 8 December 2026: "the host should be setting the episode details up
+ * before the live session begins"): the opening, with its series, number, title, banner and authors, and Start Session
+ * where Save is. Whoever has an account among the authors writes in it.
+ */
+function sessionSetup() {
+  if (!LIVE) return note('Server Required', true);
+  const own = scope.nations[0];
+  put({ front: { authors: own ? [own] : [], tags: [] }, session: true });
+  $('#f-title').focus();
+}
+async function startSession() {
+  const front = collect(), fresh = $('#f-series').value === NEW;
+  if (!front.series) return need(fresh ? '#f-new-series' : '#f-series', fresh ? 'Series Name Required' : 'Series Required');
+  if (!front.title) return need('#f-title', 'Title Required');
+  const me = lower(session()?.login || '');
+  const writers = [...new Set(front.authors.map((n) => data.accounts[n]).filter((login) => login && lower(login) !== me))];
+  const banner = front.banner?.startsWith('staged:') ? front.banner.slice(7) : null;
+  // A session has no cast, and when it is set is read from what gets written.
+  const { roster, as, ic_dates, set_from, set_to, ...rest } = front;
+  const body = { series: fresh ? '' : front.series, name: fresh ? $('#f-new-series').value.trim() : '', title: front.title, writers, front: { ...rest, banner: banner ? `live:${banner}` : front.banner } };
+  const button = $('#save');
+  button.disabled = true; state('Starting');
+  try {
+    const id = await (await import('./live.js')).open(body, banner ? [{ name: banner, ...cur.pictures.get(banner) }] : []);
+    clearTimeout(timer); cur.dirty = false; await drafts.drop(cur.key);
+    const q = new URLSearchParams(location.search); q.set('live', id);
+    location.href = `${location.pathname}?${q}`;
+  } catch (e) { state(''); note(e.message, true); button.disabled = false; }
+}
+function openDraft(d) { put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates, made: d.made || [], session: !!d.session }); }
 async function open(id) {
   const draft = await drafts.get(id);
   if (draft) { openDraft(draft); note('Draft Open'); return; }
@@ -620,6 +657,7 @@ async function open(id) {
 }
 async function save() {
   if (!cur) return;
+  if (cur.session) return startSession();
   const front = collect(), blocks = page.blocks();
   if (!front.series) return need('#f-series', 'Series Required');
   if (!front.title) return need('#f-title', 'Title Required');
@@ -715,11 +753,11 @@ export async function start() {
   page = make($('#pm'), { blocks: [], onChange: tools, people, known, resolve, exact, spoken, tag: (name, tag) => tagOf(cast(), name, tag), face, onSpeaker, pasted, show, choosePicture: () => choosePicture(), addPicture: (f) => stage(f).catch((e) => { note(e.message, true); return null; }) });
   if (data.dev) window.__desk = { page, get cur() { return cur; }, collect, save, open, stage, fresh, remove };   // for trying things from the console
   menus(); dressAll();
-  if (!bound) { bound = true; document.addEventListener('astro:before-swap', () => { document.documentElement.classList.remove('editing'); }); }
+  if (!bound) { bound = true; document.addEventListener('astro:before-swap', () => { document.documentElement.classList.remove('editing', 'live-setup'); }); }
 
   // A live session's address opens the session; an episode's opens that episode; else what was last on the desk, or a new one.
   const q = new URLSearchParams(location.search);
-  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put })).catch(() => note('Server Required', true)); return; }
+  if (q.get('live')) { fresh(); import('./live.js').then((m) => m.join(q.get('live'), { data, note, page, put, staged: (name) => cur?.pictures.get(name) || null })).catch(() => note('Server Required', true)); return; }
   // The page was loaded again in the middle of a save (the dev server does that): if the episode is there, it was saved.
   const saving = JSON.parse(sessionStorage.getItem('aa:editor-saving') || 'null');
   sessionStorage.removeItem('aa:editor-saving');
