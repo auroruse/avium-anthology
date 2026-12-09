@@ -1,5 +1,6 @@
 // The editor's desk (DESIGN.md section 5): the tool row, the details beside the page, opening and saving an episode, the
 // pictures added to it, and the draft kept in the browser while it is being written. The page itself is view.js.
+import { cropFace } from './crop.js';
 import { make, namelike } from './view.js';
 import { index, resolve as find, exact as same, entry as one, offer, tag as tagOf, fold } from './cast.js';
 import { dressAll } from './pick.js';
@@ -282,7 +283,15 @@ function openEntry(e) {
     return true;
   };
   const d = dialog(who?.name || e.name, [el('p', { textContent: who?.name || e.name }), name, bracket, faces, el('p', { className: 'ed-ask-row' }, up, twin, out, ok)], { cls: 'ed-cast', enter: () => ok.click() });
-  up.onclick = async () => { const f = await chooseFile($('#pick-image')); if (!f) return; try { chosen = await stage(f, 'face'); draw(); } catch (err) { note(err.message, true); } };
+  // A face uploaded is cut to the standard frame on the cropping page before it is taken (crop.js).
+  up.onclick = async () => {
+    const f = await chooseFile($('#pick-image')); if (!f) return;
+    try {
+      if (!f.type.startsWith('image/')) throw new Error('Not An Image');
+      const cut = await cropFace(f, dialog); if (!cut) return;
+      chosen = await stage(cut.blob, 'face'); draw();
+    } catch (err) { note(err.message, true); }
+  };
   ok.onclick = () => { if (take()) { d.shut(true); recast(); changed(); } };
   // Another of the same character: the same face and name to begin with, and a bracket of its own.
   twin.onclick = () => { if (!take()) return; const v = { name: e.name, bracket: unique(e.bracket), face: e.face, ...(e.is ? { is: e.is } : {}) }; cur.roster.splice(cur.roster.indexOf(e) + 1, 0, v); d.shut(true); recast(); changed(); openEntry(v); };
