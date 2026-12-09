@@ -1,0 +1,85 @@
+{
+ "swap": {
+  "/cast/akane-shikigami-hoffmann/akane-shikigami-hoffmann-headshot.webp": "/cast/akane-shikigami-hoffmann/a-619ad3fbd8.webp",
+  "/cast/akane-shikigami-hoffmann/t-052bb1c05c.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-07cc7a9a14.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-091a99b40e.webp": "/cast/akane-shikigami-hoffmann/a-5b8c4c09b2.webp",
+  "/cast/akane-shikigami-hoffmann/t-0934bfce27.webp": "/cast/akane-shikigami-hoffmann/a-42f3de8d37.webp",
+  "/cast/akane-shikigami-hoffmann/t-1147b493d8.webp": "/cast/akane-shikigami-hoffmann/a-52627650db.webp",
+  "/cast/akane-shikigami-hoffmann/t-1bd9c65099.webp": "/cast/akane-shikigami-hoffmann/a-83d30e4c50.webp",
+  "/cast/akane-shikigami-hoffmann/t-2aa927cd04.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-3395a920d0.webp": "/cast/akane-shikigami-hoffmann/a-4ab36fa904.webp",
+  "/cast/akane-shikigami-hoffmann/t-368f027013.webp": "/cast/akane-shikigami-hoffmann/a-83d30e4c50.webp",
+  "/cast/akane-shikigami-hoffmann/t-36d7a70883.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-3c8366ff4f.webp": "/cast/akane-shikigami-hoffmann/a-f21c30ece7.webp",
+  "/cast/akane-shikigami-hoffmann/t-467a3b3f1d.webp": "/cast/akane-shikigami-hoffmann/a-82716e28de.webp",
+  "/cast/akane-shikigami-hoffmann/t-46c583f0a1.webp": "/cast/akane-shikigami-hoffmann/a-e8e679175f.webp",
+  "/cast/akane-shikigami-hoffmann/t-627539225e.webp": "/cast/akane-shikigami-hoffmann/a-82716e28de.webp",
+  "/cast/akane-shikigami-hoffmann/t-685a75bc3b.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-6a04bb9afd.webp": "/cast/akane-shikigami-hoffmann/a-c09ef46907.webp",
+  "/cast/akane-shikigami-hoffmann/t-7218d0e5a9.webp": "/cast/akane-shikigami-hoffmann/a-c0021cb211.webp",
+  "/cast/akane-shikigami-hoffmann/t-8e243793c8.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-97399e3d90.webp": "/cast/akane-shikigami-hoffmann/a-83d30e4c50.webp",
+  "/cast/akane-shikigami-hoffmann/t-98f0b5ce55.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-ae47d7fe4b.webp": "/cast/akane-shikigami-hoffmann/a-c09ef46907.webp",
+  "/cast/akane-shikigami-hoffmann/t-b2ec8aea73.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-b6cf4f4dd3.webp": "/cast/akane-shikigami-hoffmann/a-f21c30ece7.webp",
+  "/cast/akane-shikigami-hoffmann/t-b8b7976e9b.webp": "/cast/akane-shikigami-hoffmann/a-5b8c4c09b2.webp",
+  "/cast/akane-shikigami-hoffmann/t-c7156e7bf3.webp": "/cast/akane-shikigami-hoffmann/a-4ab36fa904.webp",
+  "/cast/akane-shikigami-hoffmann/t-dab294e792.webp": "/cast/akane-shikigami-hoffmann/a-83d30e4c50.webp",
+  "/cast/akane-shikigami-hoffmann/t-e28c31d212.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/akane-shikigami-hoffmann/t-f9e606c9f0.webp": "/cast/akane-shikigami-hoffmann/a-4ab36fa904.webp",
+  "/cast/akane-shikigami-hoffmann/was-0cf0d71376.webp": "/cast/akane-shikigami-hoffmann/a-4ab36fa904.webp",
+  "/cast/akane-shikigami-hoffmann/was-22f364f39d.webp": "/cast/akane-shikigami-hoffmann/a-619ad3fbd8.webp",
+  "/cast/akane-shikigami-hoffmann/was-f975054c59.webp": "/cast/akane-shikigami-hoffmann/a-1941756d08.webp",
+  "/cast/mayu-kitta/t-a047d384ec.webp": "/cast/mayu-kitta/a-47a1223895.webp",
+  "/cast/mayu-kitta/t-f993e54125.webp": "/cast/mayu-kitta/a-47a1223895.webp",
+  "/cast/mayu-kitta/was-de7933d47d.webp": "/cast/mayu-kitta/a-47a1223895.webp",
+  "/cast/mayu-kitta/t-503042c941.webp": "/cast/mayu-kitta/t-69e1caf7e9.webp",
+  "/cast/mayu-kitta/t-3ef87d9c09.webp": "/cast/mayu-kitta/t-5310cedd43.webp",
+  "/cast/suiren-makinami/suiren-makinami-headshot.webp": "/cast/suiren-makinami/a-f3f5494549.webp",
+  "/cast/suiren-makinami/t-0688511f59.webp": "/cast/suiren-makinami/a-f3f5494549.webp",
+  "/cast/suiren-makinami/t-495dcd76ec.webp": "/cast/suiren-makinami/a-f3f5494549.webp",
+  "/cast/suiren-makinami/t-8d81c30ad3.webp": "/cast/suiren-makinami/a-f3f5494549.webp",
+  "/cast/suiren-makinami/was-cb02887b44.webp": "/cast/suiren-makinami/a-f3f5494549.webp",
+  "/cast/suiren-makinami/t-166c650591.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/t-5cd20bc342.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/t-72d703e962.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/was-019c3f0774.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/was-4eb460c131.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/was-52c8cfd29e.webp": "/cast/suiren-makinami/a-be5fd0521f.webp",
+  "/cast/suiren-makinami/t-91342062d1.webp": "/cast/suiren-makinami/a-f362366479.webp",
+  "/cast/suiren-makinami/t-1c1bfd7b49.webp": "/cast/suiren-makinami/a-b2bd6e814b.webp",
+  "/cast/suiren-makinami/t-d8241b0a43.webp": "/cast/suiren-makinami/a-7d292b96e3.webp",
+  "/cast/suiren-makinami/t-603e265198.webp": "/cast/suiren-makinami/a-e878e4b75a.webp",
+  "/cast/suiren-makinami/t-7872a000fa.webp": "/cast/suiren-makinami/a-7b26d873ba.webp",
+  "/cast/suiren-makinami/t-786afeb793.webp": "/cast/suiren-makinami/a-7b26d873ba.webp",
+  "/cast/suiren-makinami/t-455056b293.webp": "/cast/suiren-makinami/a-7b26d873ba.webp",
+  "/cast/suiren-makinami/t-41b3049cc7.webp": "/cast/suiren-makinami/a-7b26d873ba.webp",
+  "/cast/suiren-makinami/t-965b9938bc.webp": "/cast/suiren-makinami/a-e5f8aa9a4a.webp",
+  "/cast/suiren-makinami/t-6075ec87aa.webp": "/cast/suiren-makinami/a-92874177dd.webp",
+  "/cast/suiren-makinami/t-643852d012.webp": "/cast/suiren-makinami/a-92874177dd.webp",
+  "/cast/suiren-makinami/t-bf32f2e6d3.webp": "/cast/suiren-makinami/a-92874177dd.webp",
+  "/cast/suiren-makinami/t-da5d94ca0b.webp": "/cast/suiren-makinami/a-92874177dd.webp",
+  "/cast/suiren-makinami/t-1ad065bccd.webp": "/cast/suiren-makinami/a-7d292b96e3.webp",
+  "/cast/suiren-makinami/t-366aa8090c.webp": "/cast/suiren-makinami/a-7d292b96e3.webp",
+  "/cast/suiren-makinami/t-b0defc9643.webp": "/cast/suiren-makinami/a-5078cde792.webp"
+ },
+ "hide": [
+  "/cast/akane-shikigami-hoffmann/t-65ca9ca535.webp",
+  "/cast/akane-shikigami-hoffmann/t-888a3bc1e2.webp"
+ ],
+ "episodes": {
+  "1433165025790394602": {
+   "Akane Shikigami-Hoffmann": {
+    "most": "/cast/akane-shikigami-hoffmann/a-8ef8772d4a.webp",
+    "lines": {
+     "youknewher": "/cast/akane-shikigami-hoffmann/a-b6fbe4ddb5.webp"
+    }
+   }
+  },
+  "1433190413610782900": {
+   "Akane Shikigami-Hoffmann": "/cast/akane-shikigami-hoffmann/a-785933b81d.webp"
+  }
+ }
+}

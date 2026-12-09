@@ -27,6 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { read } from './script.mjs';
 import { slug } from './rules.mjs';
+import { lineKey } from './lines.mjs';
 
 const TITLE = /^(?:(?:mr|mrs|ms|dr|sgt|lt|col|gen|cpt)\.?|lord|earl|baron|sir|judge|rabbi|minister|captain|corporal|sergeant|lieutenant|hauptmann|colonel|general|superintendent|governor-general|senior|editor|special|agent|night|runner|secretary|assistant|seaman|private)$/i;
 
@@ -40,9 +41,12 @@ let kept = null, keptAs = '';
 function speakers(file) {
   if (!kept) { try { kept = JSON.parse(fs.readFileSync(KEPT, 'utf8')); } catch { kept = {}; } keptAs = JSON.stringify(kept); }
   const now = fs.statSync(file), stamp = `${now.mtimeMs}:${now.size}`;
-  if (kept[file]?.stamp !== stamp) {
+  if (kept[file]?.stamp !== stamp || !('keys' in kept[file])) {
     const { front, blocks } = read(fs.readFileSync(file, 'utf8'), { path: file });
-    kept[file] = { stamp, authors: [].concat(front.authors || []), as: front.as || {}, labels: blocks.filter((b) => b.type === 'speech').map((b) => b.speaker || '') };
+    const day = front.posted instanceof Date ? front.posted.toISOString().slice(0, 10) : front.posted ? String(front.posted) : '';
+    kept[file] = { stamp, authors: [].concat(front.authors || []), as: front.as || {}, labels: blocks.filter((b) => b.type === 'speech').map((b) => b.speaker || ''),
+      keys: blocks.filter((b) => b.type === 'speech').map((b) => lineKey(Array.isArray(b.text) ? b.text.map((r) => r.t ?? r.text ?? '').join('') : String(b.text || ''))),
+      posted: day, thread: front.discord ? String(front.discord) : '', faces: (front.roster || []).filter((r) => r?.name && r?.face).map((r) => [r.name, r.face]) };
   }
   return kept[file];
 }
@@ -79,17 +83,29 @@ export function tally(root = HOME) {
 
   const dir = path.join(root, 'src/content/episodes');
   const people = {}, left = { labels: new Set(), lines: 0 };
+  // When each picture was last posted under: the latest line that shows it, by the day its episode was posted, then the
+  // episode's thread (Discord's ids run in the order they were made, which tells apart episodes posted the same day), then
+  // the line's place in it. The picture a line has is its episode's saved one (posted.json) or its own cast's, a copy of a
+  // listed picture counting for it (picture-twins.json). A character's pictures are listed by that, the latest first (Kirin, 9 December 2026: "Organize all pfps
+  // by most recent to least recent"); one no episode shows yet goes after them.
+  const told = json('posted.json') || {}, twin = json('picture-twins.json') || {}, last = {};
+  const saw = (name, face, when) => { face = twin[face] || face; if (face && when) { const m = (last[name] ||= {}); if (!m[face] || m[face] < when) m[face] = when; } };
   let files = 0;
   for (const s of fs.readdirSync(dir).sort()) {
     const d = path.join(dir, s);
     if (!fs.statSync(d).isDirectory()) continue;
     for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md')).sort()) {
-      const { authors, as, labels } = speakers(path.join(d, f));
+      const { authors, as, labels, keys, posted: day, thread, faces } = speakers(path.join(d, f));
+      const when = (i) => (day ? `${day}|${thread.padStart(20, '0')}|${String(i).padStart(6, '0')}` : '');
+      for (const [name, face] of faces) saw(name, face, when(labels.length));
+      const saved = told[thread] || {};
       files++;
       const id = `${s}/${f.replace(/\.md$/, '')}`;
-      for (const label of labels) {
+      for (const [i, label] of labels.entries()) {
         if (!label || (unnamed.has(label) && !as[label])) { left.labels.add(label); left.lines++; continue; }
         for (const name of as[label] ? [as[label]] : is[label] || [label]) {
+          const pin = saved[name];
+          if (pin) { const had = typeof pin === 'string' ? pin : pin.lines?.[keys[i]] || pin.most; for (const face of [].concat(had)) saw(name, face, when(i)); }
           const p = (people[name] ||= { name, lines: 0, eps: {}, nations: {}, said: new Set() });
           p.lines++; p.eps[id] = (p.eps[id] || 0) + 1;
           if (label !== name) p.said.add(label);
@@ -99,6 +115,7 @@ export function tally(root = HOME) {
     }
   }
   keep();
+  const latest = (name, list) => { const m = last[name] || {}; return [...new Set(list)].sort((a, b) => (m[b] || '').localeCompare(m[a] || '')); };
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
   const all = Object.values(people).sort((a, b) => b.lines - a.lines || a.name.localeCompare(b.name)).map((p) => {
     const also = [...new Set([...p.said, ...(known[p.name]?.also || [])])];
@@ -106,7 +123,7 @@ export function tally(root = HOME) {
       name: p.name, slug: slug(p.name), lines: p.lines, eps: p.eps, nation: top(p.nations)[0] || null, also, full: full(p.name),
       bracket: known[p.name]?.bracket || brackets[p.name] || p.name,
       article: articles[p.name] || also.map((a) => articles[a]).find(Boolean) || null,
-      portrait: pics[p.name]?.portrait || null, pictures: [...(pics[p.name]?.pictures || []), ...(pics[p.name]?.tupper || [])], face: pics[p.name]?.face || null,
+      portrait: pics[p.name]?.portrait || null, pictures: latest(p.name, [...(pics[p.name]?.pictures || []), ...(pics[p.name]?.tupper || [])]), face: pics[p.name]?.face || null,
       tier: known[p.name]?.tier || (p.lines > 150 ? 'major' : p.lines >= 50 ? 'supporting' : 'minor'),
     };
   });

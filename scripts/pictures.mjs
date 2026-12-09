@@ -6,6 +6,7 @@
  *   node scripts/pictures.mjs --talopedia                  the picture at the head of a character's Talopedia article
  *   node scripts/pictures.mjs --tuppers                    the pictures each character posted under in the stories channel
  *   node scripts/pictures.mjs --posted                     which of those each episode's lines were posted under
+ *   node scripts/pictures.mjs --twins                      which of the pictures episodes keep are copies of a listed one (--posted runs it too)
  *
  * A file is matched to a character by its name: "Suiren Makinami Portrait.jpg", "Suiren Makinami Headshot.jpg",
  * "[ESU] George Elwood.jpg", "GeorgeElwood_Coat.png", "Conway_Vest.png". A name ending in Portrait is the character's
@@ -57,6 +58,16 @@ import { lineKey } from '../src/lib/lines.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CAST = path.join(ROOT, 'public', 'cast'), RECORD = path.join(ROOT, 'src', 'data', 'pictures.json');
+// Pictures put in place of others, and ones kept for the stories but not offered (src/data/picture-swaps.json): { swap: { old:
+// new }, hide: [picture] }. Kirin replaced Akane's on 9 December 2026 ("New Akane profile pictures. Remap existing ones to these
+// ones"; "Exclude the glitchy one and the Harada picture from the pfp list then, but keep in stories"). A rebuild from Discord
+// keeps both: a swapped picture is never brought back, the lines it was posted on show its replacement, and a hidden one stays
+// on those lines and off the character's list.
+const SWAPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'picture-swaps.json'), 'utf8')); } catch { return { swap: {}, hide: [] }; } })();
+// Matched by the character and the picture's Discord hash, so a picture brought back as t-<hash> or was-<hash> is the same one.
+const byHash = (p) => (p || '').replace(/\/(?:t|was)-([0-9a-f]{10})\.webp$/, '/#$1');
+const SWAP = new Map(Object.entries(SWAPS.swap || {}).map(([old, to]) => [byHash(old), to])), HIDE = new Set((SWAPS.hide || []).map(byHash));
+const swapped = (p) => SWAP.get(byHash(p)) || p, offered = (p) => !SWAP.has(byHash(p)) && !HIDE.has(byHash(p));
 const TALOPEDIA = path.resolve(ROOT, '..', 'The Talopedia');
 // A portrait fills a plate three wide and four tall, so it is kept large enough to cover one whatever its own shape.
 const portray = async (from, dir) => {
@@ -121,8 +132,8 @@ function framed(seen) {
   return { left, top, width: side, height: side };
 }
 
-const folders = process.argv.slice(2).filter((a) => !a.startsWith('--')), articles = process.argv.includes('--talopedia'), tuppers = process.argv.includes('--tuppers'), posted = process.argv.includes('--posted');
-if (!folders.length && !articles && !tuppers && !posted) { console.error('Which folders?'); process.exit(1); }
+const folders = process.argv.slice(2).filter((a) => !a.startsWith('--')), articles = process.argv.includes('--talopedia'), tuppers = process.argv.includes('--tuppers'), posted = process.argv.includes('--posted'), twins = posted || process.argv.includes('--twins');
+if (!folders.length && !articles && !tuppers && !twins) { console.error('Which folders?'); process.exit(1); }
 const found = {}, left = [];
 for (const folder of folders) for (const file of fs.readdirSync(folder).sort()) {
   if (file.startsWith('.') || LEFT_OUT.has(file) || !/\.(jpe?g|png|webp)$/i.test(file)) continue;
@@ -228,6 +239,8 @@ if (tuppers) {
       await img.resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
       rec.tupper.push(`/cast/${id}/${as}`); made++;
     }
+    for (const p of rec.tupper.filter((x) => SWAP.has(byHash(x)))) fs.rmSync(path.join(ROOT, 'public', p), { force: true });
+    rec.tupper = rec.tupper.filter(offered);
     if (!rec.tupper.length) delete rec.tupper;
   }
   if (process.env.GAPS) console.log('how far each picture was from the nearest one already kept:', [0, 4, 10, 16, 20, 24, 30, 40, 60, 256].map((t, i, all) => i ? `${all[i - 1]}-${t}: ${gaps.filter((g) => g >= all[i - 1] && g < t).length}` : '').filter(Boolean).join('  '));
@@ -342,12 +355,15 @@ if (posted) {
   }
   for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (f.startsWith('was-') && !keep.has(path.join(dir, f))) fs.rmSync(path.join(dir, f)); }
   // What is recorded: the picture, or where it changes part way, the one most lines had and the lines that had another.
-  const where = (name, use) => at.get(`${name}\n${use.hash}`);
+  const where = (name, use) => swapped(at.get(`${name}\n${use.hash}`));
   const told = (name, pin) => {
     const most = where(name, pin.most), lines = Object.entries(pin.lines || {}).map(([key, u]) => [key, Array.isArray(u) ? u.map((x) => where(name, x)) : where(name, u)]).filter(([, f]) => (Array.isArray(f) ? f.some((x) => x !== most) : f !== most));
     return lines.length ? { most, lines: Object.fromEntries(lines) } : most;
   };
   const out = Object.fromEntries(Object.keys(pins).sort().filter((t) => Object.keys(pins[t]).length).map((t) => [t, Object.fromEntries(Object.keys(pins[t]).sort((a, b) => a.localeCompare(b)).map((name) => [name, told(name, pins[t][name])]))]));
+  // A character's pictures set by hand for one episode (picture-swaps.json "episodes": { thread: { name: picture, or { most,
+  // lines } } }) stand in for what the thread says, as where a picture spans arcs it is to be shown in only some of.
+  for (const [t, set] of Object.entries(SWAPS.episodes || {})) for (const [name, pin] of Object.entries(set)) if (out[t]?.[name]) out[t][name] = pin;
   const POSTED = path.join(ROOT, 'src', 'data', 'posted.json');
   fs.writeFileSync(`${POSTED}.tmp`, `${JSON.stringify(out, null, 1)}\n`);
   fs.renameSync(`${POSTED}.tmp`, POSTED);
@@ -377,6 +393,29 @@ if (posted) {
 
 // The Talopedia's pictures: the one at the head of the article, from its own files or from where the article keeps it.
 const failed = [];
+// A picture an episode keeps as a file of its own (a `was-`, or a tupper picture since swapped) that is a copy of one of the
+// character's listed pictures, by name: src/data/picture-twins.json, { kept: listed }. A character's pictures are listed
+// latest first (src/lib/characters.mjs), and a listed picture is as recent as its latest copy.
+if (twins) {
+  const told = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'posted.json'), 'utf8')), kept = {};
+  for (const set of Object.values(told)) for (const [name, pin] of Object.entries(set)) for (const f of typeof pin === 'string' ? [pin] : [pin.most, ...Object.values(pin.lines || {}).flat()]) (kept[name] ||= new Set()).add(f);
+  const out = {}, seen = {};
+  const at = async (p) => (seen[p] ||= await look(sharp(path.join(ROOT, 'public', p))));
+  for (const [name, files] of Object.entries(kept)) {
+    const listed = [...(record[name]?.pictures || []), ...(record[name]?.tupper || [])];
+    for (const f of files) {
+      if (listed.includes(f) || !fs.existsSync(path.join(ROOT, 'public', f))) continue;
+      let best = null;
+      for (const l of listed) { const d = apart(await at(l), await at(f)); if (d < SAME && (!best || d < best.d)) best = { l, d }; }
+      if (best) out[f] = best.l;
+    }
+  }
+  const TWINS = path.join(ROOT, 'src', 'data', 'picture-twins.json');
+  fs.writeFileSync(`${TWINS}.tmp`, `${JSON.stringify(Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]])), null, 1)}\n`);
+  fs.renameSync(`${TWINS}.tmp`, TWINS);
+  console.log(`${Object.keys(out).length} pictures kept by episodes are copies of a listed one`);
+}
+
 if (articles) for (const c of [...characters, ...minor]) {
   const mine = record[c.name] || {};
   if (!c.article || (mine.portrait && mine.from !== 'talopedia')) continue;
