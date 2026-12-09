@@ -5,8 +5,9 @@ import covers from '../data/covers.json';
 import groups from '../data/meeting-groups.json';
 import { url } from './base.mjs';
 import { span } from './dates.mjs';
+import { opening } from './opening.mjs';
 
-export { span };
+export { span, opening };
 export const years = (from, to) => (!from ? '' : from.slice(0, 4) === (to || from).slice(0, 4) ? from.slice(0, 4) : `${from.slice(0, 4)}–${to.slice(0, 4)}`);
 export const count = (n) => n.toLocaleString('en');
 // A still's three sizes as addresses, and the file it is (raw) as the records name it.
@@ -50,20 +51,6 @@ export function shelved({ series, orders }) {
     .sort((a, b) => (weight[b.nation] - weight[a.nation]) || String(a.nation).localeCompare(String(b.nation)) || (a.from || '9').localeCompare(b.from || '9'));
   return { shelf, all: [...shelf, ...rest] };
 }
-/** An episode's opening lines: its first paragraph of narration, cut at a sentence. */
-export function opening(body, most = 250) {
-  for (const block of (body || '').split(/\n\s*\n/)) {
-    const p = block.trim().replace(/\s+/g, ' ');
-    if (!p || /^(#|\*\*|!\[|>|<|-{3}|\[)/.test(p) || /^[^.!?]{1,48}: /.test(p)) continue;
-    const text = p.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
-    if (text.length < 60) continue;
-    if (text.length <= most) return text;
-    const cut = text.slice(0, most), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
-    return end > 90 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
-  }
-  return '';
-}
-
 let cache;
 /** Everything the pages draw from, built once: episodes in order, series with their figures, and the reading orders. */
 export async function catalog() {

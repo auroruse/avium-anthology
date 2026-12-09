@@ -2,7 +2,10 @@ name: Deploy
 on:
   push: { branches: [main] }
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+    inputs:
+      episode: { description: "Post one episode to Discord to see how the message looks (series/episode, e.g. e-s-u/s2e07)", required: false, default: "" }
+# actions: read lets the announce job find the last deploy that went through.
+permissions: { contents: read, pages: write, id-token: write, actions: read }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   build:
@@ -26,6 +29,29 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    outputs: { url: "${{ steps.deployment.outputs.page_url }}" }
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+  # Tells the Discord channel behind the DISCORD_WEBHOOK secret about each episode new since the last deploy that went
+  # through (scripts/announce.mjs). With no secret it posts nothing.
+  announce:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Tell Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          SITE: ${{ needs.deploy.outputs.url }}
+          EPISODE: ${{ inputs.episode }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$EPISODE" ]; then node scripts/announce.mjs "$SITE" --only "$EPISODE"; exit; fi
+          FROM=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --status success --limit 1 --json headSha -q '.[0].headSha // empty')
+          node scripts/announce.mjs "$SITE" --from "${FROM:-$BEFORE}"
