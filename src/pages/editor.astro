@@ -39,27 +39,30 @@ for (const e of [...all].sort((a, b) => (a.data.season ?? 1e6) - (b.data.season 
   if (own.length) (pics[e.data.series] ||= []).push({ at: e.data.episode != null ? `S${e.data.season}E${e.data.episode}` : '', title: e.data.title, pics: [...new Set(own)] });
 }
 // posted: the pictures each past episode was posted under, by its thread (scripts/pictures.mjs --posted).
+// The bar's buttons: what each does, its name, and its mark, drawn in the line of the tool row's.
+const BAR = [
+  ['desk', 'Desk', 'M3.5 4.5h7v7h-7zM13.5 4.5h7v7h-7zM3.5 14.5h7v5h-7zM13.5 14.5h7v5h-7z'],
+  ['import', 'Import', 'M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 16v4h16v-4'],
+  ['download', 'Export', 'M12 14.5v-11M7.5 8 12 3.5 16.5 8M4 16v4h16v-4'],
+  ['remove', 'Delete', 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'],
+  ['preview', 'Preview', 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'],
+];
 const data = { pics, episodes, series, nations: names, accounts, cast, labels, media, attendees, kinds, posted, tags: TAGS, dev: import.meta.env.DEV };
 ---
 <Base title="Editor" at="/editor/">
   <!-- With an episode open the bar is the reader's bar: where the caret is, and on the right what state the work is in and Save. -->
   <div class="ed-bar ed-ui" id="ed-bar" slot="bar" hidden>
-    <div class="drop-wrap desk-only">
-      <button type="button" class="tool" data-menu="file">File<span class="caret" aria-hidden="true"></span></button>
-      <div class="ed-menu" id="menu-file" hidden>
-        <button type="button" data-do="desk">Desk</button>
-        <button type="button" data-do="new">New Episode</button>
-        <button type="button" data-do="live">New Live Session</button>
-        <span class="menu-sep"></span>
-        <button type="button" data-do="import">Import</button>
-        <button type="button" data-do="download">Export</button>
-        <span class="menu-sep"></span>
-        <button type="button" data-do="drop-draft">Delete Draft</button>
-        <button type="button" data-do="delete" class="danger">Delete Episode</button>
-      </div>
-    </div>
     <button class="where" id="ed-where" type="button" aria-expanded="false" aria-controls="ed-scenes" aria-label="Scenes"></button>
     <span class="ed-state" id="ed-state" role="status"></span>
+    <!-- The episode's own buttons, each its mark and its name (the mark alone on a narrow screen): Desk, Import, Export,
+         Delete (the draft where there is one, else the episode), Preview, then Save. -->
+    <div class="ed-acts desk-only">
+      {BAR.map(([doing, label, d]) => (
+        <button type="button" class={`tool${doing === 'remove' ? ' danger' : ''}`} data-do={doing} title={label} aria-label={label} aria-pressed={doing === 'preview' ? 'false' : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg><span>{label}</span>
+        </button>
+      ))}
+    </div>
     <!-- A live session's own: Copy Link, Raise Hand, Leave Session and End Session, made by live.js. -->
     <div class="live-acts live-only" id="live-acts"></div>
     <button type="button" class="tool primary" id="save">Save</button>

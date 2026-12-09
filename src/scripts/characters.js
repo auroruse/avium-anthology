@@ -7,6 +7,7 @@
 // not to be sold or redistributed.
 import { gsap } from 'gsap';
 import { still } from './site.js';
+import { plain } from '../lib/plain.mjs';
 
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
 const count = (n) => n.toLocaleString('en');
@@ -70,9 +71,9 @@ function start() {
   // Search and order.
   const find = document.querySelector('#folk-find'), none = document.querySelector('#folk-none');
   const sift = () => {
-    const want = find.value.trim().toLowerCase();
+    const want = plain(find.value.trim());
     let shown = 0;
-    for (const li of cards) { li.hidden = !!want && !li.dataset.name.includes(want); if (!li.hidden) shown++; }
+    for (const li of cards) { li.hidden = !!want && !plain(li.dataset.name).includes(want); if (!li.hidden) shown++; }
     for (const r of roots) r.closest('.group').hidden = ![...r.children].some((li) => !li.hidden);
     none.hidden = shown > 0;
     place(); window.lenis?.resize();

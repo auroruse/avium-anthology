@@ -144,3 +144,19 @@ export function isSound(raw) {
   const stems = new Set(words.map((w) => w.toLowerCase().replace(/[^\p{L}]/gu, '')));
   return (stems.size === 1 && (words.length > 1 || /[!…]$|\.\.\.$/.test(t))) || (words.length <= 2 && /(\p{L})\1\1/u.test(t));
 }
+
+/**
+ * Where a link's words stand in a heading's place: the words as a whole part of it ("Shinkeisei" in "Shinkeisei Central
+ * Hospital, Shinkeisei" is the last part, not the start of the first), else where they first stand; -1 where they are not in it.
+ */
+export function spot(place, words) {
+  if (!words) return -1;
+  const low = place.toLowerCase(), w = words.toLowerCase();
+  let at = low.indexOf(w), first = at;
+  while (at >= 0) {
+    const before = low.slice(0, at), after = low.slice(at + w.length);
+    if ((!before || /,\s*$/.test(before)) && (!after || /^\s*,/.test(after))) return at;
+    at = low.indexOf(w, at + 1);
+  }
+  return first;
+}

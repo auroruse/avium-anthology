@@ -8,6 +8,7 @@ import { readHead } from '../../lib/heads.mjs';
 import { LIVE } from '../../lib/server.mjs';
 import { read, details, file as fileText } from '../../lib/script.mjs';
 import { lineKey } from '../../lib/lines.mjs';
+import { plain } from '../../lib/plain.mjs';
 import { scopeOf, mayEdit, mayAdd, maySet, slug, episodeSlug } from '../../lib/rules.mjs';
 import { session, standing, signIn } from '../account.js';
 import { SERVER } from '../../lib/server.mjs';
@@ -76,7 +77,7 @@ function keep() {
     if (!cur?.dirty) return;
     await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, session: cur.session,
       pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null });
-    state('Draft'); $('[data-do="drop-draft"]').disabled = false;
+    state('Draft'); removable();
     localStorage.setItem('aa:editor-last', cur.key);
   }, 900);
 }
@@ -451,7 +452,7 @@ function fill(front) {
 function state(text) { const s = $('#ed-state'); if (s) s.textContent = text; }
 let facts = 0;
 /** Something changed. What follows from the text is worked out a moment after the typing stops. */
-function changed(text = false) { if (!cur || document.documentElement.classList.contains('live-on')) return; cur.dirty = true; state('Unsaved'); clearTimeout(facts); if (text) facts = setTimeout(drawFacts, 300); else drawFacts(); keep(); }
+function changed(text = false) { if (!cur || document.documentElement.classList.contains('live-on')) return; cur.dirty = true; state('Unsaved'); removable(); clearTimeout(facts); if (text) facts = setTimeout(drawFacts, 300); else drawFacts(); keep(); }
 // The colour of the light at each hour, as the reader has it: the page takes the hour of the scene being written.
 const LIGHT = [[4, '#131a38'], [7, '#4d5f92'], [11, '#5c80b2'], [16, '#7f9fc8'], [19, '#5a69a8'], [22, '#3a3d7c'], [24, '#131a38']];
 /** The bar says where the caret is, and the page takes that scene's hour. */
@@ -566,8 +567,8 @@ function menus() {
     else if (b.dataset.do === 'new') leave().then((ok) => ok && fresh());
     else if (b.dataset.do === 'import') importFile();
     else if (b.dataset.do === 'download') download();
-    else if (b.dataset.do === 'delete') remove();
-    else if (b.dataset.do === 'drop-draft') dropDraft();
+    else if (b.dataset.do === 'remove') { if (cur?.dirty) dropDraft(); else remove(); }
+    else if (b.dataset.do === 'preview') preview(!document.documentElement.classList.contains('previewing'));
     else if (b.dataset.do === 'live') leave().then((ok) => ok && sessionSetup());
   });
   addEventListener('beforeunload', () => { if (cur?.dirty) leave(); });
@@ -586,7 +587,7 @@ function ledger(box, heading, rows) {
 /** Shows the desk in place of an episode. */
 async function desk() {
   cur = null;
-  document.documentElement.classList.remove('editing', 'live-setup');
+  document.documentElement.classList.remove('editing', 'live-setup', 'previewing');
   $('#ed-open').hidden = true; $('#ed-bar').hidden = true; $('#ed-rail').hidden = true;
   $('#ed-desk').hidden = false;
   $('#open-q').value = '';
@@ -622,10 +623,10 @@ async function liveNow(box) {
 }
 /** The episodes a person may open: the ones whose title or series holds what is typed. */
 function listOpen(q) {
-  const want = lower(q.trim());
+  const want = plain(q.trim());
   const mine = data.episodes.filter((e) => mayEdit(scope, e, seriesOf(e.series)));
   const name = (e) => seriesOf(e.series)?.name || e.series;
-  const rows = mine.filter((e) => !want || lower(e.title).includes(want) || lower(`${name(e)} ${code(e)}`).includes(want))
+  const rows = mine.filter((e) => !want || plain(e.title).includes(want) || plain(`${name(e)} ${code(e)}`).includes(want))
     .sort((a, b) => `${name(a)} ${code(a)}`.localeCompare(`${name(b)} ${code(b)}`, 'en', { numeric: true }) || a.title.localeCompare(b.title))
     .map((e) => ({ code: code(e), title: e.title, series: name(e), go: () => open(e.id) }));
   ledger($('#open-list'), '', rows);
@@ -639,6 +640,7 @@ async function leave() {
   return true;
 }
 function put({ was = null, front = {}, blocks = [], pictures = [], still = null, newSeries = '', key, dirty = false, dates = false, made = [], session: setup = false, live = null }) {
+  preview(false);
   for (const p of cur?.pictures?.values() || []) URL.revokeObjectURL(p.url);
   cur = { was, front, pictures: new Map(pictures.map((p) => [p.name, { blob: p.blob, type: p.type, url: URL.createObjectURL(p.blob) }])), still, newSeries, key: key || was || `new:${hex()}${hex()}`, dirty, banner: front.banner || null, dates, roster: [], made: [...made], session: setup, live };
   // The episode takes the desk's place, and the bar becomes its own.
@@ -653,7 +655,7 @@ function put({ was = null, front = {}, blocks = [], pictures = [], still = null,
   fill(front);
   drawCast();
   state(dirty ? 'Draft' : was ? 'Saved' : '');
-  $('[data-do="delete"]').disabled = !was; $('[data-do="drop-draft"]').disabled = !dirty;
+  removable();
   $('#save').textContent = setup ? 'Start Session' : data.dev && !SERVER ? 'Save' : 'Publish';
   localStorage.setItem('aa:editor-last', cur.key);
   scrollTo(0, 0);
@@ -735,16 +737,35 @@ async function save() {
     const entry = { id: out.id, title: front.title, series: front.series, season: front.season ?? null, episode: front.episode ?? null, authors: front.authors };
     data.episodes = [...data.episodes.filter((e) => e.id !== cur.was && e.id !== out.id), entry];
     if (cur.newSeries && !seriesOf(front.series)) data.series.push({ id: front.series, name: cur.newSeries.trim(), kind: 'side', owner: front.authors[0] || null });
-    const sel = page.view.state.selection.anchor;
+    const sel = page.view.state.selection.anchor, previewing = document.documentElement.classList.contains('previewing');
     // The characters that went with it are the site's now.
     if (born.length) { data.cast.push(...born); all = index(data.cast, data.labels); }
     put({ was: out.id, front: { ...body.front, banner: moved(body.front.banner), ...(body.front.roster ? { roster: body.front.roster.map((e) => (e.face ? { ...e, face: moved(e.face) } : e)) } : {}) }, blocks: body.blocks.map((b) => (b.type === 'picture' ? { ...b, src: moved(b.src) } : b)), dates: cur.dates, made: cur.made.filter((p) => !born.includes(p)) });
     try { page.view.dispatch(page.view.state.tr.setSelection(page.view.state.selection.constructor.near(page.view.state.doc.resolve(Math.min(sel, page.view.state.doc.content.size))))); } catch { /* the caret stays at the top */ }
     state(data.dev && !SERVER ? 'Saved' : 'Published');
+    if (previewing) preview(true);
     note(data.dev && !SERVER ? 'Saved' : 'Published');
   } catch (e) { state('Unsaved'); note(e.message, true); }
   sessionStorage.removeItem('aa:editor-saving');
   button.disabled = false;
+}
+/** Delete, on the bar, says what it will delete: the draft where there is one, else the episode; with neither it is off. */
+function removable() {
+  const b = $('#ed-bar [data-do="remove"]');
+  if (!b) return;
+  const what = cur?.dirty ? 'Delete Draft' : cur?.was ? 'Delete Episode' : 'Delete';
+  b.disabled = !cur?.dirty && !cur?.was; b.title = what; b.setAttribute('aria-label', what);
+}
+/** Preview: the page as a reader will have it, nothing on it to change, until Preview is pressed again or the episode is left. */
+function preview(on) {
+  document.documentElement.classList.toggle('previewing', on);
+  $('#ed-bar [data-do="preview"]')?.setAttribute('aria-pressed', String(on));
+  page?.preview(on);
+  // The opening cannot be changed in a preview; afterwards it is as it was (a live session's stays shut).
+  const form = $('#ed-form');
+  if (form && on && !('wasInert' in form.dataset)) { form.dataset.wasInert = String(form.inert); form.inert = true; }
+  if (form && !on && 'wasInert' in form.dataset) { form.inert = form.dataset.wasInert === 'true'; delete form.dataset.wasInert; }
+  if (on) scrollTo({ top: 0 });
 }
 async function remove() {
   if (!cur?.was) return;
