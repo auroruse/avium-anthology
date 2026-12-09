@@ -71,6 +71,7 @@ const ICON = {
   bin: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
   crown: 'M3 18h18M4 15 2.5 7l5.5 4L12 4l4 7 5.5-4L20 15z',
   bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
 };
 
 /** Joining a session as one of its writers. */
@@ -112,12 +113,50 @@ export async function join(id, { data, note, page, put, staged, show, cast, ask 
       fix.onclick = () => { fixing = b.n; page.load(b.blocks); page.focus(); drawTools(); $('#pm').scrollIntoView({ block: 'center' }); };
       drop.onclick = () => say({ t: 'drop', n: b.n });
       tools.append(fix, drop);
-      if (me.host) { const up = el('button', { type: 'button', textContent: 'Up' }), dn = el('button', { type: 'button', textContent: 'Down' }); const at = () => beats.findIndex((x) => x.n === b.n); up.onclick = () => say({ t: 'move', n: b.n, to: at() - 1 }); dn.onclick = () => say({ t: 'move', n: b.n, to: at() + 1 }); tools.append(up, dn); }
+      if (me.host) { const up = el('button', { type: 'button', textContent: 'Up' }), dn = el('button', { type: 'button', textContent: 'Down' }); const at = () => beats.findIndex((x) => x.n === b.n); up.onclick = () => say({ t: 'move', n: b.n, to: at() - 1 }); dn.onclick = () => say({ t: 'move', n: b.n, to: at() + 1 }); tools.append(up, dn, grip(b.n)); }
     }
     const sec = el('section', { className: `beat${fixing === b.n ? ' fixing' : ''}` }, el('p', { className: 'beat-by' }, el('span', { textContent: b.by }), tools), body);
     sec.dataset.n = b.n;
     return sec;
   }
+  /* The host moves a beat by dragging it by its grip, to the line drawn where it would land. */
+  const BEAT = 'application/x-avium-beat';
+  let dropAt = null;
+  function grip(n) {
+    const g = el('button', { type: 'button', className: 'beat-grip', title: 'Drag', draggable: true }, icon(ICON.grip));
+    g.setAttribute('aria-label', 'Drag');
+    g.ondragstart = (e) => {
+      const sec = g.closest('.beat');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData(BEAT, String(n));
+      e.dataTransfer.setDragImage(sec, e.clientX - sec.getBoundingClientRect().left, e.clientY - sec.getBoundingClientRect().top);
+      requestAnimationFrame(() => sec.classList.add('dragged'));
+    };
+    g.ondragend = () => { g.closest('.beat')?.classList.remove('dragged'); mark(null); };
+    return g;
+  }
+  /** Draws the line before the i-th beat (after the last when i is their count); null takes it away. */
+  function mark(i) {
+    dropAt = i;
+    const secs = [...beatsBox.querySelectorAll('.beat')];
+    secs.forEach((sec, k) => { sec.classList.toggle('drop-before', k === i); sec.classList.toggle('drop-after', i === secs.length && k === secs.length - 1); });
+  }
+  beatsBox.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer.types.includes(BEAT)) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    const secs = [...beatsBox.querySelectorAll('.beat')], i = secs.findIndex((sec) => { const r = sec.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
+    mark(i < 0 ? secs.length : i);
+  });
+  beatsBox.addEventListener('dragleave', (e) => { if (!beatsBox.contains(e.relatedTarget)) mark(null); });
+  beatsBox.addEventListener('drop', (e) => {
+    if (!e.dataTransfer.types.includes(BEAT)) return;
+    e.preventDefault();
+    const n = Number(e.dataTransfer.getData(BEAT)), from = beats.findIndex((x) => x.n === n), i = dropAt;
+    mark(null);
+    if (from < 0 || i == null) return;
+    const to = i > from ? i - 1 : i;
+    if (to !== from) say({ t: 'move', n, to });
+  });
   /** Who is typing now, this writer among them: said under what has been posted. */
   function drawTyping() {
     const who = here.filter((w) => w.writing).map((w) => w.login), was = $('.live-typing', beatsBox);

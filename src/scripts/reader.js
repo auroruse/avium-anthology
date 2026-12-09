@@ -110,10 +110,9 @@ function read() {
   ep.querySelectorAll('.text .cut').forEach((cut) => ScrollTrigger.create({ trigger: cut, start: 'top 70%', end: 'bottom 30%',
     onToggle: (t) => { if (t.isActive) shown = cut.dataset.color; else if (shown === cut.dataset.color) shown = null; colour(); } }));
 
-  // What has to fit: a speaker's name too long for the margin goes under a fade, and a sound stays on one line, as large as its room allows.
+  // What has to fit: a sound stays on one line, as large as its room allows.
   const sounds = [...ep.querySelectorAll('.text .sound')];
   const fit = () => {
-    ep.querySelectorAll('.text .who').forEach((w) => w.classList.toggle('long', w.scrollWidth > w.clientWidth + 1));
     sounds.forEach((el) => {
       el.style.whiteSpace = 'nowrap'; el.style.fontSize = '';
       const pad = parseFloat(getComputedStyle(el).paddingLeft) * 2, room = el.clientWidth - pad, need = el.scrollWidth - pad;
