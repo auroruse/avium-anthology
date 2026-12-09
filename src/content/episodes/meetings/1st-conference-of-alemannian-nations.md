@@ -8,7 +8,7 @@ set_from: "1930-02-15"
 set_to: "1930-02-15"
 tags: []
 banner: "/media/meetings/1st-conference-of-alemannian-nations/banner.webp"
-cast: ["Oskar Wagner", "Klaus II von Aken-Luzilbourg", "Leopold IV", "Akane Shikinami-Hoffmann", "Kriemhilt von Bismarck", "Alexander von Bismarck"]
+cast: ["Oskar Wagner", "Klaus II von Aken-Luzilbourg", "Leopold IV", "Akane Shikigami-Hoffmann", "Kriemhilt von Bismarck", "Alexander von Bismarck"]
 words: 3315
 discord: "1495452584994017350"
 ---
@@ -21,7 +21,7 @@ King of Ymiria **Klaus II von Aken-Luzilbourg**
 Vice Chief of the Supreme General Staff **Alexander von Bismarck**
 Chancellor of Nordmark **Oskar Wagner**
 Archduke of Arlbern **Leopold IV von Falkenried**
-Pentapartite Advisor of Arlbern **Akane Shikinami-Hoffmann**
+Pentapartite Advisor of Arlbern **Akane Shikigami-Hoffmann**
 Pentapartite Observer **Kriemhilt von Bismarck**
 
 The Palace's conference room, where hundreds of meetings have taken place over more than a thousand years, is neatly prepared for the upcoming conference as King Klaus sits with his advisor for today, the vice chief of the general staff, Alexander von Bismarck, while they chat about trivialities such as the current weather and the frequency of the absence of the king's brother and former king Frederick this year alone, while they wait for the other attendees to arrive as Klaus checks his wristwatch every two minutes.
@@ -50,7 +50,7 @@ He took his seat and gestured to Akane, who was already pulling out the chair be
 
 Leopold IV: Apologies for the delay.
 
-Akane Shikinami-Hoffmann: The Pentapartite observer needed additional time with her preparations, Your Grace. I take no responsibility.
+Akane Shikigami-Hoffmann: The Pentapartite observer needed additional time with her preparations, Your Grace. I take no responsibility.
 
 Behind her, the doors were still open.
 
@@ -64,7 +64,7 @@ Klaus greets everyone with a gentle nod and a smile, especially to Leopold.
 
 Klaus II von Aken-Luzilbourg: Welcome Mister Leopold, it's been a bit since we've last talked in person.
 
-Klaus II von Aken-Luzilbourg: And also to you Miss Shikinami-Hoffmann and Kriemhilt, welcome and I hope you've been enjoying your visit in my nations so far.
+Klaus II von Aken-Luzilbourg: And also to you Miss Shikigami-Hoffmann and Kriemhilt, welcome and I hope you've been enjoying your visit in my nations so far.
 
 Leopold inclined his head.
 
@@ -124,11 +124,11 @@ Leopold IV: My apologies, Chancellor. The comparison was meant in good humour, n
 
 Akane closed her notebook and addressed the table directly in High Alemannian.
 
-Akane Shikinami-Hoffmann: Thank you, Your Grace. I'd like to raise one structural consideration for the conference to address early, before the drafting stage. Arlbern is a signatory of the Mizuhara Pentapartite. The Pentapartite includes a mutual defense clause. If this Alemannian union also includes mutual defense, Arlbern will hold obligations under two separate frameworks simultaneously. In most scenarios, that's not a problem, but if a situation arises where one framework's obligations conflict with the other's – for instance, if a Pentapartite signatory enters a dispute with an Alemannian union member – Arlbern is legally bound in two directions at once.
+Akane Shikigami-Hoffmann: Thank you, Your Grace. I'd like to raise one structural consideration for the conference to address early, before the drafting stage. Arlbern is a signatory of the Mizuhara Pentapartite. The Pentapartite includes a mutual defense clause. If this Alemannian union also includes mutual defense, Arlbern will hold obligations under two separate frameworks simultaneously. In most scenarios, that's not a problem, but if a situation arises where one framework's obligations conflict with the other's – for instance, if a Pentapartite signatory enters a dispute with an Alemannian union member – Arlbern is legally bound in two directions at once.
 
 She looked at Klaus, then Wagner, then back to Klaus.
 
-Akane Shikinami-Hoffmann: The solution is straightforward. The mutual defense clause in the Alemannian agreement should include explicit language acknowledging pre-existing treaty obligations of member states. A compatibility provision, if you will. It protects Arlbern's position, it reassures the Pentapartite signatories that the new framework isn't displacing the old one, and it gives the union legal clarity from day one rather than discovering the ambiguity during a crisis.
+Akane Shikigami-Hoffmann: The solution is straightforward. The mutual defense clause in the Alemannian agreement should include explicit language acknowledging pre-existing treaty obligations of member states. A compatibility provision, if you will. It protects Arlbern's position, it reassures the Pentapartite signatories that the new framework isn't displacing the old one, and it gives the union legal clarity from day one rather than discovering the ambiguity during a crisis.
 
 Klaus II von Aken-Luzilbourg: That is a good idea as it'd make sure that things are made clear and not cause problems down the line, I agree to the proposal for the compatibility provision.
 
@@ -172,13 +172,13 @@ He turned serious.
 
 Leopold IV: Klaus is right that MAJESTY will escalate. Shivon and Turulia were proving grounds. The concern isn't where they've been, it's where they go next. Fräulein Hoffmann, the Pentapartite has been tracking this longer than any of us, yes?
 
-Akane Shikinami-Hoffmann: What His Grace described is the public picture. The Pentapartite investigation has indeed gone further. MAJESTY's operational lead is a woman named Cassandra Conway, who is still active, and its financial infrastructure previously ran through a shell company called Rosa Industries, which has since closed, but the funds were absorbed by a successor entity we haven't fully mapped yet. We have also confirmed that the assassination of General Gyula was a MAJESTY operation.
+Akane Shikigami-Hoffmann: What His Grace described is the public picture. The Pentapartite investigation has indeed gone further. MAJESTY's operational lead is a woman named Cassandra Conway, who is still active, and its financial infrastructure previously ran through a shell company called Rosa Industries, which has since closed, but the funds were absorbed by a successor entity we haven't fully mapped yet. We have also confirmed that the assassination of General Gyula was a MAJESTY operation.
 
-Akane Shikinami-Hoffmann: Losing Turulia costs Conway nothing operationally. Turulia has no strategic weight. It was a testing ground, and the proof of concept succeeded. What should concern this table is that MAJESTY has already operated against major powers. Conway herself, before she faked her death, was an agent of Elysia's Office of Naval Intelligence. In that capacity, she attempted to blackmail the Shogunate over classified archaeological findings in Hyperborea. One of the E.S.U.'s own agents, Emilie Langley, was assassinated on Nichirian soil by what we presume to be MAJESTY, a blatant violation of our sovereignty that the E.S.U. has yet to adequately account for. Frankly, Elysia is fortunate that Nichirin hasn't applied significantly more pressure on them to pursue Conway's network proactively, rather than treating MAJESTY as a public relations problem to be solved with radio broadcasts and blockades.
+Akane Shikigami-Hoffmann: Losing Turulia costs Conway nothing operationally. Turulia has no strategic weight. It was a testing ground, and the proof of concept succeeded. What should concern this table is that MAJESTY has already operated against major powers. Conway herself, before she faked her death, was an agent of Elysia's Office of Naval Intelligence. In that capacity, she attempted to blackmail the Shogunate over classified archaeological findings in Hyperborea. One of the E.S.U.'s own agents, Emilie Langley, was assassinated on Nichirian soil by what we presume to be MAJESTY, a blatant violation of our sovereignty that the E.S.U. has yet to adequately account for. Frankly, Elysia is fortunate that Nichirin hasn't applied significantly more pressure on them to pursue Conway's network proactively, rather than treating MAJESTY as a public relations problem to be solved with radio broadcasts and blockades.
 
 She paused and took a breath.
 
-Akane Shikinami-Hoffmann: The proposed Alemannian union should build intelligence-sharing provisions into its founding charter, including standardized threat classification, shared reporting channels, and a mutual obligation to disclose foreign intelligence activity on member soil. Don't leave this for the second conference three years from now when someone finds Rosa's successor operating out of a Nordmarker trading house.
+Akane Shikigami-Hoffmann: The proposed Alemannian union should build intelligence-sharing provisions into its founding charter, including standardized threat classification, shared reporting channels, and a mutual obligation to disclose foreign intelligence activity on member soil. Don't leave this for the second conference three years from now when someone finds Rosa's successor operating out of a Nordmarker trading house.
 
 Kriemhilt uncrossed her hands on the table and straightened a glove that didn't need straightening.
 
@@ -186,7 +186,7 @@ Kriemhilt von Bismarck: For the record, I would also like the charter to include
 
 Oskar Wagner: That is a good idea
 
-Klaus II von Aken-Luzilbourg: I do find the proposals Kriemhilt and miss Shikinami-Hoffmann did good and I agree to implement those measures for the founding charter.
+Klaus II von Aken-Luzilbourg: I do find the proposals Kriemhilt and miss Shikigami-Hoffmann did good and I agree to implement those measures for the founding charter.
 
 Klaus II von Aken-Luzilbourg: a quick response to threats whether they are in the mainland or in the colonies is important and needs to be dealt with quickly before things could escalate.
 
@@ -198,7 +198,7 @@ Leopold IV: I believe that Arlbern has accomplished what it came here to do. Are
 
 Klaus II von Aken-Luzilbourg: There is one more item I would like to propose, the establishment of ministries for the purpose of quickly and effectively coordinating alliance actions. The Location should be in a Central Alemannian city where I propose either Franmark, Erpesfurt or Nürbrecht.
 
-Akane Shikinami-Hoffmann: I would suggest Franmark. It has the largest financial infrastructure of the three, established rail connections to all three capitals, and existing diplomatic quarter with capacity for new offices. Erpesfurt is central geographically but lacks the institutional support, and Nürbrecht is too small to scale if the alliance grows.
+Akane Shikigami-Hoffmann: I would suggest Franmark. It has the largest financial infrastructure of the three, established rail connections to all three capitals, and existing diplomatic quarter with capacity for new offices. Erpesfurt is central geographically but lacks the institutional support, and Nürbrecht is too small to scale if the alliance grows.
 
 Klaus II von Aken-Luzilbourg: I agree with that, also Franmark has the official rank of Free City which means they have a certain degree of autonomy from the central Government.
 
@@ -248,7 +248,7 @@ Kriemhilt von Bismarck: Thursday. Don't overcook the Rinderroulade this time.
 
 She turned and walked to the door. Akane, already waiting, caught the look on Kriemhilt's face as she passed. The briefest unguarded thing, gone before it reached the corridor.
 
-Akane Shikinami-Hoffmann: Thank you for your hospitality, Your Majesty and Herr von Bismarck.
+Akane Shikigami-Hoffmann: Thank you for your hospitality, Your Majesty and Herr von Bismarck.
 
 Akane followed Kriemhilt out.
 

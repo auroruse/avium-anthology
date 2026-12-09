@@ -26,7 +26,7 @@
         { "name": "Mayu Kitta (dead on paper since 1926; 'High Commandant Shuten')", "with": "clarity", "how": "mentioned" },
         { "name": "Dr Rin Shiragiku (the middle pillar)", "with": "beyond-the-northern-wall", "how": "mentioned" },
         { "name": "The Shivonite war and the death of their head of state (Dec 1932)", "with": "god-and-shivon", "how": "mentioned" },
-        { "name": "Werner ('Werner would be so proud'; Akane: 'Don't put him in this room')", "with": "akane-shikinami-hoffmann", "how": "mentioned" }
+        { "name": "Werner ('Werner would be so proud'; Akane: 'Don't put him in this room')", "with": "akane-shikigami-hoffmann", "how": "mentioned" }
       ],
       "stands_alone": false,
       "tier": "required",
@@ -60,11 +60,11 @@
         { "what": "Makinami's fifty minutes in the SEELE yard on Sunday, her list of twenty-one names, and her saying that nothing stood between her and Takahashi", "from": "nichirin/s4e07-untouchable", "hard": true, "where": "'For the second time in the past week, the barrier went up'; 'She had come here to shoot him'" },
         { "what": "Yachimata shot Shinazugawa; Takahashi told the cabinet 'I do not count people, Minister. Hideaki did' and has not slept since 7 February; his cracked cane", "from": "nichirin/s4e05-requiem-for-a-dream", "hard": true, "where": "The stair scene; the quoted cabinet line; 'I already know what you did on the seventh'" },
         { "what": "Kitta's arrest at Kelipah and the shooting of Sergeant Tsuchiya, Kyouko's arrest, and Kamiya's statute hunt", "from": "nichirin/s4e08-zei", "hard": true, "where": "The Voice's list: Shuten at Karihira, the constable who saw four faces, Amemiya, and the pension sheet 'Sgt. Tsuchiya, Karihira'" },
-        { "what": "Makinami's Voronovkin impression (a deep-voiced Akane-series character) and her having been a Marshal-Admiral for eighteen years", "from": "akane-shikinami-hoffmann", "hard": false, "where": "'She has done the deep-voiced Voronovkin at three separate dinners'" }
+        { "what": "Makinami's Voronovkin impression (a deep-voiced Akane-series character) and her having been a Marshal-Admiral for eighteen years", "from": "akane-shikigami-hoffmann", "hard": false, "where": "'She has done the deep-voiced Voronovkin at three separate dinners'" }
       ],
       "gives_away": [],
       "shares": [
-        { "name": "Semen Voronovkin (impersonated by Makinami)", "with": "akane-shikinami-hoffmann", "how": "mentioned" },
+        { "name": "Semen Voronovkin (impersonated by Makinami)", "with": "akane-shikigami-hoffmann", "how": "mentioned" },
         { "name": "Mayu Kitta (as 'Shuten' in custody at Karihira)", "with": "clarity", "how": "mentioned" }
       ],
       "stands_alone": false,

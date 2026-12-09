@@ -8,7 +8,7 @@ set_from: "1930-07-29"
 set_to: "1930-07-29"
 tags: []
 banner: "/media/meetings/kakugi-iii/banner.webp"
-cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Izumi Shizuhata", "Munehiro Ogasawara", "Nariyoshi Miyagi", "Toranosuke Saionji", "Suiren Makinami", "Kriemhilt von Bismarck", "Akane Shikinami-Hoffmann", "Kurara Tendo"]
+cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Izumi Shizuhata", "Munehiro Ogasawara", "Nariyoshi Miyagi", "Toranosuke Saionji", "Suiren Makinami", "Kriemhilt von Bismarck", "Akane Shikigami-Hoffmann", "Kurara Tendo"]
 words: 2256
 discord: "1501506864733753364"
 ---
@@ -19,7 +19,7 @@ __Attendees__
 
 Shogun **Masashi Miyamoto**
 Marshal-Admiral **Suiren Makinami**
-Chief Liaison Officer **Akane Shikinami-Hoffmann**
+Chief Liaison Officer **Akane Shikigami-Hoffmann**
 Minister of Foreign Affairs **Nariyoshi Miyagi**
 Minister of Defense **Toranosuke Saionji**
 Minister of Justice **Kenzō Kamiya**
@@ -163,7 +163,7 @@ Kriemhilt von Bismarck: The question for this table is whether a reunified Alema
 
 Akane spoke for the first time.
 
-Akane Shikinami-Hoffmann: We're already inside the Bund's first major international undertaking. The Hyperborea expedition includes an Alemannian contingent through the Akenauer Bund framework. Altheim, von Königsbrück, and Lützelburg are Bund representatives operating alongside our personnel. The relationship is already operational. The question is whether we formalize it at the diplomatic level.
+Akane Shikigami-Hoffmann: We're already inside the Bund's first major international undertaking. The Hyperborea expedition includes an Alemannian contingent through the Akenauer Bund framework. Altheim, von Königsbrück, and Lützelburg are Bund representatives operating alongside our personnel. The relationship is already operational. The question is whether we formalize it at the diplomatic level.
 
 Nariyoshi Miyagi: Akane-san correct. Relationship already exist. Formalizing just... putting frame on picture already on wall.
 
@@ -237,11 +237,11 @@ Kamiya stood at his chair for a moment, looking at Toda's seat, at the coffee st
 
 Akane waited until the room emptied, then approached Masashi at the head of the table.
 
-Akane Shikinami-Hoffmann: The SEELE meeting this morning.
+Akane Shikigami-Hoffmann: The SEELE meeting this morning.
 
 Masashi Miyamoto: Yes.
 
-Akane Shikinami-Hoffmann: Anything I need to know that you couldn't say in here?
+Akane Shikigami-Hoffmann: Anything I need to know that you couldn't say in here?
 
 Masashi Miyamoto: Walk with me.
 

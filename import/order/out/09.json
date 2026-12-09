@@ -48,7 +48,7 @@
       "about": "10 Dec 1929, Shinkeisei: an agent called Burgundy murders Kaji Yanagawa, a Nichirian radio engineer, and stages it as a sex-game killing, using a blue book stamped with an eye and 'WRITTEN BY DAEDALUS'. On 13 Dec Archer Maine reports the kill to a hooded council in Nexus, who rebuke him for sacrificing a core member to protect a family member.",
       "needs": [
         { "what": "Kaji Yanagawa, the man seen with Blue Moon in Genkai, who was an agent of the same organisation", "from": "blue-moon", "hard": true, "where": "Burgundy: 'the guy that you saw in Genkai with Blue Moon was probably Nichirian intelligence'; the whole murder" },
-        { "what": "Who 'Shikinami-Hoffmann and the Admiral' are (Akane and Suiren) and why they are under watch in Shiomachi", "from": "akane-shikinami-hoffmann", "hard": false, "where": "'watch over Shikinami-Hoffmann and the Admiral'; the 'People of Interest'. Suiren and Akane's later standing is in the nichirin series" },
+        { "what": "Who 'Shikigami-Hoffmann and the Admiral' are (Akane and Suiren) and why they are under watch in Shiomachi", "from": "akane-shikigami-hoffmann", "hard": false, "where": "'watch over Shikigami-Hoffmann and the Admiral'; the 'People of Interest'. Suiren and Akane's later standing is in the nichirin series" },
         { "what": "MAJESTY's Genosa operations, which Archer expects to draw attention away from Daedalus", "from": "majesty", "hard": false, "where": "Archer: 'With MAJESTY's operations in Genosa bringing further attention in their direction'" }
       ],
       "gives_away": [
@@ -58,7 +58,7 @@
       "shares": [
         { "name": "Kaji Yanagawa", "with": "blue-moon", "how": "central" },
         { "name": "Archer Maine, Daedalus", "with": "archer-maine", "how": "central" },
-        { "name": "Akane Shikinami-Hoffmann and Suiren Makinami (under surveillance, Shiomachi)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Akane Shikigami-Hoffmann and Suiren Makinami (under surveillance, Shiomachi)", "with": "nichirin", "how": "mentioned" },
         { "name": "MAJESTY and its Genosa operations", "with": "majesty", "how": "mentioned" }
       ],
       "stands_alone": false,
@@ -148,7 +148,7 @@
       "about": "12-13 Dec 1924, Nexus: Conway, an ONI agent, delivers a report to General Malloran, who sees through her blushing and invites her to dinner. They spend the night together, Malloran takes off Conway's sunglasses, and in the morning Malloran calls her Cassie.",
       "needs": [
         { "what": "That Conway is the same woman who later becomes the MAJESTY Director, and that Malloran later hangs up on her", "from": "e-s-u/s1e04-heaven-knows-im-miserable-now", "hard": false, "where": "the entire romance; e04 (set 1929, posted earlier) is the aftermath" },
-        { "what": "Yuriko Okamura's capture and execution in Nichirin, and Rudanian White Army soldiers in Sangai", "from": "unknown", "hard": false, "where": "Conway's report: 'the situation regarding Yuriko Okamura and her execution from Nichirin'; likely a Nichirin or Akane Shikinami-Hoffmann story (my guess)" },
+        { "what": "Yuriko Okamura's capture and execution in Nichirin, and Rudanian White Army soldiers in Sangai", "from": "unknown", "hard": false, "where": "Conway's report: 'the situation regarding Yuriko Okamura and her execution from Nichirin'; likely a Nichirin or Akane Shikigami-Hoffmann story (my guess)" },
         { "what": "Who Kurotowa and Langley are (ONI agents)", "from": "e-s-u-one-offs/goro-kurotowa-the-real-folk-blues", "hard": false, "where": "'always been that blonde woman or the guy that reeks of cigarette smoke'" }
       ],
       "gives_away": [

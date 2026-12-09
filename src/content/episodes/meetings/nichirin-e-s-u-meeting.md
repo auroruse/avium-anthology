@@ -7,7 +7,7 @@ ic_dates: ["1926-03-20"]
 set_from: "1926-03-20"
 set_to: "1926-03-20"
 tags: []
-cast: ["Nariyoshi Miyagi", "Elias Gray", "Tetsuya Yasuda", "Akane Shikinami-Hoffmann", "Kōzō Arasaka", "Suiren Makinami"]
+cast: ["Nariyoshi Miyagi", "Elias Gray", "Tetsuya Yasuda", "Akane Shikigami-Hoffmann", "Kōzō Arasaka", "Suiren Makinami"]
 words: 2869
 discord: "1431670612467908689"
 ---
@@ -16,7 +16,7 @@ discord: "1431670612467908689"
 Palace of the Sei'i Tai Shōgun, Shinkeisei, Nichirin
 
 **Delegations**
-Nichirin (Miyagi, Shikinami, Yasuda, Arasaka, Makinami (observing))
+Nichirin (Miyagi, Shikigami, Yasuda, Arasaka, Makinami (observing))
 E.S.U. (Gray)
 
 Nariyoshi Miyagi: Ah, Elysians! Welcome, welcome to Nichirin! Please, please, sit, sit!
@@ -39,15 +39,15 @@ Elias Gray: "Straight to business, a welcome change frankly..."
 
 Elias Gray: Secondly, comes the more complicated matter. Are you planning on utilizing the local population for your workforce, and how much manpower are you planning on bringing along from Nichirin?
 
-Nariyoshi Miyagi: Ah, yes, yes! Shikinami-chan, the maps please!
+Nariyoshi Miyagi: Ah, yes, yes! Shikigami-chan, the maps please!
 
-Akane Shikinami-Hoffmann: Based on your requirements: Foundry for heavy machinery, Aquila for precision instruments, New Sheth for chemicals. Oh, and we were hoping that you'd allow the Imperial Bank to open a branch in Nexus. There'll be a correspondent relationship with your state bank, as we discussed.
+Akane Shikigami-Hoffmann: Based on your requirements: Foundry for heavy machinery, Aquila for precision instruments, New Sheth for chemicals. Oh, and we were hoping that you'd allow the Imperial Bank to open a branch in Nexus. There'll be a correspondent relationship with your state bank, as we discussed.
 
-Kōzō Arasaka: And a metallurgy plant in Pulzind, Ms. Shikinami.
+Kōzō Arasaka: And a metallurgy plant in Pulzind, Ms. Shikigami.
 
-Akane Shikinami-Hoffmann: I was getting to that, Arasaka-san. Maybe let me finish before interrupting?
+Akane Shikigami-Hoffmann: I was getting to that, Arasaka-san. Maybe let me finish before interrupting?
 
-Akane Shikinami-Hoffmann: *(turning back to the Elysians with barely concealed irritation)* Yes, and metallurgy in Pulzind. Four facilities total across your northeastern industrial corridor.
+Akane Shikigami-Hoffmann: *(turning back to the Elysians with barely concealed irritation)* Yes, and metallurgy in Pulzind. Four facilities total across your northeastern industrial corridor.
 
 Tetsuya Yasuda: Foundry... acceptable. The Tsukumo facilities in Foundry and New Sheth will require approximately 50,000 square meters. Direct rail to the port, access to at least 5,000 potential workers. More importantly, we require assurances regarding labor relations. The Tsukumo Group operates on principles of hierarchical efficiency. We will train your workers, but we expect discipline in the workforce.
 
@@ -55,7 +55,7 @@ Tetsuya Yasuda: Foundry... acceptable. The Tsukumo facilities in Foundry and New
 
 Elias Gray: Yes, the workforce. I was just about to return to that topic...
 
-Kōzō Arasaka: What Yasuda-san means is that we need clarity on how labor disputes would be handled under your system. We understand your economy operates differently than ours. Shikinami-san, what will the precision instruments facility require?
+Kōzō Arasaka: What Yasuda-san means is that we need clarity on how labor disputes would be handled under your system. We understand your economy operates differently than ours. Shikigami-san, what will the precision instruments facility require?
 
 Suiren Makinami: Same requirements as the Tsukumo facilities, I assume. Don't forget about the Imperial Bank.
 
@@ -121,7 +121,7 @@ Nariyoshi Miyagi: Ah! Mr. Gray-san! Your eye, you are bleeding!
 
 Elias Gray: Not to worry honorable gentlemen, this is a normal occurence when one has a damaged tear duct, like I do.
 
-Akane Shikinami-Hoffmann: Would you like us to call for a recess, Mr. Gray? We can reconvene in a few minutes if you need a moment.
+Akane Shikigami-Hoffmann: Would you like us to call for a recess, Mr. Gray? We can reconvene in a few minutes if you need a moment.
 
 Elias Gray: No no, this is as common to me as a nosebleed in a dry room. Acts as a reminder for what it is that I'm fighting for too... We can continue.
 
@@ -167,10 +167,10 @@ Elias Gray: "As for our military, we've been preparing for a scenario such as th
 
 Suiren Makinami: Well, nothing says 'secure investment' quite like a country full of people who've already killed for their homes once. Besides, if things go sideways, at least we'll know exactly what kind of desperation we're working with.
 
-Akane Shikinami-Hoffmann: Then we have agreement on all major terms, yes? I'll prepare the contract documentation with the aforementioned provisions.
+Akane Shikigami-Hoffmann: Then we have agreement on all major terms, yes? I'll prepare the contract documentation with the aforementioned provisions.
 
 Elias Gray: I believe so. Let's hope that agreements like this can foster further unity between the ESU and foreign states such as Nichirin!
 
-Akane Shikinami-Hoffmann: I'll have the contracts ready within three business days and we'll coordinate with your appropriate ministry for the formal signing. Thank you for your time, Mr. Gray. This has been... productive.
+Akane Shikigami-Hoffmann: I'll have the contracts ready within three business days and we'll coordinate with your appropriate ministry for the formal signing. Thank you for your time, Mr. Gray. This has been... productive.
 
 Elias Gray: I thank you for your time too. And even more so I thank your willingness to overlook the ideology of our government. I know there's some within your ranks that don't look too kindly on the more... left-leaning governments of the world, shall we say.

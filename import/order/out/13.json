@@ -90,7 +90,7 @@
       "needs": [
         { "what": "The Nichirian expedition to the Hyperborean temple and the E.S.U. team that shadowed it four months earlier, including the cave scene Akane references", "from": "beyond-the-northern-wall", "hard": true, "where": "'what happened up north 4 months ago'; 'you looked livid too, back in that cave'" },
         { "what": "The first Hyperborea Talks meeting where Tachibana (Kanade) met the E.S.U. delegation and Conway", "from": "The Hyperborea Talks I", "hard": true, "where": "'You've already had your meeting with Tachibana-san... Tachibana pissed off Conway'" },
-        { "what": "Who Akane, Makinami and Masashi are, and that Akane runs Nichirian intelligence with Makinami as her guard", "from": "akane-shikinami-hoffmann", "hard": false, "where": "Akane's disguise and 'old man Miyagi reports to me'" }
+        { "what": "Who Akane, Makinami and Masashi are, and that Akane runs Nichirian intelligence with Makinami as her guard", "from": "akane-shikigami-hoffmann", "hard": false, "where": "Akane's disguise and 'old man Miyagi reports to me'" }
       ],
       "gives_away": [
         { "what": "Langley, the E.S.U. agent from the Hyperborea mission, is assassinated in the Nichirian capital.", "of": "beyond-the-northern-wall" },
@@ -99,7 +99,7 @@
       "shares": [
         { "name": "Conway and MAJESTY's interest in the altar", "with": "majesty", "how": "mentioned" },
         { "name": "Langley and Elwood (head of MIS)", "with": "george-elwood", "how": "mentioned" },
-        { "name": "Akane Shikinami-Hoffmann, Suiren Makinami, Kanade Tachibana", "with": "nichirin", "how": "appears" },
+        { "name": "Akane Shikigami-Hoffmann, Suiren Makinami, Kanade Tachibana", "with": "nichirin", "how": "appears" },
         { "name": "Hyperborean temple and the Hyperborea Talks", "with": "beyond-the-northern-wall", "how": "central" }
       ],
       "stands_alone": false,

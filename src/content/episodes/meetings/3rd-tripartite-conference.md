@@ -7,7 +7,7 @@ ic_dates: ["1926-05-17"]
 set_from: "1926-05-17"
 set_to: "1926-05-17"
 tags: []
-cast: ["Suiren Makinami", "Leon von Bach", "Akane Shikinami-Hoffmann", "Heinrich von Zeite"]
+cast: ["Suiren Makinami", "Leon von Bach", "Akane Shikigami-Hoffmann", "Heinrich von Zeite"]
 words: 2166
 discord: "1431392299568463902"
 ---
@@ -18,7 +18,7 @@ Masashi Miyamoto's meeting room, Shogun's Palace, Shinkeisei
 
 **Delegations:**
 
-Nichirin (Miyamoto, Makinami, Kitta, Shikinami-Hoffmann)
+Nichirin (Miyamoto, Makinami, Kitta, Shikigami-Hoffmann)
 Arlbern (von Bach)
 Ponurvia (von Zeite)
 Arverne
@@ -37,11 +37,11 @@ Leon von Bach: We have indeed a lot to talk about in this Conference how things 
 
 Leon von Bach: And I indeed would like some Coffee.
 
-Akane Shikinami-Hoffmann walks over with a welcoming smile.
+Akane Shikigami-Hoffmann walks over with a welcoming smile.
 
-Akane Shikinami-Hoffmann: Herr Minister, allow me.
+Akane Shikigami-Hoffmann: Herr Minister, allow me.
 
-Akane Shikinami-Hoffmann: *(pouring coffee)* Wenn Sie während der Konferenz noch etwas brauchen, zögern Sie bitte nicht zu fragen.
+Akane Shikigami-Hoffmann: *(pouring coffee)* Wenn Sie während der Konferenz noch etwas brauchen, zögern Sie bitte nicht zu fragen.
 
 Leon von Back gives a nod of thanks.
 
@@ -49,9 +49,9 @@ Leon von Bach: Vielen Dank die Dame, ich werde es mir merken.
 
 Heinrich von Zeite: Thank you for inviting us to the conference. We hope to come to an agreement regarding our stances on the political situations across the world as a whole. And thank you for the offer for beverages.  We would like a cup of tea. Thank you very much.
 
-Akane Shikinami-Hoffmann: Of course, Minister von Zeite.
+Akane Shikigami-Hoffmann: Of course, Minister von Zeite.
 
-Akane Shikinami-Hoffmann: *(preparing tea)* We have several varieties available, but this one is particularly fine. Bitte sehr.
+Akane Shikigami-Hoffmann: *(preparing tea)* We have several varieties available, but this one is particularly fine. Bitte sehr.
 
 Suiren Makinami: *(puts hands together)* Wonderful! Now that everyone's properly caffeinated, let's dive in, shall we? We have the Shivon matter from Guandong on the table, and I suspect there are other pressing issues you've all brought with you as well.
 
@@ -142,11 +142,11 @@ Suiren Makinami: Excellent! I was hoping you'd both see it that way.
 
 Suiren Makinami: *(standing up)* Well then, gentlemen, I'd say this has been a remarkably productive conference. Safe travels back to Arlbern and Ponurvia. We look forward to our continued partnership.
 
-Akane Shikinami-Hoffmann: Gentlemen, your transportation has been arranged and will be ready within the hour. General Kitta has also prepared documents summarizing today's discussions for your review on the journey home.
+Akane Shikigami-Hoffmann: Gentlemen, your transportation has been arranged and will be ready within the hour. General Kitta has also prepared documents summarizing today's discussions for your review on the journey home.
 
-Akane Shikinami-Hoffmann: *(bows slightly)* Herr Minister von Bach, Herr Minister von Zeite, es war uns eine Ehre. The logistics are perfect, naturally; I made sure of it myself. If you need anything else, contact me and I'll handle it immediately.
+Akane Shikigami-Hoffmann: *(bows slightly)* Herr Minister von Bach, Herr Minister von Zeite, es war uns eine Ehre. The logistics are perfect, naturally; I made sure of it myself. If you need anything else, contact me and I'll handle it immediately.
 
-Akane Shikinami-Hoffmann: *(crosses her arms and smirks)* Safe travels. And do try to keep up at the next conference. We'll be moving even faster once Arverne joins.
+Akane Shikigami-Hoffmann: *(crosses her arms and smirks)* Safe travels. And do try to keep up at the next conference. We'll be moving even faster once Arverne joins.
 
 Leon von Bach: It was an honor for me as well. We will look forward to the next conference and until then I wish you best of luck with everything.
 

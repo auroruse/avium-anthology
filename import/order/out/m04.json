@@ -265,7 +265,7 @@
       "about": "King Klaus II of Ymiria hosts Arlbern's Archduke Leopold IV and Nordmark's Chancellor Wagner in Akenau. They agree in principle an economic and political union with a mutual defense clause that acknowledges existing treaties (Akane's compatibility provision), intelligence-sharing against MAJESTY, ministries in Franmark and a name from Kriemhilt, the Akenauer Bund.",
       "date_note": "The header gives 15 February 1930, the day after Beautiful World, as in the list.",
       "needs": [
-        { "what": "Akane Shikinami-Hoffmann and Kriemhilt von Bismarck", "from": "nichirin/s2e12-escape-to-the-beginning", "hard": false, "where": "their banter, 'Fräulein Hoffmann', the High Alemannian" },
+        { "what": "Akane Shikigami-Hoffmann and Kriemhilt von Bismarck", "from": "nichirin/s2e12-escape-to-the-beginning", "hard": false, "where": "their banter, 'Fräulein Hoffmann', the High Alemannian" },
         { "what": "The Mizuhara Pentapartite and its mutual defense clause", "from": "meetings/mizuhara-conference-24-june-1920", "hard": false, "where": "'Arlbern is a signatory of the Mizuhara Pentapartite'" },
         { "what": "Sidanya's canal incursion into Arvernois land and the Pentapartite inquiry", "from": "meetings/kakugi-i", "hard": false, "where": "'attempted construction of a canal in sovereign Arvernois territory'" }
       ],

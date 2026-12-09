@@ -142,7 +142,7 @@
     },
     {
       "id": "in-my-beginning-is-my-end/s1e01-east-coker",
-      "about": "8-9 May 1928: Akane Shikinami-Hoffmann comes home to find moving crates and discovers Admiral Suiren Makinami has taken the flat next door. They talk at the door and share an umbrella the next morning, unsure whether this will be 'good weird or bad weird'.",
+      "about": "8-9 May 1928: Akane Shikigami-Hoffmann comes home to find moving crates and discovers Admiral Suiren Makinami has taken the flat next door. They talk at the door and share an umbrella the next morning, unsure whether this will be 'good weird or bad weird'.",
       "needs": [
         {
           "what": "Who Akane (chief liaison officer at the Ministry of Foreign Affairs) and Admiral Makinami are and the friction and closeness between them",
@@ -165,7 +165,7 @@
           "how": "central"
         },
         {
-          "name": "Akane Shikinami-Hoffmann",
+          "name": "Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         },
@@ -193,7 +193,7 @@
       "gives_away": [],
       "shares": [
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         },
@@ -238,7 +238,7 @@
           "how": "appears"
         },
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         },
@@ -262,8 +262,8 @@
       "about": "20-21 May 1928: Makinami finds Akane crying over a letter from her Arlbernian grandmother reporting that her grandfather Otto died; Akane tells her about her mother's laudanum, her mother's suicide at a field hospital and her father's war, and falls asleep on Makinami, who is later carried home by Akane.",
       "needs": [
         {
-          "what": "Akane's childhood: Arlbernian father who went to war, Nichirian mother who took laudanum and hanged herself at a field hospital, grandparents Otto and a grandmother in Arlbern; the Akane Shikinami-Hoffmann backstory series (marked Outdated in the main line) covers this",
-          "from": "akane-shikinami-hoffmann",
+          "what": "Akane's childhood: Arlbernian father who went to war, Nichirian mother who took laudanum and hanged herself at a field hospital, grandparents Otto and a grandmother in Arlbern; the Akane Shikigami-Hoffmann backstory series (marked Outdated in the main line) covers this",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "The photograph scene and 'Before she hanged herself at a fucking field hospital'"
         },
@@ -278,11 +278,11 @@
       "shares": [
         {
           "name": "Akane's parents and grandparents (Otto Hoffmann)",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "central"
         },
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         }
@@ -305,7 +305,7 @@
       "gives_away": [],
       "shares": [
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         }
@@ -326,7 +326,7 @@
         },
         {
           "what": "General Semen Voronovkin and the White Army remnants in Satsuno; the Akane backstory series lists him in its cast",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "Makinami's orders for the Satsuno inspection"
         },
@@ -340,13 +340,13 @@
       "gives_away": [],
       "shares": [
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann (the relationship begins)",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann (the relationship begins)",
           "with": "nichirin",
           "how": "central"
         },
         {
           "name": "General Semen Voronovkin and the White Army remnants in Satsuno",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "mentioned"
         },
         {
@@ -557,7 +557,7 @@
     },
     {
       "id": "majesty/s1e04-friends-of-mine",
-      "about": "5 November 1929: Disguised as a man, Conway meets a scarred golfer, the Handler, in Elvester, who says he caused the April 2nd bombings and wants 200 trained fighters for a revolt on the Golden Coast. She agrees at 67,500 dollars per lost operative, and asks for help erasing MAJESTY's Rosa Industries trail in the Genosa war and for notice if Makinami, Akane Shikinami-Hoffmann or Kanade Tachibana appears in Elvester or Pentapartite territory, to be taken alive.",
+      "about": "5 November 1929: Disguised as a man, Conway meets a scarred golfer, the Handler, in Elvester, who says he caused the April 2nd bombings and wants 200 trained fighters for a revolt on the Golden Coast. She agrees at 67,500 dollars per lost operative, and asks for help erasing MAJESTY's Rosa Industries trail in the Genosa war and for notice if Makinami, Akane Shikigami-Hoffmann or Kanade Tachibana appears in Elvester or Pentapartite territory, to be taken alive.",
       "needs": [
         {
           "what": "Who the Handler is and the April 2nd bombings; probably 1812 HRS (set 2 April 1929, Rudania) and E.S.U. s1e04 (set 2 April 1929)",
@@ -596,7 +596,7 @@
           "how": "mentioned"
         },
         {
-          "name": "Suiren Makinami, Akane Shikinami-Hoffmann, Kanade Tachibana as targets",
+          "name": "Suiren Makinami, Akane Shikigami-Hoffmann, Kanade Tachibana as targets",
           "with": "nichirin",
           "how": "mentioned"
         },
@@ -888,7 +888,7 @@
     },
     {
       "id": "station-to-station/s1e05-lazarus",
-      "about": "10-11 August 1927: back at Foxtrot Base, Elwood is debriefed by Conway (and learns Kurotowa is her aide), names Kanade Tachibana, Suiren Makinami and Akane Shikinami-Hoffmann as the Nichirians at the cave and its sacrificial temple, then is made to beat Vice Admiral Beckett to death with a hammer as a loyalty test. Maine tells him the base belongs to Daedalus, an organisation to champion Gestaltism even if the E.S.U. falls, and gives him 'An Essay on the Gestalt'.",
+      "about": "10-11 August 1927: back at Foxtrot Base, Elwood is debriefed by Conway (and learns Kurotowa is her aide), names Kanade Tachibana, Suiren Makinami and Akane Shikigami-Hoffmann as the Nichirians at the cave and its sacrificial temple, then is made to beat Vice Admiral Beckett to death with a hammer as a loyalty test. Maine tells him the base belongs to Daedalus, an organisation to champion Gestaltism even if the E.S.U. falls, and gives him 'An Essay on the Gestalt'.",
       "needs": [
         {
           "what": "What happened in the cave and the temple, seen from the Nichirian side",
@@ -924,7 +924,7 @@
           "how": "central"
         },
         {
-          "name": "Kanade Tachibana, Suiren Makinami, Akane Shikinami-Hoffmann at the temple cave",
+          "name": "Kanade Tachibana, Suiren Makinami, Akane Shikigami-Hoffmann at the temple cave",
           "with": "beyond-the-northern-wall",
           "how": "central"
         },

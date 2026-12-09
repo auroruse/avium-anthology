@@ -104,23 +104,23 @@
   },
   {
    "id": "clarity/s1e04-introspection",
-   "about": "November 1926: Kitta watches joint Nichirian-Jiuhean border patrols, then erupts at a meeting with Shogun Masashi Miyamoto over economic cooperation with Jiuhe, saying he sees 'clarity' and not hatred. Akane Shikinami-Hoffmann tells him 'they are human'.",
+   "about": "November 1926: Kitta watches joint Nichirian-Jiuhean border patrols, then erupts at a meeting with Shogun Masashi Miyamoto over economic cooperation with Jiuhe, saying he sees 'clarity' and not hatred. Akane Shikigami-Hoffmann tells him 'they are human'.",
    "needs": [
     {
-     "what": "The Niiyama Conference (about eight months earlier, around March 1926) where Masashi met Jiuhean President Sun Jianhe and began the peace; I could not locate the episode that stages it. Possibly the akane-shikinami-hoffmann 1926 episodes (guess).",
+     "what": "The Niiyama Conference (about eight months earlier, around March 1926) where Masashi met Jiuhean President Sun Jianhe and began the peace; I could not locate the episode that stages it. Possibly the akane-shikigami-hoffmann 1926 episodes (guess).",
      "from": "unknown",
      "hard": true,
      "where": "'eight months since Niiyama... shaken that man's hand'"
     },
     {
-     "what": "Who Shogun Masashi Miyamoto, Akane Shikinami-Hoffmann, Hideki Otonashi, Kanade Tachibana and Okamura are, and Masashi's eye patch and dead father Masanori",
+     "what": "Who Shogun Masashi Miyamoto, Akane Shikigami-Hoffmann, Hideki Otonashi, Kanade Tachibana and Okamura are, and Masashi's eye patch and dead father Masanori",
      "from": "unknown",
      "hard": true,
      "where": "Conference room scene; Kitta 'took his seat... It used to be Okamura's'"
     },
     {
      "what": "Akane's past in Ishiski under the Aleksandriyan Reds, where she killed one",
-     "from": "akane-shikinami-hoffmann",
+     "from": "akane-shikigami-hoffmann",
      "hard": true,
      "where": "'You lived through Ishiski... you even killed one of them yourself'"
     },
@@ -139,8 +139,8 @@
      "how": "appears"
     },
     {
-     "name": "Akane Shikinami-Hoffmann",
-     "with": "akane-shikinami-hoffmann",
+     "name": "Akane Shikigami-Hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "appears"
     },
     {
@@ -160,12 +160,12 @@
     },
     {
      "name": "Niiyama Conference and President Sun Jianhe",
-     "with": "akane-shikinami-hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "mentioned"
     },
     {
      "name": "Ishiski",
-     "with": "akane-shikinami-hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "mentioned"
     }
    ],
@@ -185,7 +185,7 @@
     },
     {
      "what": "Akane's trauma in Ishiski and her relationship with Masashi ('Masa- the Shogun helped me')",
-     "from": "akane-shikinami-hoffmann",
+     "from": "akane-shikigami-hoffmann",
      "hard": true,
      "where": "Phone call"
     },
@@ -199,8 +199,8 @@
    "gives_away": [],
    "shares": [
     {
-     "name": "Akane Shikinami-Hoffmann",
-     "with": "akane-shikinami-hoffmann",
+     "name": "Akane Shikigami-Hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "appears"
     },
     {
@@ -253,8 +253,8 @@
      "how": "appears"
     },
     {
-     "name": "Akane Shikinami-Hoffmann",
-     "with": "akane-shikinami-hoffmann",
+     "name": "Akane Shikigami-Hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "appears"
     },
     {
@@ -369,7 +369,7 @@
     "Crew counts disagree: Clarity ep 1 has 42 sailing and 22 returning (20 dead). Kitta's note says 'you lost eighteen', Fubuki's last scene has a logbook of 'eighteen names', and Epitaph says 'eighteen... now nineteen', 'twenty-one names' and 'nineteen faces'. Fubuki itself counts 20 dead. This reads as unreconciled.",
     "Epitaph lists Koyama as dead, but Fubuki leaves Koyama alive in late February 1914 and gives no death for him. Epitaph also names Matayoshi and Hamada as both dead, which matches.",
     "Epitaph says Kitta had 'no family' though ep 1 gives him a daughter Tomoko and grandchildren in Takarazuka.",
-    "Several cast and place names (Niiyama Conference, President Sun Jianhe, Ishiski, Okamura, Keiko, Masanori) are explained elsewhere; I could not find the source episode for Niiyama in this batch (guess: akane-shikinami-hoffmann series, 1926).",
+    "Several cast and place names (Niiyama Conference, President Sun Jianhe, Ishiski, Okamura, Keiko, Masanori) are explained elsewhere; I could not find the source episode for Niiyama in this batch (guess: akane-shikigami-hoffmann series, 1926).",
     "Episodes 5 and 6 depict suicide and episode 2 torture; flag as content warnings."
    ]
   },

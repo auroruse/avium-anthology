@@ -49,7 +49,7 @@
         { "what": "The death of a figure called Sun Jianhe and the Tōhara steelworks (Number Two furnace, Hezhouan mourning, Inspector Hata, Ogasawara, Mizuhara's Kagatsuchi)", "from": "sundown/s1e01-red-sorghum (likely; I am guessing from the cast, which includes Hata and Ogasawara)", "hard": true, "where": "the whole first scene between Hibana and Masashi" },
         { "what": "Kriemhilt von Bismarck rules alongside Masashi and is addressed as 'Your Majesty'; Archer teases her about Mio", "from": "nichirin; sundown", "hard": true, "where": "her entrance at two o'clock and 'Oh, and your Majesty?'" },
         { "what": "Elwood visited Masashi six years earlier (1928) and the first person who offered to take Masashi's burden was shot", "from": "unknown (George Elwood or Nichirin season 1; the shooting may be in Nichirin season 4)", "hard": false, "where": "'Elwood visited and told me the same thing 6 years ago' and 'the first person who offered... I had shot'" },
-        { "what": "Akane and Makinami met over football", "from": "akane-shikinami-hoffmann; nichirin", "hard": false, "where": "'I heard it's how Akane and Makinami started'" },
+        { "what": "Akane and Makinami met over football", "from": "akane-shikigami-hoffmann; nichirin", "hard": false, "where": "'I heard it's how Akane and Makinami started'" },
         { "what": "Archer's son Konrad and the death of Konrad's mother", "from": "archer-maine", "hard": false, "where": "'Couldn't even do that for Konrad'" }
       ],
       "gives_away": [],
@@ -59,7 +59,7 @@
         { "name": "Kriemhilt von Bismarck", "with": "sundown", "how": "appears" },
         { "name": "Munehiro Ogasawara", "with": "sundown", "how": "mentioned" },
         { "name": "Mio Amemiya", "with": "clair-de-lune", "how": "mentioned" },
-        { "name": "Akane Shikinami-Hoffmann and Suiren Makinami", "with": "nichirin", "how": "mentioned" },
+        { "name": "Akane Shikigami-Hoffmann and Suiren Makinami", "with": "nichirin", "how": "mentioned" },
         { "name": "Eireland memorandum, Williamsby (1 September) and Dunmaris", "with": "nichirin", "how": "mentioned" },
         { "name": "Senpan Tribune and Masashi's girlfriend who works there", "with": "nichirin", "how": "mentioned" }
       ],

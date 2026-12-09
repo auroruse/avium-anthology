@@ -2,7 +2,7 @@
   "batch": 18,
   "episodes": [
     {
-      "id": "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
+      "id": "akane-shikigami-hoffmann/s1e01-mother-are-you-listening",
       "about": "Akane, half-Nichirian daughter of an Arlbernian officer, grows up unwanted in Veynach and Nürbrecht. Her mother smashes her doll Hana, her father dies in the Great War in 1915, and her mother kills herself in 1916 as a field nurse.",
       "needs": [],
       "gives_away": [],
@@ -18,12 +18,12 @@
       "why": "It sets out where Akane's fear of being thrown away comes from, which is the core of her arc in Nichirin, but no main-line plot depends on it."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+      "id": "akane-shikigami-hoffmann/s1e02-instrumentality-of-the-self",
       "about": "Akane learns Nichirian, is recruited in 1919 by a Staatsevidenzdienst (SED) officer, trains under Hauptmann Timo Werner, and is sent in 1922 as liaison to General Voronovkin's White Army at Yaqanis, Ishiski.",
       "needs": [
         {
           "what": "Akane's family background: her Nichirian mother Kyoko, who killed herself in 1916, and the Hoffmann grandparents",
-          "from": "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
+          "from": "akane-shikigami-hoffmann/s1e01-mother-are-you-listening",
           "hard": false,
           "where": "Opening section in the Nürbrecht estate; the recruiter's line about her mother's death"
         }
@@ -46,12 +46,12 @@
       "why": "It is training and setting-up material; the later episodes restate what matters (Werner, the White Army years)."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+      "id": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
       "about": "Akane survives the White Army's retreat from Yaqanis through Kolsk and Spatrya to Okotsk in 1922-23, loses the nurse Katya, and in November 1923 reaches Tsurutani in Nichirin after Yuriko Okamura grants asylum.",
       "needs": [
         {
           "what": "Who Voronovkin, Makarov and Akane are and why she is attached to the White Army",
-          "from": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+          "from": "akane-shikigami-hoffmann/s1e02-instrumentality-of-the-self",
           "hard": false,
           "where": "Opening at Yaqanis"
         }
@@ -74,12 +74,12 @@
       "why": "A war sequence that explains how White Army exiles ended up in Nichirin; no main-line plot rests on it."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+      "id": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
       "about": "In the Satsuno refugee camp (1923-26) Akane fends off Colonel Moronov, learns of White Army atrocities and kills Lieutenant Petrov in self-defence, then is moved to Satsuno city. In 1926 Admiral Suiren Makinami, interim Minister of Foreign Affairs, recruits her for the Tripartite Conference.",
       "needs": [
         {
           "what": "Akane's past and the White Army retreat that brought the exiles to Nichirin",
-          "from": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+          "from": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
           "hard": false,
           "where": "Camp scenes; Petrov first appears in s1e03"
         },
@@ -123,7 +123,7 @@
       "why": "It shows how Akane comes into Makinami's and the Shogun's orbit, and why she reads as damaged and loyal in Nichirin."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+      "id": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
       "about": "In Shinkeisei in early 1926 Akane works for the Shogun Masashi Miyamoto as translator, speaks up as herself at the Niiyama conference with President Sun of Jiuhe, and the two begin to confide in each other about their dead families.",
       "needs": [
         {
@@ -134,7 +134,7 @@
         },
         {
           "what": "Akane's compulsion to be useful and why she was sent here",
-          "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+          "from": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
           "hard": false,
           "where": "Whole episode; the Shogun keeps calling her useful and she answers 'Everyone.'"
         }
@@ -177,24 +177,24 @@
       "why": "It is the origin of Akane's friendship with the Shogun and the clearest portrait of Masashi's grief, which colours later Nichirin episodes."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2",
+      "id": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2",
       "about": "Werner, her old SED instructor, tries to have her replaced at the Third Tripartite Conference. The Shogun refuses, and over the spring Akane tells him about Hana's broken pieces, the Ishiski years and the man she killed.",
       "needs": [
         {
           "what": "Akane killing Petrov and Voronovkin covering it up; Katya's death; the doll Hana",
-          "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+          "from": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
           "hard": true,
           "where": "'I killed someone in the camp... Voronovkin covered it up' and the wooden box scene"
         },
         {
           "what": "Werner's 'chameleon' verdict on her",
-          "from": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+          "from": "akane-shikigami-hoffmann/s1e02-instrumentality-of-the-self",
           "hard": false,
           "where": "Akane quotes it back at the Shogun"
         },
         {
           "what": "Part 1 of the same episode",
-          "from": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+          "from": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
           "hard": true,
           "where": "Opens in the middle of the same preparation period"
         }
@@ -227,12 +227,12 @@
       "why": "It is where Masashi and Akane become friends; it explains the trust she carries into the advisory."
     },
     {
-      "id": "akane-shikinami-hoffmann/s1e06-schwanengesang",
+      "id": "akane-shikigami-hoffmann/s1e06-schwanengesang",
       "about": "In summer 1926 Akane dreams a conversation with her dead parents, tells Masashi about it over breakfast, and accepts a seat on the shogunal advisory. She shelves the box of Hana's fragments and writes a farewell.",
       "needs": [
         {
           "what": "Her parents' history, Hana, and her bond with the Shogun",
-          "from": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2",
+          "from": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2",
           "hard": true,
           "where": "The dream, the wooden box, and the offer to join the advisory all pay off earlier scenes"
         },
@@ -506,7 +506,7 @@
         },
         {
           "what": "Akane's history in Arlbern, the SED, Handler Werner, and her fear of going home",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": true,
           "where": "Landing, immigration scene at 'Hoffmann', taxi ride past the cafe where she met Werner"
         },
@@ -525,7 +525,7 @@
       ],
       "shares": [
         {
-          "name": "Suiren Makinami, Masashi Miyamoto, Akane Shikinami-Hoffmann",
+          "name": "Suiren Makinami, Masashi Miyamoto, Akane Shikigami-Hoffmann",
           "with": "nichirin",
           "how": "central"
         },
@@ -536,7 +536,7 @@
         },
         {
           "name": "Akane's past in Arlbern",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "central"
         }
       ],
@@ -562,7 +562,7 @@
         },
         {
           "what": "Akane's mother Kyoko and the laudanum haze",
-          "from": "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
+          "from": "akane-shikigami-hoffmann/s1e01-mother-are-you-listening",
           "hard": false,
           "where": "Moment on the pitch when Makinami's face looks like Kyoko's"
         }
@@ -581,7 +581,7 @@
         },
         {
           "name": "Alaric Werner (Arlbern's number 10; shares a surname with Akane's trainer Timo Werner, no link stated)",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "mentioned"
         },
         {
@@ -597,14 +597,14 @@
   ],
   "series": [
     {
-      "id": "akane-shikinami-hoffmann",
+      "id": "akane-shikigami-hoffmann",
       "link": "strong",
-      "why": "It gives the backstory of Akane Shikinami-Hoffmann, a Nichirin main character, and of her first year at the Shogun's side up to 1926.",
+      "why": "It gives the backstory of Akane Shikigami-Hoffmann, a Nichirin main character, and of her first year at the Shogun's side up to 1926.",
       "breaks": [
-        "akane-shikinami-hoffmann/s1e01-mother-are-you-listening",
-        "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
-        "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
-        "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2"
+        "akane-shikigami-hoffmann/s1e01-mother-are-you-listening",
+        "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
+        "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
+        "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-2"
       ],
       "notes": [
         "The main-line yaml already marks it Outdated; it was posted 29-31 October 2025 and its dates and details differ from later series.",

@@ -132,7 +132,7 @@
       ],
       "gives_away": [],
       "shares": [
-        { "name": "Suiren Makinami, Akane Shikinami-Hoffmann, Kriemhilt von Bismarck", "with": "nichirin", "how": "appears" },
+        { "name": "Suiren Makinami, Akane Shikigami-Hoffmann, Kriemhilt von Bismarck", "with": "nichirin", "how": "appears" },
         { "name": "Sae Kujō and Mako Murakumo (SEELE)", "with": "nichirin", "how": "appears" },
         { "name": "Kiyoshi Kiryū (Marshal-General of the Bulwark)", "with": "nichirin", "how": "appears" },
         { "name": "Ayaka Kyougoku (receives the relay as TORIFUNE)", "with": "nichirin", "how": "mentioned" },
@@ -188,13 +188,13 @@
       "id": "the-engawa/s1e02-the-body-keeps-the-score",
       "about": "On a flash-flood Saturday, 5 June 1932, Makinami and Akane quarrel over groceries, wrestle, and mark the fourth anniversary of moving in together; a thunderclap triggers Akane, who admits she has no family to invite to their wedding. Meanwhile Kriemhilt comes to the Palace at dawn for an earring and learns from Hibana that Shizuhata and Kamiya are lovers.",
       "needs": [
-        { "what": "Akane's trauma (thunder; the grandmother's letter; her family dead, Veynach, Kriegsschule and SED training).", "from": "akane-shikinami-hoffmann (series is marked Outdated in the main-line order); possibly nichirin s1", "hard": false, "where": "Akane's freeze at the thunderclap; 'everyone I would have wanted there is dead or a stranger'" },
+        { "what": "Akane's trauma (thunder; the grandmother's letter; her family dead, Veynach, Kriegsschule and SED training).", "from": "akane-shikigami-hoffmann (series is marked Outdated in the main-line order); possibly nichirin s1", "hard": false, "where": "Akane's freeze at the thunderclap; 'everyone I would have wanted there is dead or a stranger'" },
         { "what": "How Makinami and Akane came to live together on 5 June 1928 ('you moved your entire life three meters across a hallway'), and Makinami returning from Satsuno.", "from": "nichirin/s1e02-three-meters (guess from the title and 'June Fifth' on 1928-06-05)", "hard": false, "where": "Four-year anniversary conversation" },
         { "what": "The Internationale session opening 6 June 1932: Rudania sheltering Conway, Article Four Section Four, Orlov's delegation, Gray's briefing, Nichirin and the E.S.U. absorbing Rudanian industry.", "from": "unknown (E.S.U. season 2 or a Rudania series; not identified)", "hard": false, "where": "Akane's briefing monologue; Hibana's dye-export estimates" }
       ],
       "gives_away": [],
       "shares": [
-        { "name": "Suiren Makinami and Akane Shikinami-Hoffmann as a couple", "with": "nichirin", "how": "central" },
+        { "name": "Suiren Makinami and Akane Shikigami-Hoffmann as a couple", "with": "nichirin", "how": "central" },
         { "name": "Cassandra Conway, Orlov and Rudania's sheltering of her", "with": "e-s-u", "how": "mentioned" },
         { "name": "Malloran and Elwood (possible wedding guests)", "with": "e-s-u", "how": "mentioned" },
         { "name": "Kenzō Kamiya and Izumi Shizuhata's affair", "with": "nichirin", "how": "appears" },

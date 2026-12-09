@@ -8,7 +8,7 @@
         { "what": "Mayu Kitta was believed dead and now serves as Commandant 'Shuten', a Kagemusha operative; Kanade identified him from his 1928 reconnaissance file (Yin Mountains 1918 doctrine). Kanade narrates 'Then he died. Then he didn't.'", "from": "beyond-the-northern-wall/s1e06-i-will-show-you-fear-in-a-handful-of-dust", "hard": true, "where": "Kanade/Kitta conversation in the straight section of the pass; 'You identified me from tactical geometry'" },
         { "what": "The 1927-28 Keter/Malkuth expeditions: the 1928 reconnaissance of Route Alpha, Masashi 'coming back from Keter' in December, Keter as a station guarding something under the ice, the Malkuth organisms", "from": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice", "hard": true, "where": "Kitta remembering the pass from 1928; Kanade citing the December reconnaissance file; Rin's reference to 'Keter' and 'Malkuth'" },
         { "what": "Elwood's team found the Fubuki wreck at Malkuth, marked it a graveyard site and gave Akane the crew manifests; McCaffrey was mauled by a bear and lit a cigarette afterwards; Elwood 'came here once and chose to come back'", "from": "beyond-the-northern-wall/s1e03-through-me-you-pass-into-the-city-of-woe", "hard": false, "where": "Kanade and Rin discussing Elwood's team on the walk back (episode in S1 is a guess: the series cast lists Elwood, McCaffrey and Akane, the exact episode is unconfirmed)" },
-        { "what": "Who Akane Shikinami-Hoffmann is and her Alemannian background; Kriemhilt as an Alemannian who 'rearranges the room'", "from": "akane-shikinami-hoffmann", "hard": false, "where": "Rin: 'Have you worked with Alemannians? Not counting Akane'" },
+        { "what": "Who Akane Shikigami-Hoffmann is and her Alemannian background; Kriemhilt as an Alemannian who 'rearranges the room'", "from": "akane-shikigami-hoffmann", "hard": false, "where": "Rin: 'Have you worked with Alemannians? Not counting Akane'" },
         { "what": "Rin worked for Kitta as a lab assistant holding his trays without knowing his name, and he knew nothing of her; Rin now knows who he is; his hand tremor (Keter) is worsening", "from": "beyond-the-northern-wall/s1e05-they-shall-not-die-again", "hard": false, "where": "Rin: 'Your hands are worse... Four degrees off from Keter'. Which S1 episode shows this is a guess" }
       ],
       "gives_away": [
@@ -16,7 +16,7 @@
       ],
       "shares": [
         { "name": "George Elwood and Daniel McCaffrey (Elysian party, Fubuki wreck crew manifests)", "with": "george-elwood", "how": "mentioned" },
-        { "name": "Akane Shikinami-Hoffmann (received Fubuki crew manifests from Elwood)", "with": "akane-shikinami-hoffmann", "how": "mentioned" },
+        { "name": "Akane Shikigami-Hoffmann (received Fubuki crew manifests from Elwood)", "with": "akane-shikigami-hoffmann", "how": "mentioned" },
         { "name": "Fubuki wreck at Malkuth", "with": "nch-fubuki", "how": "mentioned" },
         { "name": "Kriemhilt (Alemannian)", "with": "nichirin", "how": "mentioned" },
         { "name": "Masashi Miyamoto, Makinami, Katsuragi (named as people who learned or relayed Kitta's survival)", "with": "nichirin", "how": "mentioned" }

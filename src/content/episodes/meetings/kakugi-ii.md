@@ -8,7 +8,7 @@ set_from: "1930-02-08"
 set_to: "1930-02-08"
 tags: []
 banner: "/media/meetings/kakugi-ii/banner.webp"
-cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Nariyoshi Miyagi", "Noriko Shiraishi", "Toranosuke Saionji", "Munehiro Ogasawara", "Kriemhilt von Bismarck", "Izumi Shizuhata", "Kurara Tendo", "Akane Shikinami-Hoffmann", "Suiren Makinami"]
+cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Nariyoshi Miyagi", "Noriko Shiraishi", "Toranosuke Saionji", "Munehiro Ogasawara", "Kriemhilt von Bismarck", "Izumi Shizuhata", "Kurara Tendo", "Akane Shikigami-Hoffmann", "Suiren Makinami"]
 words: 1899
 discord: "1493582356408434728"
 ---
@@ -19,7 +19,7 @@ __Attendees__
 
 Shogun **Masashi Miyamoto**
 Marshal-Admiral **Suiren Makinami**
-Chief Liaison Officer **Akane Shikinami-Hoffmann**
+Chief Liaison Officer **Akane Shikigami-Hoffmann**
 Minister of Foreign Affairs **Nariyoshi Miyagi**
 Minister of Defense **Toranosuke Saionji**
 Minister of Justice **Kenzō Kamiya**
@@ -157,7 +157,7 @@ Von Bismarck leaned toward Akane again.
 
 Kriemhilt von Bismarck: *(in Alemannian)* And the Admiral was in there with you?
 
-Akane Shikinami-Hoffmann: *(in Alemannian)* With one arm.
+Akane Shikigami-Hoffmann: *(in Alemannian)* With one arm.
 
 Von Bismarck's eyebrows rose. She looked at Makinami across the table, then back at Akane, and put her hand briefly over Akane's on the table. Akane let it stay for a moment before pulling hers back to the report.
 

@@ -8,7 +8,7 @@ set_from: "1932-04-22"
 set_to: "1932-04-22"
 tags: []
 banner: "/media/meetings/point-of-no-return-1932/banner.webp"
-cast: ["Archer Maine", "Arianne Malloran", "George Elwood", "Suiren Makinami", "Kanade Tachibana", "Akane Shikinami-Hoffmann", "Masashi Miyamoto"]
+cast: ["Archer Maine", "Arianne Malloran", "George Elwood", "Suiren Makinami", "Kanade Tachibana", "Akane Shikigami-Hoffmann", "Masashi Miyamoto"]
 words: 2184
 discord: "1526223568734523595"
 ---
@@ -23,7 +23,7 @@ Director of the SIS **Col. George Elwood**
 __*Nichirin:*__
 Shogun **Masashi Miyamoto**
 Marshal-Admiral **Suiren Makinami**
-Chief Liaison Officer **Akane Shikinami-Hoffmann**
+Chief Liaison Officer **Akane Shikigami-Hoffmann**
 Chief Historian**Kanade Tachibana**
 
 Malloran had the photographs arranged before anyone else sat down. Eight prints in two rows across the zelkova, edges still curling from the courier envelope. Maine was in his chair already, weeks of sleep having done what atropine couldn't. Elwood sat to his right.
@@ -163,7 +163,7 @@ George Elwood: Besides, I'd never be able to forgive myself if some Green got th
 
 *Archer turns to Malloran, who simply gives a small nod to the Supreme Protector, as if this same conversation had already been held previously.*
 
-Akane Shikinami-Hoffmann: The rangers have their own field commanders, do they not? Everything you know about that compound fits in a briefing packet. Everything else you're carrying is what Conway would pull out of you if the operation goes sideways.
+Akane Shikigami-Hoffmann: The rangers have their own field commanders, do they not? Everything you know about that compound fits in a briefing packet. Everything else you're carrying is what Conway would pull out of you if the operation goes sideways.
 
 George Elwood: If the operation goes sideways, we might not have another chance at getting to her ever again.
 
@@ -219,11 +219,11 @@ She headed for the door. Akane gathered her portfolio and stood. When she glance
 
 Akane stopped in the doorway.
 
-Akane Shikinami-Hoffmann: Elwood?
+Akane Shikigami-Hoffmann: Elwood?
 
 *He raised his head from sorting through his binder and toward Akane.*
 
-Akane Shikinami-Hoffmann: Langley would have gone too.
+Akane Shikigami-Hoffmann: Langley would have gone too.
 
 She left.
 

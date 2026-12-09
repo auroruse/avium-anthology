@@ -39,7 +39,7 @@
       "shares": [
         { "name": "Suiren Makinami", "with": "nichirin", "how": "central" },
         { "name": "Kanade Tachibana", "with": "nichirin", "how": "central" },
-        { "name": "Akane Shikinami-Hoffmann", "with": "nichirin", "how": "appears" },
+        { "name": "Akane Shikigami-Hoffmann", "with": "nichirin", "how": "appears" },
         { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "central" },
         { "name": "Archer Maine, Emilie Henderson", "with": "archer-maine", "how": "mentioned" },
         { "name": "George Elwood and the MIS", "with": "george-elwood", "how": "mentioned" },
@@ -234,7 +234,7 @@
         { "what": "Details of Makinami's past (killing her captain, eating her crew at 19) and of the near-strangling of Akane", "of": "nch-fubuki" }
       ],
       "shares": [
-        { "name": "Akane Shikinami-Hoffmann, Kanade Tachibana, Suiren Makinami, Masashi Miyamoto, Rin Shiragiku", "with": "nichirin", "how": "appears" },
+        { "name": "Akane Shikigami-Hoffmann, Kanade Tachibana, Suiren Makinami, Masashi Miyamoto, Rin Shiragiku", "with": "nichirin", "how": "appears" },
         { "name": "Hideaki Katsuragi, Hideki Otonashi, Miyagi", "with": "nichirin", "how": "mentioned" },
         { "name": "Blue Moon tour", "with": "blue-moon", "how": "central" },
         { "name": "Order of Shivon and Evria", "with": "god-and-shivon", "how": "mentioned" },

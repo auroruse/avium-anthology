@@ -8,7 +8,7 @@ set_from: "1928-01-17"
 set_to: "1928-01-17"
 tags: ["Strong Language"]
 banner: "/media/e-s-u-one-offs/the-unknowing/banner.webp"
-cast: ["Dockworker", "Akane Shikinami-Hoffmann", "Special Agent Langley", "Agent 1", "Agent 2", "Suiren Makinami", "Agent 3"]
+cast: ["Dockworker", "Akane Shikigami-Hoffmann", "Special Agent Langley", "Agent 1", "Agent 2", "Suiren Makinami", "Agent 3"]
 words: 2436
 discord: "1447677674205089993"
 ---
@@ -29,17 +29,17 @@ Akane didn't break stride or acknowledge him at all. She kept walking toward the
 
 Akane stopped a few feet from the stand.
 
-Akane Shikinami-Hoffmann: McCaffrey.
+Akane Shikigami-Hoffmann: McCaffrey.
 
 Special Agent Langley: Hm, so you made it. Sit down please, act like you don't know me.
 
 Akane's entire demeanor shifted. She sat down on an adjacent crate and leaned in with enthusiasm.
 
-Akane Shikinami-Hoffmann: Oh my god, I haven't seen you in forever! How have you been? You look amazing, by the way. Did you do something different with your hair?
+Akane Shikigami-Hoffmann: Oh my god, I haven't seen you in forever! How have you been? You look amazing, by the way. Did you do something different with your hair?
 
 She giggled like a schoolgirl eating cake.
 
-Akane Shikinami-Hoffmann: I was just coming from the library, absolute nightmare of an exam coming up, you know how it is. But, tell me everything! How's your family? Are you still seeing that guy you told me about?
+Akane Shikigami-Hoffmann: I was just coming from the library, absolute nightmare of an exam coming up, you know how it is. But, tell me everything! How's your family? Are you still seeing that guy you told me about?
 
 Special Agent Langley: Interesting disguise, not what I would've picked frankly.
 
@@ -47,15 +47,15 @@ Special Agent Langley: You got a guardian angel watching over you that needs to 
 
 Akane kept the bright smile plastered on her face.
 
-Akane Shikinami-Hoffmann: Oh, stop! You always had such a sense of humor!
+Akane Shikigami-Hoffmann: Oh, stop! You always had such a sense of humor!
 
 Her smile disappeared.
 
-Akane Shikinami-Hoffmann: Yes, she's watching, and she's very good at her job, so let's keep this friendly, okay?
+Akane Shikigami-Hoffmann: Yes, she's watching, and she's very good at her job, so let's keep this friendly, okay?
 
 Another giggle.
 
-Akane Shikinami-Hoffmann: So, what's this about? You didn't send me your lovely knife just to catch up on old times, did you?
+Akane Shikigami-Hoffmann: So, what's this about? You didn't send me your lovely knife just to catch up on old times, did you?
 
 Across the street, Makinami relaxed slightly but kept her hand near her coat. Whatever Akane was doing, it was working. They looked like any two young women chatting at the port.
 
@@ -71,13 +71,13 @@ Special Agent Langley: Your girlfriend making sure I don't make this hypothetica
 
 Akane kept smiling, but her eyes widened and grew intense, staring into Langley's soul with an expression that was terrifyingly absurd.
 
-Akane Shikinami-Hoffmann: Talking shop, aren't you?
+Akane Shikigami-Hoffmann: Talking shop, aren't you?
 
 She forced herself to laugh again, never breaking that unhinged stare.
 
-Akane Shikinami-Hoffmann: And, she's making sure that you don't do anything stupid that would make both our lives more difficult, not whatever weird scenario you just daydreamed of.
+Akane Shikigami-Hoffmann: And, she's making sure that you don't do anything stupid that would make both our lives more difficult, not whatever weird scenario you just daydreamed of.
 
-Akane Shikinami-Hoffmann: So! Hyperborea. It's been some time. What about it?
+Akane Shikigami-Hoffmann: So! Hyperborea. It's been some time. What about it?
 
 Special Agent Langley: Actually makes the current situation a little better. If possible I'd like to discuss the matter with the two of you.
 
@@ -85,11 +85,11 @@ Special Agent Langley: Don't worry, I know a place. Not too far from here.
 
 Akane tilted her head, expression shifting to mock-thoughtful concern.
 
-Akane Shikinami-Hoffmann: Oh, I don't think that's happening. She's busy, you know? Has some very important things to do.
+Akane Shikigami-Hoffmann: Oh, I don't think that's happening. She's busy, you know? Has some very important things to do.
 
 She adjusted her glasses.
 
-Akane Shikinami-Hoffmann: Besides, you contacted me specifically. Whatever you need to say, you can say it to me first. I'll decide if it's worth her time.
+Akane Shikigami-Hoffmann: Besides, you contacted me specifically. Whatever you need to say, you can say it to me first. I'll decide if it's worth her time.
 
 Special Agent Langley: More important than matters of national security?
 
@@ -99,11 +99,11 @@ Special Agent Langley: If so, we can keep this going between the two of us.
 
 Akane let out an exaggerated sigh and patted Langley's hand sympathetically.
 
-Akane Shikinami-Hoffmann: Sweetheart, everything in our line of work is matters of national security. You're going to have to be more specific. You've already had your meeting with Tachibana-san, so what's different now?
+Akane Shikigami-Hoffmann: Sweetheart, everything in our line of work is matters of national security. You're going to have to be more specific. You've already had your meeting with Tachibana-san, so what's different now?
 
 Special Agent Langley: I take it you've been briefed on  how that meeting went, yes?
 
-Akane Shikinami-Hoffmann: Why, yes. I was briefed because old man Miyagi reports to me. Your government walked away with the same information you came in with. I'll ask again: what's different now?
+Akane Shikigami-Hoffmann: Why, yes. I was briefed because old man Miyagi reports to me. Your government walked away with the same information you came in with. I'll ask again: what's different now?
 
 Special Agent Langley: I'm not on sanctioned government business here Hoffmann, I'm taking a great personal risk by even meeting you like this. If we wanted official talks, we wouldn't send you my knife as leverage.
 
@@ -113,19 +113,19 @@ Special Agent Langley: I'm here to warn you people.
 
 Special Agent Langley: Tachibana pissed off Conway big time. Frankly I don't know why the hell they didn't send Gray to meet with your people, he would've at least gotten something done... She's been making orders to dig deeper into the matter than what even the Supreme Protector's ordered.
 
-Akane Shikinami-Hoffmann: Conway got ragebaited by Kanade? The same Kanade who speaks in three-word sentences and stares at walls for fun? That Kanade?
+Akane Shikigami-Hoffmann: Conway got ragebaited by Kanade? The same Kanade who speaks in three-word sentences and stares at walls for fun? That Kanade?
 
 She covered her mouth with much exaggeration.
 
-Akane Shikinami-Hoffmann: You can't really blame her, can you? You looked livid too, back in that cave.
+Akane Shikigami-Hoffmann: You can't really blame her, can you? You looked livid too, back in that cave.
 
 Special Agent Langley: Remember that you were the person who asked me to keep an eye on her there.
 
 Akane waved her hand dismissively.
 
-Akane Shikinami-Hoffmann: I asked you to make sure she didn't wander off and get eaten by a bear. Which, by the way, you did great at! Gold star for babysitting.
+Akane Shikigami-Hoffmann: I asked you to make sure she didn't wander off and get eaten by a bear. Which, by the way, you did great at! Gold star for babysitting.
 
-Akane Shikinami-Hoffmann: Conway's supposed to be intelligence, right? Not getting emotionally compromised is sort of her entire job description. What's she digging into, and why are you warning us instead of just letting your boss make a fool of herself?
+Akane Shikigami-Hoffmann: Conway's supposed to be intelligence, right? Not getting emotionally compromised is sort of her entire job description. What's she digging into, and why are you warning us instead of just letting your boss make a fool of herself?
 
 Special Agent Langley: There's things at play here you're not privy to. Conway's got reach. More reach than even Elwood, and that guy's the head of MIS. And when she wants answers to a question, she'll go to any lengths to get them.
 
@@ -133,11 +133,11 @@ Special Agent Langley: We know pretty much everything about that place. Everythi
 
 Akane suddenly looked very matter-of-fact.
 
-Akane Shikinami-Hoffmann: If she thinks that she's got the reach to intrude into sovereign Nichirian operations in Hyperborea just because your bunch managed to shadow our scientific expedition for a few hours, then she's sorely mistaken. The site is guarded 24/7 under permanent Nichirian military jurisdiction. If Conway wants to send more operatives into Hyperborea, she's welcome to try, but they'll be detained and sent home with a very formal diplomatic complaint.
+Akane Shikigami-Hoffmann: If she thinks that she's got the reach to intrude into sovereign Nichirian operations in Hyperborea just because your bunch managed to shadow our scientific expedition for a few hours, then she's sorely mistaken. The site is guarded 24/7 under permanent Nichirian military jurisdiction. If Conway wants to send more operatives into Hyperborea, she's welcome to try, but they'll be detained and sent home with a very formal diplomatic complaint.
 
 She smiled once again, but there was steel underneath.
 
-Akane Shikinami-Hoffmann: Nichirin is the most powerful nation on this planet, Langley. I don't think it's clocking to you that we're standing on business.
+Akane Shikigami-Hoffmann: Nichirin is the most powerful nation on this planet, Langley. I don't think it's clocking to you that we're standing on business.
 
 *She rubs her temple for a moment, breathing deeply.*
 
@@ -147,15 +147,15 @@ Special Agent Langley: Look, cooperation between the Unity State and Nichirin is
 
 Special Agent Langley: Maine's smart, but he's got a tendency to make rash decisions when he sees another country has 'betrayed his trust' in his eyes. A solution to the problem could be to just give Conway the info she's looking for in as simplified manner as possible, with Archer present. Then she would have no excuse to continue on this crusade of hers...
 
-Akane Shikinami-Hoffmann: If Maine knows what's best for his country, he'll tell Conway to stand down.
+Akane Shikigami-Hoffmann: If Maine knows what's best for his country, he'll tell Conway to stand down.
 
 She leaned back, that bright student persona slipping back into place.
 
 Special Agent Langley: Who'll he believe more? A lowly agent who's outlived her usefulness, or his most trusted little spymaster?
 
-Akane Shikinami-Hoffmann: Here's the thing. We're not giving Conway anything. She's had her chance, and Kanade gave her the answer. Ninth-century Nichirian political matters with zero operational relevance to the E.S.U. If Maine wants to interpret that as betrayal of trust, that's his problem. Nichirin doesn't owe the E.S.U. access to classified imperial history just because your people happened to stumble into the site during a blizzard.
+Akane Shikigami-Hoffmann: Here's the thing. We're not giving Conway anything. She's had her chance, and Kanade gave her the answer. Ninth-century Nichirian political matters with zero operational relevance to the E.S.U. If Maine wants to interpret that as betrayal of trust, that's his problem. Nichirin doesn't owe the E.S.U. access to classified imperial history just because your people happened to stumble into the site during a blizzard.
 
-Akane Shikinami-Hoffmann: Conway can be mad, Maine can be mad, but if they're smart, they'll recognize when they're pushing into territory that damages their interests more than ours.
+Akane Shikigami-Hoffmann: Conway can be mad, Maine can be mad, but if they're smart, they'll recognize when they're pushing into territory that damages their interests more than ours.
 
 Special Agent Langley: Maine's only ordered analysis on the existing information we have. He fully expected for you to say no and prepared accordingly. He's only interested in uncovering anything of historical significance and leaving it at that. He'll likely only retaliate if your people catch our operatives and kick them out with a stern letter to follow.
 
@@ -177,7 +177,7 @@ She dropped to one knee beside Langley and checked her pulse. It was thready. Th
 
 People around them were starting to notice. Akane looked down at Langley, whose eyes were unfocused, breathing in shallow gasps.
 
-Akane Shikinami-Hoffmann: Fuck. You play with fire, you get burnt.
+Akane Shikigami-Hoffmann: Fuck. You play with fire, you get burnt.
 
 Special Agent Langley: All... *ragged breath*...for Unity...
 
@@ -187,7 +187,7 @@ Two Nichirian agents materialized from the crowd and flanked Akane's position.
 
 Agent 1: Ma'am, we need to get you out of the open now.
 
-Akane Shikinami-Hoffmann: The shooter?
+Akane Shikigami-Hoffmann: The shooter?
 
 Agent 2: Fled from the rooftop, northeast corner. Lost visual thirty seconds ago. The surrounding districts are being put on lockdown.
 
@@ -209,7 +209,7 @@ She looked at Akane and scanned her quickly for injury.
 
 Suiren Makinami: You're not hit?
 
-Akane Shikinami-Hoffmann: No, just her.
+Akane Shikigami-Hoffmann: No, just her.
 
 Suiren Makinami: What did she give you?
 
@@ -255,7 +255,7 @@ She glanced back toward the port.
 
 Suiren Makinami: And maybe figure out how to tell the E.S.U. that one of their intelligence operatives got assassinated in our capital without it turning into an international incident while we're on our way there, mkay?
 
-Akane Shikinami-Hoffmann: Yeah.
+Akane Shikigami-Hoffmann: Yeah.
 
 Suiren Makinami: So, you know. Standard Chewsday, innit?
 

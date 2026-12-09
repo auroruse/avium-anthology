@@ -1,4 +1,9 @@
 {
+  "1433146890802823409": { "series": "Akane Shikigami-Hoffmann", "note": "posted as Akane Shikinami-Hoffmann; renamed by Kirin, 9 December 2026" },
+  "1433165025790394602": { "series": "Akane Shikigami-Hoffmann", "note": "posted as Akane Shikinami-Hoffmann; renamed by Kirin, 9 December 2026" },
+  "1433190413610782900": { "series": "Akane Shikigami-Hoffmann", "note": "posted as Akane Shikinami-Hoffmann; renamed by Kirin, 9 December 2026" },
+  "1433510542651429076": { "series": "Akane Shikigami-Hoffmann", "note": "posted as Akane Shikinami-Hoffmann; renamed by Kirin, 9 December 2026" },
+  "1433839850045440113": { "series": "Akane Shikigami-Hoffmann", "note": "posted as Akane Shikinami-Hoffmann; renamed by Kirin, 9 December 2026" },
   "1433796063449448629": { "skip": true, "note": "[META] Content Warning Guidelines, not a story" },
 
   "1515479961845104740": { "skip": true, "note": "On the Waves of the Resanskoy: a one-line teaser, never written" },
@@ -118,6 +123,6 @@
   "1457523327597019146": { "banner": "import/banners/nichirin-s1e05.webp", "note": "nichirin S1E5: its opening still, given by Kirin on 7 December 2026" },
   "1463091868278722652": { "banner": "import/banners/nichirin-s1e06.webp", "note": "nichirin S1E6: its opening still, given by Kirin on 7 December 2026" },
   "1463605910155956408": { "title": "Take Care of Yourself" },
-  "1433535087747792976": { "title": "Requiem for the Machine That Learned to Feel", "note": "posted in two threads, Part 1 and Part 2; one episode here (Kirin, 7 December 2026)" },
+  "1433535087747792976": { "series": "Akane Shikigami-Hoffmann", "title": "Requiem for the Machine That Learned to Feel", "note": "posted in two threads, Part 1 and Part 2; one episode here (Kirin, 7 December 2026)" },
   "1433550354930471122": { "into": "1433535087747792976" }
 }

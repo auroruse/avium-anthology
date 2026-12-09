@@ -3,10 +3,10 @@
   "episodes": [
     {
       "id": "beyond-the-northern-wall/s1e01-black-eyed-angels-on-the-ice",
-      "about": "Akane Shikinami-Hoffmann joins a Nichirian expedition to Hyperborea (July 1927); Admiral Makinami, who survived the 1913 NCH Fubuki disaster, insists on coming as security advisor. The expedition finds the frozen Fubuki wreck, and Makinami confesses to Akane that the surviving crew ate their dead and that she killed the captain.",
+      "about": "Akane Shikigami-Hoffmann joins a Nichirian expedition to Hyperborea (July 1927); Admiral Makinami, who survived the 1913 NCH Fubuki disaster, insists on coming as security advisor. The expedition finds the frozen Fubuki wreck, and Makinami confesses to Akane that the surviving crew ate their dead and that she killed the captain.",
       "needs": [
         {
-          "what": "Who Akane Shikinami-Hoffmann is (Senior Shogunal Advisor, Arlbernian-born ex-spy, studied the Zohar) and the Arlbern trip with Makinami that is called 'unexpected' and that the airplane scene refers back to",
+          "what": "Who Akane Shikigami-Hoffmann is (Senior Shogunal Advisor, Arlbernian-born ex-spy, studied the Zohar) and the Arlbern trip with Makinami that is called 'unexpected' and that the airplane scene refers back to",
           "from": "arlbern-1926",
           "hard": false,
           "where": "Akane's thoughts in the opening scene ('The Arlbern trip had been unexpected'); Makinami's 'This isn't Arlbern'; the head-on-shoulder callback 'like how it was in the Arlbern-bound airplane'"
@@ -19,7 +19,7 @@
         },
         {
           "what": "Makinami's established personality: flask, deflecting jokes, rank of Admiral and Foreign Affairs post; Masashi Miyamoto as the Shogun and Kanade Tachibana as a cryptic advisor who writes notes and does not speak",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "Whole episode; Kanade's notepad scenes aboard the Koyo Maru"
         }
@@ -37,13 +37,13 @@
           "how": "central"
         },
         {
-          "name": "Akane Shikinami-Hoffmann and the Arlbern trip",
+          "name": "Akane Shikigami-Hoffmann and the Arlbern trip",
           "with": "arlbern-1926",
           "how": "mentioned"
         },
         {
-          "name": "Akane Shikinami-Hoffmann",
-          "with": "akane-shikinami-hoffmann",
+          "name": "Akane Shikigami-Hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "central"
         },
         {
@@ -68,7 +68,7 @@
         },
         {
           "what": "Akane's schooling (Murrental cartography courses) and her habit of defining herself by being useful",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "Hashimoto scene; closing paragraph on being 'necessary'"
         }
@@ -85,7 +85,7 @@
       "needs": [
         {
           "what": "Akane's past as an Arlbernian spy assigned to Ishiski, now Senior Shogunal Advisor; the scene hinges on Elwood knowing her file",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": true,
           "where": "Elwood: 'Familiar with her file though. Albernian spy once assigned to Ishiski.'"
         },
@@ -122,7 +122,7 @@
         },
         {
           "name": "Akane's Arlbernian spy past in Ishiski",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "mentioned"
         },
         {
@@ -197,7 +197,7 @@
         },
         {
           "what": "Akane's study of the Zohar and Nabataean/Kabbalistic text, which lets her recognise the Tree of Life and Da'ath",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "Akane recognises the eleven platforms 'immediately' and counts the Sephirot"
         },
