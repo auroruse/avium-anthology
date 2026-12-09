@@ -56,9 +56,8 @@
 .text .line .low { font-size: 0.82em; color: var(--text-2); }
 @media (max-width: 700px) { .text:has(.line[data-faced]) { --gap: 14px; } }
 
-/* A scene opens under a hairline: the time small, the place large under it. */
-.text .scene { position: relative; display: flex; flex-direction: column; gap: 0.5em; font: 300 clamp(24px, 1.5em, 32px)/1.2 var(--read); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; color: var(--text); margin: 3.8em 0 1.4em; padding-top: 1.05em; scroll-margin-top: calc(var(--bar) + 24px); text-wrap: balance; }
-.text .scene::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: #ffffff33; transform-origin: 0 50%; transform: scaleX(var(--drawn, 1)); }
+/* A scene opens with the time small and the place large under it. It draws no line of its own: a divider is its own block. */
+.text .scene { position: relative; display: flex; flex-direction: column; gap: 0.5em; font: 300 clamp(24px, 1.5em, 32px)/1.2 var(--read); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; color: var(--text); margin: 3.8em 0 1.4em; scroll-margin-top: calc(var(--bar) + 24px); text-wrap: balance; }
 .text .scene .time { font: 500 13px/1.4 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-2); }
 .text .scene.timed { margin-bottom: 1.1em; }
 .text .scene:first-child { margin-top: 0; }

@@ -167,7 +167,7 @@ function sceneView() {
     const row = (key, keys, labels, read, write) => {
       const fields = Object.fromEntries(keys.map((k, i) => [k, field(k, labels[i])]));
       const custom = field('custom', key === 'time' ? 'Time' : 'Place');
-      const box = el('span', { className: `row ${key}` });
+      const box = el('span', { className: `part ${key}` });
       const toggle = el('button', { type: 'button', className: 'mode', tabIndex: -1 });
       // Each field stands in a slot with what comes before it. Away from the heading only the filled ones show, so it reads as
       // the reader will set it; in it, every field shows, empty ones by their names.

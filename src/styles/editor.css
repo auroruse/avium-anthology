@@ -52,7 +52,7 @@
 /* A scene's time and place are typed where they stand. */
 /* Each of time and place is a row of fields (scene.js), set as the heading will read, or one field for words typed as they are.
    Custom, at the row's end, shows with the pointer over the heading or the caret in it. */
-.ed .text .scene-edit .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-height: 1.2em; }
+.ed .text .scene-edit .part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-height: 1.2em; }
 .ed .text .scene-edit .slot { display: inline-flex; align-items: baseline; }
 .ed .text .scene-edit .slot[hidden] { display: none; }
 .ed .text .scene-edit .sep { white-space: pre; }
