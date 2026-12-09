@@ -136,6 +136,7 @@ main > .backdrop ~ *, .backdrop.top ~ main { position: relative; }
 .head h1 { font: 300 clamp(40px, 6.4vw, 72px)/1.02 var(--read); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
 .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 18px; color: var(--text-2); font-size: 14px; }
 .facts img { height: 14px; width: auto; }
+.facts span:empty { display: none; }
 .facts .who { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
 .label { color: var(--text-3); font-size: 13px; font-weight: 500; }
 .section { padding: 56px 0 24px; }
@@ -148,8 +149,24 @@ main > .backdrop ~ *, .backdrop.top ~ main { position: relative; }
 .row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 20px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 14px; position: relative; transition: background 0.2s; }
 a.row:hover, a.row:focus-visible { background: var(--panel); color: var(--text); }
 .row[hidden] { display: none; }
-/* An episode that is not out yet (a series' `planned`): its number and nothing to open. */
+/* An episode that is not out yet (a series' `planned`): nothing to open. Where its still would be is a frame of the leader
+   that runs before a film, with its number; the next one to come out is lit, and its leader's hand goes round. */
 .row.soon { color: var(--text-3); }
+.row.soon .name { color: var(--text-2); }
+.row.soon.next .name { color: var(--text); }
+/* Coming Soon, a letter at a time, from the left edge of Set to the right edge of Words. */
+.row.soon .status { grid-column: 5 / -1; display: flex; justify-content: space-between; font: 500 12px/1 var(--ui); text-transform: uppercase; white-space: nowrap; }
+.row.soon .status i { font-style: normal; }
+.row.soon.next .status { color: var(--ignis); }
+.row .leader { background: #07080a; border: 1px solid var(--line); }
+.leader svg { display: block; width: 100%; height: 100%; fill: none; stroke: #33363d; stroke-width: 1; }
+.leader svg :is(path, circle) { vector-effect: non-scaling-stroke; }
+.leader text { fill: var(--text-3); stroke: none; font: 500 40px/1 var(--display); text-anchor: middle; dominant-baseline: central; }
+.next .leader svg { stroke: #4a4e57; }
+.next .leader text { fill: var(--text); }
+.leader .hand { stroke: var(--text); stroke-width: 1.5; transform-origin: 80px 45px; }
+@media (prefers-reduced-motion: no-preference) { .leader .hand { animation: leader 2.4s linear infinite; } }
+@keyframes leader { to { transform: rotate(360deg); } }
 /* A run of meetings as one row: it opens to the meetings in it, which stand a step in under it. */
 button.row { width: 100%; text-align: left; }
 button.row:hover, button.row:focus-visible { background: var(--panel); color: var(--text); }
@@ -208,6 +225,7 @@ a.row:hover .marks, a.row:focus-visible .marks { color: var(--text-2); }
   .row .pic { width: 84px; grid-row: span 2; }
   .row > :not(.pic):not(.name):not(.what):not(.keep):not(.n) { display: none; }
   .row .keep { grid-column: 2; font-size: 13px; }
+  .row.soon .status { justify-content: flex-start; gap: 0.5em; font-size: 11px; }
   .ledger.order .row .n { grid-row: span 2; }
 }
 
@@ -272,6 +290,19 @@ a.row:hover .marks, a.row:focus-visible .marks { color: var(--text-2); }
 ::view-transition-old(opening) { animation: 0.16s ease-in both leave; }
 ::view-transition-new(opening) { animation: 0.45s ease-out 0.55s both arrive; }
 ::view-transition-group(opening) { animation: none; }
+/* Opening a book from the shelf (shelf.js marks that page change with data-open on the root): the picture on its cover is named
+   `book` on both pages, comes off the cover and grows into the top of the series page, gathering speed and settling. The shelf
+   goes out under it slowly, the bar stays where it is, and the page's name and its rows come in when the picture has nearly arrived. */
+[data-open='book']::view-transition-old(root) { animation: 0.5s ease-in-out both leave; }
+[data-open='book']::view-transition-new(root) { animation: 0.45s ease-out 0.5s both arrive; }
+::view-transition-group(book) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.62, 0, 0.12, 1); }
+::view-transition-image-pair(book) { isolation: auto; }
+::view-transition-old(book), ::view-transition-new(book) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+/* The picture off the cover stays until the page's own is fully in over it, then goes: left under it, its light edge would show round the darker one. */
+::view-transition-old(book) { animation: 0.1s linear 0.4s both leave; }
+::view-transition-new(book) { animation: 0.4s ease-out both arrive; }
+::view-transition-new(book-head) { animation: 0.45s ease-out 0.5s both arrive; }
+::view-transition-old(bar), ::view-transition-new(bar) { animation-duration: 0.3s; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

@@ -38,7 +38,10 @@ for (const file of pictures.sort()) {
     await piece.clone().resize(640, 360, { fit: 'cover' }).webp({ quality: 76 }).toFile(join(TO, `${name}-thumb.webp`));
     for (const f of [`${name}.webp`, `${name}-800.webp`, `${name}-thumb.webp`]) made.add(f);
     const size = await sharp(at).metadata(), { dominant: d } = await sharp(at).resize(64, 64, { fit: 'inside' }).stats();
-    out[id].still = { src: `/covers/${name}.webp`, w: size.width, h: size.height, color: '#' + [d.r, d.g, d.b].map((v) => v.toString(16).padStart(2, '0')).join('') };
+    // Where the piece is on the cover as the shelf shows it (the picture fitted to the book, cut from the middle), in parts of it.
+    const k = Math.max(W / width, H / height), seen = [W / k, H / k], off = [(width - seen[0]) / 2, (height - seen[1]) / 2];
+    const place = [(x * width - off[0]) / seen[0], (y * height - off[1]) / seen[1], (w * width) / seen[0], (h * height) / seen[1]].map((v) => +v.toFixed(4));
+    out[id].still = { src: `/covers/${name}.webp`, w: size.width, h: size.height, color: '#' + [d.r, d.g, d.b].map((v) => v.toString(16).padStart(2, '0')).join(''), at: place };
   } else console.warn(`covers/${file}: no piece is named for the series' picture (covers/stills.json), so the series keeps its first episode's still`);
   console.log(`${id}: cloth ${out[id].cloth}${cut ? ', still cut' : ''}`);
 }

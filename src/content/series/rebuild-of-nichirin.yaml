@@ -1,5 +1,19 @@
 name: "REBUILD OF NICHIRIN"
 kind: main
 owner: nichirin
-planned: 16
+planned: 12
+# The working titles of its episodes, in order: the first is episode 1's. Leave "" where there is none yet.
+working:
+  - "Hedgehog's Dilemma"
+  - "Kitchen Cabinet"
+  - "Arlbern"
+  - "Make Them Suffer as I Did"
+  - "No Country for Old Men"
+  - "Soul's Refrain"
+  - "All's Right with the World"
+  - "Catch and Release"
+  - "Thrice Upon a Time"
+  - "Due North"
+  - "Nobody, Officially"
+  - "White Claudia"
 spine: { face: caslon, caps: true }

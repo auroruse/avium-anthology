@@ -83,7 +83,7 @@ export async function catalog() {
     // A series belongs to a nation when most of it is that nation's; a volume of many hands belongs to none. One with nothing out yet is its owner's.
     const [lead, share] = Object.entries(s.tally).sort((a, b) => b[1] - a[1])[0] || [];
     s.nation = share * 2 > s.episodes.length ? lead : s.episodes.length ? null : records[s.id]?.owner || null;
-    s.planned = records[s.id]?.planned || 0;
+    s.planned = records[s.id]?.planned || 0; s.working = records[s.id]?.working || [];
     const dated = s.episodes.filter((e) => e.data.set_from);
     s.from = dated.map((e) => e.data.set_from).sort()[0];
     s.to = dated.map((e) => e.data.set_to).sort().at(-1);

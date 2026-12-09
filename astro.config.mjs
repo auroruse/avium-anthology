@@ -1,8 +1,15 @@
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
+import net from 'node:net';
 import remarkScript from './src/lib/remark-script.mjs';
 import { faces, posted } from './src/lib/faces.mjs';
 import devEditor from './scripts/dev-editor.mjs';
+
+// A build rewrites what a running dev server works from (.astro and node_modules/.vite) and leaves it broken until it is
+// restarted: on 8 December 2026 the shelf on localhost lost three.js that way. So a build refuses to start while the dev
+// server is up; a page is checked on the dev server itself.
+const up = (port) => new Promise((done) => { const s = net.connect({ port, host: 'localhost' }); s.setTimeout(500); s.once('connect', () => { s.destroy(); done(true); }).once('error', () => done(false)).once('timeout', () => { s.destroy(); done(false); }); });
+if (process.argv.includes('build') && !process.env.CI && ((await up(4331)) || (await up(4330)))) throw new Error('The dev server is running, and a build would break it. Stop it first, or check the page on the dev server.');
 
 // What the reader is handed (src/lib/remark-script.mjs): each picture's size and colour, and who is at each meeting.
 const data = (name) => JSON.parse(fs.readFileSync(new URL(`./src/data/${name}.json`, import.meta.url), 'utf8'));

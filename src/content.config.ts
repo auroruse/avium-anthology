@@ -34,6 +34,7 @@ const series = defineCollection({
     cover: z.string().optional(),                 // the still on its book; a piece of its own cover when it has one, else this, else the first episode's banner
     cloth: z.string().optional(),                 // its book's cloth colour; a cover of its own overrides it
     planned: z.number().int().positive().optional(),   // how many episodes it will have: the ones not yet out stand in its list, and open nothing
+    working: z.array(z.string()).optional(),      // the working titles of its episodes, in order (the first is episode 1's); '' where there is none yet
     spine: z.object({                             // how its name is set on the spine
       face: z.enum(['literata', 'caslon', 'grotesk', 'mono', 'cardo', 'gothic']).default('literata'),
       ink: z.string().optional(), caps: z.boolean().default(false), italic: z.boolean().default(false),

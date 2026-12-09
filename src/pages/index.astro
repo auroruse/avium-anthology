@@ -7,6 +7,7 @@ import { catalog, shelved, opening, nation, years, href, still, code, of, span, 
 import { cloth } from '../lib/cloth.mjs';
 import { url } from '../lib/base.mjs';
 import covers from '../data/covers.json';
+import notices from '../data/notices.json';
 // The faces a spine can be set in, beyond the ones every page has.
 import '@fontsource/cardo/400.css';
 import '@fontsource/cardo/400-italic.css';
@@ -21,19 +22,22 @@ const latest = [...episodes].sort((a, b) => b.data.posted.localeCompare(a.data.p
     lede: opening(e.body), set: span(d.set_from, d.set_to), posted: span(d.posted) };
 });
 
-// Thickness is the word count. Every book is the same height.
-const most = Math.max(...shelf.map((s) => s.words));
+// Thickness is the word count. Every book is the same height. A book with nothing out yet is as thick as what it takes the place of.
+const instead = (s) => Object.entries(notices.find((n) => n.by === s.id)?.where || {})
+  .reduce((sum, [id, part]) => sum + (series[id]?.episodes || []).filter((e) => part === true || part.includes(e.data.season)).reduce((n, e) => n + e.data.words, 0), 0);
+const thick = (s) => s.words || instead(s);
+const most = Math.max(...shelf.map(thick));
 // The shelf's list names its books by importance. They stand from the middle out: the first in the middle, the rest to its left and right in turn.
 const stood = shelf.reduce((row, s, i) => (i % 2 ? [s, ...row] : [...row, s]), []);
 const books = await Promise.all(stood.map(async (s) => {
   const n = nation(s.nation), h = 1;
   return {
-    id: s.id, name: s.name, nation: n.name, flag: n.flag, years: years(s.from, s.to), count: s.episodes.length,
+    id: s.id, name: s.name, nation: n.name, flag: n.flag, years: years(s.from, s.to), count: s.episodes.length, planned: s.planned,
     href: url(`/${s.id}/`), words: count(s.words),
-    still: s.cover && { src: s.cover.mid, w: s.cover.w, h: s.cover.h }, thumb: s.cover?.thumb,
+    still: s.cover && { src: s.cover.mid, full: s.cover.src, w: s.cover.w, h: s.cover.h }, thumb: s.cover?.thumb,
     // Its own cover, when it has one: the picture, and the cloth colour read from it.
-    art: covers[s.id] && url(covers[s.id].src), spine: s.spine || {}, cloth: s.cloth ?? covers[s.id]?.cloth ?? await cloth(s.id, s.cover?.raw.replace(/\.webp$/, '-thumb.webp')),
-    h, t: +(0.058 + 0.2 * Math.sqrt(s.words / most)).toFixed(4),
+    art: covers[s.id] && url(covers[s.id].src), cut: covers[s.id]?.still?.at, spine: s.spine || {}, cloth: s.cloth ?? covers[s.id]?.cloth ?? await cloth(s.id, s.cover?.raw.replace(/\.webp$/, '-thumb.webp')),
+    h, t: +(0.058 + 0.2 * Math.sqrt(thick(s) / most)).toFixed(4),
   };
 }));
 const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its middle book
@@ -57,7 +61,7 @@ const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its m
             <span class="num caps" data-f="count"></span>
             <span class="num caps" data-f="words"></span>
           </p>
-          <p class="go"><a class="read" href={opens.href} data-f="read">Read</a></p>
+          <p class="go"><a class="read" href={opens.href} data-f="read">{opens.count ? 'Read' : 'Coming Soon'}</a></p>
         </div>
         <img class="ghost" alt="" hidden />
       </div>
@@ -143,7 +147,8 @@ const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its m
   .at .facts .who { color: var(--text-2); }
   .at .facts span:empty { display: none; }
   .at .facts .caps { font-size: 12.5px; letter-spacing: 0.05em; }
-  .ghost { position: absolute; left: 0; top: 0; object-fit: cover; pointer-events: none; }
+  .ghost { position: absolute; left: 0; top: 0; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity 0.16s ease-out; }
+  .ghost.on { opacity: 1; }
   main .fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
   .no-shelf .shelf { display: none; }
   .no-shelf main .fallback { position: static; width: min(var(--wide), 100% - 2 * var(--gutter)); height: auto; overflow: visible; clip-path: none; padding: calc(var(--bar) + 72px) 0 24px; }

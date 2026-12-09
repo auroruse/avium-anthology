@@ -310,7 +310,8 @@ async function make(root) {
     };
     const drawn = () => (b.still ? load(b.still.src, put, () => put(null)) : put(null));
     // Its own cover, when the series has one: printed paper, matt all over. If the picture will not load, the drawn cover stands in.
-    if (b.art) load(b.art, (img) => wear(own(img), { roughness: 0.88, metalness: 0, sheen: 0 }), drawn); else drawn();
+    // The part of it that the series' picture is cut from is its plate: what travels when the book is opened.
+    if (b.art) load(b.art, (img) => { wear(own(img), { roughness: 0.88, metalness: 0, sheen: 0 }); if (b.cut) b.plate = { x: b.cut[0], y: b.cut[1], w: b.cut[2], h: b.cut[3] }; }, drawn); else drawn();
   };
   const strip = (b) => { if (!b.cover) return; b.mesh.material[0] = b.cloth3; b.cover.map.dispose(); b.cover.roughnessMap?.dispose(); if (b.cover.bumpMap !== grain) b.cover.bumpMap?.dispose(); b.cover.dispose(); b.cover = null; b.dressing = false; };
   tidy.push({ dispose: () => books.forEach(strip) });
@@ -453,13 +454,16 @@ async function make(root) {
     const who = field('nation'); who.replaceChildren();
     if (b.nation) { if (b.flag) { const img = new Image(); img.src = b.flag; img.alt = ''; who.append(img); } who.append(b.nation); }
     field('years').textContent = b.years;
-    field('count').textContent = `${b.count} ${b.count === 1 ? 'EPISODE' : 'EPISODES'}`;
-    field('words').textContent = `${b.words} WORDS`;
-    field('read').href = b.href;
+    // A book with episodes still to come says how many are out of how many; one with nothing out has no words to count and nothing to read yet.
+    field('count').textContent = b.planned > b.count ? `${b.count} OF ${b.planned} EPISODES` : `${b.count} ${b.count === 1 ? 'EPISODE' : 'EPISODES'}`;
+    field('words').textContent = b.count ? `${b.words} WORDS` : '';
+    field('read').href = b.href; field('read').textContent = b.count ? 'Read' : 'Coming Soon';
     // The room behind the shelf takes the colour of the focused book's still, once the shelf has stopped on it.
     clearTimeout(dim);
     dim = setTimeout(() => {
       if (!alive) return;
+      // What opening this book needs, its page and its picture, is fetched while it stands in focus, so the opening starts at the press.
+      if (!b.warm) { b.warm = true; if (b.still) new Image().src = b.still.full; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: b.href })); }
       backs[lit].classList.remove('on');
       if (!b.thumb) return;
       lit = 1 - lit; backs[lit].style.backgroundImage = `url("${b.thumb}")`; backs[lit].classList.add('on');
@@ -523,7 +527,7 @@ async function make(root) {
     }
     if (ev.type === 'pointercancel') return settle();
     const i = pick(ev);
-    if (i >= 0) i === Math.round(f) % N ? open(i, true) : go(i);
+    if (i >= 0) i === Math.round(f) % N ? open(i) : go(i);
   };
   on(window, 'pointerup', release); on(window, 'pointercancel', release);
   // A sideways wheel or swipe turns the shelf; an upright one is the page's, and is left alone.
@@ -547,21 +551,47 @@ async function make(root) {
   const rows = [...document.querySelectorAll('main .fallback a.row')];
   rows.forEach((row) => { const i = books.findIndex((b) => b.href === row.getAttribute('href')); if (i >= 0) on(row, 'focus', () => go(i)); });
 
-  // Opening a book: the plate on its cover is the picture the series page opens on, so it travels there.
-  function open(i, leave, name) {
+  // Opening a book: the picture on its cover is the one its page opens on, so it comes off the cover and grows into that page's
+  // top (the page change itself is in global.css, "opening a book"). What travels is the part of the picture the page will
+  // show, cut to the proportions of the page's picture, so on the way it only grows: it is never squeezed and never cut again.
+  let opening = false;
+  async function open(i) {
     const b = books[i];
-    if (b.plate && b.cover && document.startViewTransition) {
-      const corner = (u, v) => {
-        const q = b.mesh.localToWorld(new Vector3(b.t / 2, (0.5 - v) * b.h, (0.5 - u) * b.w)).project(camera);
-        return [(q.x + 1) / 2 * stage.clientWidth, (1 - q.y) / 2 * stage.clientHeight];
-      };
-      const [l, t] = corner(b.plate.x, b.plate.y), [r, u] = corner(b.plate.x + b.plate.w, b.plate.y + b.plate.h);
-      Object.assign(ghost.style, { width: `${r - l}px`, height: `${u - t}px`, transform: `translate(${l}px, ${t}px)`, viewTransitionName: name || `cover-${b.id}` });
-      ghost.src = b.still.src; ghost.hidden = false;
-    }
-    if (leave) navigate(b.href);
+    if (opening) return;
+    if (!(b.plate && b.cover && b.still && document.startViewTransition)) return navigate(b.href);
+    opening = true;
+    const corner = (u, v) => {
+      const q = b.mesh.localToWorld(new Vector3(b.t / 2, (0.5 - v) * b.h, (0.5 - u) * b.w)).project(camera);
+      return [(q.x + 1) / 2 * stage.clientWidth, (1 - q.y) / 2 * stage.clientHeight];
+    };
+    const [l, t] = corner(b.plate.x, b.plate.y), [r, u] = corner(b.plate.x + b.plate.w, b.plate.y + b.plate.h);
+    // The proportions of a page's picture, read from the rule that sets them.
+    const probe = Object.assign(document.createElement('div'), { className: 'cover' });
+    probe.style.cssText = 'position: absolute; inset: 0 0 auto 0; visibility: hidden; pointer-events: none;';
+    document.body.append(probe);
+    const to = probe.offsetWidth / (probe.offsetHeight || 1); probe.remove();
+    const w = Math.min(r - l, (u - t) * to), h = w / to;
+    Object.assign(ghost.style, { width: `${w}px`, height: `${h}px`, transform: `translate(${(l + r - w) / 2}px, ${(t + u - h) / 2}px)` });
+    ghost.src = b.still.full; ghost.hidden = false;
+    try { await ghost.decode(); } catch { /* it travels as it is */ }
+    // The press is answered at once: the picture comes up on the cover, flat and unlit, and then the page changes.
+    const root = document.documentElement, mark = [];
+    const name = (el, as) => { if (el) { el.style.viewTransitionName = as; mark.push(el); } };
+    ghost.classList.add('on'); name(ghost, 'book'); name(document.querySelector('.bar'), 'bar'); root.dataset.open = 'book';
+    // The page it opens: its picture takes the travelling one's name, and its name and facts stand over that picture.
+    document.addEventListener('astro:after-swap', () => {
+      const page = document.querySelector('main > .cover');
+      root.dataset.open = 'book'; name(page, 'book'); name(page?.nextElementSibling, 'book-head'); name(document.querySelector('.bar'), 'bar');
+      page?.querySelector('img')?.setAttribute('decoding', 'sync');
+    }, { once: true });
+    document.addEventListener('astro:before-swap', (ev) => {
+      const done = () => { delete root.dataset.open; mark.forEach((el) => { el.style.viewTransitionName = ''; }); };
+      ev.viewTransition?.finished ? ev.viewTransition.finished.then(done, done) : done();
+    }, { once: true });
+    await new Promise((r) => setTimeout(r, 170));
+    navigate(b.href);
   }
-  on(field('read'), 'click', () => open(shown, false));
+  on(field('read'), 'click', (ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return; ev.preventDefault(); open(shown); });
 
   watch = new ResizeObserver(frame);
   watch.observe(stage);

@@ -3,20 +3,24 @@
 # the second to its left, the third to its right, and so on in turn, so the last two here are the row's two ends.
 # An odd number of books puts the first exactly in the middle (Kirin: "so that we have an odd number of books; NICHIRIN centered").
 # The shelf opens on the middle book. The Compendium lists them in this order.
+# REBUILD OF NICHIRIN is first, in the middle, from the day its cover came (Kirin, 9 December 2026: "Remove the superseded
+# Nichirian books from the shelf and have this replace NICHIRIN in the center. Then, find fitting replacements so that we
+# still have an odd number with the rebuild at the center"). Clarity, In My Beginning Is My End and NCH Fubuki came off;
+# Station to Station and The Engawa stand in their place.
 name: Shelf
 entries:
+  - { series: rebuild-of-nichirin }
   - { series: nichirin }
   - { series: beyond-the-northern-wall }
   - { series: e-s-u }
   - { series: george-elwood }
   - { series: majesty }
   - { series: clair-de-lune }
+  - { series: station-to-station }
   - { series: sundown }
-  - { series: clarity }
-  - { series: in-my-beginning-is-my-end }
-  - { series: nch-fubuki }
   - { series: archer-maine }
-  - { series: the-southern-question }
   - { series: turulia }
+  - { series: the-southern-question }
+  - { series: the-engawa }
   - { series: varahmehr }
   - { series: die-toteninsel }
