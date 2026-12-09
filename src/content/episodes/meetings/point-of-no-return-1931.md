@@ -7,7 +7,7 @@ ic_dates: ["1931-06-22"]
 set_from: "1931-06-22"
 set_to: "1931-06-22"
 tags: []
-cast: ["Arianne Malloran", "George Elwood", "Archer Maine", "Akane Shikinami-Hoffmann", "Masashi Miyamoto", "Suiren Makinami", "Kanade Tachibana", "Physician"]
+cast: ["Arianne Malloran", "George Elwood", "Archer Maine", "Akane Shikigami-Hoffmann", "Masashi Miyamoto", "Suiren Makinami", "Kanade Tachibana", "Physician"]
 words: 4103
 discord: "1523328303413334076"
 ---
@@ -24,7 +24,7 @@ ___Nichirin:___
 
 Shogun **Masashi Miyamoto**
 Marshal-Admiral **Suiren Makinami**
-Chief Liaison Officer **Akane Shikinami-Hoffmann**
+Chief Liaison Officer **Akane Shikigami-Hoffmann**
 Chief Historian **Kanade Tachibana**
 
 *Over 3 years it'd been since Archer had been in a similar situation to this. His feet were making a barely audible, albeit annoying tap on the carpet just outside the meeting room his party had been escorted to wait outside of. Ever since the flight left from Elysia, his eyebags had only gotten progressively worse hour by hour. Yet through what can be described a mixture of adrenaline and overthinking every possible outcome to the situation, he was managing not to collapse from pure exhaustion.*
@@ -49,11 +49,11 @@ Archer Maine: Quiet! I'm trying to think...
 
 The bolt turned from inside. Akane held the door open with her shoulder, portfolio under one arm, wearing reading glasses. Her gaze swept the three of them in the time it took Malloran to lower her coffee.
 
-Akane Shikinami-Hoffmann: Supreme Protector. General. Colonel.
+Akane Shikigami-Hoffmann: Supreme Protector. General. Colonel.
 
 She stepped aside.
 
-Akane Shikinami-Hoffmann: There's coffee inside. Real coffee.
+Akane Shikigami-Hoffmann: There's coffee inside. Real coffee.
 
 George Elwood: Thank GOD.
 
@@ -63,13 +63,13 @@ Arianne Malloran: I believe the Colonel meant to say that he's grateful for your
 
 *Archer stopped tapping his foot, staring after Elwood with his head hanging slightly downward.*
 
-Archer Maine: Thank you Ms. Shikinami-Hoffmann... Is everyone else already present?
+Archer Maine: Thank you Ms. Shikigami-Hoffmann... Is everyone else already present?
 
-Akane Shikinami-Hoffmann: They are.
+Akane Shikigami-Hoffmann: They are.
 
 She held the door wider.
 
-Akane Shikinami-Hoffmann: After you, Supreme Protector.
+Akane Shikigami-Hoffmann: After you, Supreme Protector.
 
 The Chamber of High Ordinance could seat thirty. A hollow round table dominated the room, heavy zelkova, its open center wide enough for another table and set of chairs. Chairs lined both curves. Four were taken.
 
@@ -155,7 +155,7 @@ Arianne Malloran: And you're sure this... "chemical-trail" has only led to the p
 
 Masashi glanced across the arc. Akane answered without looking up from her portfolio.
 
-Akane Shikinami-Hoffmann: Yes, the precursors converge on one destination. All of the procurement chains terminate at the same logistics corridor west of Yadrosk. Whoever is manufacturing Nausol is doing it in one place.
+Akane Shikigami-Hoffmann: Yes, the precursors converge on one destination. All of the procurement chains terminate at the same logistics corridor west of Yadrosk. Whoever is manufacturing Nausol is doing it in one place.
 
 Arianne Malloran: Hmmmm...
 
@@ -245,11 +245,11 @@ Masashi Miyamoto: Akane will be General Malloran's point of contact for the dura
 
 Akane returned the nod.
 
-Akane Shikinami-Hoffmann: Your quarters are on my floor. East wing, third door. Anything you need at two in the morning, I'm the second.
+Akane Shikigami-Hoffmann: Your quarters are on my floor. East wing, third door. Anything you need at two in the morning, I'm the second.
 
 Her gaze dropped to the binder Malloran's right hand was still locked around, knuckles pale against the spine.
 
-Akane Shikinami-Hoffmann: You can let go of that. Nothing in this building leaves a room without my say-so.
+Akane Shikigami-Hoffmann: You can let go of that. Nothing in this building leaves a room without my say-so.
 
 *She stared at Akane in confusion for a moment, before she finally realized the binder's spine digging into her palm. She gently laid it on the table.*
 
@@ -298,11 +298,11 @@ George Elwood: He's having a heart attack! We need a doctor, stat!
 
 Both of Akane's binders hit the floor. She was beside Elwood before the echo faded, pulling Maine's tie loose, opening his collar, two fingers pressed to the inside of his wrist.
 
-Akane Shikinami-Hoffmann: On his back, flat. Malloran, hold his head steady.
+Akane Shikigami-Hoffmann: On his back, flat. Malloran, hold his head steady.
 
 She looked up.
 
-Akane Shikinami-Hoffmann: Masashi?
+Akane Shikigami-Hoffmann: Masashi?
 
 Masashi was already at the interior door.
 
@@ -312,15 +312,15 @@ Masashi Miyamoto: Medical staff to the Chamber of High Ordinance. Cardiac emerge
 
 Akane still had two fingers still at Maine's wrist. His pulse was rapid, irregular, skipping under her touch. She pulled the nearest chair close and lifted his calves onto the seat.
 
-Akane Shikinami-Hoffmann: Elwood. Does he carry medication? Aspirin, glycerine tablets, anything for the heart.
+Akane Shikigami-Hoffmann: Elwood. Does he carry medication? Aspirin, glycerine tablets, anything for the heart.
 
 George Elwood: I-I don't know, last I checked he hasn't had any diagnosed heart issues.
 
-Akane Shikinami-Hoffmann: Shit.
+Akane Shikigami-Hoffmann: Shit.
 
 She looked down at Maine. His eyes were somewhere between open and gone.
 
-Akane Shikinami-Hoffmann: You are not dying in Nichirin, Supreme Protector. Breathe.
+Akane Shikigami-Hoffmann: You are not dying in Nichirin, Supreme Protector. Breathe.
 
 Two sets of footsteps in the corridor, one faster than the other. Makinami came back through the door first, a man in a white coat half a step behind her with the expression of someone who'd been grabbed by the collar mid-sentence.
 
@@ -328,7 +328,7 @@ Suiren Makinami: He's by the table. Pulse rapid and irregular two minutes ago.
 
 The physician's bag opened. A stethoscope came out. Akane gave him the rest of the details and stepped back.
 
-Akane Shikinami-Hoffmann: How long as he been awake?
+Akane Shikigami-Hoffmann: How long as he been awake?
 
 George Elwood: At least since he received the Shogun's telegram.
 
@@ -340,7 +340,7 @@ Archer Maine: Em- Emili... *wheeze*... Äi...
 
 Archer Maine: *Äit...i...*
 
-Akane Shikinami-Hoffmann: You'll see her. Breathe.
+Akane Shikigami-Hoffmann: You'll see her. Breathe.
 
 The physician pressed two fingers below Maine's jaw, counting against his watch. He opened a leather case and drew a glass syringe.
 
@@ -354,13 +354,13 @@ Physician: Right. Heart rate is stabilizing. He needs a hospital bed and observa
 
 George Elwood: What, carry him to the nearest hospital?
 
-Akane Shikinami-Hoffmann: There's... another room in the east wing next to General Malloran's quarters. Mine, but I'll move.
+Akane Shikigami-Hoffmann: There's... another room in the east wing next to General Malloran's quarters. Mine, but I'll move.
 
 George Elwood: Fine... I'll uhm... Go and make a call for someone from the embassy.
 
 George Elwood: Can you take it from here?
 
-Akane Shikinami-Hoffmann: Go. Makinami will show you to a secure line.
+Akane Shikigami-Hoffmann: Go. Makinami will show you to a secure line.
 
 George Elwood: After you then Admiral...
 
@@ -446,11 +446,11 @@ They rounded the corner into the east wing. Akane stood outside the third door, 
 
 Her eyes found Makinami first and held for a second, then she turned to Elwood.
 
-Akane Shikinami-Hoffmann: He's stable. The physician wants twelve hours minimum before he stands. Embassy detail can take the corridor when they arrive.
+Akane Shikigami-Hoffmann: He's stable. The physician wants twelve hours minimum before he stands. Embassy detail can take the corridor when they arrive.
 
 George Elwood: Right, is he sleeping?
 
-Akane Shikinami-Hoffmann: Find out for yourself.
+Akane Shikigami-Hoffmann: Find out for yourself.
 
 *Elwood slips past Makinami, stopping halfway as an almost roaring snoring echoes into the corridor. He gives out a small sigh of relief.*
 
@@ -462,7 +462,7 @@ George Elwood: Nothing.
 
 Arianne Malloran: Hm. Right. Lets hope this'll be all for today.
 
-Arianne Malloran: Ms. Shikinami-Hoffmann, could you show me to my quarters?
+Arianne Malloran: Ms. Shikigami-Hoffmann, could you show me to my quarters?
 
 Akane walked Malloran a door down and opened the room.
 
@@ -470,11 +470,11 @@ Arianne Malloran: Oh! Goodness I feel silly now.
 
 A uniform jacket hung off the back of a chair that was already holding two folders and a half-read Alemannian novel. Three coffee cups occupied the desk at various stages of abandonment. A stack of decoded cables sat on the pillow. One shoe was visible. Its partner was not.
 
-Akane Shikinami-Hoffmann: Ah... apologies. I only sleep here when work runs late. The bed is under the paperwork.
+Akane Shikigami-Hoffmann: Ah... apologies. I only sleep here when work runs late. The bed is under the paperwork.
 
 She pulled the cables off the pillow and tucked them under her arm.
 
-Akane Shikinami-Hoffmann: The sheets are clean. I promise.
+Akane Shikigami-Hoffmann: The sheets are clean. I promise.
 
 Arianne Malloran: Well, its certainly cleanlier than my old place in Axiom...
 
@@ -484,11 +484,11 @@ Akane glanced at the desk, then back at Malloran.
 
 George Elwood: Speaking of, I'll head to the embassy to send over a few orders back home. I'll stay the night there in case you need to get a hold of me quickly.
 
-Akane Shikinami-Hoffmann: Right. And, general, don't bother digging through the papers. Half of it's outdated and the other half is grocery lists.
+Akane Shikigami-Hoffmann: Right. And, general, don't bother digging through the papers. Half of it's outdated and the other half is grocery lists.
 
 Her hand passed over the desk on the way out. A singular folded sheet disappeared into the stack of cables under her arm.
 
-Akane Shikinami-Hoffmann: Night. If you need anything, the physician is three doors down.
+Akane Shikigami-Hoffmann: Night. If you need anything, the physician is three doors down.
 
 George Elwood: Roger that.
 

@@ -145,7 +145,7 @@ Kanade Tachibana: Tell me then, what're you missing?
 
 *Conway quickly browses through the multi-page report, placing her finger at the start of a paragraph that reads:*
 
-*"...a noticeable anomaly inside the primary complex. While ornate and covered in carvings itself [further translation required], I felt a clear disturbance standing near it. A stream of colder air was seemingly venting to the altar from what was at the time an unseen source. Further examination showed seams and slight cracks at the base of the altar, indicating the presence of a possible secret passage (vent? pipe? chute?) to an unknown chamber. Further investigation was hindered by the arrival of the Nichirian military to extract Admiral Makinami and Shikinami-Hoffmann."*
+*"...a noticeable anomaly inside the primary complex. While ornate and covered in carvings itself [further translation required], I felt a clear disturbance standing near it. A stream of colder air was seemingly venting to the altar from what was at the time an unseen source. Further examination showed seams and slight cracks at the base of the altar, indicating the presence of a possible secret passage (vent? pipe? chute?) to an unknown chamber. Further investigation was hindered by the arrival of the Nichirian military to extract Admiral Makinami and Shikigami-Hoffmann."*
 
 Agent Conway: A single paragraph, yet it proves something Langley repeated over and over again in her notes...
 

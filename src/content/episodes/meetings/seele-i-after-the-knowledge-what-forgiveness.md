@@ -56,7 +56,7 @@ Gendo Takahashi: The strategic significance, more so. Three thousand Tohantan bo
 
 Katsuragi's tone remained light.
 
-Hideaki Katsuragi: Funny. These things would’ve been better buried if someone hadn’t decided to go digging, though I suppose Tachibana had her reasons.
+Hideaki Katsuragi: Funny. These things would've been better buried if someone hadn't decided to go digging, though I suppose Tachibana had her reasons.
 
 Masashi Miyamoto: She did.
 
@@ -128,9 +128,9 @@ Masashi had considered this.
 
 Masashi Miyamoto: We'll be transparent about it. Restitute properly.
 
-Gendo Takahashi: Naive. You’re telling the public that their government's predecessors executed hundreds of innocent people off of baseless religious beliefs. What happens to governmental legitimacy when the foundation is revealed to be blood?
+Gendo Takahashi: Naive. You're telling the public that their government's predecessors executed hundreds of innocent people off of baseless religious beliefs. What happens to governmental legitimacy when the foundation is revealed to be blood?
 
-Masashi Miyamoto: The Shogunates aren’t the same as the Emperors. We ended that system.
+Masashi Miyamoto: The Shogunates aren't the same as the Emperors. We ended that system.
 
 Gendo Takahashi: You ended the system that ended the Emperors. Your clan, the Hayakawas, and the Kuronamis all gained power through military force, employing different methods, but on the same foundation. Violence.
 
@@ -204,7 +204,7 @@ Masashi raised an eyebrow, though the gesture was lost in the darkness.
 
 Masashi Miyamoto: That's a significant commitment.
 
-Gendo Takahashi: It's a significant site. You station researchers in Hyperborea for two years; that’s an exposed position in a hostile environment. No rapid extraction is possible if things go wrong. You need an overwhelming security presence, or you risk everything.
+Gendo Takahashi: It's a significant site. You station researchers in Hyperborea for two years; that's an exposed position in a hostile environment. No rapid extraction is possible if things go wrong. You need an overwhelming security presence, or you risk everything.
 
 Shinazugawa spoke, her tone thoughtful.
 
@@ -212,7 +212,7 @@ Yui Shinazugawa: The institute would support General Takahashi's assessment. Our
 
 Hideaki Katsuragi: Hell, station a sub-fleet at base camp as well. Sends a very clear message to anyone thinking about approaching the site uninvited.
 
-Masashi Miyamoto: That’d make the base camp more visible.
+Masashi Miyamoto: That'd make the base camp more visible.
 
 Gendo Takahashi: No matter. They know what is there, and we know they know. Pretending otherwise is weakness.
 

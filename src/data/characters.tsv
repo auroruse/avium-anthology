@@ -1,6 +1,6 @@
 Character	Bracket	Messages	Episodes	Nation	Series	Also	Talopedia
 Suiren Makinami	Makinami	2555	74	Nichirin	NICHIRIN, Beyond the Northern Wall, Arlbern 1926	Suiren?, Suiren Makinami឵	suiren-makinami
-Akane Shikinami-Hoffmann	Akane	1695	61	Nichirin	NICHIRIN, Beyond the Northern Wall, Arlbern 1926	Akane?	akane-shikinami-hoffmann
+Akane Shikigami-Hoffmann	Akane	1695	61	Nichirin	NICHIRIN, Beyond the Northern Wall, Arlbern 1926	Akane?	akane-shikigami-hoffmann
 Masashi Miyamoto	Masashi	998	46	Nichirin	NICHIRIN, Clair de Lune, Meetings		masashi-miyamoto
 George Elwood	Elwood	929	45	E.S.U.	George Elwood, Meetings, E.S.U	Col. George Elwood	george-elwood
 Archer Maine	Archer	814	39	E.S.U.	Meetings, E.S.U, Archer Maine	Archer Aalto	archer-maine
@@ -15,10 +15,10 @@ Arianne Malloran	Malloran	317	24	E.S.U.	E.S.U, Meetings, E.S.U. Standalones	Gen.
 Hideaki Katsuragi	Katsuragi	303	18	Nichirin	NICHIRIN, Beyond the Northern Wall, Meetings		
 Rin Shiragiku	Rin	296	15	Nichirin	NICHIRIN, Beyond the Northern Wall, George Elwood		rin-shiragiku
 Kriemhilt von Bismarck	Kriemhilt	251	17	Nichirin	Meetings, NICHIRIN, The Engawa		kriemhilt-von-bismarck
+Daniel McCaffrey	McCaffrey	241	14	E.S.U.	E.S.U, Beyond the Northern Wall, E.S.U. Standalones	Lieutenant McCaffrey	
 Gabriel Snipes	Snipes	239	21	E.S.U.	Meetings, E.S.U, Archer Maine		gabriel-snipes
 Kyouko Katsuragi	Kyouko	234	12	Nichirin	NICHIRIN, Clair de Lune		
 Munehiro Ogasawara	Ogasawara	215	12	Nichirin	NICHIRIN, Clair de Lune, Meetings		munehiro-ogasawara
-Daniel McCaffrey	McCaffrey	205	13	E.S.U.	E.S.U, Beyond the Northern Wall, E.S.U. Standalones	Lieutenant McCaffrey	
 Kenzō Kamiya	Kamiya	196	12	Nichirin	NICHIRIN, Meetings, Sundown		kenzo-kamiya
 Gendo Takahashi	Takahashi	190	8	Nichirin	NICHIRIN, Meetings		gendo-takahashi
 Yui Shinazugawa	Shinazugawa	190	12	Nichirin	NICHIRIN, Meetings, Beyond the Northern Wall		
@@ -31,6 +31,7 @@ Mendel Shneerson	Shneerson	145	7	Shivon	Shneerson, Meetings, God and Shivon
 Amber Gripen	Amber	132	4	E.S.U.	Blue Moon, E.S.U		
 Avery Williams	Williams	129	8	E.S.U.	Beyond the Northern Wall, E.S.U, War Room	"Williams", Williams	avery-williams
 Thomas Rook	Thomas	113	5	Rudania	E.S.U, Wyndham Abbey, Blue Moon	Sergeant Thomas Rook	
+Stern	Stern	112	4	E.S.U.	E.S.U, E.S.U. Standalones, Beyond the Northern Wall		
 Suzu Hibana	Hibana	107	5	Nichirin	The Engawa, E.S.U, NICHIRIN		suzu-hibana
 Alyssa Traton	Alyssa	104	10	E.S.U.	E.S.U, E.S.U. Standalones, Meetings		alyssa-traton
 Thomas Binkowicz	Binkowicz	102	8	Shivon	God and Shivon, Meetings, Binkowicz		thomas-illyon-binkowicz
@@ -48,7 +49,6 @@ Jūzō Mikumo	Mikumo	84	6	Nichirin	Beyond the Northern Wall, NICHIRIN
 Ayaka Kyougoku	Kyougoku	81	5	Nichirin	NICHIRIN		ayaka-kyougoku
 Larry Foulke	Foulke	81	9	E.S.U.	Meetings, E.S.U, Majesty		
 Hideki Otonashi	Otonashi	78	8	Nichirin	Beyond the Northern Wall, NICHIRIN, Clarity		
-Stern	Stern	71	3	E.S.U.	E.S.U, E.S.U. Standalones, Beyond the Northern Wall		
 Hiroshi Tanaka	Tanaka	70	2	Nichirin	NCH Fubuki		
 Kenji Daigaku	Daigaku	70	3	Nichirin	NCH Fubuki		
 Yoshimitsu Harada	Harada	70	2	Nichirin	NCH Fubuki		
@@ -77,10 +77,10 @@ Oskar Wagner	Wagner	40	2	Alemannia	Meetings
 Nicholas A. Andersen	Andersen	39	5	E.S.U.	Meetings, GRUPPA KROVI, E.S.U. Standalones		
 Toranosuke Saionji	Saionji	39	4	Nichirin	NICHIRIN, Meetings		
 Gaius Vergilius	Gaius	38	3	E.S.U.	Die Toteninsel		
+Hideyoshi Hayashi	Hayashi	38	5	Nichirin	Clarity, Sundown		
 Grigori Orlov	Grigori	37	2	Rudania	What the Snow Preserves, Meetings		
 Nozar Shariati	Shariati	37	4	Varahmehr	Meetings, The Southern Question		nozar-shariati
 Robert Strandburg	Strandburg	37	4	E.S.U.	Meetings		robert-strandburg
-Hideyoshi Hayashi	Hayashi	35	4	Nichirin	Clarity		
 Joseph Krul	Krul	35	3	Shivon	Meetings, God and Shivon		
 Marcus Halligan	Halligan	35	4	E.S.U.	George Elwood		
 Levin Lützelburg	Lützelburg	34	3	E.S.U.	Beyond the Northern Wall		
@@ -119,7 +119,7 @@ Haruto Sato	Sato	23	3	Nichirin	NCH Fubuki
 Katarina Verysk	Katarina	23	1	E.S.U.	Meetings		
 Layla bint Sā'id al-Raml	Layla	23	3	Varahmehr	The Southern Question		
 Number 4	Number	23	3	E.S.U.	E.S.U, Meetings		
-Semen Voronovkin	Voronovkin	23	3	Nichirin	Akane Shikinami-Hoffmann		
+Semen Voronovkin	Voronovkin	23	3	Nichirin	Akane Shikigami-Hoffmann		
 Natalie Bower	Natalie	22	1	E.S.U.	E.S.U		
 Akio Nakamura	Nakamura	21	1	Nichirin	NCH Fubuki		
 Jasmine Petrova	Petrova	21	5	E.S.U.	Meetings, E.S.U		jasmine-petrova
@@ -158,10 +158,10 @@ Leon Goldberg	Goldberg	14	1	Shivon	Meetings
 Alexander von Bismarck	Bismarck	13	3	Alemannia	Meetings		
 Aliyah Henko	Henko	13	1	Shivon	God and Shivon		
 Dmitri Orlov	Orlov	13	1	Rudania	What the Snow Preserves		
-Grigori Moronov	Moronov	13	1	Nichirin	Akane Shikinami-Hoffmann		
+Grigori Moronov	Moronov	13	1	Nichirin	Akane Shikigami-Hoffmann		
 Jeremiah Whitmer	Whitmer	13	2	Rudania	Wyndham Abbey, Blue Moon	Baron Jeremiah Whitmer	
 József Imre	Imre	13	1	Alemannia	Meetings		
-Kyoko Shikinami-Hoffmann	Shikinami-Hoffmann	13	2	Nichirin	Akane Shikinami-Hoffmann		
+Kyoko Shikigami-Hoffmann	Shikigami-Hoffmann	13	2	Nichirin	Akane Shikigami-Hoffmann		
 Phil Decker	Decker	13	1	E.S.U.	E.S.U		
 Reza Khorasani	Reza	13	1	Varahmehr	The Southern Question		
 "Golden Eagle"	Eagle	12	1	Shivon	Shneerson		
@@ -177,10 +177,10 @@ Tetsuya Yasuda	Yasuda	12	1	E.S.U.	Meetings
 Claus Emmerich	Emmerich	11	1	E.S.U.	E.S.U	Dr. Claus Emmerich	
 Hitoshi Hata	Hata	11	1	Nichirin	Sundown		
 The Chosen	Chosen	11	1	E.S.U.	Meetings		
-Timo Werner	Werner	11	3	Nichirin	Akane Shikinami-Hoffmann, NICHIRIN	Hauptmann Werner	
-Aleksandr Petrov	Petrov	10	2	Nichirin	Akane Shikinami-Hoffmann		
+Timo Werner	Werner	11	3	Nichirin	Akane Shikigami-Hoffmann, NICHIRIN	Hauptmann Werner	
+Aleksandr Petrov	Petrov	10	2	Nichirin	Akane Shikigami-Hoffmann		
 Alistaire Miller	Alistaire	10	1	E.S.U.	Meetings		
-Dmitri Makarov	Makarov	10	2	Nichirin	Akane Shikinami-Hoffmann		
+Dmitri Makarov	Makarov	10	2	Nichirin	Akane Shikigami-Hoffmann		
 Heinrich von Zeite	Zeite	10	1	Alemannia	Meetings		
 Kurara Tendo	Tendo	10	3	Nichirin	Meetings		
 Gao Wanli	Gao	9	1	Nichirin	Sundown		
@@ -193,14 +193,14 @@ Viktor Radek	Viktor	9	1	E.S.U.	Meetings
 Boris Shults	Shults	8	1	E.S.U.	Meetings		
 Ellis Fenrow	Ellis	8	1	Rudania	Horace Cobbler	Major Ellis Fenrow	
 Emmerich Holden	Holden	8	1	E.S.U.	George Elwood	Dr. Emmerich Holden	
-Friedrich Hoffmann	Hoffmann	8	2	Nichirin	Akane Shikinami-Hoffmann		
+Friedrich Hoffmann	Hoffmann	8	2	Nichirin	Akane Shikigami-Hoffmann		
 Garnet	Garnet	8	1	E.S.U.	E.S.U	Adamska Olenev	adamska-olenev
 Kōzō Arasaka	Arasaka	8	1	E.S.U.	Meetings		
 Leena Aalto	Leena	8	1	E.S.U.	Archer Maine		
 Liisa Aalto	Liisa	8	1	E.S.U.	Archer Maine		
 Mikhail Orlov	Mikhail	8	1	Rudania	What the Snow Preserves		
 Noriko Shiraishi	Shiraishi	8	3	Nichirin	Meetings, NICHIRIN		
-Otto Hoffmann	Otto	8	1	Nichirin	Akane Shikinami-Hoffmann		
+Otto Hoffmann	Otto	8	1	Nichirin	Akane Shikigami-Hoffmann		
 Scarlet	Scarlet	8	2	E.S.U.	E.S.U, Meetings		
 Yan Su	Yan	8	1	Nichirin	Sundown		
 Anissa Shistava	Anissa	7	1	Shivon	Binkowicz		
@@ -250,14 +250,13 @@ Emma Fekete	Fekete	3	1	Salishia	Turulia Standalones
 Gerhard Pfalz	Gerhard	3	1	Nichirin	NICHIRIN		
 Guo Liang	Guo	3	1	Nichirin	Sundown		
 John Westfeld	Westfeld	3	1	Hollosend	Meetings		
-Katya Volkova	Katya	3	1	Nichirin	Akane Shikinami-Hoffmann		
+Katya Volkova	Katya	3	1	Nichirin	Akane Shikigami-Hoffmann		
 Kirill Svatavenko	Svatavenko	3	1	E.S.U.	Meetings		
 Milad Aslani	Aslani	3	1	Varahmehr	The Southern Question		
 Minato Kanemaru	Kanemaru	3	1	Nichirin	Sundown		
 Natalya Orlov	Natalya	3	1	Rudania	What the Snow Preserves		
 Omid Sayyadi	Sayyadi	3	1	Varahmehr	The Southern Question		
 Pacho Canul	Canul	3	1	E.S.U.	Meetings		
-Tsuneo Hayashi	Tsuneo	3	1	Nichirin	Sundown		
 Viktor Fekete	Viktor Fekete	3	1	Salishia	TURULIA		
 Antony Bell	Antony	2	1	Rudania	A Thousand Cuts	Lord Antony Bell.	
 Augusta Hatcher	Hatcher	2	1	Rudania	Wyndham Abbey	Ms Augusta Hatcher	

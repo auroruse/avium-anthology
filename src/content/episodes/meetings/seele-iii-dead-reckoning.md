@@ -184,9 +184,9 @@ Yui Shinazugawa: The joint expedition departed Keter on July fifth. Multinationa
 
 She folded her hands.
 
-Yui Shinazugawa: Radio contact was lost two days into the pass, which we expected. The Northern Wall blocks signal at the elevations they're crossing. I authorized a five-day timeline for the pass transit, with the expectation that contact resumes when they reach the interior plateau. They hadn’t gotten back to me before I left.
+Yui Shinazugawa: Radio contact was lost two days into the pass, which we expected. The Northern Wall blocks signal at the elevations they're crossing. I authorized a five-day timeline for the pass transit, with the expectation that contact resumes when they reach the interior plateau. They hadn't gotten back to me before I left.
 
-Futsunushi: And if the silence continues? With respect, it’s been twenty-four days.
+Futsunushi: And if the silence continues? With respect, it's been twenty-four days.
 
 Yui Shinazugawa: Then we send a recovery team from Keter. I'm not worried about the crossing itself. Kitta mapped Route Alpha in 1928. Altheim has fifteen years in the Bairather Alps. Tachibana has the priestly scrolls, and every geographical detail in those documents has matched what we've found on the ground. If I know Tachibana, she's probably found something in the priestly material that puts the rest of us to shame. That girl could walk into a cave with seventeen matches and come out the other side having translated an entire civilization.
 

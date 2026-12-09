@@ -161,7 +161,7 @@ Noriko Shiraishi: Then the mortality rate is going to triple once they hit the s
 
 Saionji put his hands flat on the table.
 
-Toranosuke Saionji: The canal doesn't matter. A hole in the ground that'll take ten years to fill with water. What matters is that what’s practically a Rudanian client state put soldiers in a Pentapartite member's territory, and nobody invoked the treaty. If Arverne lets this go, the treaty loses weight. Every border agreement built on it becomes provisional.
+Toranosuke Saionji: The canal doesn't matter. A hole in the ground that'll take ten years to fill with water. What matters is that what's practically a Rudanian client state put soldiers in a Pentapartite member's territory, and nobody invoked the treaty. If Arverne lets this go, the treaty loses weight. Every border agreement built on it becomes provisional.
 
 He paused. The room waited.
 
@@ -181,7 +181,7 @@ Kishibe Toda: Their defense budget absorbs it. The concern isn't what they spent
 
 ## On Ymirian Colonial Investment
 
-Von Bismarck opened a folder that was thicker than anyone else's. Asahina whispered into Shizuhata’s ear with the subtlety of a truck engine.
+Von Bismarck opened a folder that was thicker than anyone else's. Asahina whispered into Shizuhata's ear with the subtlety of a truck engine.
 
 Fuka Asahina: Here we go.
 
@@ -207,7 +207,7 @@ Von Bismarck looked at her for a moment, seemed to consider a response, and retu
 
 Asahina had been waiting for this one. She sat forward so fast her chair scraped the floor.
 
-Fuka Asahina: Twelve hundred dead already and seventy-five million spent on the northern section. The total projected cost is 100 million, which probably means 200 million. “A slap in the face of the common man," they say. Thirteen points. They published thirteen points. They called the document "13 Reasons Why."
+Fuka Asahina: Twelve hundred dead already and seventy-five million spent on the northern section. The total projected cost is 100 million, which probably means 200 million. "A slap in the face of the common man," they say. Thirteen points. They published thirteen points. They called the document "13 Reasons Why."
 
 Kenzō Kamiya: And the canal is a security measure?
 

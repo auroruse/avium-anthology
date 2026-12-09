@@ -1,6 +1,6 @@
 import json,os,re,sys
 ROOT='src/content/episodes/'
-FENCE={ 'akane-shikinami-hoffmann/s1e01':{'':'wire'}, 'archer-maine/s1e03':{'':'hand'}, 'beyond-the-northern-wall/s2e02':{'':'hand'}, 'beyond-the-northern-wall/s2e06':{'':'hand'},
+FENCE={ 'akane-shikigami-hoffmann/s1e01':{'':'wire'}, 'archer-maine/s1e03':{'':'hand'}, 'beyond-the-northern-wall/s2e02':{'':'hand'}, 'beyond-the-northern-wall/s2e06':{'':'hand'},
  'clair-de-lune/s1e02':{'':'hand'}, 'clarity/s1e02':{'':'wire'}, 'die-toteninsel/s1e01':{'':'hand'}, 'die-toteninsel/s1e03':{'':'hand'}, 'downfall/s1e01':{'':'radio'},
  'e-s-u/s1e12':{'':'document','NAUSOL':'label'}, 'e-s-u/s2e04':{'':'wire'}, 'e-s-u/s3e02':{'':'hand'}, 'gruppa-krovi/s1e01':{'':'label'}, 'gruppa-krovi/s1e02':{'':'label'},
  'nichirin/s3e02':{'':'hand',"Nichirin's":'wire'}, 'nichirin/s3e03':{'':'wire'}, 'nichirin/s4e03':{'':'label'}, 'nichirin/s4e05':{'':'wire'}, 'nichirin/s4e08':{'':'label'}, 'nichirin/s4e09':{'':'label'},

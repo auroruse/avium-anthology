@@ -19,7 +19,7 @@
     },
     {
      "what": "Makinami and Akane became a couple shortly before; Akane's grandmother's letter and the doll box",
-     "from": "akane-shikinami-hoffmann",
+     "from": "akane-shikigami-hoffmann",
      "hard": false,
      "where": "'the photograph from her grandmother', 'cried herself unconscious over her grandmother's letter'"
     },
@@ -60,7 +60,7 @@
     },
     {
      "name": "Semen Voronovkin and Akane's White Army past",
-     "with": "akane-shikinami-hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "mentioned"
     }
    ],
@@ -74,7 +74,7 @@
    "needs": [
     {
      "what": "Akane and Makinami are newly together; Akane keeps the shattered doll Hana in a box",
-     "from": "akane-shikinami-hoffmann",
+     "from": "akane-shikigami-hoffmann",
      "hard": false,
      "where": "the wooden box on the shelf, 'You still have that doll?'"
     },
@@ -89,7 +89,7 @@
    "shares": [
     {
      "name": "Doll Hana",
-     "with": "akane-shikinami-hoffmann",
+     "with": "akane-shikigami-hoffmann",
      "how": "mentioned"
     }
    ],
@@ -553,7 +553,7 @@
    "notes": [
     "Posting order differs from story order: s1e02 (29 May) was posted after s1e01 (5 June) and is a flashback to the week before it; s1e06 and s1e07 were posted before s1e08 and all three fall within 20 to 28 July.",
     "There is a five-month gap between s1e08 (28 July 1928) and s1e09 (5 December 1928). Blue Moon s1e01 and s1e02 (27 July, 11 August), George Elwood s1e05 to s1e07 and Archer Maine fill it; s1e08 sets up Blue Moon and s1e09 sets up the embassy bombing in George Elwood s1e07. The main-line order puts Blue Moon and George Elwood s1e05 to s1e10 after the whole of Nichirin S1, so a reader meets the embassy-bomb references in s1e09 and s1e10 before the episode that shows it.",
-    "s1e12 spends the secret of Clarity (Kitta's death, 1926), and s1e04 plants Tomoko Kitta in a way that only pays off in s1e12. The 'Akane Shikinami-Hoffmann' backstory marked Outdated in main-line.yaml is the series s1e01 and s1e02 lean on for the doll and Voronovkin.",
+    "s1e12 spends the secret of Clarity (Kitta's death, 1926), and s1e04 plants Tomoko Kitta in a way that only pays off in s1e12. The 'Akane Shikigami-Hoffmann' backstory marked Outdated in main-line.yaml is the series s1e01 and s1e02 lean on for the doll and Voronovkin.",
     "s1e11 says Makinami has been sober six months 'as of last week', but s1e05 is 18 July and s1e11 is 22 December, about five months. Looks like a slip in the text, not a separate timeline.",
     "s1e01 and s1e09 to s1e12 name Conway both as a dead 'Agent Conway' (body in Nexus Harbor) and as 'Cassandra Conway' still building something. I could not tell from this batch whether they are one person or whether the body was faked; the orderer should check station-to-station, majesty and e-s-u.",
     "Episodes 9 to 12 depend on SEELE sessions (June 1928, 25 November 1928) that are not hosted as episodes; the main-line has Hyperborea Talks entries earlier in the list that may be the June one."

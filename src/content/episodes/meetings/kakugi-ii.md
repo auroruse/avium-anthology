@@ -8,7 +8,7 @@ set_from: "1930-02-08"
 set_to: "1930-02-08"
 tags: []
 banner: "/media/meetings/kakugi-ii/banner.webp"
-cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Nariyoshi Miyagi", "Noriko Shiraishi", "Toranosuke Saionji", "Munehiro Ogasawara", "Kriemhilt von Bismarck", "Izumi Shizuhata", "Kurara Tendo", "Akane Shikinami-Hoffmann", "Suiren Makinami"]
+cast: ["Masashi Miyamoto", "Kenzō Kamiya", "Nariyoshi Miyagi", "Noriko Shiraishi", "Toranosuke Saionji", "Munehiro Ogasawara", "Kriemhilt von Bismarck", "Izumi Shizuhata", "Kurara Tendo", "Akane Shikigami-Hoffmann", "Suiren Makinami"]
 words: 1899
 discord: "1493582356408434728"
 ---
@@ -19,7 +19,7 @@ __Attendees__
 
 Shogun **Masashi Miyamoto**
 Marshal-Admiral **Suiren Makinami**
-Chief Liaison Officer **Akane Shikinami-Hoffmann**
+Chief Liaison Officer **Akane Shikigami-Hoffmann**
 Minister of Foreign Affairs **Nariyoshi Miyagi**
 Minister of Defense **Toranosuke Saionji**
 Minister of Justice **Kenzō Kamiya**
@@ -43,7 +43,7 @@ Masashi Miyamoto: –folders.
 
 Kenzō Kamiya: I read it at four this morning and then I read it again because I thought I'd misunderstood something. I thought it was an early April Fools joke, Shogun-sama.
 
-He was pacing. It wasn’t the contained movement of a man gathering his thoughts, but the tight, directionless movement of a man whose thoughts had arrived fully formed and were now looking for an exit.
+He was pacing. It wasn't the contained movement of a man gathering his thoughts, but the tight, directionless movement of a man whose thoughts had arrived fully formed and were now looking for an exit.
 
 Kenzō Kamiya: Katsuragi knew. He knew the attack was coming. He withdrew the directors and the theater leads the night before. And he left everyone else in the building.
 
@@ -77,7 +77,7 @@ Toranosuke Saionji: The Minister. The Senior Shogunal Advisors. The Chief Histor
 
 Kenzō Kamiya: Yeah, and his own fucking daughter, too.
 
-Toranosuke Saionji: That, he wouldn’t have known about.
+Toranosuke Saionji: That, he wouldn't have known about.
 
 The room waited. 3 days ago, Saionji had said that "the results are always the issue." His face now suggested the results had become the issue in a way he hadn't endorsed. Ogasawara poured from his flask into his teacup. The sound of liquid hitting ceramic was very clear in the quiet.
 
@@ -157,7 +157,7 @@ Von Bismarck leaned toward Akane again.
 
 Kriemhilt von Bismarck: *(in Alemannian)* And the Admiral was in there with you?
 
-Akane Shikinami-Hoffmann: *(in Alemannian)* With one arm.
+Akane Shikigami-Hoffmann: *(in Alemannian)* With one arm.
 
 Von Bismarck's eyebrows rose. She looked at Makinami across the table, then back at Akane, and put her hand briefly over Akane's on the table. Akane let it stay for a moment before pulling hers back to the report.
 
@@ -165,7 +165,7 @@ Nariyoshi Miyagi: Shogun-sama. Cabinet need formal review. Katsuragi's authority
 
 Masashi stared at the stain on the wood.
 
-Masashi Miyamoto: Convene a review panel with Kamiya as chair, Saionji and Ogasawara as members. I’ll give you full access to Katsuragi's operational files. Report to the full cabinet within two weeks.
+Masashi Miyamoto: Convene a review panel with Kamiya as chair, Saionji and Ogasawara as members. I'll give you full access to Katsuragi's operational files. Report to the full cabinet within two weeks.
 
 Kenzō Kamiya: And Katsuragi?
 
@@ -193,7 +193,7 @@ Nariyoshi Miyagi: Admiral. You were in building. Is there something cabinet shou
 
 She looked at Miyagi. Then at the table. Then at the empty chair again, where Toda had sat last month, eating squid strips from a paper bag while Shizuhata mouthed *really?* at him across the room.
 
-Suiren Makinami: I dunno. He told me that he broke into the Mizushima compound for the documents after Tetsuhama, back to the wolf’s den, because the numbers mattered more than the risk. That's who he was, and nobody warned him.
+Suiren Makinami: I dunno. He told me that he broke into the Mizushima compound for the documents after Tetsuhama, back to the wolf's den, because the numbers mattered more than the risk. That's who he was, and nobody warned him.
 
 She didn't say anything else. The room didn't ask her to.
 

@@ -20,13 +20,13 @@ Chief Adjudicator Hozumi Yagura: You will speak only when addressed. Begin depos
 
 Prosecutor Mayu Kitta: On the thirteenth day of this month, a border patrol led by Sergeant Nakamura made contact with Guandongese forces at the Sector 42 embankment. The patrol was not under fire. A single shot was fired, origin uncertain. Combat ensued. During the engagement, Private Tanaka was witnessed shooting a Guandongese officer who was retreating or possibly surrendering.
 
-Prosecutor Mayu Kitta: We will present Sergeant Nakamura’s full written report, eyewitness statements from surviving squad members, and the recovered Guandongese shell casings. We assert that Sergeant Nakamura failed to maintain fire discipline, and that Private Tanaka committed a breach of conduct that borders on a war crime.
+Prosecutor Mayu Kitta: We will present Sergeant Nakamura's full written report, eyewitness statements from surviving squad members, and the recovered Guandongese shell casings. We assert that Sergeant Nakamura failed to maintain fire discipline, and that Private Tanaka committed a breach of conduct that borders on a war crime.
 
 Chief Adjudicator Hozumi Yagura: Sergeant Nakamura. Step forward.
 
 Sergeant Kenji Nakamura: Yes, your honors. I led the patrol under standing orders to inspect the perimeter. We kept to our side of the demarcation. We signaled our presence and intentions in Guandongese.
 
-Sergeant Kenji Nakamura: Tension was very high. The Guandongese stared us down. One of their men flinched, and in the same moment, Private Tanaka dropped his canteen. A sound was made, metal on stone. Someone panicked. A shot rang out. I don’t know who fired first. But after that, everything fell apart.
+Sergeant Kenji Nakamura: Tension was very high. The Guandongese stared us down. One of their men flinched, and in the same moment, Private Tanaka dropped his canteen. A sound was made, metal on stone. Someone panicked. A shot rang out. I don't know who fired first. But after that, everything fell apart.
 
 Chief Adjudicator Hozumi Yagura: Did you give the order to fire?
 
@@ -38,11 +38,11 @@ Private Haruo Tanaka: Yes, sir.
 
 Chief Adjudicator Hozumi Yagura: Was the Guandongese soldier armed?
 
-Private Haruo Tanaka: No. He was dragging a body. I–he looked at us. I don’t know why I pulled the trigger. I thought he might–
+Private Haruo Tanaka: No. He was dragging a body. I–he looked at us. I don't know why I pulled the trigger. I thought he might–
 
 Prosecutor Mayu Kitta: You thought. That is the essence of this case, is it not? You thought. And a man died kneeling in the dirt.
 
-Private Haruo Tanaka: I didn’t mean to kill him! I panicked! I–I saw Private Masaki's body, I thought they’d trick us, I thought–
+Private Haruo Tanaka: I didn't mean to kill him! I panicked! I–I saw Private Masaki's body, I thought they'd trick us, I thought–
 
 Chief Adjudicator Hozumi Yagura: Enough. This tribunal is not concerned with what you thought. It is concerned with what you did.
 

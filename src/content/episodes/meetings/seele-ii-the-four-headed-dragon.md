@@ -54,7 +54,7 @@ Hideaki Katsuragi: First, Rosa Industries. A logistics company headquartered in 
 
 Yachimata uncrossed and recrossed her legs.
 
-Yachimata: Why, yes. The vultures are circling. I had someone walk past it last Tuesday. Shredders were running hot and the staff looked like they were waiting for a starting gun, but half the desks are already bare. They’re greasing the rails.
+Yachimata: Why, yes. The vultures are circling. I had someone walk past it last Tuesday. Shredders were running hot and the staff looked like they were waiting for a starting gun, but half the desks are already bare. They're greasing the rails.
 
 Hideaki Katsuragi: Noted. Second piece.
 

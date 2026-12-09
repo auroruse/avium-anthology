@@ -31,7 +31,7 @@
         },
         {
           "what": "Akane's training under Hauptmann Werner at Mürrental and the 'Ausnahme' line.",
-          "from": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
+          "from": "akane-shikigami-hoffmann/s1e02-instrumentality-of-the-self",
           "hard": false,
           "where": "Akane translating 'Ausnahme' and remembering Werner. Series is right, episode is a guess."
         },
@@ -77,7 +77,7 @@
         },
         {
           "name": "Hauptmann Werner and Mürrental",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "mentioned"
         },
         {
@@ -138,7 +138,7 @@
         },
         {
           "name": "Arlbernian diplomatic exchange, Alemannian SED liaison work",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "mentioned"
         }
       ],
@@ -152,13 +152,13 @@
       "needs": [
         {
           "what": "Akane's White Army service in Rudania, the 1922 charge at Kolsk, Satsuno camp, and Voronovkin; Moronov is a character in her backstory.",
-          "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+          "from": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
           "hard": true,
           "where": "Opening flashback; 'He cornered me in a supply depot at the Satsuno camp'"
         },
         {
           "what": "Werner trained Akane to disappear (Mürrental, Alemannian intelligence training).",
-          "from": "akane-shikinami-hoffmann",
+          "from": "akane-shikigami-hoffmann",
           "hard": false,
           "where": "'Werner trained me to disappear.' Specific episode unknown."
         },
@@ -179,7 +179,7 @@
       "shares": [
         {
           "name": "Grigori Moronov, Satsuno camp, Voronovkin, Kolsk 1922",
-          "with": "akane-shikinami-hoffmann",
+          "with": "akane-shikigami-hoffmann",
           "how": "central"
         },
         {

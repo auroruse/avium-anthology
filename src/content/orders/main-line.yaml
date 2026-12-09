@@ -9,18 +9,18 @@
 name: Main Line
 entries:
   - { section: "Prologue" }
-  - { episode: akane-shikinami-hoffmann/s1e01, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e02, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e01, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e02, tier: recommended }
   - { episode: meetings/military-tribunal, tier: optional }
-  - { episode: akane-shikinami-hoffmann/s1e03, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e03, tier: recommended }
   - { episode: meetings/emergency-meeting, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e04, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e04, tier: recommended }
   - { episode: meetings/the-trial-of-yuriko-okamura, tier: recommended }
   - { episode: meetings/shoguns-study, tier: optional }
   - { episode: meetings/undisclosed-execution-ground, tier: recommended }
   - { episode: meetings/shoguns-quarters, tier: optional }
-  - { episode: akane-shikinami-hoffmann/s1e05, tier: recommended }
-  - { episode: akane-shikinami-hoffmann/s1e06, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e05, tier: recommended }
+  - { episode: akane-shikigami-hoffmann/s1e06, tier: recommended }
   - { episode: nch-fubuki/s1e01, tier: recommended }
   - { episode: nch-fubuki/s1e02, tier: recommended }
   - { episode: nch-fubuki/s1e03, tier: recommended }

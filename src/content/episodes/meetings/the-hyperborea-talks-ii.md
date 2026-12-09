@@ -123,11 +123,11 @@ Masashi Miyamoto: Langley was murdered because she knew something that was real 
 
 Archer Maine: The only information of Agent Langley's activities I had was that she was scheduled to fly back to Elysia with the rest of our delegation following the meeting about the matter with Hyperborea. That's what she was supposed to be doing as part of her assignment. Besides, it's the job of her department lead to worry if she came back home or not.
 
-Masashi Miyamoto: She wasn't scheduled to meet my Chief Liaison Officer, no, but she did it anyway, which suggests she had information she believed couldn't wait for official channels. Her last words were that what she knew could get both her and Miss Shikinami killed.
+Masashi Miyamoto: She wasn't scheduled to meet my Chief Liaison Officer, no, but she did it anyway, which suggests she had information she believed couldn't wait for official channels. Her last words were that what she knew could get both her and Miss Shikigami killed.
 
 Masashi tapped the table thoughtfully.
 
-Masashi Miyamoto: Langley handed Miss Shikinami an address to an electronics shop in Kanagawa before the assassination. From my perspective, it seems that she was trying to give us a back door where we could relay information to you directly, bypassing Agent Conway entirely.
+Masashi Miyamoto: Langley handed Miss Shikigami an address to an electronics shop in Kanagawa before the assassination. From my perspective, it seems that she was trying to give us a back door where we could relay information to you directly, bypassing Agent Conway entirely.
 
 *Archer turns to Elwood, who then clears his throat.*
 
@@ -227,7 +227,7 @@ Col. George Elwood: Yes sir.
 
 *As Elwood starts relaying orders through the radio, Archer crosses his hands and rests his forehead on it for a moment.*
 
-Archer Maine: Do you know what Ms. Shikinami-Hoffmann's current status is?
+Archer Maine: Do you know what Ms. Shikigami-Hoffmann's current status is?
 
 Archer Maine: Or for that matter, Ms. Tachibana?
 
@@ -243,7 +243,7 @@ Masashi Miyamoto: I'll have it shipped to Elysia when I get the chance.
 
 Archer Maine: Did she have any belonging's on her person?
 
-Masashi Miyamoto: Not sure. Miss Shikinami was able to pat her down before being evacuated, and the only notable thing she retrieved was the address.
+Masashi Miyamoto: Not sure. Miss Shikigami was able to pat her down before being evacuated, and the only notable thing she retrieved was the address.
 
 Col. George Elwood: She had a habit of carrying the knife she received when she was accepted in the O.N.I with her on her assignments. Saw her fiddle with it in Hyperborea.
 

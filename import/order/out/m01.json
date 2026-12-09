@@ -13,8 +13,8 @@
      "used_by": "unknown: no story or meeting in the corpus names the International Assembly or its Charter again (searched 'International Assembly' and 'Charter of Principles' across episodes: only this file)"
     }
    ],
-   "after": "akane-shikinami-hoffmann/s1e02-instrumentality-of-the-self",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "after": "akane-shikigami-hoffmann/s1e02-instrumentality-of-the-self",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "It is the first event of 1920 and opens the run of 1920 diplomacy that the Mizuhara meetings continue; no series leans on it, so it sits as early world-setting.",
    "tier": "optional",
    "why": "Elvester/USE debate with no later reference anywhere in the stories."
@@ -32,7 +32,7 @@
     }
    ],
    "after": "meetings/the-dunmaris-convention",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "Dated 17 days after the convention and before the Mizuhara conferences, whose second one mentions the Jiuhean war this clash feeds.",
    "tier": "optional",
    "why": "A single border-clash verdict; Kitta and Yagura are introduced but the main story does not need this scene."
@@ -57,7 +57,7 @@
     }
    ],
    "after": "meetings/military-tribunal",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "Chronologically between the tribunal and the Mizuhara conferences, and it continues the Dunmaris/Rudania thread started by the Convention.",
    "tier": "optional",
    "why": "A side-nations dispute (Genosa, Sekerya) that never touches the main story."
@@ -79,7 +79,7 @@
     }
    ],
    "after": "meetings/dunmaris-talks",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "It is the first of the three June events and must precede 24 June and Redport.",
    "tier": "optional",
    "why": "Elvester and Orssier are not main-story nations; it only shows Okamura at her peak."
@@ -104,11 +104,11 @@
     },
     {
      "what": "The Tripartite and its conference that Akane is liaison officer for",
-     "used_by": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist"
+     "used_by": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist"
     }
    ],
    "after": "meetings/mizuhara-conference-21-june-1920",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "Sits after the 21 June scene it refers to, and it must come before the Akane episodes that treat the Tripartite as established.",
    "tier": "recommended",
    "why": "It is the founding act of the Tripartite that the later Tripartite, Quadripartite and Pentapartite conferences descend from."
@@ -133,7 +133,7 @@
     }
    ],
    "after": "meetings/mizuhara-conference-24-june-1920",
-   "before": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
    "place_why": "It resolves the 21 June crisis and is the latest of the 1920 meetings.",
    "tier": "optional",
    "why": "An Elvester-Orssier alliance with no later appearance in the stories."
@@ -184,8 +184,8 @@
      "used_by": "meetings/the-trial-of-yuriko-okamura"
     }
    ],
-   "after": "akane-shikinami-hoffmann/s1e03-baptism-of-ice",
-   "before": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+   "after": "akane-shikigami-hoffmann/s1e03-baptism-of-ice",
+   "before": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
    "place_why": "It is the origin of the Masashi/Keiko/Okamura feud and sits before the 1924 episode that already treats Keiko's coup as news.",
    "tier": "recommended",
    "why": "Nichirin s4e07 recalls it as the founding refusal of stewardship; reading it gives Okamura and Keiko a face before the trial."
@@ -197,7 +197,7 @@
    "needs": [
     {
      "what": "Keiko's coup attempt and Okamura's flight to Sangai",
-     "from": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
+     "from": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
      "hard": false,
      "where": "Kitta's recital of the 5 March killing and the Shichidaika siege"
     },
@@ -228,8 +228,8 @@
      "used_by": "nichirin/s4e07-untouchable"
     }
    ],
-   "after": "akane-shikinami-hoffmann/s1e04-do-you-still-believe-i-exist",
-   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "after": "akane-shikigami-hoffmann/s1e04-do-you-still-believe-i-exist",
+   "before": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
    "place_why": "Placed after the 1924 Akane episode that only reports Keiko's coup, and before the 1926 episodes that speak of Keiko's murder as past.",
    "tier": "recommended",
    "why": "The Okamura override is cited in three Nichirin episodes (s2e01, s2e12, s4e07) as the precedent that drives Masashi."
@@ -258,7 +258,7 @@
     }
    ],
    "after": "meetings/the-trial-of-yuriko-okamura",
-   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "before": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
    "place_why": "It is the same night as the trial and the scene Masashi's later guilt grows from.",
    "tier": "optional",
    "why": "Character study of Masashi and Makinami; the plot of the trial is complete without it."
@@ -292,7 +292,7 @@
     }
    ],
    "after": "meetings/shoguns-study",
-   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "before": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
    "place_why": "It carries out the sentence given at the trial, the morning after the study scene.",
    "tier": "recommended",
    "why": "Okamura's death is the core backstory event of Masashi's rule that later episodes refer to."
@@ -317,7 +317,7 @@
     }
    ],
    "after": "meetings/undisclosed-execution-ground",
-   "before": "akane-shikinami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
+   "before": "akane-shikigami-hoffmann/s1e05-requiem-for-the-machine-that-learned-to-feel-part-1",
    "place_why": "It is the epilogue to the Okamura case a year later and precedes the 1926 episodes that mention Keiko and Okamura as past.",
    "tier": "optional",
    "why": "A warm epilogue; it adds character but no plot."

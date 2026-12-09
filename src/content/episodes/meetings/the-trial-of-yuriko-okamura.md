@@ -88,7 +88,7 @@ Mayu Kitta: You had NO right! Only the Shogun has the authority to execute membe
 
 Mayu Kitta: And then, not satisfied with murdering Princess Keiko, you invited the Shogun himself to the very same location under the pretense of retrieving his sister's body and SHOT HIM???
 
-Yuriko Okamura: I did not “invite” him. The Shogun arrived unannounced, with armed escorts and the fucking Admiral of the Navy at his side. He clearly came ready for confrontation.
+Yuriko Okamura: I did not "invite" him. The Shogun arrived unannounced, with armed escorts and the fucking Admiral of the Navy at his side. He clearly came ready for confrontation.
 
 Mayu Kitta: And so you shot him.
 
@@ -96,7 +96,7 @@ Yuriko Okamura: I acted in self-defense. He reached for his sidearm first. The b
 
 Masashi whispers something to Makinami. She seems to smirk.
 
-Mayu Kitta: That’s your defense? That the wounded and grieving Shogun drew first, and you, the one who had just executed his sister, were somehow the victim?
+Mayu Kitta: That's your defense? That the wounded and grieving Shogun drew first, and you, the one who had just executed his sister, were somehow the victim?
 
 Yuriko Okamura: I was not the aggressor. Everything in that moment made it clear that he came for vengeance. Had I hesitated, I would not be alive to stand trial before you.
 
@@ -104,21 +104,21 @@ Masashi Miyamoto: You looked me in the eye, Okamura. You smiled before you fired
 
 Yuriko Okamura: I smiled because I saw what you had become! A ruler led by emotion instead of judgment.
 
-Takeshi Yamada: Lady Okamura, you will address His Highness as “Your Excellency.”
+Takeshi Yamada: Lady Okamura, you will address His Highness as "Your Excellency."
 
 Yuriko Okamura: As you wish, *Your Excellency*.
 
 Mayu Kitta: How dare you lecture the Shogun on judgment! You draw your weapon on him, shoot him in the face, and you continue to call that self-defense?
 
-Yuriko Okamura: You're right, Kitta. It's not even self defense. I'd call it survival. The Shogun’s convoy arrived with rifles trained on my soldiers. I gave the order not to fire unless fired upon. The first bullet that struck was not mine.
+Yuriko Okamura: You're right, Kitta. It's not even self defense. I'd call it survival. The Shogun's convoy arrived with rifles trained on my soldiers. I gave the order not to fire unless fired upon. The first bullet that struck was not mine.
 
-Suiren Makinami: Lies. My troops returned fire after you shot Masashi. Everyone there saw it. You stood over his sister’s corpse and took aim at him like an executioner.
+Suiren Makinami: Lies. My troops returned fire after you shot Masashi. Everyone there saw it. You stood over his sister's corpse and took aim at him like an executioner.
 
-Yuriko Okamura: All I saw was was smoke, shouting, and too many weapons drawn in too small a space. The Shogun’s blood was not my intention, Admiral, but it did become the price of his intrusion.
+Yuriko Okamura: All I saw was was smoke, shouting, and too many weapons drawn in too small a space. The Shogun's blood was not my intention, Admiral, but it did become the price of his intrusion.
 
 Masashi Miyamoto: You murdered my sister. You tried to murder me. Does this seem like an unfortunate understanding to you? DOES IT?
 
-Takeshi Yamada: The record will reflect the defendant’s admission to the execution of Princess Keiko Miyamoto and her claim of self-defense in the shooting of His Excellency. The court will now proceed to closing statements.
+Takeshi Yamada: The record will reflect the defendant's admission to the execution of Princess Keiko Miyamoto and her claim of self-defense in the shooting of His Excellency. The court will now proceed to closing statements.
 
 Mayu Kitta: Your Honor, the facts still remain very, very clear. Lady Okamura executed Princess Keiko, raised an army in defiance of the Shogunate, and fired upon His Highness, the Shogun. If these actions don't constitute treason, murder, and conspiracy against the realm, then I'm no Nichirian. The prosecution rests.
 
@@ -176,7 +176,7 @@ Suiren Makinami: I… I cannot believe you're doing this, Masashi.
 
 Masashi Miyamoto: You saw what she did.
 
-Suiren Makinami: Masashi… this… this is unprecedented. You’re… overriding the judgment yourself.
+Suiren Makinami: Masashi… this… this is unprecedented. You're… overriding the judgment yourself.
 
 Masashi ignores her and leaves the hall. Kitta glances at Makinami, his face pale.
 

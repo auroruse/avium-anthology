@@ -751,7 +751,7 @@
   },
   {
    "find": "Shikinami, Takahashi, Arasaka",
-   "replace": "Shikinami, Yasuda, Arasaka",
+   "replace": "Shikigami, Yasuda, Arasaka",
    "in": [
     "meetings/nichirin-e-s-u-meeting"
    ],
@@ -859,9 +859,9 @@
   },
   {
    "find": "```\nBEDAUERN ZU MELDEN – KYOKO SHIKINAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET\n```",
-   "replace": "```wire\nBEDAUERN ZU MELDEN – KYOKO SHIKINAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET\n```",
+   "replace": "```wire\nBEDAUERN ZU MELDEN – KYOKO SHIKIGAMI-HOFFMANN VERSTORBEN – SELBSTMORD – LEICHE GEBORGEN – BEERDIGUNG ANGEORDNET\n```",
    "in": [
-    "akane-shikinami-hoffmann/s1e01"
+    "akane-shikigami-hoffmann/s1e01"
    ],
    "why": "a wire, marked as one"
   },
@@ -1387,7 +1387,7 @@
    "find": "\n\nAkane Shikinami-Hoffmann | V. Requiem for the Machine That Learned to Feel: Part 1",
    "replace": "",
    "in": [
-    "akane-shikinami-hoffmann/s1e05"
+    "akane-shikigami-hoffmann/s1e05"
    ],
    "why": "the label that closed the first of the two threads, now the middle of one episode"
   },
@@ -1472,5 +1472,9 @@
    ],
    "why": "Kirin, 7 Dec 2026: Shariati's secretary is Bahador, named in the telling beside these lines"
   }
- ]
+ ,
+  {"find": "Shikinami", "replace": "Shikigami", "why": "Kirin, 9 Dec 2026: \"Replace Shikinami with Shikigami everywhere. Replace Tsuneo with Hideyoshi.\" Akane's family name is Shikigami; Lieutenant Hayashi is one man, Hideyoshi"},
+  {"find": "shikinami", "replace": "shikigami", "why": "Kirin, 9 Dec 2026: \"Replace Shikinami with Shikigami everywhere. Replace Tsuneo with Hideyoshi.\" Akane's family name is Shikigami; Lieutenant Hayashi is one man, Hideyoshi"},
+  {"find": "Tsuneo", "replace": "Hideyoshi", "why": "Kirin, 9 Dec 2026: \"Replace Shikinami with Shikigami everywhere. Replace Tsuneo with Hideyoshi.\" Akane's family name is Shikigami; Lieutenant Hayashi is one man, Hideyoshi"}
+]
 }
