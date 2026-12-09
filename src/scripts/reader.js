@@ -144,10 +144,9 @@ function read() {
     // A sound drawn out ("SCREEEEE!", "creaaaak...") is set a letter at a time; any other, a word at a time.
     const pieces = (el) => (/(\p{L})\1{3}/u.test(el.textContent) ? SplitText.create(el, { type: 'chars' }).chars : SplitText.create(el, { type: 'words' }).words);
 
-    // A scene header: the hairline is drawn, the time comes up, the place sets itself letter by letter. Once.
+    // A scene header: the time comes up, the place sets itself letter by letter. Once.
     ep.querySelectorAll('.text .scene').forEach((h) => {
       const time = h.querySelector('.time'), place = h.querySelector('.place'), tl = once(h);
-      tl.fromTo(h, { '--drawn': 0 }, { '--drawn': 1, duration: 0.9, ease: 'power3.inOut' }, 0);
       if (time) tl.from(time, { opacity: 0, y: 8, duration: 0.6, ease: 'power2.out' }, 0.2);
       if (place) tl.from(SplitText.create(place, { type: 'chars,words' }).chars, { opacity: 0, duration: 0.02, stagger: 0.018, ease: 'none' }, 0.45);
     });
