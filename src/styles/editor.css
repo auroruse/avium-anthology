@@ -50,8 +50,30 @@
 .ed .text .line.again .who, .ed .text .line.again::after { opacity: 0.45; }
 .ed .text .line.again { margin-top: -0.45em; }
 /* A scene's time and place are typed where they stand. */
-.ed .text .scene-edit input { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; outline: 0; }
+/* Each of time and place is a row of fields (scene.js), set as the heading will read, or one field for words typed as they are.
+   Custom, at the row's end, shows with the pointer over the heading or the caret in it. */
+.ed .text .scene-edit .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-height: 1.2em; }
+.ed .text .scene-edit .slot { display: inline-flex; align-items: baseline; }
+.ed .text .scene-edit .slot[hidden] { display: none; }
+.ed .text .scene-edit .sep { white-space: pre; }
+.ed .text .scene-edit input { display: inline-block; field-sizing: content; min-width: 1ch; padding: 0; background: none; border: 0; border-bottom: 1px solid transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; outline: 0; }
+.ed .text .scene-edit input:focus { border-bottom-color: var(--text-3); }
+.ed .text .scene-edit input.bad { border-bottom-color: #e0655c; }
+.ed .text .scene-edit input.custom { flex: 1; field-sizing: fixed; width: 100%; }
 .ed .text .scene-edit input::placeholder { color: var(--text-3); opacity: 1; }
+.ed .text .scene-edit .mode { flex: none; align-self: center; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
+.ed .text .scene-edit:hover .mode, .ed .text .scene-edit:focus-within .mode { opacity: 1; }
+.ed .text .scene-edit .mode:hover { color: var(--text); border-color: var(--text-2); }
+.scene-offers .sel-items small { margin-left: 12px; }
+/* The hour's clock: the hours and the minutes side by side, each scrolled to what is chosen, Clear under them. */
+.sel-list.clock { width: 150px; }
+.clock-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.clock-col { max-height: 240px; font-variant-numeric: tabular-nums; }
+.clock-col + .clock-col { border-left: 1px solid var(--line); }
+.clock-col button { text-align: center; }
+.clock-clear { height: 32px; border-top: 1px solid var(--line); font: 500 12px/1 var(--ui); color: var(--text-3); }
+.clock-clear:hover { color: var(--text); }
+.ed .text .scene-edit input.hour { cursor: pointer; }
 .ed .text .scene-edit .time { font: 500 13px/1.4 var(--ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-2); }
 .ed .text .cut { position: relative; }
 .ed .text .cut img { min-height: 60px; background: #111317; }
@@ -111,15 +133,10 @@
 .beat-tools button { height: 24px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-2); }
 .beat-tools button:hover { color: var(--text); border-color: var(--text-2); }
 .beat.fixing { outline: 1px solid var(--ignis); outline-offset: 10px; }
-/* The host drags a beat by its grip; where it would land is a line across the page. */
-.beat-tools .beat-grip { display: inline-flex; align-items: center; padding: 0 5px; cursor: grab; }
-.beat-tools .beat-grip:active { cursor: grabbing; }
-.beat-grip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
-.beat.dragged { opacity: 0.35; }
-.beat.drop-before::before, .beat.drop-after::after { content: ''; position: absolute; left: 0; right: 0; z-index: 2; height: 2px; background: var(--ignis); pointer-events: none; }
-.beat.drop-before::before { top: -1.1em; }
-.beat:first-child.drop-before::before { top: -12px; }
-.beat.drop-after::after { bottom: -1.1em; }
+/* The host drags a beat by its grip (sortable.js). */
+.beat-tools .beat-grip { position: relative; display: inline-flex; align-items: center; padding: 0 7px; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.beat-tools .beat-grip::before { content: ''; position: absolute; inset: -8px -6px; }
+.beat-grip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
 .live-panel { padding: 22px 20px 40px; font: 400 14px/1.3 var(--ui); }
 .live-title { display: grid; gap: 10px; }
 .live-title b { font: 400 20px/1.2 var(--read); }
@@ -170,7 +187,6 @@
 .live-on .bar { padding: 0 20px 0 var(--gutter); gap: 12px; }
 .live-on #ed-where, .live-on #ed-state { display: none; }
 .live-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.live-acts svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .live-acts .tool.danger { color: #e0655c; }
 .live-acts .tool[hidden] { display: none; }
 .live-acts .tool[aria-pressed='true'] { border-color: var(--ignis); color: var(--ignis); background: #0000; }
@@ -208,7 +224,25 @@
 .ed-ui .tool.line { border: 1px solid var(--line); }
 .ed-ui .caret { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-2px) rotate(45deg); }
 .ed-state { flex: none; padding: 0 6px; font-size: 13px; color: var(--text-3); white-space: nowrap; }
-#menu-file { min-width: 240px; }
+/* The episode's buttons: each its mark and its name, one height and one spacing, Save apart from them at the end. Below 1180px
+   only the marks show, with the names on the pointer. */
+.ed-acts { flex: none; display: flex; align-items: center; gap: 2px; }
+.ed-acts svg, .live-acts svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ed-acts .tool { gap: 7px; padding: 0 10px; }
+.ed-acts .tool.danger:not(:disabled) { color: #e0655c; }
+.ed-acts .tool.danger:hover:not(:disabled) { background: #2a1716; color: #ff8a80; }
+.ed-acts .tool[aria-pressed='true'] { background: #0000; color: var(--ignis); box-shadow: inset 0 0 0 1px var(--ignis); }
+.ed-bar #save { margin-left: 10px; }
+@media (max-width: 1180px) { .ed-acts .tool > span { display: none; } .ed-acts .tool { padding: 0 9px; } }
+/* Preview: the page as the reader will have it. The tools, the grips and whatever is only there to be set go away. */
+.previewing .ed-strip, .previewing .pm-grip, .previewing .ed .open .open-pics, .previewing .ed .open .cast-row, .previewing .ed .open .chips .sel,
+.previewing .ed .open .chip > button, .previewing .ed .open .addr, .previewing .ed .open #f-tags label:not(:has(:checked)), .previewing .scene-edit .mode,
+.previewing .ed .text .line.again .who, .previewing .ed .text .line.again::after { display: none; }
+.previewing .pm .line.blank .say::before { content: none; }
+.previewing .ed .text .cut-tools, .previewing .paper-head { display: none !important; }
+.previewing .scene-edit, .previewing .sheet-edit, .previewing .verse-edit .credit { pointer-events: none; }
+.previewing .ed .text .line .who { cursor: default; }
+.previewing .ed .text .line .who:hover { color: var(--text-2); }
 .ed-menu button.check::after { content: ''; flex: none; width: 12px; height: 12px; border: 1px solid var(--text-3); align-self: center; }
 .ed-menu button.check[aria-pressed='true']::after { background: var(--text); border-color: var(--text); }
 html:not(.live-on) .live-only { display: none !important; }
@@ -280,6 +314,16 @@ html:not(.live-on) .live-only { display: none !important; }
 /* ---------- the page ---------- */
 .ed-page { position: relative; z-index: 1; padding: 6svh 0 40svh; }
 .ed .text { margin-top: 0; }
+/* The grip a piece of the page is dragged by, at the right of the text against the piece under the pointer. Its reach is
+   wider than it looks. While a piece is dragged the lifted copy is a panel over the page. */
+.pm-grip { position: absolute; z-index: 5; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); background: #0b0c0e; color: var(--text-2); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.pm-grip::before { content: ''; position: absolute; inset: -10px -14px; }
+.pm-grip[hidden] { display: none; }
+.pm-grip:hover { color: var(--text); border-color: var(--text-2); }
+.pm-grip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
+@media (hover: none) { .pm-grip { display: none; } }
+.sorting, .sorting * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+.sort-ghost > * { background: #101114; outline: 1px solid var(--text-3); outline-offset: 10px; box-shadow: 0 0 0 10px #101114, 0 18px 40px 10px #000000b0; }
 .pm h2.scene { scroll-margin-top: calc(var(--bar) + 20px); }
 .ed .text .line .who { cursor: pointer; user-select: none; }
 .ed .text .line .who:hover { color: var(--text); }

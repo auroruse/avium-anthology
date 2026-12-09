@@ -6,6 +6,8 @@
 //   nothing is chosen, and is not in the list. Options in an <optgroup> stand under its label as a heading. An option with
 //   data-face is set with that picture before its words (an empty one, with the place of a picture), data-note is said small
 //   after them, and data-find is more to find it by than its words (a character's bracket and other names).
+import { plain } from '../../lib/plain.mjs';
+
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
 const own = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
 let open = null;
@@ -41,7 +43,7 @@ export function dress(sel) {
     list.dataset.lenisPrevent = '';
     let at = -1, shown = [];
     const draw = () => {
-      const want = (find?.value || '').trim().toLowerCase(), hit = (o) => !want || `${o.textContent} ${o.dataset.find || ''}`.toLowerCase().includes(want);
+      const want = plain((find?.value || '').trim()), hit = (o) => !want || plain(`${o.textContent} ${o.dataset.find || ''}`).includes(want);
       const a = top.filter(hit), b = rest.filter(hit);
       shown = [...a, ...b];
       at = Math.max(0, shown.findIndex((o) => o.value === own.get.call(sel) && !want));

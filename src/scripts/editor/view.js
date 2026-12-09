@@ -14,6 +14,8 @@ import { schema, toDoc, fromDoc, isWords, PAPERS, LABEL } from './schema.js';
 import { read } from '../../lib/script.mjs';
 import { readHead } from '../../lib/heads.mjs';
 import { block as setBlock } from '../../lib/blocks.mjs';
+import { drag } from './sortable.js';
+import { readTime, writeTime, readPlace, writePlace, placeLinks, tidy, offer, clock, TIME, PLACE } from './scene.js';
 
 const n = schema.nodes;
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
@@ -153,24 +155,101 @@ function speechView(options) {
   };
 }
 
+/**
+ * A scene heading: its time and its place, each as fields or, switched to Custom, as words typed as they are (scene.js).
+ * Time is Hour, Day, Month, Year; place is Site, Region, City, Nation; any may be left empty. Each is kept as the one line
+ * the reader shows, written from the fields as they are typed.
+ */
 function sceneView() {
   return (node, view, getPos) => {
-    const time = el('input', { className: 'time', type: 'text', placeholder: 'Time', value: node.attrs.time, spellcheck: false });
-    const place = el('input', { className: 'place', type: 'text', placeholder: 'Place', value: node.attrs.place });
-    time.setAttribute('aria-label', 'Time'); place.setAttribute('aria-label', 'Place');
-    const dom = el('h2', { className: 'scene scene-edit', contentEditable: 'false' }, time, place);
-    // A time is kept in the reader's one form: the clock as 18:56, the date as 14 February 1930.
-    const tidy = () => { const t = time.value.trim(); if (!t) return; const r = readHead(t); if (r.kind === 'scene' && r.time && !r.place && r.time !== t) { time.value = r.time; setAttrs(view, getPos, { time: r.time }); } };
-    time.oninput = () => setAttrs(view, getPos, { time: time.value });
-    place.oninput = () => setAttrs(view, getPos, { place: place.value });
-    time.onblur = tidy;
-    time.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); tidy(); place.focus(); } };
-    place.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); caretAfter(view, getPos); } else if (ev.key === 'Backspace' && !place.value && !time.value) { ev.preventDefault(); const pos = getPos(); view.dispatch(view.state.tr.replaceWith(pos, pos + 1, n.narration.create())); view.focus(); } };
+    const field = (cls, ph) => { const f = el('input', { className: `f ${cls}`, type: 'text', placeholder: ph, spellcheck: false, autocomplete: 'off' }); f.setAttribute('aria-label', ph); return f; };
+    const fit = (f) => { f.size = Math.max(1, (f.value || f.placeholder).length); };
+    const row = (key, keys, labels, read, write) => {
+      const fields = Object.fromEntries(keys.map((k, i) => [k, field(k, labels[i])]));
+      const custom = field('custom', key === 'time' ? 'Time' : 'Place');
+      const box = el('span', { className: `row ${key}` });
+      const toggle = el('button', { type: 'button', className: 'mode', tabIndex: -1 });
+      // Each field stands in a slot with what comes before it. Away from the heading only the filled ones show, so it reads as
+      // the reader will set it; in it, every field shows, empty ones by their names.
+      const seps = Object.fromEntries(keys.map((k) => [k, el('span', { className: 'sep' })]));
+      const slots = Object.fromEntries(keys.map((k) => [k, el('span', { className: 'slot' }, seps[k], fields[k])]));
+      const kids = keys.map((k) => slots[k]);
+      const mark = () => {
+        const editing = box.contains(document.activeElement), none = keys.every((k) => !fields[k].value.trim());
+        let prev = null;
+        for (const k of keys) {
+          const on = editing || none || !!fields[k].value.trim();
+          slots[k].hidden = !on;
+          seps[k].textContent = !prev ? '' : key === 'place' || prev === 'hour' ? ', ' : ' ';
+          if (on) prev = k;
+        }
+      };
+      box.addEventListener('focusin', mark);
+      box.addEventListener('focusout', () => setTimeout(mark));
+      let mode = 'fields';
+      const set = (value) => setAttrs(view, getPos, key === 'place' ? { place: value, links: placeLinks(value, node.attrs.links) } : { time: value });
+      // how: 'auto' picks fields where the line reads as them; 'keep' stays as it is unless it cannot; 'force' stays as it is.
+      const show = (value, how = 'auto') => {
+        const f = read(value);
+        if (how === 'auto' || (how === 'keep' && mode === 'fields' && !f)) mode = f ? 'fields' : 'custom';
+        if (mode === 'fields' && f) for (const k of keys) fields[k].value = f[k];
+        if (mode === 'fields' && !f) for (const k of keys) fields[k].value = '';
+        custom.value = value;
+        box.replaceChildren(...(mode === 'fields' ? kids : [custom]), toggle);
+        toggle.textContent = mode === 'fields' ? 'Custom' : 'Fields';
+        toggle.title = mode === 'fields' ? 'Custom Words' : 'Fields';
+        [...keys.map((k) => fields[k]), custom].forEach(fit);
+        box.classList.toggle('custom', mode === 'custom');
+        mark();
+      };
+      const now = () => write(Object.fromEntries(keys.map((k) => [k, fields[k].value])));
+      for (const k of keys) {
+        fields[k].oninput = () => { fit(fields[k]); fields[k].classList.remove('bad'); set(now()); };
+        fields[k].onblur = () => {
+          const t = tidy[k] ? tidy[k](fields[k].value) : fields[k].value.trim();
+          if (t == null) { fields[k].classList.add('bad'); return; }
+          if (t !== fields[k].value) { fields[k].value = t; fit(fields[k]); set(now()); }
+        };
+      }
+      custom.oninput = () => { fit(custom); set(custom.value); };
+      // Words typed in Custom that turn out to be a time or a place go into the fields.
+      custom.onblur = () => {
+        let v = custom.value.trim();
+        if (key === 'time') { const r = readHead(v); if (r.kind === 'scene' && r.time && !r.place) v = r.time; }
+        if (v !== custom.value) set(v);
+        if (v && read(v)) show(v);
+      };
+      toggle.onclick = () => { mode = mode === 'fields' ? 'custom' : 'fields'; show(node.attrs[key], 'force'); (mode === 'fields' ? fields[keys[0]] : custom).focus(); };
+      if (fields.hour) clock(fields.hour, (v) => { fields.hour.value = v; fit(fields.hour); fields.hour.classList.remove('bad'); set(now()); mark(); });
+      offer(fields.month || fields.city, fields.month ? 'month' : 'city', () => '', (w) => { const f = fields.month || fields.city; f.value = w; fit(f); f.classList.remove('bad'); set(now()); });
+      if (fields.nation) offer(fields.nation, 'nation', () => fields.city.value, (w) => { fields.nation.value = w; fit(fields.nation); set(now()); });
+      const order = () => (mode === 'fields' ? keys.map((k) => fields[k]) : [custom]);
+      return { box, show, order, get mode() { return mode; }, set node(nd) { node = nd; } };
+    };
+    const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);
+    const place = row('place', PLACE, ['Site', 'Region', 'City', 'Nation'], readPlace, writePlace);
+    time.show(node.attrs.time); place.show(node.attrs.place);
+    const dom = el('h2', { className: 'scene scene-edit', contentEditable: 'false' }, time.box, place.box);
+    // Enter goes on to the next field, and from the last out of the heading; Backspace in an empty heading makes it prose.
+    dom.addEventListener('keydown', (ev) => {
+      const all = [...time.order(), ...place.order()], i = all.indexOf(ev.target);
+      if (i < 0) return;
+      if (ev.key === 'Enter') { ev.preventDefault(); ev.target.blur(); if (i < all.length - 1) all[i + 1].focus(); else caretAfter(view, getPos); }
+      else if (ev.key === 'Backspace' && !ev.target.value && i > 0 && ev.target.selectionStart === 0) { ev.preventDefault(); all[i - 1].focus(); }
+      else if (ev.key === 'Backspace' && i === 0 && !node.attrs.time && !node.attrs.place) { ev.preventDefault(); const pos = getPos(); view.dispatch(view.state.tr.replaceWith(pos, pos + 1, n.narration.create())); view.focus(); }
+    });
     return {
       dom,
-      update(nd) { if (nd.type !== n.scene) return false; if (document.activeElement !== time && time.value !== nd.attrs.time) time.value = nd.attrs.time; if (document.activeElement !== place && place.value !== nd.attrs.place) place.value = nd.attrs.place; return true; },
+      update(nd) {
+        if (nd.type !== n.scene) return false;
+        node = nd; time.node = nd; place.node = nd;
+        // Changed from outside (undo, a paste): shown again, unless it is being typed in.
+        if (!time.box.contains(document.activeElement)) time.show(nd.attrs.time, 'keep');
+        if (!place.box.contains(document.activeElement)) place.show(nd.attrs.place, 'keep');
+        return true;
+      },
       selectNode() { dom.classList.add('chosen'); }, deselectNode() { dom.classList.remove('chosen'); },
-      stopEvent: (ev) => ev.target === time || ev.target === place, ignoreMutation: () => true,
+      stopEvent: (ev) => ev.target !== dom && dom.contains(ev.target), ignoreMutation: () => true,
     };
   };
 }
@@ -420,8 +499,22 @@ export function make(mount, options) {
     keymap(baseKeymap), history(), dropCursor({ color: '#7fa8ff', width: 2 }), gapCursor(), hints(options),
   ];
   const state = (blocks) => EditorState.create({ doc: toDoc(blocks || []), plugins });
+  // A line of speech keeps its speaker whatever is pasted into it (Kirin, 9 December 2026: "Have the bracket or whatever stay
+  // static once typed in so that whatever is done to its textbox doesn't remove it"): words go into the line, paragraphs
+  // kept apart by line breaks, and whole pieces (a picture, a document, someone else's lines) go in after it.
+  const inSpeech = (state) => state.selection.$from.parent.type === n.speech && state.selection.$to.parent === state.selection.$from.parent;
+  const flat = (content) => { const parts = []; content.forEach((b) => { if (parts.length) parts.push(n.hard_break.create()); b.content.forEach((c) => parts.push(c)); }); return Fragment.from(parts); };
+  const wordsOnly = (content) => { let ok = true; content.forEach((b) => { if (!b.isTextblock || b.type.spec.code) ok = false; }); return ok; };
+  const intoSpeech = (content, words) => {
+    const { state } = view, { $from } = state.selection;
+    if (words) return view.dispatch(state.tr.replaceSelection(new Slice(flat(content), 0, 0)).scrollIntoView());
+    const at = $from.after($from.depth);
+    const tr = state.tr.insert(at, content);
+    view.dispatch(tr.setSelection(TextSelection.near(tr.doc.resolve(at + content.size), -1)).scrollIntoView());
+  };
   const insertBlocks = (blocks) => {
     const doc = toDoc(blocks), first = doc.firstChild, last = doc.lastChild, { $from } = view.state.selection;
+    if (inSpeech(view.state)) return intoSpeech(doc.content, blocks.every((b) => b.type === 'narration'));
     // Words pasted into a paragraph join it; whole pieces pasted on an empty line take its place.
     const open = first.isTextblock && last.isTextblock && !first.type.spec.code && !last.type.spec.code && $from.parent.isTextblock && $from.parent.content.size > 0 && doc.childCount === 1 ? 1 : 0;
     view.dispatch(view.state.tr.replaceSelection(new Slice(doc.content, open, open)).scrollIntoView());
@@ -429,7 +522,7 @@ export function make(mount, options) {
   view = new EditorView(mount, {
     state: state(options.blocks),
     nodeViews: { speech: speechView(options), scene: sceneView(), picture: pictureView(options), paper: paperView(), verse: verseView(), attendees: sheetView(), fixed: fixedView() },
-    attributes: { class: 'pm', spellcheck: 'true' },
+    attributes: { class: 'pm', id: `${mount.id || 'page'}-text`, spellcheck: 'true' },
     dispatchTransaction(tr) { view.updateState(view.state.apply(tr)); options.onChange?.(api, tr.docChanged); },
     handlePaste(v, ev) {
       const data = ev.clipboardData;
@@ -437,13 +530,20 @@ export function make(mount, options) {
       const file = [...data.files].find((f) => f.type.startsWith('image/'));
       if (file && options.addPicture) { options.addPicture(file).then((src) => src && api.insert('picture', { src })); return true; }
       const html = data.getData('text/html'), text = data.getData('text/plain');
-      if (html && html.includes('data-pm-slice')) return false;   // copied from this page: as it is
+      // Copied from this page: as it is, but words go into a line of speech as words.
+      if (html && html.includes('data-pm-slice')) return false;
       if (textblock(v.state)?.type.spec.code) { if (text) v.dispatch(v.state.tr.insertText(text)); return true; }
       const words = html && /<(p|br|div|span|b|i|em|strong|h[1-6])\b/i.test(html) && !/^\s*<meta[^>]*>\s*[^<]+$/.test(html) ? htmlToText(html) : text;
       if (!words?.trim()) return false;
+      // One line pasted into a line of speech is words, even one that reads as "Name: words".
+      if (inSpeech(v.state) && !/\n/.test(words.trim())) { v.dispatch(v.state.tr.insertText(words.trim()).scrollIntoView()); options.pasted?.(); return true; }
       insertBlocks(textToBlocks(words, options.known, options.exact));
       options.pasted?.();
       return true;
+    },
+    transformPasted(slice, v) {
+      if (!inSpeech(v.state) || !slice.content.firstChild?.isBlock || !wordsOnly(slice.content)) return slice;
+      return new Slice(flat(slice.content), 0, 0);
     },
     handleDrop(v, ev) {
       const file = [...(ev.dataTransfer?.files || [])].find((f) => f.type.startsWith('image/'));
@@ -458,6 +558,8 @@ export function make(mount, options) {
     view,
     blocks: () => fromDoc(view.state.doc),
     load(blocks) { view.updateState(state(blocks)); options.onChange?.(api, false); },
+    /** Shown as the reader will have it: nothing can be typed or moved on it. */
+    preview(on) { view.setProps({ editable: () => !on }); if (on) view.dom.blur(); },
     focus: () => view.focus(),
     undo: () => undo(view.state, view.dispatch), redo: () => redo(view.state, view.dispatch),
     canUndo: () => undoDepth(view.state) > 0, canRedo: () => redoDepth(view.state) > 0,
@@ -536,5 +638,64 @@ export function make(mount, options) {
     insertBlocks,
     destroy: () => { shut(); view.destroy(); },
   };
+  grip(view, mount);
   return api;
+}
+
+/**
+ * Moving a piece of the page (Kirin, 9 December 2026: "Why isn't it... in the fucking normal editor?"; then "unresponsive as
+ * fuck and the swapping hitboxes are tiny ... why isn't it smooth drag and drop???"). With the pointer anywhere on a piece's
+ * rows, across the page's whole width, a grip stands at the right of the text against it; dragged, the piece lifts and the
+ * others slide aside (sortable.js), and it is put where the gap is. The grip is outside the page's text, so typing never meets it.
+ */
+function grip(view, mount) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01'); svg.append(path);
+  const handle = el('button', { type: 'button', className: 'pm-grip', title: 'Drag', hidden: true }, svg);
+  handle.setAttribute('aria-label', 'Drag');
+  const host = mount.parentNode;
+  host.append(handle);
+  let at = -1, busy = false;
+  /** The page's pieces as the page shows them, in order. */
+  const pieces = () => { const out = []; view.state.doc.forEach((_, off) => out.push(view.nodeDOM(off))); return out.every((d) => d?.parentNode === view.dom) ? out : []; };
+  /** The piece whose rows a height falls in: the one it is in, else the nearest. */
+  const pieceAt = (y) => {
+    let best = -1, far = Infinity;
+    pieces().forEach((d, i) => { const r = d.getBoundingClientRect(), gap = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; if (gap < far) { far = gap; best = i; } });
+    return far < 40 ? best : -1;
+  };
+  const place = (i) => {
+    at = i;
+    const d = pieces()[i];
+    if (!d) { handle.hidden = true; return; }
+    const box = host.getBoundingClientRect(), text = view.dom.getBoundingClientRect(), r = d.getBoundingClientRect();
+    handle.hidden = false;
+    handle.style.left = `${text.right - box.left + 16}px`;
+    handle.style.top = `${r.top - box.top + Math.min(r.height, 40) / 2 - 15}px`;
+  };
+  host.addEventListener('pointermove', (e) => { if (!busy && e.target !== handle && !handle.contains(e.target)) place(pieceAt(e.clientY)); });
+  host.addEventListener('pointerleave', () => { if (!busy) place(-1); });
+  handle.addEventListener('pointerdown', (e) => {
+    const list = pieces();
+    if (!list[at]) return;
+    busy = true; handle.hidden = true;
+    drag(e, {
+      box: view.dom, pieces: list, from: at,
+      done(from, to) {
+        const doc = view.state.doc, node = doc.child(from);
+        let pos = 0; for (let k = 0; k < from; k++) pos += doc.child(k).nodeSize;
+        const tr = view.state.tr.delete(pos, pos + node.nodeSize);
+        let into = 0; for (let k = 0; k < to; k++) into += tr.doc.child(k).nodeSize;
+        tr.insert(into, node);
+        const $in = tr.doc.resolve(into + 1);
+        // The caret goes to the end of a moved paragraph, or just after a moved heading, picture or document: never round the
+        // piece itself, which the browser shows as all of it selected (Kirin, 9 December 2026: "Moving scene header still selects everything?").
+        tr.setSelection(node.isTextblock ? TextSelection.create(tr.doc, $in.end()) : (TextSelection.findFrom(tr.doc.resolve(into + node.nodeSize), 1, true) || TextSelection.findFrom(tr.doc.resolve(into), -1, true) || tr.selection));
+        view.dispatch(tr.scrollIntoView());
+        view.focus();
+      },
+    });
+    const free = () => { busy = false; removeEventListener('pointerup', free); };
+    addEventListener('pointerup', free);
+  });
 }

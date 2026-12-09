@@ -24,7 +24,7 @@
  * Nothing here reads a file: the picture sizes (src/data/media.json), the attendee lists (src/data/attendees.json) and where the
  * site is served from are handed in (astro.config.mjs), so the editor runs the same code in the browser.
  */
-import { readHead, readLoose, isSound } from './heads.mjs';
+import { readHead, readLoose, isSound, spot } from './heads.mjs';
 import { block, sheets, KINDS } from './blocks.mjs';
 import { lineKey } from './lines.mjs';
 
@@ -147,7 +147,7 @@ function placed(place, links) {
   let parts = [word(place)];
   for (const { words, node } of links) {
     parts = parts.flatMap((p) => {
-      const at = p.type === 'text' && words ? p.value.toLowerCase().indexOf(words.toLowerCase()) : -1;
+      const at = p.type === 'text' ? spot(p.value, words) : -1;
       if (at < 0) return [p];
       const link = { ...node, children: [word(p.value.slice(at, at + words.length))] };
       return [word(p.value.slice(0, at)), link, word(p.value.slice(at + words.length))].filter((n) => n.type !== 'text' || n.value);

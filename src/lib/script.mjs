@@ -34,6 +34,7 @@ import { gfmStrikethroughToMarkdown } from 'mdast-util-gfm-strikethrough';
 import { load } from 'js-yaml';
 import remarkScript, { NAMED } from './remark-script.mjs';
 import { KINDS, writeSheet, readSheet } from './blocks.mjs';
+import { spot } from './heads.mjs';
 
 export { KINDS };
 /** The kinds of block that are words alone, and the name each is written under. */
@@ -191,7 +192,7 @@ export function write(blocks, shared = new Set()) {
       if (!place && !time) continue;
       let kids = [{ type: 'text', value: place }];
       for (const { words: w, url } of b.links || []) kids = kids.flatMap((k) => {
-        const at = k.type === 'text' && w ? k.value.toLowerCase().indexOf(w.toLowerCase()) : -1;
+        const at = k.type === 'text' ? spot(k.value, w) : -1;
         if (at < 0) return [k];
         return [{ type: 'text', value: k.value.slice(0, at) }, { type: 'link', url, children: [{ type: 'text', value: k.value.slice(at, at + w.length) }] }, { type: 'text', value: k.value.slice(at + w.length) }].filter((x) => x.type !== 'text' || x.value);
       });

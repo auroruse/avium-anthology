@@ -6,6 +6,7 @@ import { page as render, file } from '../../lib/script.mjs';
 import { LIVE } from '../../lib/server.mjs';
 import { session } from '../account.js';
 import { url, BASE } from '../../lib/base.mjs';
+import { drag } from './sortable.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
@@ -119,44 +120,21 @@ export async function join(id, { data, note, page, put, staged, show, cast, ask 
     sec.dataset.n = b.n;
     return sec;
   }
-  /* The host moves a beat by dragging it by its grip, to the line drawn where it would land. */
-  const BEAT = 'application/x-avium-beat';
-  let dropAt = null;
+  /* The host moves a beat by dragging it by its grip: it lifts, the others slide aside, and it is put where the gap is. */
   function grip(n) {
-    const g = el('button', { type: 'button', className: 'beat-grip', title: 'Drag', draggable: true }, icon(ICON.grip));
+    const g = el('button', { type: 'button', className: 'beat-grip', title: 'Drag' }, icon(ICON.grip));
     g.setAttribute('aria-label', 'Drag');
-    g.ondragstart = (e) => {
-      const sec = g.closest('.beat');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData(BEAT, String(n));
-      e.dataTransfer.setDragImage(sec, e.clientX - sec.getBoundingClientRect().left, e.clientY - sec.getBoundingClientRect().top);
-      requestAnimationFrame(() => sec.classList.add('dragged'));
+    g.onpointerdown = (e) => {
+      const pieces = [...beatsBox.querySelectorAll(':scope > .beat')], from = beats.findIndex((x) => x.n === n);
+      if (from < 0 || pieces.length !== beats.length) return;
+      drag(e, { box: beatsBox, pieces, from, look: 'text', done(a, b) {
+        // Moved here at once, and told to the session, which tells everyone the order.
+        const [it] = beats.splice(a, 1); beats.splice(b, 0, it); drawBeats(true);
+        say({ t: 'move', n, to: b });
+      } });
     };
-    g.ondragend = () => { g.closest('.beat')?.classList.remove('dragged'); mark(null); };
     return g;
   }
-  /** Draws the line before the i-th beat (after the last when i is their count); null takes it away. */
-  function mark(i) {
-    dropAt = i;
-    const secs = [...beatsBox.querySelectorAll('.beat')];
-    secs.forEach((sec, k) => { sec.classList.toggle('drop-before', k === i); sec.classList.toggle('drop-after', i === secs.length && k === secs.length - 1); });
-  }
-  beatsBox.addEventListener('dragover', (e) => {
-    if (!e.dataTransfer.types.includes(BEAT)) return;
-    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-    const secs = [...beatsBox.querySelectorAll('.beat')], i = secs.findIndex((sec) => { const r = sec.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
-    mark(i < 0 ? secs.length : i);
-  });
-  beatsBox.addEventListener('dragleave', (e) => { if (!beatsBox.contains(e.relatedTarget)) mark(null); });
-  beatsBox.addEventListener('drop', (e) => {
-    if (!e.dataTransfer.types.includes(BEAT)) return;
-    e.preventDefault();
-    const n = Number(e.dataTransfer.getData(BEAT)), from = beats.findIndex((x) => x.n === n), i = dropAt;
-    mark(null);
-    if (from < 0 || i == null) return;
-    const to = i > from ? i - 1 : i;
-    if (to !== from) say({ t: 'move', n, to });
-  });
   /** Who is typing now, this writer among them: said under what has been posted. */
   function drawTyping() {
     const who = here.filter((w) => w.writing).map((w) => w.login), was = $('.live-typing', beatsBox);
