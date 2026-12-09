@@ -6,6 +6,7 @@
  *   node scripts/pictures.mjs --talopedia                  the picture at the head of a character's Talopedia article
  *   node scripts/pictures.mjs --tuppers                    the pictures each character posted under in the stories channel
  *   node scripts/pictures.mjs --posted                     which of those each episode's lines were posted under
+ *   node scripts/pictures.mjs --refit                      every profile picture cut again to the standard frame, from its Discord original where there is one
  *   node scripts/pictures.mjs --twins                      which of the pictures episodes keep are copies of a listed one (--posted runs it too)
  *
  * A file is matched to a character by its name: "Suiren Makinami Portrait.jpg", "Suiren Makinami Headshot.jpg",
@@ -120,20 +121,61 @@ function faces(files) {
   } catch (err) { console.error(`The faces could not be looked for (${err.message}); the pictures are left as they came.`); return {}; }
 }
 /** The square to cut from a picture so its face sits as the standard has it, or nothing where it already does. One with no face
- *  to find (a mask, a cat) is cut square from its top, where a head is. */
-function framed(seen) {
+ *  to find (a mask, a cat) is cut square from its top, where a head is.
+ *
+ *  A studio headshot on white (`white`, its backdrop's colour) is cut to the standard exactly (Kirin, 9 December 2026: "Use
+ *  vision and refit everything right now", then "Maybe only use it for the white background proper headshots?"): where it is
+ *  cut too close to the face for that, the square reaches past its top and sides, which cutOut() fills with the backdrop, and
+ *  past its foot by at most BELOW of the square, which it fills by drawing the foot out (a few pixels at the size a face is
+ *  shown); beyond that the square stands higher. Anything else that sits near the standard is left as it came, and is cut
+ *  only as far as the picture reaches. (Drawing out every edge of every picture was tried that day and streaked them all.) */
+const BELOW = 0.08;
+function framed(seen, white = null) {
   if (!seen) return null;
   if (!seen.face) { const side = Math.min(seen.w, seen.h); return seen.w === seen.h ? null : { left: Math.round((seen.w - side) / 2), top: 0, width: side, height: side }; }
   const { w, h, face } = seen, cx = face.x + face.w / 2, cy = face.y + face.h / 2;
+  if (white) {
+    const side = Math.round(face.h / FRAME.face), left = Math.round(cx - FRAME.x * side), top = Math.round(Math.min(cy - FRAME.y * side, h + BELOW * side - side));
+    return w === h && side === w && !left && !top ? null : { left, top, width: side, height: side };
+  }
   const fits = w === h && Math.abs(face.h / h - FRAME.face) < 0.06 && Math.abs(cx / w - FRAME.x) < 0.04 && Math.abs(cy / h - FRAME.y) < 0.05;
   if (fits) return null;
   const side = Math.round(Math.min(face.h / FRAME.face, w, h));
   const left = Math.round(Math.max(0, Math.min(w - side, cx - FRAME.x * side))), top = Math.round(Math.max(0, Math.min(h - side, cy - FRAME.y * side)));
+  if (w === h && side === w) return null;
   return { left, top, width: side, height: side };
 }
+/** A studio headshot's backdrop colour, { r, g, b }, where its two top corners (which a close cut's hair does not reach) are
+ *  near-white and colourless; null for anything else. */
+async function backdrop(file) {
+  try {
+    const n = 48, px = await sharp(file).rotate().flatten({ background: '#ffffff' }).resize(n, n, { fit: 'fill' }).removeAlpha().raw().toBuffer();
+    let all = 0, white = 0;
+    const sum = [0, 0, 0];
+    for (let y = 0; y < 10; y++) for (let x = 0; x < n; x++) {
+      if (!(x < 7 || x >= n - 7)) continue;
+      const i = (y * n + x) * 3, lo = Math.min(px[i], px[i + 1], px[i + 2]), hi = Math.max(px[i], px[i + 1], px[i + 2]);
+      all++;
+      if (lo > 200 && hi - lo < 22) { white++; for (let c = 0; c < 3; c++) sum[c] += px[i + c]; }
+    }
+    return white / all > 0.75 ? { r: Math.round(sum[0] / white), g: Math.round(sum[1] / white), b: Math.round(sum[2] / white) } : null;
+  } catch { return null; }
+}
+/** A picture cut to a square from framed(), or the picture as it is. Where the square reaches past the picture, its top and
+ *  sides are the backdrop and its foot the picture's own foot drawn out. */
+async function cutOut(file, square, white = null) {
+  if (!square) return sharp(file).rotate();
+  const { width: w, height: h } = await sharp(file).rotate().metadata();
+  const pad = { left: Math.max(0, -square.left), top: Math.max(0, -square.top), right: Math.max(0, square.left + square.width - w), bottom: Math.max(0, square.top + square.height - h) };
+  if (!pad.left && !pad.top && !pad.right && !pad.bottom) return sharp(file).extract(square);
+  let img = await sharp(file).rotate().flatten({ background: '#ffffff' }).png().toBuffer();
+  if (pad.bottom) img = await sharp(img).extend({ bottom: pad.bottom, extendWith: 'copy' }).png().toBuffer();
+  if (pad.left || pad.top || pad.right) img = await sharp(img).extend({ left: pad.left, top: pad.top, right: pad.right, background: { ...(white || { r: 255, g: 255, b: 255 }), alpha: 1 } }).png().toBuffer();
+  return sharp(img).extract({ left: square.left + pad.left, top: square.top + pad.top, width: square.width, height: square.height });
+}
 
-const folders = process.argv.slice(2).filter((a) => !a.startsWith('--')), articles = process.argv.includes('--talopedia'), tuppers = process.argv.includes('--tuppers'), posted = process.argv.includes('--posted'), twins = posted || process.argv.includes('--twins');
-if (!folders.length && !articles && !tuppers && !twins) { console.error('Which folders?'); process.exit(1); }
+const folders = process.argv.slice(2).filter((a) => !a.startsWith('--')), articles = process.argv.includes('--talopedia'), tuppers = process.argv.includes('--tuppers'), posted = process.argv.includes('--posted'), twins = posted || process.argv.includes('--twins'), refit = process.argv.includes('--refit');
+if (!folders.length && !articles && !tuppers && !twins && !refit) { console.error('Which folders?'); process.exit(1); }
 const found = {}, left = [];
 for (const folder of folders) for (const file of fs.readdirSync(folder).sort()) {
   if (file.startsWith('.') || LEFT_OUT.has(file) || !/\.(jpe?g|png|webp)$/i.test(file)) continue;
@@ -164,7 +206,9 @@ for (const [name, files] of Object.entries(found)) {
     mine.portrait = `/cast/${id}/portrait.webp`; delete mine.from; made++;
   }
   if (rest.length) {
-    for (const old of mine.pictures || []) fs.rmSync(path.join(ROOT, 'public', old), { force: true });
+    // A face uploaded in the editor (u-) stays: it is not one of the files a folder brings.
+    const uploaded = (mine.pictures || []).filter((p) => /\/u-[^/]+$/.test(p));
+    for (const old of (mine.pictures || []).filter((p) => !uploaded.includes(p))) fs.rmSync(path.join(ROOT, 'public', old), { force: true });
     mine.pictures = [];
     const taken = new Set(['portrait', 'portrait-480']);
     for (const f of rest) {
@@ -172,12 +216,13 @@ for (const [name, files] of Object.entries(found)) {
       let as = stem;
       for (let n = 2; taken.has(as); n++) as = `${stem}-${n}`;
       taken.add(as); as += '.webp';
-      const square = framed(seen[f.from]);
+      const white = await backdrop(f.from), square = framed(seen[f.from], white);
       if (square) cut++;
       if (seen[f.from] && !seen[f.from].face) uncut.push(f.file);
-      await (square ? sharp(f.from).extract(square) : sharp(f.from).rotate()).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
+      await (await cutOut(f.from, square, white)).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
       mine.pictures.push(`/cast/${id}/${as}`); made++;
     }
+    mine.pictures.push(...uploaded);
   }
 }
 // The tuppers' pictures. What a picture looks like, small, and how far two of them are apart: the worst of sixteen patches of
@@ -230,7 +275,7 @@ if (tuppers) {
     const have = [];
     for (const p of rec.pictures || []) have.push(await look(sharp(path.join(ROOT, 'public', p))));
     for (const p of pics.sort((a, b) => b.count - a.count || a.hash.localeCompare(b.hash))) {
-      const square = framed(seenT[p.from]), img = square ? sharp(p.from).extract(square) : sharp(p.from).rotate();
+      const white = await backdrop(p.from), square = framed(seenT[p.from], white), img = await cutOut(p.from, square, white);
       const small = await look(sharp(await img.clone().png().toBuffer())), near = Math.min(255, ...have.map((h) => apart(h, small)));
       gaps.push(near);
       if (near < SAME) { repeats++; continue; }
@@ -343,7 +388,7 @@ if (posted) {
   for (const { name, use } of need.values()) {
     const id = slug(name), key = `${name}\n${use.hash}`;
     if (fs.existsSync(mine(name, use.hash))) { at.set(key, `/cast/${id}/t-${use.hash.slice(0, 10)}.webp`); continue; }
-    const square = framed(seenP[use.file]), img = square ? sharp(use.file).extract(square) : sharp(use.file).rotate();
+    const white = await backdrop(use.file), square = framed(seenP[use.file], white), img = await cutOut(use.file, square, white);
     const small = await look(sharp(await img.clone().png().toBuffer()));
     looks[name] ||= await Promise.all((record[name]?.tupper || []).map(async (p) => ({ p, small: await look(sharp(path.join(ROOT, 'public', p))) })));
     const twin = looks[name].map((l) => ({ p: l.p, d: apart(l.small, small) })).sort((a, b) => a.d - b.d)[0];
@@ -393,11 +438,46 @@ if (posted) {
 
 // The Talopedia's pictures: the one at the head of the article, from its own files or from where the article keeps it.
 const failed = [];
+// Every studio headshot on white cut again to the standard frame (Kirin, 9 December 2026: "Use vision and refit everything right
+// now"; "Maybe only use it for the white background proper headshots?"): a tupper picture and an episode's own copy (`t-`, `was-`) from the picture Discord has, as far as it reaches. A picture Kirin
+// supplied was cut from the full picture when it came in, and is cut again from itself only where it sits well off the
+// standard: Vision measures a face a little differently in every cut, so a small difference is the measuring.
+if (refit) {
+  const original = {};
+  for (const folder of ['export', 'export-meetings', 'export-warroom']) {
+    const from = path.resolve(ROOT, '..', 'Discord Story Export', folder), file = path.join(from, 'avatars.json');
+    if (!fs.existsSync(file)) continue;
+    for (const pics of Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))) for (const [hash, u] of Object.entries(pics)) if (u.local && fs.existsSync(path.join(from, u.local))) original[hash.slice(0, 10)] ||= path.join(from, u.local);
+  }
+  const all = [];
+  for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (f.endsWith('.webp') && !/^(portrait|portrait-480|face)\.webp$/.test(f)) all.push(path.join(dir, f)); }
+  const sourceOf = (f) => original[path.basename(f).match(/^(?:t|was)-([0-9a-f]{10})\.webp$/)?.[1]] || null;
+  const now = faces(all), src = faces([...new Set(all.map(sourceOf).filter(Boolean))]);
+  const off = (l, by) => !l?.face || Math.abs(l.face.h / l.h - FRAME.face) > by || Math.abs((l.face.x + l.face.w / 2) / l.w - FRAME.x) > by || Math.abs((l.face.y + l.face.h / 2) / l.h - FRAME.y) > by;
+  let redone = 0, faceless = 0, short = 0, other = 0;
+  for (const f of all) {
+    const from = sourceOf(f) || f, seenS = from === f ? now[f] : src[from];
+    if (!seenS?.face) { faceless++; continue; }
+    const white = await backdrop(from);
+    if (!white) { other++; continue; }
+    // A picture cut from itself is cut again only where it is clearly off: Vision measures a face a little differently in every cut.
+    if (from === f && (path.basename(f).startsWith('a-') || !off(now[f], 0.03))) continue;
+    const square = framed(seenS, white);
+    if (!square) continue;
+    if (square.left < 0 || square.top < 0 || square.left + square.width > seenS.w || square.top + square.height > seenS.h) short++;
+    const most = path.basename(f).startsWith('was-') ? 256 : 640;
+    await (await cutOut(from, square, white)).resize({ width: most, height: most, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${f}.tmp`);
+    fs.renameSync(`${f}.tmp`, f); redone++;
+  }
+  console.log(`${redone} profile pictures cut again to the standard frame, ${short} of them reaching past the picture they were cut from; ${faceless} have no face to frame by and ${other} are not headshots on white, and are left as they are`);
+}
+
 // A picture an episode keeps as a file of its own (a `was-`, or a tupper picture since swapped) that is a copy of one of the
 // character's listed pictures, by name: src/data/picture-twins.json, { kept: listed }. A character's pictures are listed
 // latest first (src/lib/characters.mjs), and a listed picture is as recent as its latest copy.
 if (twins) {
   const told = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'posted.json'), 'utf8')), kept = {};
+  const had = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'picture-twins.json'), 'utf8')); } catch { return {}; } })();
   for (const set of Object.values(told)) for (const [name, pin] of Object.entries(set)) for (const f of typeof pin === 'string' ? [pin] : [pin.most, ...Object.values(pin.lines || {}).flat()]) (kept[name] ||= new Set()).add(f);
   const out = {}, seen = {};
   const at = async (p) => (seen[p] ||= await look(sharp(path.join(ROOT, 'public', p))));
@@ -405,6 +485,8 @@ if (twins) {
     const listed = [...(record[name]?.pictures || []), ...(record[name]?.tupper || [])];
     for (const f of files) {
       if (listed.includes(f) || !fs.existsSync(path.join(ROOT, 'public', f))) continue;
+      // A copy once matched keeps its match while both are there: a picture cut again (--refit) looks a little unlike its copy.
+      if (had[f] && listed.includes(had[f])) { out[f] = had[f]; continue; }
       let best = null;
       for (const l of listed) { const d = apart(await at(l), await at(f)); if (d < SAME && (!best || d < best.d)) best = { l, d }; }
       if (best) out[f] = best.l;
@@ -443,7 +525,7 @@ const looked = faces(lone.map(([, p]) => path.join(ROOT, 'public', p.portrait)))
 for (const [name, p] of lone) {
   const from = path.join(ROOT, 'public', p.portrait), square = framed(looked[from]);
   if (!looked[from]?.face || !square) { delete p.face; continue; }
-  await sharp(from).extract(square).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(CAST, slug(name), 'face.webp'));
+  await (await cutOut(from, square)).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(CAST, slug(name), 'face.webp'));
   p.face = `/cast/${slug(name)}/face.webp`;
 }
 for (const p of Object.values(record)) if (p.pictures?.length || p.tupper?.length) delete p.face;

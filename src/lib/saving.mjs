@@ -26,7 +26,7 @@ import { file, split, castOf, TEXT, KINDS } from './script.mjs';
 import { refusal, maySet, slug, episodeSlug } from './rules.mjs';
 
 export const TAGS = ['Early Work', 'Crossover', 'Violence', 'Gore', 'Sexual Violence', 'Sexual Content', 'Suicide and Self-Harm', 'Abuse', 'Discrimination', 'Substance Use', 'Strong Language'];
-const EPISODES = 'src/content/episodes/', SERIES = 'src/content/series/', MEDIA = 'public/media/', CHARACTERS = 'src/data/characters.json', BRACKETS = 'src/data/brackets.json';
+const EPISODES = 'src/content/episodes/', SERIES = 'src/content/series/', MEDIA = 'public/media/', CHARACTERS = 'src/data/characters.json', BRACKETS = 'src/data/brackets.json', PICTURES = 'src/data/pictures.json';
 const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const TYPES = { 'image/webp': 'webp', 'image/jpeg': 'upload.jpg', 'image/png': 'upload.png', 'image/gif': 'upload.gif', 'image/avif': 'upload.avif' };
 const NAME = /^[a-z0-9][a-z0-9-]{0,40}$/, DATE = /^(?:18|19)\d{2}(?:-\d{2}(?:-\d{2})?)?$/;
@@ -112,6 +112,26 @@ export async function plan(save, { scope, read, today }) {
   if (kept.banner) kept.banner = moved(kept.banner);
   if (kept.roster) kept.roster = kept.roster.map((e) => (e.face ? { ...e, face: moved(e.face) } : e));
   const blocks = save.blocks.map((b) => (b.type === 'picture' ? { ...b, src: moved(b.src) } : b));
+  // A face uploaded for one of the cast joins that character's own pictures (Kirin, 9 December 2026: "user uploads are
+  // automatically added to the pfps list right" / "Yes"): it is kept under /cast/<character>/ as u-<name>.webp, put on the
+  // end of their list in pictures.json, and the cast names it there, so every later episode is offered it too.
+  const fresh = new Map([].concat(save.pictures || []).filter((p) => p && NAME.test(p.name || '') && p.type === 'image/webp' && typeof p.data === 'string' && p.data.length <= 14_000_000).map((p) => [`${there}${p.name}.webp`, p]));
+  const joined = new Map();
+  let pics = null;
+  for (const e of kept.roster || []) {
+    const p = e.face && fresh.get(e.face);
+    if (!p) continue;
+    if (!joined.has(e.face)) {
+      const who = (e.is || e.name).trim(), at = `/cast/${slug(who)}/u-${p.name.replace(/^face-/, '')}.webp`;
+      if (!pics) { try { pics = JSON.parse((await read(PICTURES)) || '{}'); } catch { return { errors: ['Invalid Image'] }; } }
+      const r = (pics[who] ||= {});
+      r.pictures = [...(r.pictures || []).filter((x) => x !== at), at];
+      files.push({ path: `public${at}`, data: p.data });
+      joined.set(e.face, at);
+    }
+    e.face = joined.get(e.face);
+  }
+  if (pics) files.push({ path: PICTURES, text: `${JSON.stringify(Object.fromEntries(Object.keys(pics).sort((a, b) => a.localeCompare(b)).map((k) => [k, pics[k]])), null, 2)}\n` });
   // A face added for this episode is one of its pictures, kept with it; one of the site's own (/cast/) stays where it is.
   const used = [kept.banner, ...blocks.filter((b) => b.type === 'picture').map((b) => b.src), ...(kept.roster || []).map((e) => e.face).filter((f) => f?.startsWith('/media/'))].filter(Boolean);
   const stray = used.find((src) => !src.startsWith(there) || !/^[a-z0-9-]+\.webp$/.test(src.slice(there.length)));
@@ -120,7 +140,7 @@ export async function plan(save, { scope, read, today }) {
 
   for (const p of [].concat(save.pictures || [])) {
     if (!p || !NAME.test(p.name || '') || !TYPES[p.type] || typeof p.data !== 'string' || p.data.length > 14_000_000) return { errors: ['Unreadable Image'] };
-    if (!used.includes(`${there}${p.name}.webp`)) continue;   // added and then taken out again
+    if (!used.includes(`${there}${p.name}.webp`)) continue;   // added and then taken out again, or a face now the character's
     files.push({ path: `${MEDIA}${id}/${p.name}.${TYPES[p.type]}`, data: p.data });
   }
   if (save.still) {
