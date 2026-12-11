@@ -6,8 +6,9 @@
  *   node scripts/overlay.mjs            every episode with a newer copy
  *   node scripts/overlay.mjs --dry      report only, write nothing
  *
- * Newer copies are found in the vault (Avium/Episodes/<Series>/S1E2 — Title.md) and in
- * import/sources/<series>/<episode>.md, for a newer copy put there by hand. Writes
+ * Newer copies are found in import/sources/<series>/<episode>.md, put there by hand. (It used to
+ * read them from the vault's Avium/Episodes/<Series>/S1E2 — Title.md as well; that folder was
+ * archived on 11 December 2026, and the vault is canon and records only, so that read is retired.) Writes
  * import/overlay-report.json: per episode, how many blocks were the same, changed, added or
  * dropped, and the changed pairs themselves.
  */
@@ -17,7 +18,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EPISODES = path.join(ROOT, 'src', 'content', 'episodes');
-const VAULT = path.resolve(ROOT, '..', '..', 'Avium', 'Episodes');
 const SOURCES = path.join(ROOT, 'import', 'sources');
 const DRY = process.argv.includes('--dry');
 
@@ -108,21 +108,9 @@ function overlay(episodeText, newerText) {
   return { stats, text: `---\n${front.replace(/^words: .*$/m, `words: ${count}`)}\n---\n\n${text}` };
 }
 
-// A vault folder whose episodes are filed here under another series: Mandatum Oculi Mundi is NICHIRIN's fourth season.
-const FILED = { 'mandatum-oculi-mundi': (season, episode) => ['nichirin', 4, episode] };
 /** Newer copies on disk, keyed "series/s1e02". */
 function newerCopies() {
   const found = new Map();
-  if (fs.existsSync(VAULT)) for (const dir of fs.readdirSync(VAULT)) {
-    const d = path.join(VAULT, dir);
-    if (!fs.statSync(d).isDirectory()) continue;
-    for (const f of fs.readdirSync(d)) {
-      const m = f.match(/^S(\d+)E(\d+)\b.*\.md$/);
-      if (!m) continue;
-      const [series, season, episode] = FILED[slug(dir)]?.(+m[1], +m[2]) || [slug(dir), +m[1], +m[2]];
-      found.set(`${series}/s${season}e${String(episode).padStart(2, '0')}`, path.join(d, f));
-    }
-  }
   if (fs.existsSync(SOURCES)) for (const dir of fs.readdirSync(SOURCES)) {
     const d = path.join(SOURCES, dir);
     if (!fs.statSync(d).isDirectory()) continue;

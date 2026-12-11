@@ -32,7 +32,7 @@ import { correct } from './corrections.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
-const FROM = path.resolve(arg('--from') || path.join(ROOT, '..', 'Discord Story Export', 'export'));
+const FROM = path.resolve(arg('--from') || path.join(ROOT, '..', 'discord-story-export', 'export'));
 const ONLY = arg('--only');
 const RP = process.argv.includes('--rp');
 // --pictures makes every picture again from its source and writes nothing else: no episode text is touched.

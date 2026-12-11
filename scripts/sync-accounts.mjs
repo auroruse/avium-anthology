@@ -12,7 +12,7 @@ import { load } from 'js-yaml';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const WIKI = path.resolve(ROOT, '..', 'The Talopedia');
+const WIKI = path.resolve(ROOT, '..', 'the-talopedia');
 const block = fs.readFileSync(path.join(WIKI, 'src', 'lib', 'contributors.mjs'), 'utf8').match(/export const ACCOUNT_OF = \{([\s\S]*?)\};/);
 if (!block) throw new Error('ACCOUNT_OF not found in the Talopedia');
 const accounts = {};

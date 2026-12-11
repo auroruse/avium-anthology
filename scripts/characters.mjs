@@ -7,7 +7,7 @@
  * src/data/characters.tsv        every full character who speaks, by lines spoken
  * src/data/characters-minor.tsv  the minor ones, named in part only
  * src/data/talopedia.json        a character's article in the Talopedia, by name: read from the Talopedia beside this
- *                                site (../The Talopedia), and left as it is where that is not there
+ *                                site (../the-talopedia), and left as it is where that is not there
  *
  * The counting is src/lib/characters.mjs, which the Characters page uses too; who is who is kept by hand in
  * src/data/characters.json and src/data/unnamed.json.
@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = (f) => path.join(ROOT, 'src/data', f);
 
 // The Talopedia's character articles: its title, and the name beside it where the title is a codename.
-const wiki = path.resolve(ROOT, '..', 'The Talopedia', 'src/content/articles');
+const wiki = path.resolve(ROOT, '..', 'the-talopedia', 'src/content/articles');
 if (fs.existsSync(wiki)) {
   const articles = {};
   for (const f of fs.readdirSync(wiki).filter((x) => x.endsWith('.md')).sort()) {
