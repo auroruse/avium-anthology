@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
 import { navigate } from 'astro:transitions/client';
 import { still } from './site.js';
+import { intro } from './intro.js';
 
 const FOV = 22;         // a long lens, so a book at the edge of the screen is not pulled out of shape
 const RATIO = 2 / 3;    // a cover's width over its height: the proportions cover art is made at
@@ -197,7 +198,7 @@ function own(img) {
 
 let live = null;
 
-async function make(root) {
+async function make(root, entrance) {
   const stage = root.querySelector('.stage'), canvas = stage.querySelector(':scope > canvas'), well = stage.querySelector('.well');
   const run = stage.querySelector('.run'), titles = [...run.children], ghost = stage.querySelector('.ghost');
   const backs = [...stage.querySelectorAll('.back i')];
@@ -600,30 +601,49 @@ async function make(root) {
   const named = books.findIndex((b) => b.id === location.hash.slice(1)), left = books.findIndex((b) => b.id === kept);
   pos.f = named >= 0 ? named : left >= 0 ? left : Math.floor(N / 2);   // the middle book, the most important, unless one is named or remembered
   frame(); leave(); place();
-
-  // The one entrance: the lamp comes up and the books in view settle onto the board, left to right.
-  books.filter((b) => Math.abs(b.x) < reach).sort((a, b) => a.x - b.x).forEach((b, k) => {
-    b.rise = 0.16;
-    gsap.to(b, { rise: 0, duration: 1.2, ease: 'power3.out', delay: 0.05 + k * 0.035, onUpdate: wake });
-  });
-  gsap.to(glow, { v: 1, duration: 1.6, ease: 'power2.out', onUpdate: wake });
-  tidy.push({ dispose: () => gsap.killTweensOf(glow) });
-  gsap.ticker.add(tick);
+  const standing = books.filter((b) => Math.abs(b.x) < reach).sort((a, b) => a.x - b.x);
+  if (entrance) {
+    // The page is finished before the frame opens on it (intro.js; Kirin, 11 December 2026: "Why doesn't the thing just open with the
+    // page already loaded actually"): the lamp is up, the books are on the board, the titles and the facts are in. It is drawn from now,
+    // so the shaders are compiled and the pictures are on the books, and the loading screen is the wait.
+    glow.v = 1; standing.forEach((b) => { b.rise = 0; });
+    gsap.ticker.add(tick);
+    stage.classList.add('lit');
+    // The covers near the middle, which are being fetched, have to be on the books (a few seconds at most), and the titles faded in.
+    for (const t0 = performance.now(); alive && performance.now() - t0 < 3000 && books.some((b) => b.dressing && !b.cover);) await new Promise((r) => setTimeout(r, 40));
+    if (!alive) return null;
+    await new Promise((r) => setTimeout(r, 1300));
+    if (!alive) return null;
+    entrance.ready();
+    return stop;
+  } else {
+    // The one entrance: the lamp comes up and the books in view settle onto the board, left to right.
+    standing.forEach((b, k) => {
+      b.rise = 0.16;
+      gsap.to(b, { rise: 0, duration: 1.2, ease: 'power3.out', delay: 0.05 + k * 0.035, onUpdate: wake });
+    });
+    gsap.to(glow, { v: 1, duration: 1.6, ease: 'power2.out', onUpdate: wake });
+    tidy.push({ dispose: () => gsap.killTweensOf(glow) });
+    gsap.ticker.add(tick);
+  }
   stage.classList.add('lit');
   return stop;
 }
 
-let turn = 0;
+let turn = 0, entranceNow = null;
 async function start() {
   const mine = ++turn;
   live?.(); live = null;
   const root = document.getElementById('shelf'), html = document.documentElement;
   html.classList.remove('no-shelf');
+  const entrance = entranceNow = intro();
   if (!root) return;
-  const made = !still() && await make(root).catch((e) => { console.error(e); return null; });
-  if (mine !== turn || made) return;
+  const made = !still() && await make(root, entrance).catch((e) => { console.error(e); return null; });
+  if (mine !== turn || made) { if (mine !== turn) entrance?.abort(); return; }
+  // Where the shelf is not drawn (motion is reduced, or no WebGL) the entrance still plays, and opens on the page as it is.
+  if (still()) entrance?.ready(); else entrance?.abort();
   // No WebGL, or reduced motion: the series ledger is the page.
   live?.(); live = null; html.classList.add('no-shelf');
 }
 document.addEventListener('astro:page-load', start);
-document.addEventListener('astro:before-swap', () => { turn++; live?.(); live = null; });
+document.addEventListener('astro:before-swap', () => { turn++; live?.(); live = null; entranceNow?.abort(); entranceNow = null; });

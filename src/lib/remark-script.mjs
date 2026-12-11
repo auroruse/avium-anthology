@@ -26,6 +26,9 @@
  */
 import { readHead, readLoose, isSound, spot } from './heads.mjs';
 import { block, sheets, KINDS } from './blocks.mjs';
+import { face, needs } from './hands.mjs';
+import { quoteMarks, SINGLE } from './quotes.mjs';
+import { thumb } from './thumb.mjs';
 import { lineKey } from './lines.mjs';
 
 // A line break counts as one, so two lines of a paragraph are never read as run together ("JUNE 13TH, 1929" over "0603 Hours").
@@ -41,7 +44,15 @@ const linksIn = (node, found = []) => { if (node.type === 'link') found.push({ w
 const MARKS = /["“”]/g;
 const ends = (node, last) => { let n = node; while (n.children?.length) n = n.children[last ? n.children.length - 1 : 0]; return n.type === 'text' ? n : null; };
 const quoted = (nodes) => { const t = nodes.map(text).join('').trim(); return t.length > 2 && /^["“]/.test(t) && /["”]$/.test(t) && t.match(MARKS).length === 2; };
-const unquote = (p) => { const a = ends(p, false), z = ends(p, true); if (!a || !z) return; a.value = a.value.replace(/^\s*["“]/, ''); z.value = z.value.replace(/["”]\s*$/, ''); };
+const textNodes = (n, out = []) => { if (n.type === 'text') out.push(n); else (n.children || []).forEach((c) => textNodes(c, out)); return out; };
+/** A line of speech's quotation marks as the page will have them (quotes.mjs): the writer's own round the line taken off, a quotation in it made single. */
+const nested = (p) => {
+  const nodes = textNodes(p), whole = nodes.map((x) => x.value).join(''), { drop, single } = quoteMarks(whole);
+  if (!drop.length && !single.length) return;
+  const swap = new Map([...drop.map((i) => [i, '']), ...single.map(([i, which]) => [i, SINGLE[which]])]);
+  let at = 0;
+  for (const x of nodes) { const len = x.value.length; x.value = x.value.split('').map((c, k) => (swap.has(at + k) ? swap.get(at + k) : c)).join(''); at += len; }
+};
 const STAND_IN = /^Side Character/;
 // Narration is set in italics and speech upright, whichever way a writer typed them.
 const bare = (c) => c.type === 'break' || (c.type === 'text' && !c.value.trim());
@@ -71,8 +82,8 @@ function still(p, media, BASE) {
 }
 /** A fenced block is set as its kind; what it was is kept beside it for the editor. */
 function fenced(p) {
-  const html = block(p.lang, p.value);
-  if (html) { p.data = { src: { lang: p.lang, value: p.value } }; p.type = 'html'; p.value = html; delete p.lang; }
+  const html = block(p.lang, p.value, p.meta);
+  if (html) { p.data = { src: { lang: p.lang, value: p.value, meta: p.meta } }; p.type = 'html'; p.value = html; delete p.lang; }
 }
 /** A scene header in its one form: the time small above, the place under it. */
 function scene(p, { place, time, hour }, links, n) {
@@ -179,7 +190,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
     const known = typeof faces === 'function' ? faces() : faces, roster = Array.isArray(front.roster) ? front.roster : [];
     const past = typeof posted === 'function' ? posted() : posted, then = (front.discord && past?.of?.[front.discord]) || null;
     const pinned = (who) => (then && who ? then[who] || then[past.who?.[who]] : null);
-    const drawn = (face) => (face && /^\/[\w./-]+$/.test(face) ? `--face: url("${BASE}${face}")` : '');
+    const drawn = (face) => (face && /^\/[\w./-]+$/.test(face) ? `--face: url("${BASE}${thumb(face)}")` : '');
     // A character who changed picture part way through is recorded as the picture most lines had and the lines that had
     // another, by their first words (lines.mjs). Those are looked up once the whole text is read (`turn` below).
     const turning = [];
@@ -318,7 +329,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
       const m = first.type === 'text' && first.value.match(/^([^:\n]{1,40}): /);
       if (!m || !(cast.has(m[1]) || cast.has(straight(m[1])))) {
         last = null;
-        if (quoted(p.children)) { unquote(p); p.children = [part('say', upright(p.children))]; p.data = { hProperties: { className: ['line', 'anon'] } }; }
+        if (quoted(p.children)) { nested(p); p.children = [part('say', upright(p.children))]; p.data = { hProperties: { className: ['line', 'anon'] } }; }
         // A paragraph that is only a document (typed as code) is not narration: it stands upright.
         else if (!p.children.every((c) => c.type === 'inlineCode' || bare(c))) tell(p);
         continue;
@@ -329,7 +340,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
       let who = m[1];
       const inner = first.value.match(/^(\p{Lu}[^:,\n\[\]]{0,30}): (?=["“])/u) || (STAND_IN.test(who) && first.value.match(/^(\p{Lu}[^:\n\[\]]{0,30}): /u));
       if (inner) { first.value = first.value.slice(inner[0].length); if (STAND_IN.test(who) || !who.includes(inner[1])) who = inner[1]; }
-      if (quoted(p.children)) unquote(p);
+      nested(p);
       p.children = upright(p.children);
       // Small text inside speech is said under the breath.
       const hush = SMALL.test(first.value);
@@ -390,5 +401,9 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
     stressed(tree);
     turn();
     if (BASE) based(tree);
+    // The typeface sheets the page has to load for its written and sent things (hands.mjs, needs), handed on as `typefaces`.
+    const sheet = new Set();
+    for (const p of tree.children) { const src = p.data?.src; if (src && KINDS.includes(src.lang)) needs(src.lang, face(src.meta?.trim())?.id, src.value).forEach((id) => sheet.add(id)); }
+    if (file.data?.astro?.frontmatter) file.data.astro.frontmatter.typefaces = [...sheet];
   };
 }

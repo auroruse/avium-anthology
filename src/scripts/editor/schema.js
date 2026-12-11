@@ -37,9 +37,9 @@ const nodes = {
     toDOM: (n) => ['p', { class: 'cut', 'data-src': n.attrs.src }, ['img', { src: n.attrs.src, alt: n.attrs.alt }]],
   },
   paper: {
-    content: 'text*', marks: '', group: 'block', code: true, defining: true, attrs: { kind: { default: 'hand' } },
-    parseDOM: [{ tag: 'div.paper', preserveWhitespace: 'full', getAttrs: (dom) => ({ kind: PAPERS.map(([k]) => k).find((k) => dom.classList.contains(k)) || 'hand' }) }],
-    toDOM: (n) => ['div', { class: `paper ${n.attrs.kind}` }, 0],
+    content: 'text*', marks: '', group: 'block', code: true, defining: true, attrs: { kind: { default: 'hand' }, font: { default: '' } },
+    parseDOM: [{ tag: 'div.paper', preserveWhitespace: 'full', getAttrs: (dom) => ({ kind: PAPERS.map(([k]) => k).find((k) => dom.classList.contains(k)) || 'hand', font: dom.dataset.font || '' }) }],
+    toDOM: (n) => ['div', { class: `paper ${n.attrs.kind}`, ...(n.attrs.font ? { 'data-font': n.attrs.font } : {}) }, 0],
   },
   attendees: {
     group: 'block', atom: true, selectable: true, attrs: { venue: { default: [] }, rows: { default: [] } },
@@ -83,7 +83,7 @@ export function toDoc(blocks) {
     else if (b.type === 'scene') out.push(n.scene.create({ place: b.place || '', time: b.time || '', links: b.links || null }));
     else if (b.type === 'break') out.push(n.rule.create());
     else if (b.type === 'picture') out.push(n.picture.create({ src: b.src, alt: b.alt || '' }));
-    else if (b.type === 'paper') out.push(n.paper.create({ kind: b.kind }, plain(b.value)));
+    else if (b.type === 'paper') out.push(n.paper.create({ kind: b.kind, font: b.font || '' }, plain(b.value)));
     else if (b.type === 'attendees') out.push(n.attendees.create({ venue: b.venue || [], rows: b.rows || [] }));
     else if (b.type === 'roll' || b.type === 'forces') out.push(n.fixed.create({ kind: b.type, value: b.value }));
     else if (b.type === 'raw') out.push(n.raw.create(null, plain(b.value)));
@@ -112,7 +112,7 @@ export function fromDoc(doc) {
     else if (t === 'scene') { if (a.place.trim() || a.time.trim()) out.push({ type: 'scene', place: a.place.trim(), time: a.time.trim(), ...(a.links ? { links: a.links } : {}) }); }
     else if (t === 'rule') out.push({ type: 'break' });
     else if (t === 'picture') { if (a.src) out.push({ type: 'picture', src: a.src, alt: a.alt }); }
-    else if (t === 'paper') { if (node.textContent.trim()) out.push({ type: 'paper', kind: a.kind, value: node.textContent }); }
+    else if (t === 'paper') { if (node.textContent.trim()) out.push({ type: 'paper', kind: a.kind, ...(a.font ? { font: a.font } : {}), value: node.textContent }); }
     else if (t === 'attendees') out.push({ type: 'attendees', venue: a.venue, rows: a.rows });
     else if (t === 'fixed') out.push({ type: a.kind, value: a.value });
     else if (t === 'raw') { if (node.textContent.trim()) out.push({ type: 'raw', value: node.textContent }); }

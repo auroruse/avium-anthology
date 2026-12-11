@@ -15,7 +15,7 @@ const n = nation(s.nation);
 ---
 <Base title={s.name} image={s.cover?.src}>
   <main style={s.cover?.color ? `--tint: ${s.cover.color}` : undefined}>
-    {s.cover && <div class="cover"><img src={s.cover.src} alt="" width={s.cover.w} height={s.cover.h} /></div>}
+    {s.cover && <div class="cover"><img src={s.cover.src} srcset={s.cover.set} sizes="100vw" alt="" width={s.cover.w} height={s.cover.h} /></div>}
     <header class="head wrap">
       <h1>{s.name}</h1>
       <p class="facts">

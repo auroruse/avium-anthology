@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { plan, planDelete } from '../src/lib/saving.mjs';
 import { finish } from './media.mjs';
+import { make as thumb } from './face-thumbs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (p) => { const full = path.resolve(ROOT, p); if (!full.startsWith(ROOT + path.sep)) throw new Error('Invalid Path'); return full; };
@@ -70,6 +71,8 @@ export default function devEditor() {
               const put = (f) => { fs.mkdirSync(path.dirname(at(f.path)), { recursive: true }); fs.writeFileSync(at(f.path), f.data != null ? Buffer.from(f.data, 'base64') : f.text); };
               const text = p.files.filter((f) => f.path.startsWith('src/content/'));
               p.files.filter((f) => !text.includes(f)).forEach(put);
+              // A picture kept for the cast gets its small copy (face-thumbs.mjs), since faces are shown from it.
+              for (const f of p.files) if (f.path.startsWith('public/cast/')) await thumb(f.path.slice('public'.length));
               const folder = at(`public/media/${p.id}`);
               await finish(folder);
               prune(folder, p.keep);

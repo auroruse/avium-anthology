@@ -22,11 +22,15 @@ export async function getStaticPaths() {
 }
 const { e, next, prev, name, names, own } = Astro.props;
 const d = e.data;
-const { Content } = await render(e);
+// Only the typefaces this episode's written and sent things need (the remark plugin lists them as `faces`).
+const sheets = import.meta.glob('../../styles/hands/*.css', { query: '?url', import: 'default', eager: true });
+const { Content, remarkPluginFrontmatter } = await render(e);
+const faceSheets = (remarkPluginFrontmatter.typefaces || []).map((id) => sheets[`../../styles/hands/${id}.css`]).filter(Boolean);
 const pic = still(d.banner), nextPic = next && still(next.data.banner);
 const who = of(d).map(nation);
 ---
 <Base title={`${d.title} (${name})`} image={pic?.src} reading>
+  {faceSheets.map((href) => <link slot="head" rel="stylesheet" href={href} />)}
   <article class="ep" data-id={e.id} data-next={next ? href(next) : ''} data-prev={prev ? href(prev) : ''} data-where={`${[name, code(d)].filter(Boolean).join(' ')} · ${d.title}`} style={`--tint: ${pic?.color || '#20242c'}`} data-color={pic?.color || '#20242c'}>
     <div class="shot" aria-hidden="true">
       {pic && <img class="soft" src={pic.thumb} alt="" />}

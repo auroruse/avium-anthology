@@ -14,8 +14,11 @@ import { schema, toDoc, fromDoc, isWords, PAPERS, LABEL } from './schema.js';
 import { read } from '../../lib/script.mjs';
 import { readHead } from '../../lib/heads.mjs';
 import { block as setBlock } from '../../lib/blocks.mjs';
+import { facesFor, face, faceStyle } from '../../lib/hands.mjs';
+import { quoteMarks } from '../../lib/quotes.mjs';
+import { thumb } from '../../lib/thumb.mjs';
 import { drag } from './sortable.js';
-import { readTime, writeTime, readPlace, writePlace, placeLinks, tidy, offer, clock, TIME, PLACE } from './scene.js';
+import { readTime, writeTime, placeLinks, addPlace, placeChoice, tidy, offer, clock, TIME } from './scene.js';
 
 const n = schema.nodes;
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
@@ -156,9 +159,10 @@ function speechView(options) {
 }
 
 /**
- * A scene heading: its time and its place, each as fields or, switched to Custom, as words typed as they are (scene.js).
- * Time is Hour, Day, Month, Year; place is Site, Region, City, Nation; any may be left empty. Each is kept as the one line
- * the reader shows, written from the fields as they are typed.
+ * A scene heading: its time, as fields or, switched to Custom, as words typed as they are (scene.js), and its place, which is
+ * words as typed with a picker beside them for a city or a nation (Kirin, 11 December 2026). Time is Hour, Day, Month, Year; any
+ * may be left empty. Each is kept as the one line the reader shows, written as it is typed. The city and the nation in a place
+ * are linked to the map from its words (scene.js, placeLinks).
  */
 function sceneView() {
   return (node, view, getPos) => {
@@ -180,14 +184,14 @@ function sceneView() {
         for (const k of keys) {
           const on = editing || none || !!fields[k].value.trim();
           slots[k].hidden = !on;
-          seps[k].textContent = !prev ? '' : key === 'place' || prev === 'hour' ? ', ' : ' ';
+          seps[k].textContent = !prev ? '' : prev === 'hour' ? ', ' : ' ';
           if (on) prev = k;
         }
       };
       box.addEventListener('focusin', mark);
       box.addEventListener('focusout', () => setTimeout(mark));
       let mode = 'fields';
-      const set = (value) => setAttrs(view, getPos, key === 'place' ? { place: value, links: placeLinks(value, node.attrs.links) } : { time: value });
+      const set = (value) => setAttrs(view, getPos, { time: value });
       // how: 'auto' picks fields where the line reads as them; 'keep' stays as it is unless it cannot; 'force' stays as it is.
       const show = (value, how = 'auto') => {
         const f = read(value);
@@ -221,13 +225,21 @@ function sceneView() {
       };
       toggle.onclick = () => { mode = mode === 'fields' ? 'custom' : 'fields'; show(node.attrs[key], 'force'); (mode === 'fields' ? fields[keys[0]] : custom).focus(); };
       if (fields.hour) clock(fields.hour, (v) => { fields.hour.value = v; fit(fields.hour); fields.hour.classList.remove('bad'); set(now()); mark(); });
-      offer(fields.month || fields.city, fields.month ? 'month' : 'city', () => '', (w) => { const f = fields.month || fields.city; f.value = w; fit(f); f.classList.remove('bad'); set(now()); });
-      if (fields.nation) offer(fields.nation, 'nation', () => fields.city.value, (w) => { fields.nation.value = w; fit(fields.nation); set(now()); });
+      offer(fields.month, 'month', () => '', (w) => { fields.month.value = w; fit(fields.month); fields.month.classList.remove('bad'); set(now()); });
       const order = () => (mode === 'fields' ? keys.map((k) => fields[k]) : [custom]);
       return { box, show, order, get mode() { return mode; }, set node(nd) { node = nd; } };
     };
+    // The place has no fields: one line of words, and where the time has Custom, a list to pick a city or a nation from.
+    const placeRow = () => {
+      const input = field('custom', 'Place'), box = el('span', { className: 'part place custom' }, input);
+      const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; fit(input); setAttrs(view, getPos, { place: v, links: placeLinks(v, node.attrs.links) }); input.focus(); });
+      box.append(pick);
+      const show = (value) => { input.value = value; fit(input); };
+      input.oninput = () => { fit(input); setAttrs(view, getPos, { place: input.value, links: placeLinks(input.value, node.attrs.links) }); };
+      return { box, show, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
+    };
     const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);
-    const place = row('place', PLACE, ['Site', 'Region', 'City', 'Nation'], readPlace, writePlace);
+    const place = placeRow();
     time.show(node.attrs.time); place.show(node.attrs.place);
     const dom = el('h2', { className: 'scene scene-edit', contentEditable: 'false' }, time.box, place.box);
     // Enter goes on to the next field, and from the last out of the heading; Backspace in an empty heading makes it prose.
@@ -277,10 +289,23 @@ function paperView() {
   return (node, view, getPos) => {
     const kind = el('select', { className: 'paper-kind' }, ...PAPERS.map(([k, label]) => el('option', { value: k, textContent: label })));
     kind.setAttribute('aria-label', 'Kind');
-    const body = el('div', {}), dom = el('div', { className: 'paper-edit' }, el('div', { className: 'paper-head', contentEditable: 'false' }, kind), body);
-    const draw = (nd) => { kind.value = nd.attrs.kind; body.className = `paper ${nd.attrs.kind}`; };
+    // The typeface, beside the kind (Kirin, 11 December 2026): the faces for that kind, each in its own, under its script.
+    const font = el('select', { className: 'paper-kind paper-font' });
+    const option = (f) => { const o = el('option', { value: f.id, textContent: f.name }); Object.assign(o.dataset, { font: `'${f.family}'`, fx: f.fx, sample: f.sample, find: f.script }); return o; };
+    // Only the faces for this kind, and where they are of several scripts, under the script.
+    const fill = (kind) => {
+      const list = facesFor(kind), scripts = [...new Set(list.map((f) => f.script))];
+      font.replaceChildren(el('option', { value: '', textContent: 'Default' }), ...(scripts.length > 1 ? scripts.map((sc) => el('optgroup', { label: sc }, ...list.filter((f) => f.script === sc).map(option))) : list.map(option)));
+      font.firstChild.dataset.top = '';
+    };
+    font.setAttribute('aria-label', 'Typeface');
+    const body = el('div', {}), dom = el('div', { className: 'paper-edit' }, el('div', { className: 'paper-head', contentEditable: 'false' }, kind, font), body);
+    let filled = null;
+    const draw = (nd) => { if (filled !== nd.attrs.kind) fill(filled = nd.attrs.kind); kind.value = nd.attrs.kind; font.value = face(nd.attrs.font) ? nd.attrs.font : ''; body.className = `paper ${nd.attrs.kind}`; body.setAttribute('style', faceStyle(nd.attrs.font)); };
     draw(node);
-    kind.onchange = () => setAttrs(view, getPos, { kind: kind.value });
+    // A face belongs to the kind it was chosen for: a new kind starts in its own.
+    kind.onchange = () => setAttrs(view, getPos, { kind: kind.value, font: '' });
+    font.onchange = () => setAttrs(view, getPos, { font: font.value });
     return { dom, contentDOM: body, update(nd) { if (nd.type !== n.paper) return false; draw(nd); return true; }, stopEvent: (ev) => !!ev.target.closest?.('.paper-head'), ignoreMutation: (m) => !body.contains(m.target) || (m.target === body && m.type === 'attributes') };
   };
 }
@@ -359,8 +384,10 @@ export function enter(options) {
     const node = textblock(state);
     if (!node) return false;
     const { $from, $to } = sel, type = node.type;
-    // A letter or a telegram keeps its lines: Enter is a new line in it.
-    if (type.spec.code) { dispatch(state.tr.insertText('\n').scrollIntoView()); return true; }
+    // A written or sent thing (handwriting, telegram, document, signage, transmission) is left with Enter, as prose under it, and
+    // Shift+Enter is the new line inside it (Kirin, 11 December 2026). Enter mid-way splits it, the rest becoming prose.
+    // Markdown kept as it stands (a list) still takes Enter as a new line.
+    if (type.spec.code && type !== n.paper) { dispatch(state.tr.insertText('\n').scrollIntoView()); return true; }
     const empty = !node.textContent.trim() && node.childCount === 0;
     // Enter on an empty piece that is not narration makes it narration: the way out of a run of speech.
     if (empty && type !== n.narration) { dispatch(state.tr.setBlockType($from.pos, $from.pos, n.narration)); return true; }
@@ -439,6 +466,14 @@ export function shortcuts(options) {
 }
 
 /* ---------- what the page shows that is not in it ---------- */
+/** Decorations that show a line of speech's typed quotation marks as the page sets them (quotes.mjs). */
+function quotes(node, pos) {
+  const runs = []; let text = '';
+  node.descendants((c, at) => { if (c.isText) { runs.push([text.length, pos + 1 + at]); text += c.text; } });
+  const { drop, single } = quoteMarks(text);
+  const where = (i) => { let r = runs[0]; for (const run of runs) if (run[0] <= i) r = run; return r[1] + (i - r[0]); };
+  return [...drop.map((i) => [i, 'qhide']), ...single.map(([i, w]) => [i, w === 'open' ? 'qopen' : 'qclose'])].map(([i, cls]) => Decoration.inline(where(i), where(i) + 1, { class: cls }));
+}
 const hints = (options) => new Plugin({ props: { decorations(state) {
   const out = [];
   let last = null;
@@ -448,8 +483,11 @@ const hints = (options) => new Plugin({ props: { decorations(state) {
       const as = `${node.attrs.speaker} ~${node.attrs.tag}`, face = node.attrs.speaker && options.face?.(node.attrs.speaker, node.attrs.tag);
       if (node.attrs.speaker && as === last) out.push(Decoration.node(pos, pos + node.nodeSize, { class: 'again' }));
       // The face they speak under, beside the name as the reader shows it (text.css).
-      if (face) out.push(Decoration.node(pos, pos + node.nodeSize, { 'data-faced': '', style: `--face: url("${face}")` }));
+      if (face) out.push(Decoration.node(pos, pos + node.nodeSize, { 'data-faced': '', style: `--face: url("${thumb(face)}")` }));
       last = as;
+      // Its quotation marks as the reader will have them (quotes.mjs): the writer's own round the line out of sight, a quotation in it
+      // single. Not on the line the caret is in, where what is typed is shown as it is.
+      if (!(state.selection.from >= pos && state.selection.to <= pos + node.nodeSize)) out.push(...quotes(node, pos));
     } else last = null;
     if (node.isTextblock && node.content.size === 0 && !node.type.spec.code) out.push(Decoration.node(pos, pos + node.nodeSize, { class: 'blank', 'data-blank': LABEL[node.type.name] }));
   });
@@ -645,7 +683,7 @@ export function make(mount, options) {
 /**
  * Moving a piece of the page (Kirin, 9 December 2026: "Why isn't it... in the fucking normal editor?"; then "unresponsive as
  * fuck and the swapping hitboxes are tiny ... why isn't it smooth drag and drop???"). With the pointer anywhere on a piece's
- * rows, across the page's whole width, a grip stands at the right of the text against it; dragged, the piece lifts and the
+ * rows, across the page's whole width, a grip stands at the right of the text against it, as tall as the piece; dragged, the piece lifts and the
  * others slide aside (sortable.js), and it is put where the gap is. The grip is outside the page's text, so typing never meets it.
  */
 function grip(view, mount) {
@@ -671,7 +709,9 @@ function grip(view, mount) {
     const box = host.getBoundingClientRect(), text = view.dom.getBoundingClientRect(), r = d.getBoundingClientRect();
     handle.hidden = false;
     handle.style.left = `${text.right - box.left + 16}px`;
-    handle.style.top = `${r.top - box.top + Math.min(r.height, 40) / 2 - 15}px`;
+    // As tall as the piece, from its top to its bottom (Kirin, 11 December 2026: "span the entire height of the block exactly, for consistency").
+    handle.style.top = `${r.top - box.top}px`;
+    handle.style.height = `${r.height}px`;
   };
   host.addEventListener('pointermove', (e) => { if (!busy && e.target !== handle && !handle.contains(e.target)) place(pieceAt(e.clientY)); });
   host.addEventListener('pointerleave', () => { if (!busy) place(-1); });

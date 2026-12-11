@@ -49,6 +49,7 @@ const pageTitle = title ? `Avium Anthology - ${title}` : 'Avium Anthology';
         }
       } catch { /* private window */ }
     </script>
+    <slot name="head" />
   </head>
   <body class:list={{ reading }}>
     <header class="bar">

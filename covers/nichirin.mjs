@@ -1,5 +1,7 @@
 // The NICHIRIN cover's lettering, laid between the art's rays and its sun.
-//   node nichirin.mjs <art.jpg> <out.png>
+//   node nichirin.mjs <art> <out.png> [face] [share] [capShare] [grain]
+// The art is nichirin-art.svg, the picture redrawn as flat shapes, which sets the size of the cover by its own width.
+// grain is 'paper' for art that has a paper texture for the ink to take, 'none' for flat art.
 // Plan (the user's, after the cover of Rushdie's The Eleventh Hour): the name in kanji across the top, NICHIRIN
 // below it on the left, and beside that a script line, a rule and the authors. The sun lies over the type.
 import { dirname, join } from 'node:path';
@@ -7,16 +9,17 @@ import { fileURLToPath } from 'node:url';
 import { run, b64 } from './chrome.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const [src, out, face = 'Rozha', share = '0.38', capShare = '0.095'] = process.argv.slice(2);
-const TEXT = { kanji: '日輪', name: 'NICHIRIN', script: 'The Complete Quartet', authors: 'MOUKDEN AND KIRIN' };
+const [src, out, face = 'Rozha', share = '0.38', capShare = '0.095', grain = 'none'] = process.argv.slice(2);
+const MIME = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' }[src.split('.').pop().toLowerCase()];
+const TEXT = { kanji: '日輪', name: 'NICHIRIN', script: 'The Original Cut', authors: 'MOUKDEN AND KIRIN' };
 
 const page = `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Abril; src: url(data:font/ttf;base64,${b64(join(HERE, 'fonts/AbrilFatface-Regular.ttf'))}); }
 @font-face { font-family: Rozha; src: url(data:font/ttf;base64,${b64(join(HERE, 'fonts/RozhaOne-Regular.ttf'))}); }
 </style><script>window.done = (async () => {
-const T = ${JSON.stringify(TEXT)}, SHARE = ${Number(share)}, CAP = ${Number(capShare)};
+const T = ${JSON.stringify(TEXT)}, SHARE = ${Number(share)}, CAP = ${Number(capShare)}, GRAIN = ${grain === 'paper'};
 const LATIN = (px) => px + 'px ${face}', KANJI = (px) => '800 ' + px + 'px "Toppan Bunkyu Midashi Mincho"', SCRIPT = (px) => px + 'px "Snell Roundhand"';
-const img = new Image(); img.src = 'data:image/jpeg;base64,${b64(src)}'; await img.decode();
+const img = new Image(); img.src = 'data:${MIME};base64,${b64(src)}'; await img.decode();
 for (const f of [LATIN(100), KANJI(100), SCRIPT(100)]) await document.fonts.load(f, 'N日輪');
 const W = img.naturalWidth, H = img.naturalHeight, M = Math.round(W * 0.045);
 const cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = cv.getContext('2d', { willReadFrequently: true });
@@ -66,9 +69,9 @@ const sLow = sBase + sb1.d * pxs, aTop = base2 - cap3, ruleY = Math.round((sLow 
 // Draw each ink through a mask, taking the paper's grain, then put the sun back on top.
 const mask = Object.assign(document.createElement('canvas'), { width: W, height: H }), m = mask.getContext('2d', { willReadFrequently: true });
 const lum = (a, i) => 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
-const soft = (() => { const c = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d', { willReadFrequently: true }); c.filter = 'blur(10px)'; c.drawImage(img, 0, 0); return c.getImageData(0, 0, W, H).data; })();
+const soft = !GRAIN ? null : (() => { const c = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d', { willReadFrequently: true }); c.filter = 'blur(10px)'; c.drawImage(img, 0, 0); return c.getImageData(0, 0, W, H).data; })();
 const lay = (paint, ink) => { m.clearRect(0, 0, W, H); m.save(); paint(m); m.restore(); const a = m.getImageData(0, 0, W, H).data;
-  for (let i = 0; i < a.length; i += 4) { const al = a[i + 3] / 255; if (!al) continue; const grain = Math.max(-9, Math.min(9, (lum(orig, i) - lum(soft, i)) * 1.4));   // paper only: a ray's edge is not grain
+  for (let i = 0; i < a.length; i += 4) { const al = a[i + 3] / 255; if (!al) continue; const grain = !GRAIN ? 0 : Math.max(-9, Math.min(9, (lum(orig, i) - lum(soft, i)) * 1.4));   // paper only: a ray's edge is not grain
     for (let c = 0; c < 3; c++) d[i + c] = d[i + c] * (1 - al) + Math.max(0, Math.min(255, ink[c] + grain)) * al; } };
 for (const it of items) lay((c) => { c.filter = 'blur(0.6px)'; c.font = it.font; c.letterSpacing = it.track + 'px'; c.fillStyle = '#fff'; c.translate(it.x, it.y); c.scale(it.sx, 1); c.fillText(it.text, 0, 0); }, it.ink);
 lay((c) => { c.fillStyle = '#fff'; c.fillRect(cL, ruleY - ruleH / 2, cW, ruleH); }, WHITE);
