@@ -23,6 +23,7 @@
  */
 import { load } from 'js-yaml';
 import { file, split, castOf, TEXT, KINDS } from './script.mjs';
+import { face } from './hands.mjs';
 import { refusal, maySet, slug, episodeSlug } from './rules.mjs';
 
 export const TAGS = ['Early Work', 'Crossover', 'Violence', 'Gore', 'Sexual Violence', 'Sexual Content', 'Suicide and Self-Harm', 'Abuse', 'Discrimination', 'Substance Use', 'Strong Language'];
@@ -71,7 +72,7 @@ function tidy(front, errors) {
 const checked = (blocks, errors) => {
   if (!Array.isArray(blocks) || !blocks.length) { errors.push('Empty Episode'); return false; }
   if (JSON.stringify(blocks).length > 3_000_000) { errors.push('Too Large'); return false; }
-  const bad = blocks.find((b) => !b || !BLOCKS.has(b.type) || (TEXT.includes(b.type) && !Array.isArray(b.text)) || (b.type === 'paper' && !KINDS.includes(b.kind)));
+  const bad = blocks.find((b) => !b || !BLOCKS.has(b.type) || (TEXT.includes(b.type) && !Array.isArray(b.text)) || (b.type === 'paper' && (!KINDS.includes(b.kind) || (b.font && !face(b.font)))));
   if (bad) { errors.push('Unknown Block'); return false; }
   return true;
 };

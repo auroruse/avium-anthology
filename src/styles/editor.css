@@ -49,9 +49,14 @@
 .ed .text .line.anon .who { color: var(--text-3); }
 .ed .text .line.again .who, .ed .text .line.again::after { opacity: 0.45; }
 .ed .text .line.again { margin-top: -0.45em; }
+/* A line of speech's typed quotation marks, shown as the page sets them (quotes.mjs): the writer's own round the line are out of sight, a quotation in it is single. */
+.ed .text .qhide, .ed .text .qopen, .ed .text .qclose { font-size: 0; }
+.ed .text .qopen::before { content: '‘'; font-size: var(--size); }
+.ed .text .qclose::before { content: '’'; font-size: var(--size); }
 /* A scene's time and place are typed where they stand. */
-/* Each of time and place is a row of fields (scene.js), set as the heading will read, or one field for words typed as they are.
-   Custom, at the row's end, shows with the pointer over the heading or the caret in it. */
+/* The time is a row of fields (scene.js), set as the heading will read, or one field for words typed as they are; the place is
+   words typed as they are. Custom (time) and the city and nation list (place) stand at the row's end, on the text's baseline so
+   the box sits on the line it belongs to, and show with the pointer over the heading or the caret in it. */
 .ed .text .scene-edit .part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-height: 1.2em; }
 .ed .text .scene-edit .slot { display: inline-flex; align-items: baseline; }
 .ed .text .scene-edit .slot[hidden] { display: none; }
@@ -61,9 +66,11 @@
 .ed .text .scene-edit input.bad { border-bottom-color: #e0655c; }
 .ed .text .scene-edit input.custom { flex: 1; field-sizing: fixed; width: 100%; }
 .ed .text .scene-edit input::placeholder { color: var(--text-3); opacity: 1; }
-.ed .text .scene-edit .mode { flex: none; align-self: center; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
-.ed .text .scene-edit:hover .mode, .ed .text .scene-edit:focus-within .mode { opacity: 1; }
-.ed .text .scene-edit .mode:hover { color: var(--text); border-color: var(--text-2); }
+.ed .text .scene-edit .mode, .ed .text .scene-edit .sel { flex: none; align-self: baseline; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
+.ed .text .scene-edit .sel { padding: 0; border: 0; }
+.ed .text .scene-edit .sel-now { height: 22px; padding: 0 8px; border-color: var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); }
+.ed .text .scene-edit:hover .mode, .ed .text .scene-edit:focus-within .mode, .ed .text .scene-edit:hover .sel, .ed .text .scene-edit:focus-within .sel, .ed .text .scene-edit .sel:has([aria-expanded='true']) { opacity: 1; }
+.ed .text .scene-edit .mode:hover, .ed .text .scene-edit .sel-now:hover { color: var(--text); border-color: var(--text-2); }
 .scene-offers .sel-items small { margin-left: 12px; }
 /* The hour's clock: the hours and the minutes side by side, each scrolled to what is chosen, Clear under them. */
 .sel-list.clock { width: 150px; }
@@ -84,7 +91,7 @@
 /* A thing in the story keeps its lines as they are typed, and says which kind it is. */
 .ed .text .paper-edit { margin: 1.8em 0; }
 .ed .text .paper-edit .paper { margin: 0; white-space: pre-wrap; min-height: 1.6em; }
-.ed .text .paper-head { display: flex; margin-bottom: 8px; }
+.ed .text .paper-head { display: flex; gap: 8px; margin-bottom: 8px; }
 .ed .text .paper-kind, .ed-form select, .ed-form input[type='text'], .ed-form input[type='number'], .ed-menu input, .ed-pick input, .ed .text .sheet-edit input { height: var(--ctl); padding: 0 10px; background: #0b0c0e; border: 1px solid var(--line); color: var(--text); font: 400 14px/1 var(--ui); outline: 0; min-width: 0; }
 .ed .text .paper-kind { width: auto; color: var(--text-2); }
 .ed select { appearance: none; padding-right: 28px; background-image: linear-gradient(45deg, #0000 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, #0000 50%); background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
@@ -497,5 +504,8 @@ html:not(.live-on) .live-only { display: none !important; }
 .sel-items .faced img, .sel-items .faced i { flex: none; width: 24px; height: 24px; object-fit: cover; object-position: 50% 20%; background: #1f2228; }
 .sel-items .faced span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sel-items .faced small { flex: none; font-size: 12px; color: var(--text-3); }
+.sel-items button.typed, .sel-items button.noted { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; line-height: 1.25; }
+.sel-items .typed span, .sel-items .noted span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sel-items .typed small, .sel-items .noted small { flex: none; font-size: 0.85em; color: var(--text-3); }
 .sel-none { padding: 8px 14px; color: var(--text-3); }
 

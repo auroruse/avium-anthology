@@ -16,7 +16,7 @@
  *   { type: 'scene', place, time, links? }         links: the map links a writer gave the place's names, [{ words, url }]
  *   { type: 'break' }
  *   { type: 'picture', src, alt }
- *   { type: 'paper', kind, value }                 kind: wire, hand, document, label, radio
+ *   { type: 'paper', kind, value, font? }          kind: wire, hand, document, label, radio; font: a face's id (hands.mjs), the word after the kind in the fence
  *   { type: 'attendees', venue: [..], rows: [[occupation, name, nations] | 'a heading'] }
  *   { type: 'roll' | 'forces', value }             as the importer wrote them
  *   { type: 'raw', value }                         Markdown kept as it stands (a list)
@@ -34,6 +34,7 @@ import { gfmStrikethroughToMarkdown } from 'mdast-util-gfm-strikethrough';
 import { load } from 'js-yaml';
 import remarkScript, { NAMED } from './remark-script.mjs';
 import { KINDS, writeSheet, readSheet } from './blocks.mjs';
+import { face } from './hands.mjs';
 import { spot } from './heads.mjs';
 
 export { KINDS };
@@ -93,8 +94,8 @@ function blocksOf(tree, body, base = '') {
     } else if (n.type === 'thematicBreak') out.push({ type: 'break' });
     else if (n.type === 'html' && n.data?.sheet) out.push({ type: 'attendees', venue: [...n.data.sheet.venue], rows: n.data.sheet.rows.map((r) => (typeof r === 'string' ? r : [r[0] || '', r[1] || '', [].concat(r[2] || []).filter(Boolean)])) });
     else if (n.type === 'html' && n.data?.src) {
-      const { lang, value } = n.data.src;
-      out.push(lang === 'attendees' ? { type: 'attendees', ...readSheet(value) } : KINDS.includes(lang) ? { type: 'paper', kind: lang, value } : { type: lang, value });
+      const { lang, value, meta } = n.data.src;
+      out.push(lang === 'attendees' ? { type: 'attendees', ...readSheet(value) } : KINDS.includes(lang) ? { type: 'paper', kind: lang, value, ...(face(meta?.trim()) ? { font: meta.trim() } : {}) } : { type: lang, value });
     } else if (n.type === 'paragraph' && c[0] === 'cut' || (n.type === 'paragraph' && n.children.length === 1 && n.children[0].type === 'image')) {
       const img = n.children[0];
       out.push({ type: 'picture', src: base && img.url.startsWith(base + '/') ? img.url.slice(base.length) : img.url, alt: img.alt || '' });
@@ -171,7 +172,9 @@ function phrasing(runs, order = ORDER) {
   flush();
   return out;
 }
-const down = (node) => toMarkdown({ type: 'root', children: [node] }, { extensions: [gfmStrikethroughToMarkdown()], emphasis: '*', strong: '*', rule: '-', fences: true, bullet: '-' }).replace(/\n+$/, '');
+// A space at the head or the foot of a line is written as `&#x20;` by the serializer, which Markdown reads as a space but Discord and every
+// other plain reader show as six characters (Kirin, 11 December 2026): it is dropped from a line's ends, and a space inside is written as one.
+const down = (node) => toMarkdown({ type: 'root', children: [node] }, { extensions: [gfmStrikethroughToMarkdown()], emphasis: '*', strong: '*', rule: '-', fences: true, bullet: '-' }).replace(/\n+$/, '').replace(/^(?:&#x20;)+|(?:&#x20;|&#xA;)+$/gm, '').replace(/&#x20;/g, ' ');
 const para = (text) => { const runs = trimmed(text); return runs.length ? down({ type: 'paragraph', children: phrasing(runs) }) : ''; };
 const NAME = new RegExp(`^\\[(${Object.keys(NAMED).join('|')})\\](?: |$)`);
 
@@ -200,7 +203,7 @@ export function write(blocks, shared = new Set()) {
       out.push(`# ${head}${time ? `${head ? ' ' : ''}| ${down({ type: 'paragraph', children: [{ type: 'text', value: time }] })}` : place.includes('|') ? ' |' : ''}`);
     } else if (b.type === 'break') out.push('---');
     else if (b.type === 'picture') { if (b.src) out.push(down({ type: 'paragraph', children: [{ type: 'image', url: b.src, alt: b.alt || '' }] })); }
-    else if (b.type === 'paper') { if (b.value.trim()) out.push(down({ type: 'code', lang: b.kind, value: b.value.replace(/\s+$/, '') })); }
+    else if (b.type === 'paper') { if (b.value.trim()) out.push(down({ type: 'code', lang: b.kind, ...(face(b.font) ? { meta: b.font } : {}), value: b.value.replace(/\s+$/, '') })); }
     else if (b.type === 'attendees') { if (b.venue.length || b.rows.length) out.push(down({ type: 'code', lang: 'attendees', value: writeSheet(b) })); }
     else if (b.type === 'roll' || b.type === 'forces') out.push(down({ type: 'code', lang: b.type, value: b.value }));
     else if (b.type === 'raw') { if (b.value.trim()) out.push(b.value.trim()); }

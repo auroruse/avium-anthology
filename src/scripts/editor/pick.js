@@ -5,7 +5,8 @@
 //   an option with data-top stands first, over a rule (New Series); one with data-none is only what the button says when
 //   nothing is chosen, and is not in the list. Options in an <optgroup> stand under its label as a heading. An option with
 //   data-face is set with that picture before its words (an empty one, with the place of a picture), data-note is said small
-//   after them, and data-find is more to find it by than its words (a character's bracket and other names).
+//   after them, and data-find is more to find it by than its words (a character's bracket and other names). An option with
+//   data-font is set in that typeface (at data-fx times the size) with data-sample, a word in its script, after it.
 import { plain } from '../../lib/plain.mjs';
 
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
@@ -49,7 +50,13 @@ export function dress(sel) {
       at = Math.max(0, shown.findIndex((o) => o.value === own.get.call(sel) && !want));
       const row = (o) => {
         const r = el('button', { type: 'button' });
-        if (o.dataset.face == null) r.textContent = o.textContent;
+        if (o.dataset.font) {
+          // A typeface is shown in itself, with a word in its script where it is not Latin.
+          r.className = 'typed'; r.style.fontFamily = `${o.dataset.font}, 'Neue Montreal', sans-serif`; r.style.fontSize = `${o.dataset.fx || 1}em`;
+          r.append(el('span', { textContent: o.textContent }), ...(o.dataset.sample ? [el('small', { textContent: o.dataset.sample })] : []));
+        } else if (o.dataset.face == null && o.dataset.note) {
+          r.className = 'noted'; r.append(el('span', { textContent: o.textContent }), el('small', { textContent: o.dataset.note }));
+        } else if (o.dataset.face == null) r.textContent = o.textContent;
         else { r.className = 'faced'; r.append(o.dataset.face ? el('img', { src: o.dataset.face, alt: '', loading: 'lazy' }) : el('i'), el('span', { textContent: o.textContent }), ...(o.dataset.note ? [el('small', { textContent: o.dataset.note })] : [])); }
         r.setAttribute('role', 'option'); if (o.value === own.get.call(sel)) r.setAttribute('aria-selected', 'true'); r.onclick = () => pick(o); return r;
       };

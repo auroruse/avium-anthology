@@ -1,0 +1,7 @@
+[
+  { "who": "kanade", "x": 270, "y": 2000, "tall": 305 },
+  { "who": "akane", "x": 530, "y": 2000, "tall": 322 },
+  { "who": "masashi", "x": 790, "y": 2000, "tall": 350 },
+  { "who": "kitta", "x": 1050, "y": 2000, "tall": 345, "gone": true },
+  { "who": "makinami", "x": 1310, "y": 2000, "tall": 335 }
+]

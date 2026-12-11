@@ -21,11 +21,12 @@
 .text .paper p:last-child { margin-bottom: 0; }
 .text .paper hr { width: 100%; margin: 1em 0; background: var(--line); }
 .text .paper .by { text-align: right; }
-.text .wire { font: 400 0.8em/1.65 var(--mono); letter-spacing: 0.03em; padding: 1.1em 0; border-block: 1px solid #ffffff55; }
-.text .radio { font: 400 0.8em/1.65 var(--mono); padding-left: 1.4em; border-left: 1px solid var(--ignis); color: var(--text-2); }
-.text .hand { margin-inline: 2.2em; padding-left: 1.2em; border-left: 1px solid #ffffff55; }
-.text .document { font: 400 0.86em/1.6 var(--ui); padding: 1.4em 1.6em; border: 1px solid var(--line); background: #0b0c0ecc; }
-.text .label { width: fit-content; max-width: 100%; margin-inline: auto; font: 500 0.78em/1.5 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 0.7em 1.3em; border: 1px solid #ffffff55; }
+.text .wire { font: 400 calc(0.8em * var(--fx, 1))/1.65 var(--pf, var(--mono)), var(--mono); letter-spacing: 0.03em; padding: 1.1em 0; border-block: 1px solid #ffffff55; }
+.text .radio { font: 400 calc(0.8em * var(--fx, 1))/1.65 var(--pf, var(--mono)), var(--mono); padding-left: 1.4em; border-left: 1px solid var(--ignis); color: var(--text-2); }
+/* Handwriting is set in a hand, not the reading face (Kirin, 11 December 2026). The block's own hand (hands.mjs, --pf) comes first; for what it has no letter for, each script has a hand to fall to. Latin and Cyrillic are Caveat's; Han falls to Klee One (kana and the Japanese forms), then Ma Shan Zheng (simplified), then LXGW WenKai TC, which has the traditional-only characters. The sheets a page loads are only those its blocks need (hands.mjs, needs). */
+.text .hand { --hand-stack: 'Caveat', 'Mynerve', 'Mali', 'Galada', 'Kavivanar', 'Lakki Reddy', 'Chilanka', 'Aref Ruqaa', 'Gveret Levin', 'Kalam', 'Klee One', 'Nanum Pen Script', 'Ma Shan Zheng', 'LXGW WenKai TC', var(--read); font-family: var(--pf, 'Caveat'), var(--hand-stack); font-size: calc(1em * var(--fx, 1.2)); line-height: 1.5; margin-inline: 2.2em; padding-left: 1.2em; border-left: 1px solid #ffffff55; }
+.text .document { font: 400 calc(0.86em * var(--fx, 1))/1.6 var(--pf, var(--ui)), var(--ui); padding: 1.4em 1.6em; border: 1px solid var(--line); background: #0b0c0ecc; }
+.text .label { width: fit-content; max-width: 100%; margin-inline: auto; font: 500 calc(0.78em * var(--fx, 1))/1.5 var(--pf, var(--ui)), var(--ui); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 0.7em 1.3em; border: 1px solid #ffffff55; }
 /* A thought: upright and inset inside the slanted narration, a shade dimmer. */
 .text .thought { font-style: normal; margin-inline: 2.2em; color: var(--text-2); }
 @media (max-width: 700px) { .text .hand, .text .thought { margin-inline: 0.9em; } .text .document { padding: 1.1em 1em; } }

@@ -4,8 +4,8 @@
     "cloth": "#2f5218",
     "still": {
       "src": "/covers/archer-maine-still.webp",
-      "w": 1600,
-      "h": 894,
+      "w": 1696,
+      "h": 948,
       "color": "#f8f8f8",
       "at": [
         -0.0032,
@@ -20,8 +20,8 @@
     "cloth": "#1b2839",
     "still": {
       "src": "/covers/beyond-the-northern-wall-still.webp",
-      "w": 1600,
-      "h": 900,
+      "w": 2000,
+      "h": 1125,
       "color": "#182838",
       "at": [
         0,
@@ -84,8 +84,8 @@
     "cloth": "#060c0e",
     "still": {
       "src": "/covers/george-elwood-still.webp",
-      "w": 1600,
-      "h": 894,
+      "w": 1696,
+      "h": 948,
       "color": "#080808",
       "at": [
         -0.0032,
@@ -100,8 +100,8 @@
     "cloth": "#181919",
     "still": {
       "src": "/covers/majesty-still.webp",
-      "w": 1600,
-      "h": 894,
+      "w": 1696,
+      "h": 948,
       "color": "#181818",
       "at": [
         -0.0032,
@@ -132,8 +132,8 @@
     "cloth": "#b62042",
     "still": {
       "src": "/covers/nichirin-still.webp",
-      "w": 1600,
-      "h": 894,
+      "w": 2560,
+      "h": 1431,
       "color": "#880828",
       "at": [
         -0.0032,
@@ -148,14 +148,14 @@
     "cloth": "#b2c1d5",
     "still": {
       "src": "/covers/rebuild-of-nichirin-still.webp",
-      "w": 1600,
-      "h": 894,
+      "w": 2560,
+      "h": 835,
       "color": "#b8c8d8",
       "at": [
-        -0.0032,
-        0.51,
-        1.0063,
-        0.375
+        0.0079,
+        0.404,
+        0.9661,
+        0.21
       ]
     }
   }

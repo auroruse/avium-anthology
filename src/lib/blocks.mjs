@@ -9,6 +9,7 @@
 // Who is at each meeting, checked by hand, is src/data/attendees.json, by episode file name: a row is [occupation, name, nation]
 // (the nation may be several), and a line of text alone is a heading over the rows under it. Whoever runs this hands it in
 // (astro.config.mjs for the site, the editor for itself), so nothing here reads a file and the same code runs in a browser.
+import { faceStyle } from './hands.mjs';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fields = (value) => value.split('\n').map((l) => l.match(/^(\w+): ?(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]);
 // A heading typed in capitals is set as a sentence; one typed in mixed case is left as it is.
@@ -48,14 +49,14 @@ function forces(value) {
 }
 
 /** A fenced block the importer made, as the HTML it is set in; null for any other code block. */
-export const block = (lang, value) => (lang === 'roll' ? roll(value) : lang === 'forces' ? forces(value) : lang === 'attendees' ? sheet(curled(readSheet(value))) : KINDS.includes(lang) ? paper(lang, value) : null);
+export const block = (lang, value, meta) => (lang === 'roll' ? roll(value) : lang === 'forces' ? forces(value) : lang === 'attendees' ? sheet(curled(readSheet(value))) : KINDS.includes(lang) ? paper(lang, value, meta) : null);
 
 // Words that are not narration or speech but a thing in the story, written or sent: a ```wire (telegram, cable, signal),
 // ```hand (a letter, a note, a diary or log entry), ```document (a report, an order, a ruling, an article),
 // ```label (a sign, a file tab, a crate marking, a letterhead) or ```radio (a broadcast, radio traffic). Each kind has one look.
 export const KINDS = ['wire', 'hand', 'document', 'label', 'radio'];
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
-function paper(kind, value) {
+function paper(kind, value, font) {
   const parts = value.trim().split(/\n[ \t]*\n/).map((part) => part.trim()).filter(Boolean);
   const body = parts.map((part) => {
     if (/^(\*{3,}|-{3,}|_{3,})$/.test(part)) return '<hr>';
@@ -64,7 +65,8 @@ function paper(kind, value) {
     const by = /^[-–—]\s*\S/.test(lines.at(-1)) && lines.at(-1).length <= 40;
     return (by && lines.length > 1 ? `<p>${lines.slice(0, -1).map(inline).join('<br>')}</p>` : '') + (by ? `<p class="by">${inline(lines.at(-1))}</p>` : `<p>${lines.map(inline).join('<br>')}</p>`);
   }).join('');
-  return `<div class="paper ${kind}">${body}</div>`;
+  const style = faceStyle(font?.trim());
+  return `<div class="paper ${kind}"${style ? ` style="${style}"` : ''}>${body}</div>`;
 }
 
 const text = (node) => (node.value ?? (node.children || []).map(text).join(''));

@@ -33,10 +33,12 @@ for (const file of pictures.sort()) {
     const { width, height } = await sharp(join(FROM, file)).metadata(), [x, y, w, h] = cut;
     const piece = sharp(join(FROM, file)).extract({ left: Math.round(x * width), top: Math.round(y * height), width: Math.round(w * width), height: Math.round(h * height) }).removeAlpha();
     const name = `${id}-still`, at = join(TO, `${name}.webp`);
-    await piece.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 84 }).toFile(at);
+    // The piece is the series page's banner, across the whole window: as every still, up to 2560 wide, with 1600 and 800 for smaller screens.
+    await piece.clone().resize({ width: 2560, withoutEnlargement: true }).webp({ quality: 86 }).toFile(at);
+    await piece.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 84 }).toFile(join(TO, `${name}-1600.webp`));
     await piece.clone().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 78 }).toFile(join(TO, `${name}-800.webp`));
     await piece.clone().resize(640, 360, { fit: 'cover' }).webp({ quality: 76 }).toFile(join(TO, `${name}-thumb.webp`));
-    for (const f of [`${name}.webp`, `${name}-800.webp`, `${name}-thumb.webp`]) made.add(f);
+    for (const f of [`${name}.webp`, `${name}-1600.webp`, `${name}-800.webp`, `${name}-thumb.webp`]) made.add(f);
     const size = await sharp(at).metadata(), { dominant: d } = await sharp(at).resize(64, 64, { fit: 'inside' }).stats();
     // Where the piece is on the cover as the shelf shows it (the picture fitted to the book, cut from the middle), in parts of it.
     const k = Math.max(W / width, H / height), seen = [W / k, H / k], off = [(width - seen[0]) / 2, (height - seen[1]) / 2];

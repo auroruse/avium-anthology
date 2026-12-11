@@ -41,6 +41,8 @@ export function tidy(body) {
       }
     }
     ps[i] = close(close(ps[i], true), false);
+    // A space written as `&#x20;` at a line's end (an editor export once did) is no space at all; inside a line it is one.
+    ps[i] = ps[i].replace(/(?:&#x20;)+$/gm, '').replace(/&#x20;/g, ' ');
   }
   return ps.join('\n\n');
 }
