@@ -1,44 +1,56 @@
-// The shelf's entrance (Kirin, 11 December 2026: "an expanding hero section. A short animated logo, followed by a short frame
-// that grows into the hero section (the shelf). Smooth animations, smooth expand. Acts as the loading screen, essentially").
-// On a page load of the front page the screen is black and the wordmark is drawn on; when the shelf is built, a hairline
-// opens into a small frame with the shelf inside it, and the frame grows to fill the window while the books settle. The frame is
-// the page's own clip, so what is shown is the real page, not a picture of it. It plays on a page load, never on a move within
-// the site, and under reduced motion too (Kirin, 11 December 2026), where it opens on the series ledger, the page there being no
-// shelf (src/pages/index.astro puts the `intro` class on the page before it is painted).
+// The site's entrance (Kirin, 11 December 2026: "an expanding hero section. A short animated logo, followed by a short frame that
+// grows into the hero section (the shelf). Smooth animations, smooth expand. Acts as the loading screen, essentially"; then "Make
+// the animation play for opening the app from anywhere else but not switching between stuff").
+// Opening the site on any page, at any address, the screen is black and the wordmark is drawn on; when the page is ready a
+// hairline opens into a small frame and the frame grows to the window, and the page is there inside it, already finished. Moving
+// from one page to another inside the site never plays it. It plays under reduced motion too. The black is a veil with a hole
+// cut in it, so it works on every page whatever its markup (src/layouts/Base.astro puts the `intro` class on the page before it
+// is painted, and the markup and its style are the layout's).
 import { gsap } from 'gsap';
 
+let started = false, active = null, over = false;
 /**
- * Starts the wordmark at once and returns { ready, abort }, or null where the entrance is not being played.
- *   ready()  the page is built, finished, and can be shown: the frame opens on it
+ * Starts the wordmark and returns { ready, abort }, or null where the entrance is not being played. Called once, by the first
+ * thing that wants it. The shelf (shelf.js) says when it is built; any other page is ready when its fonts, its load and its
+ * picture are.
+ *   ready()  the page is finished, and the frame may open on it
  *   abort()  the entrance is over at once and the page is shown as it is
  */
 export function intro() {
-  const html = document.documentElement, ui = document.querySelector('.intro-ui'), page = document.querySelector('main');
-  if (!html.classList.contains('intro') || !ui || !page) { html.classList.remove('intro'); return null; }
-  const logo = ui.querySelector('.logo'), mark = logo.querySelector('img'), frame = ui.querySelector('.frame'), bar = document.querySelector('.bar');
+  if (started) return over ? null : active;
+  started = true;
+  const html = document.documentElement, ui = document.querySelector('.intro-ui');
+  if (!html.classList.contains('intro') || !ui) { html.classList.remove('intro'); return null; }
+  const logo = ui.querySelector('.logo'), mark = logo.querySelector('img'), frame = ui.querySelector('.frame'), veil = ui.querySelector('.veil');
   let ready;
   const built = new Promise((r) => { ready = r; });
-  let line = null, over = false;
+  let line = null;
 
   const finish = () => {
     if (over) return;
-    over = true; line?.kill();
-    gsap.killTweensOf([mark, logo, frame, bar]);
-    page.style.clipPath = ''; ui.hidden = true; bar && gsap.set(bar, { clearProps: 'opacity' });
-    html.classList.remove('intro');
+    over = true; active = null; line?.kill();
+    gsap.killTweensOf([mark, logo, frame]);
+    ui.hidden = true; html.classList.remove('intro');
   };
 
-  // The frame is a window onto the top of the page: the size drives the frame's line and the page's clip, so the line round the
-  // picture is always exactly its edge. (The page is taller than the window; the clip's foot is the rest of it.)
-  const W = () => page.clientWidth, H = () => innerHeight;
+  // One size drives the frame's line and the hole in the veil, so the line is always exactly the hole's edge.
+  const W = () => innerWidth, H = () => innerHeight;
   const box = { w: 0, h: 1, r: 4 };
   const apply = () => {
-    const w = W(), h = H(), top = (h - box.h) / 2, side = (w - box.w) / 2, foot = Math.max(0, page.clientHeight - top - box.h);
-    page.style.clipPath = `inset(${top}px ${side}px ${foot}px ${side}px round ${box.r}px)`;
-    Object.assign(frame.style, { left: `${side}px`, top: `${top}px`, width: `${box.w}px`, height: `${box.h}px`, borderRadius: `${box.r}px` });
+    const w = W(), h = H(), x = (w - box.w) / 2, y = (h - box.h) / 2, r = Math.max(0, Math.min(box.r, box.w / 2, box.h / 2));
+    veil.style.clipPath = `path(evenodd, 'M0 0H${w}V${h}H0Z M${x + r} ${y}H${x + box.w - r}A${r} ${r} 0 0 1 ${x + box.w} ${y + r}V${y + box.h - r}A${r} ${r} 0 0 1 ${x + box.w - r} ${y + box.h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + box.h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z')`;
+    Object.assign(frame.style, { left: `${x}px`, top: `${y}px`, width: `${box.w}px`, height: `${box.h}px`, borderRadius: `${r}px` });
   };
   apply();
-  scrollTo(0, 0);
+
+  // A page that is not the shelf is ready when it has loaded: its fonts, and its first picture, a few seconds at most.
+  if (!document.getElementById('shelf')) {
+    const first = document.querySelector('.ep img.sharp, main img');
+    Promise.race([
+      Promise.all([document.fonts.ready, document.readyState === 'complete' ? 0 : new Promise((r) => addEventListener('load', r, { once: true })), first?.decode?.().catch(() => {})]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]).then(ready);
+  }
 
   (async () => {
     // The wordmark is one picture, wiped on left to right under a single soft edge, so AVIUM and Anthology, which are not the same
@@ -63,10 +75,12 @@ export function intro() {
     // page already loaded actually"), so the frame is the only thing that moves and sets the pace of everything.
       .to(box, { w: W(), h: H(), r: 0, duration: 1.25, ease: 'power4.inOut', onUpdate: apply }, 1.4)
       .to(frame, { opacity: 0, duration: 0.5, ease: 'power1.in' }, 2.15);
-    if (bar) line.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out' }, 2.1);
   })();
 
-  // If the page is never built, the entrance is over after a while.
+  // If the page is never ready, or the visitor moves on, the entrance is over.
   const give = setTimeout(finish, 12000);
-  return { ready, abort: () => { clearTimeout(give); finish(); } };
+  document.addEventListener('astro:before-swap', () => { clearTimeout(give); finish(); }, { once: true });
+  active = { ready, abort: () => { clearTimeout(give); finish(); } };
+  return active;
 }
+document.addEventListener('astro:page-load', () => { intro(); }, { once: true });

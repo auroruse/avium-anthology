@@ -50,8 +50,15 @@ const pageTitle = title ? `Avium Anthology - ${title}` : 'Avium Anthology';
       } catch { /* private window */ }
     </script>
     <slot name="head" />
+    <!-- Before the page is painted: opening the site on any page plays the entrance (src/scripts/intro.js); moving between pages inside it does not, the flag keeping this from running again. If the script never runs, a timer lifts it. -->
+    <script is:inline>try { if (!window.__intro) { window.__intro = true; var h = document.documentElement; h.classList.add('intro'); setTimeout(function () { h.classList.remove('intro'); }, 14000); } } catch (e) { /* the page is shown as it is */ }</script>
   </head>
   <body class:list={{ reading }}>
+    <div class="intro-ui" aria-hidden="true">
+      <i class="veil"></i>
+      <span class="logo"><img src={url('/brand.webp')} alt="" width="1032" height="96" /></span>
+      <i class="frame"></i>
+    </div>
     <header class="bar">
       <a class="brand" href={url('/')} aria-label="Avium Anthology">
         <img src={url('/brand.webp')} alt="" width="1032" height="96" />
@@ -91,6 +98,7 @@ const pageTitle = title ? `Avium Anthology - ${title}` : 'Avium Anthology';
       import '../scripts/account.js';
       import '../scripts/backdrop.js';
       import '../scripts/live-mark.js';
+      import '../scripts/intro.js';
     </script>
   </body>
 </html>
