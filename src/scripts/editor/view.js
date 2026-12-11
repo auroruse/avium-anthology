@@ -9,7 +9,6 @@ import { history, undo, redo, undoDepth, redoDepth } from 'prosemirror-history';
 import { baseKeymap, toggleMark, chainCommands } from 'prosemirror-commands';
 import { inputRules, InputRule, undoInputRule } from 'prosemirror-inputrules';
 import { dropCursor } from 'prosemirror-dropcursor';
-import { gapCursor } from 'prosemirror-gapcursor';
 import { schema, toDoc, fromDoc, isWords, PAPERS, LABEL } from './schema.js';
 import { read } from '../../lib/script.mjs';
 import { readHead } from '../../lib/heads.mjs';
@@ -474,6 +473,19 @@ export function shortcuts(options) {
   ] });
 }
 
+/* ---------- the line under the last piece ---------- */
+/**
+ * The page always ends in a line of prose to type in (Kirin, 11 December 2026: "What is this weird selectable area below dividers?").
+ * After a divider, a picture or a heading at the very end there was nowhere to put the caret, and the editor showed a gap cursor, a
+ * white bar at the left; the gap cursor is gone, and an empty line stands there instead (an empty line is not written to the file).
+ */
+const trailing = () => new Plugin({
+  appendTransaction(trs, old, state) {
+    const last = state.doc.lastChild;
+    return !last || last.isTextblock ? null : state.tr.insert(state.doc.content.size, n.narration.create());
+  },
+});
+
 /* ---------- what the page shows that is not in it ---------- */
 /** Decorations that show a line of speech's typed quotation marks as the page sets them (quotes.mjs). */
 function quotes(node, pos) {
@@ -543,9 +555,9 @@ export function make(mount, options) {
       'Mod-z': undo, 'Shift-Mod-z': redo, 'Mod-y': redo,
       'Mod-b': toggleMark(schema.marks.b), 'Mod-i': toggleMark(schema.marks.em),
     }),
-    keymap(baseKeymap), history(), dropCursor({ color: '#7fa8ff', width: 2 }), gapCursor(), hints(options),
+    keymap(baseKeymap), history(), dropCursor({ color: '#7fa8ff', width: 2 }), trailing(), hints(options),
   ];
-  const state = (blocks) => EditorState.create({ doc: toDoc(blocks || []), plugins });
+  const state = (blocks) => { const doc = toDoc(blocks || []); return EditorState.create({ doc: doc.lastChild && !doc.lastChild.isTextblock ? doc.copy(doc.content.addToEnd(n.narration.create())) : doc, plugins }); };
   // A line of speech keeps its speaker whatever is pasted into it (Kirin, 9 December 2026: "Have the bracket or whatever stay
   // static once typed in so that whatever is done to its textbox doesn't remove it"): words go into the line, paragraphs
   // kept apart by line breaks, and whole pieces (a picture, a document, someone else's lines) go in after it.

@@ -41,9 +41,9 @@
 .pm .line.blank .say::after { content: none; }
 .pm .line.blank .say::before { content: 'Dialogue'; float: left; height: 0; width: auto; margin: 0; color: var(--text-3); pointer-events: none; }
 .pm .chosen, .pm .ProseMirror-selectednode { outline: 1px solid var(--ignis); outline-offset: 4px; }
-.pm .ProseMirror-gapcursor { display: none; pointer-events: none; position: relative; }
-.pm .ProseMirror-gapcursor::after { content: ''; display: block; position: absolute; top: -2px; width: 20px; border-top: 1px solid var(--text); animation: ed-blink 1.1s steps(2, start) infinite; }
-.pm.ProseMirror-focused .ProseMirror-gapcursor { display: block; }
+/* A divider in the editor is a box as tall as its grip and its selection, with the line across the middle of it, so it is a piece like any other and not a line one pixel high. */
+.ed .text hr { position: relative; height: 28px; margin-block: calc(3.4em - 13.5px); background: none; }
+.ed .text hr::before { content: ''; position: absolute; inset: 13.5px 0 auto; height: 1px; background: #ffffff55; }
 @keyframes ed-blink { to { visibility: hidden; } }
 .ed .text .line .who:hover { color: var(--text); border-bottom-color: var(--text-3); }
 .ed .text .line.anon .who { color: var(--text-3); }
