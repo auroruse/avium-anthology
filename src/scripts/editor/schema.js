@@ -32,7 +32,7 @@ const nodes = {
   },
   rule: { group: 'block', atom: true, selectable: true, parseDOM: [{ tag: 'hr' }], toDOM: () => ['hr'] },
   picture: {
-    group: 'block', atom: true, selectable: true, draggable: true, attrs: { src: { default: '' }, alt: { default: '' } },
+    group: 'block', atom: true, selectable: true, attrs: { src: { default: '' }, alt: { default: '' } },
     parseDOM: [{ tag: 'p.cut', getAttrs: (dom) => ({ src: dom.dataset.src || '', alt: dom.querySelector('img')?.alt || '' }) }],
     toDOM: (n) => ['p', { class: 'cut', 'data-src': n.attrs.src }, ['img', { src: n.attrs.src, alt: n.attrs.alt }]],
   },

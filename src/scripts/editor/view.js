@@ -592,6 +592,11 @@ export function make(mount, options) {
       if (!inSpeech(v.state) || !slice.content.firstChild?.isBlock || !wordsOnly(slice.content)) return slice;
       return new Slice(flat(slice.content), 0, 0);
     },
+    handleDOMEvents: {
+      // A selected piece is not dragged by the browser's own drag, which moved it by the old way (Kirin, 11 December 2026): pieces are
+      // moved by the grip (sortable.js). Selected words still can be.
+      dragstart(v, ev) { if (v.state.selection instanceof NodeSelection) { ev.preventDefault(); return true; } return false; },
+    },
     handleDrop(v, ev) {
       const file = [...(ev.dataTransfer?.files || [])].find((f) => f.type.startsWith('image/'));
       if (!file || !options.addPicture) return false;
@@ -717,7 +722,8 @@ function grip(view, mount) {
     if (!d) { handle.hidden = true; return; }
     const box = host.getBoundingClientRect(), text = view.dom.getBoundingClientRect(), r = d.getBoundingClientRect();
     handle.hidden = false;
-    handle.style.left = `${text.right - box.left + 16}px`;
+    // At the right of the piece, which for a picture or a sheet is wider than the text (Kirin, 11 December 2026: "Reorder for large images is broken"); never off the edge.
+    handle.style.left = `${Math.min(Math.max(text.right, r.right) - box.left + 16, box.width - 34)}px`;
     // As tall as the piece, from its top to its bottom (Kirin, 11 December 2026: "span the entire height of the block exactly, for consistency").
     handle.style.top = `${r.top - box.top}px`;
     handle.style.height = `${r.height}px`;
