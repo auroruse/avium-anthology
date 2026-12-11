@@ -25,7 +25,7 @@
  * cat) is cut square from its top, and one already framed that way is left as it came. Someone with a portrait and no profile
  * picture gets one cut from the portrait, for the cards that show a face.
  *
- * --tuppers reads what Avium Archivist saved (../Discord Story Export/export/avatars.json, made by `export.py avatars`; and
+ * --tuppers reads what Avium Archivist saved (../discord-story-export/export/avatars.json, made by `export.py avatars`; and
  * export-meetings/avatars.json, the meetings channel, for a character with no picture from anywhere else) and
  * gives every character the pictures their lines were posted under, the most used first, framed like any other profile
  * picture. A picture that repeats one the character already has is left out (Kirin, 7 December 2026: "don't bring in
@@ -69,7 +69,7 @@ const SWAPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, '
 const byHash = (p) => (p || '').replace(/\/(?:t|was)-([0-9a-f]{10})\.webp$/, '/#$1');
 const SWAP = new Map(Object.entries(SWAPS.swap || {}).map(([old, to]) => [byHash(old), to])), HIDE = new Set((SWAPS.hide || []).map(byHash));
 const swapped = (p) => SWAP.get(byHash(p)) || p, offered = (p) => !SWAP.has(byHash(p)) && !HIDE.has(byHash(p));
-const TALOPEDIA = path.resolve(ROOT, '..', 'The Talopedia');
+const TALOPEDIA = path.resolve(ROOT, '..', 'the-talopedia');
 // A portrait fills a plate three wide and four tall, so it is kept large enough to cover one whatever its own shape.
 const portray = async (from, dir) => {
   await sharp(from).rotate().resize({ width: 1200, height: 1600, fit: 'outside', withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(dir, 'portrait.webp'));
@@ -249,7 +249,7 @@ if (tuppers) {
   // The stories channel gives everyone their pictures; the meetings channel is asked only for a character who has none from
   // anywhere (Kirin, 8 December 2026: "Scrape meetings for portraits too actually, just the missing ones").
   const saved = (folder, count) => {
-    const from = path.resolve(ROOT, '..', 'Discord Story Export', folder), file = path.join(from, 'avatars.json'), out = {};
+    const from = path.resolve(ROOT, '..', 'discord-story-export', folder), file = path.join(from, 'avatars.json'), out = {};
     if (!fs.existsSync(file)) return out;
     for (const [label, pics] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
       const name = one(whole.get(plain(label)));
@@ -293,7 +293,7 @@ if (tuppers) {
 
 // The pictures each episode was posted under.
 if (posted) {
-  const EXPORT = path.resolve(ROOT, '..', 'Discord Story Export'), EPISODES = path.join(ROOT, 'src', 'content', 'episodes');
+  const EXPORT = path.resolve(ROOT, '..', 'discord-story-export'), EPISODES = path.join(ROOT, 'src', 'content', 'episodes');
   const sources = ['export', 'export-meetings'].map((f) => { const from = path.join(EXPORT, f), file = path.join(from, 'avatars.json'); return { from, avatars: fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {} }; });
   const uses = {};
   for (const src of sources) for (const [label, pics] of Object.entries(src.avatars)) {
@@ -445,7 +445,7 @@ const failed = [];
 if (refit) {
   const original = {};
   for (const folder of ['export', 'export-meetings', 'export-warroom']) {
-    const from = path.resolve(ROOT, '..', 'Discord Story Export', folder), file = path.join(from, 'avatars.json');
+    const from = path.resolve(ROOT, '..', 'discord-story-export', folder), file = path.join(from, 'avatars.json');
     if (!fs.existsSync(file)) continue;
     for (const pics of Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))) for (const [hash, u] of Object.entries(pics)) if (u.local && fs.existsSync(path.join(from, u.local))) original[hash.slice(0, 10)] ||= path.join(from, u.local);
   }

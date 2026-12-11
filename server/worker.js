@@ -1,5 +1,5 @@
 // THE ANTHOLOGY'S SERVER (Cloudflare Workers; wrangler.toml beside this; DESIGN.md section 5).
-// It signs nobody in: the registry server does that (Avium Football Engine/server/worker.js), and this one reads the same
+// It signs nobody in: the registry server does that (avium-football-engine/server/worker.js), and this one reads the same
 // session with the same secret. It does two things:
 //
 // 1. Takes the editor's saves. A save is checked against src/lib/rules.mjs, worked out by src/lib/saving.mjs (the same
