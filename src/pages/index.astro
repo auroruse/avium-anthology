@@ -43,12 +43,6 @@ const books = await Promise.all(stood.map(async (s) => {
 const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its middle book
 ---
 <Base at="/">
-  <!-- Before the page is painted: a load of the front page plays the entrance (src/scripts/intro.js), reduced motion or not. If the script never runs, a timer lifts it. -->
-  <script is:inline slot="head">try { var h = document.documentElement; h.classList.add('intro'); setTimeout(function () { h.classList.remove('intro'); }, 14000); } catch (e) { /* the page is shown as it is */ }</script>
-  <div class="intro-ui" aria-hidden="true">
-    <span class="logo"><img src={url('/brand.webp')} alt="" width="1032" height="96" /></span>
-    <i class="frame"></i>
-  </div>
   <main>
     <section class="shelf" id="shelf">
       <div class="stage">
@@ -120,17 +114,6 @@ const opens = books[Math.floor(books.length / 2)];   // the shelf opens on its m
   import '../scripts/latest.js';
 </script>
 <style is:global>
-  /* The entrance (intro.js): black, the wordmark drawn on, then a frame that opens on the shelf and grows to the window. */
-  .intro-ui { display: none; }
-  html.intro { overflow: hidden; }
-  html.intro .intro-ui { display: grid; place-items: center; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
-  html.intro .bar { opacity: 0; }
-  html.intro main { clip-path: inset(50%); pointer-events: none; }
-  .intro-ui .logo { position: relative; display: block; width: min(440px, 72vw); aspect-ratio: 1032 / 96; }
-  /* The whole wordmark is one picture, wiped on left to right under one soft edge (--p, in percent, moved by intro.js). */
-  .intro-ui .logo img { position: absolute; inset: 0; width: 100%; height: 100%; --p: 0; opacity: 0;
-    mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 14%), #0000 calc(var(--p) * 1%)); -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 14%), #0000 calc(var(--p) * 1%)); }
-  .intro-ui .frame { position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: 0; height: 1px; border: 1px solid #ffffffb8; opacity: 0; }
   /* The shelf is drawn over the series ledger. The ledger stays in the page for screen readers,
      and is the page itself where the shelf cannot be drawn. */
   .shelf { position: relative; height: 100svh; overflow: clip; }
