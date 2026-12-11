@@ -13,7 +13,7 @@ words: 1758
 discord: "1490802191840186528"
 ---
 
-# Chancellor's Cabinet Room, Tālār-e Peymān Complex, Nourabad | 16:00, 5 March 1930
+# Chancellor's Cabinet Room, Tālār-e Peymān Complex, [Nourabad](https://auroruse.github.io/avium-map/#city=Nourabad) | 16:00, 5 March 1930
 
 Attendees:
 ***Chancellor*** Nozar Shariati

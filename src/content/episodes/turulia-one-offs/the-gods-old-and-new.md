@@ -14,7 +14,7 @@ words: 558
 discord: "1470571857228075185"
 ---
 
-# 6th of April, 1929. Kerepesi Cemetery, Szerencsehely
+# 6th of April, 1929. Kerepesi Cemetery, [Szerencsehely](https://auroruse.github.io/avium-map/#city=Szerencsehely)
 
 It is a beautiful spring day, the skies a bright blue with occasional cloud. The air smells of fresh and ripe flowers, and the trees stand tall and proud along every corner. The birds sing their endless song for the many to hear and listen, sitting on the branches of those tall proud trees without a care. 
 

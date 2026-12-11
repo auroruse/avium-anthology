@@ -12,7 +12,7 @@ words: 392
 discord: "1483160278899232869"
 ---
 
-# Port Neu-Komicragen, Aschengel, Ponurvia. 6th December 1929.
+# Port Neu-Komicragen, [Aschengel](https://auroruse.github.io/avium-map/#city=Aschengel), [Ponurvia](https://auroruse.github.io/avium-map/#nation=Ponurvia). 6th December 1929.
 
 *Kurotowa leaned against a large cargo container. He'd picked out a inconspicous outfit for the occasion, a turtleneck, deck jacket and a woolly hat. He was just like any other sailor at the port.*
 

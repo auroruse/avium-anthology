@@ -12,7 +12,7 @@ words: 1461
 discord: "1448041920935891106"
 ---
 
-# E.S.U Ministry of Defense, Nexus. 25th of January 1928
+# E.S.U Ministry of Defense, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus). 25th of January 1928
 
 *Doctor John Wallace, Director of Physics research at the Axiom Institute of Technology and expert in the field of theoretical physics, sat on a bench outside one of the many chambers that made up the Ministry of Defense. The building was a more recent addition to Nexus' cityscape, appearing just months before the full outbreak of the Elysian Civil War. It's long and winding corridors stretched for what felt like miles, with simple pillars carved from granite lining the walls.*
 *Beams of light penetrated inside through the dirty windows. A choice by the architect apparently. He claimed the light filtered by dirty glass gave buildings "character".*

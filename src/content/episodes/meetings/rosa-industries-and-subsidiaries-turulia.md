@@ -14,7 +14,7 @@ words: 956
 discord: "1468405450641903780"
 ---
 
-# Ministry of Foreign Politics, Szerencsehely, Turulia. 4th of December, 1928.
+# Ministry of Foreign Politics, [Szerencsehely](https://auroruse.github.io/avium-map/#city=Szerencsehely), Turulia. 4th of December, 1928.
 
 *The Turulian delegation had been left waiting for 15 minutes or so past the agreed time for the meeting. Frustration had begun settling in when two men dressed in suits appeared through the door, carrying the signature cubic rose-pin from the company logo on their collars.*
 

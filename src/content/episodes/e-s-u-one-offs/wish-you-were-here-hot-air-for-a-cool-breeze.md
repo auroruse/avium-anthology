@@ -13,7 +13,7 @@ words: 1708
 discord: "1505240025431015685"
 ---
 
-# Lake Skandario, E.S.U. August 17th, 1930.
+# Lake Skandario, [E.S.U](https://auroruse.github.io/avium-map/#nation=E.S.U.). August 17th, 1930.
 
 Radio: << Gooooooood afternoon Skandario State! It's your man Stan, here and ready with the hottest records straight off the presses of Axiom. It's currently +22 degrees centigrade out today, and boy isn't it a pretty day indeed. Perfect for an ad hoc expedition to your closest dance pavillion! So, to get you all prepared, here's good ol' Blue Moon with "Let's Dance!" >>
 
@@ -110,7 +110,7 @@ Konrad Aalto: I never understood this about you... neither did mom.
 
 Archer Maine: If only you know how well she did...
 
-# Palace Protectorate, Nexus. August 20th, 1930.
+# Palace Protectorate, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus). August 20th, 1930.
 
 *Rain pattered on Konrad's bedroom window. The city lights outside reflected off of the wet roads and grass like lighthouses on faraway shores. The shelves and tabletops of his room were a mess of either various plants, books on different field of biology, as well as the large aquarium buzzing with rainbow tetras and various other kinds of marine life. He was busy loading up his two suitcases full of everything that he'd need for the initial months of living in abroad. Extra clothes, extra warm clothes, toiletries, and whatever else came to mind at the moment. He had a checklist laid out on his desk that he'd told himself to only touch if he started drawing blanks.*
 

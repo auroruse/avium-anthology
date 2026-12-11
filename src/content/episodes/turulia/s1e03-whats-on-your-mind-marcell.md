@@ -16,7 +16,7 @@ words: 678
 discord: "1488634674539532308"
 ---
 
-# SZERENCSEHELY, TURULIA, FEB 1ST 1930
+# [SZERENCSEHELY](https://auroruse.github.io/avium-map/#city=Szerencsehely), TURULIA, FEB 1ST 1930
 **--- BEGINNING ---**
 
 The corridor was silent, lit by the cold glow of the overhead lights that reflected off the polished floor. Even a glance at the lights made Marcell grimace. Marcell’s boots let out an unsteady melody with each step, he gave little notice, his focus on the rapidly approaching door. His hand brushed his coat pocket as though it was muscle memory, feeling for the edges of the frayed sheet inside. He opened the door to his quiet office and the room was empty and neat, except for the scattered reports and files on his desk. He listened closely for the subtle click from the door as if to silently communicate to him he's alone. He'd click on his lantern, its activation filling the room with a comforting glow. he glances across the room, as if expecting to find a intruder. Now standing at his desk, he slides a file into a drawer, such file holding details on a compound outside the city holding many socialist revolutionaries, Marcell labelled them "Anarchists". Just another done mission in his eyes, no matter the cost.

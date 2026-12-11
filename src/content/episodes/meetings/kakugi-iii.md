@@ -13,7 +13,7 @@ words: 2256
 discord: "1501506864733753364"
 ---
 
-# Chamber of High Ordinance, Shiomachi, Shinkeisei | 14:00, 29 July 1930
+# Chamber of High Ordinance, Shiomachi, [Shinkeisei](https://auroruse.github.io/avium-map/#city=Shinkeisei) | 14:00, 29 July 1930
 
 __Attendees__
 

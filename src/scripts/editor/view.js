@@ -18,7 +18,7 @@ import { facesFor, face, faceStyle } from '../../lib/hands.mjs';
 import { quoteMarks } from '../../lib/quotes.mjs';
 import { thumb } from '../../lib/thumb.mjs';
 import { drag } from './sortable.js';
-import { readTime, writeTime, placeLinks, addPlace, placeChoice, tidy, offer, clock, TIME } from './scene.js';
+import { readTime, writeTime, mapped, mapLink, keepLinks, addLink, addPlace, placeChoice, tidy, offer, clock, TIME } from './scene.js';
 
 const n = schema.nodes;
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
@@ -160,9 +160,9 @@ function speechView(options) {
 
 /**
  * A scene heading: its time, as fields or, switched to Custom, as words typed as they are (scene.js), and its place, which is
- * words as typed with a picker beside them for a city or a nation (Kirin, 11 December 2026). Time is Hour, Day, Month, Year; any
- * may be left empty. Each is kept as the one line the reader shows, written as it is typed. The city and the nation in a place
- * are linked to the map from its words (scene.js, placeLinks).
+ * words as typed with a list beside them to link a city or a nation (Kirin, 11 December 2026). Time is Hour, Day, Month, Year; any
+ * may be left empty. Each is kept as the one line the reader shows, written as it is typed. A name is linked to the map only by that
+ * list, and the links stand under the place as tags, each of which takes its link off (scene.js).
  */
 function sceneView() {
   return (node, view, getPos) => {
@@ -231,16 +231,25 @@ function sceneView() {
     };
     // The place has no fields: one line of words, and where the time has Custom, a list to pick a city or a nation from.
     const placeRow = () => {
-      const input = field('custom', 'Place'), box = el('span', { className: 'part place custom' }, input);
-      const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; fit(input); setAttrs(view, getPos, { place: v, links: placeLinks(v, node.attrs.links) }); input.focus(); });
+      const input = field('custom', 'Place'), ties = el('span', { className: 'ties' }), box = el('span', { className: 'part place custom' }, input, ties);
+      const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; fit(input); setAttrs(view, getPos, { place: v, links: addLink(keepLinks(v, node.attrs.links), mapLink(kind, name)) }); input.focus(); });
       box.append(pick);
       const show = (value) => { input.value = value; fit(input); };
-      input.oninput = () => { fit(input); setAttrs(view, getPos, { place: input.value, links: placeLinks(input.value, node.attrs.links) }); };
-      return { box, show, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
+      input.oninput = () => { fit(input); setAttrs(view, getPos, { place: input.value, links: keepLinks(input.value, node.attrs.links) }); };
+      // What is linked stands beside the place as tags, so it is clear: the words, and a cross that takes the link off.
+      const paint = (links) => {
+        const mine = (links || []).filter(mapped);
+        ties.replaceChildren(...(mine.length ? [el('span', { className: 'tie-label', textContent: 'Linked' })] : []), ...mine.map((l) => {
+          const t = el('button', { type: 'button', className: 'tie', tabIndex: -1, title: 'Linked to the map. Press to take the link off.' }, el('span', { textContent: l.words }), el('i', { textContent: '×' }));
+          t.onclick = () => { const rest = (node.attrs.links || []).filter((x) => x.url !== l.url || x.words !== l.words); setAttrs(view, getPos, { links: rest.length ? rest : null }); };
+          return t;
+        }));
+      };
+      return { box, show, paint, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
     };
     const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);
     const place = placeRow();
-    time.show(node.attrs.time); place.show(node.attrs.place);
+    time.show(node.attrs.time); place.show(node.attrs.place); place.paint(node.attrs.links);
     const dom = el('h2', { className: 'scene scene-edit', contentEditable: 'false' }, time.box, place.box);
     // Enter goes on to the next field, and from the last out of the heading; Backspace in an empty heading makes it prose.
     dom.addEventListener('keydown', (ev) => {
@@ -254,7 +263,7 @@ function sceneView() {
       dom,
       update(nd) {
         if (nd.type !== n.scene) return false;
-        node = nd; time.node = nd; place.node = nd;
+        node = nd; time.node = nd; place.node = nd; place.paint(nd.attrs.links);
         // Changed from outside (undo, a paste): shown again, unless it is being typed in.
         if (!time.box.contains(document.activeElement)) time.show(nd.attrs.time, 'keep');
         if (!place.box.contains(document.activeElement)) place.show(nd.attrs.place, 'keep');

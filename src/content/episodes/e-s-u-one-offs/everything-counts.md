@@ -149,7 +149,7 @@ Elias Gray: H-Hollos-send...
 
 *After some time he felt a breeze of air hit him. Fresh air. He was finally outside. He was soon sat down on what felt like a wooden bench, on which he would soon fall asleep.*
 
-# Fort Union, March 4th, 1921
+# [Fort Union](https://auroruse.github.io/avium-map/#city=Fort%20Union), March 4th, 1921
 
 *Gray was slowly stirring awake. His vision was now much better than the last time he could remember. He gazed around the room seeing beds upon beds lining the walls, many with people sitting or laying on them. He was likely in a hospital. Just as he was about to rise to sit, he was surprised by a hand forcing him to lay back down.*
 

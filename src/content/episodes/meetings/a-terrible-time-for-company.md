@@ -12,7 +12,7 @@ words: 920
 discord: "1498087672428761240"
 ---
 
-# Gasthaus Hinterhof, Veynach | 20:30, 14 June 1930
+# Gasthaus Hinterhof, [Veynach](https://auroruse.github.io/avium-map/#city=Veynach) | 20:30, 14 June 1930
 
 Baruch stood amongst tile and brass, in an old Arlbernian pub lavatory that hadn't been renovated since before the war and didn't plan to start. There was a singular flickering bulb above the mirror, and a tap was dripping into a stained basin. The smell of beer and industrial soap filled the air.
 
