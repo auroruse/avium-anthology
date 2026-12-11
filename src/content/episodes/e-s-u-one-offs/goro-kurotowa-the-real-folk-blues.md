@@ -13,7 +13,7 @@ words: 2517
 discord: "1475220683830202480"
 ---
 
-# Site "Volch'ye Logovo", 120km west of Yadrosk, [Rudania](https://auroruse.github.io/avium-map/#nation=Rudania). June 5th, 1929.
+# Site "Volch'ye Logovo", 120km west of Yadrosk, [Rudania](https://auroruse.github.io/avium-atlas/#nation=Rudania). June 5th, 1929.
 
 *Kurotowa sat alone in a dimly lit chamber, around a round table that exceeded the real size it needed to be by around 3 times.*
 

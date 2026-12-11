@@ -28,7 +28,7 @@ const cityOf = (s) => PLACES.cities.find(([name]) => plain(name) === plain(s.tri
 // 2026: "cities/nations should only be linked if added thru the dropdown, and it should be made clear"): a name typed is words.
 // A link belongs to the words it was made on, so it goes if they are taken out of the place; any other link a writer gave the
 // place's words is kept the same way.
-const MAP = 'https://auroruse.github.io/avium-map/';
+const MAP = 'https://auroruse.github.io/avium-atlas/';
 export const mapped = (l) => l.url.startsWith(`${MAP}#city=`) || l.url.startsWith(`${MAP}#nation=`);
 /** The link the list makes for a picked city or nation. */
 export const mapLink = (kind, name) => ({ words: name, url: `${MAP}#${kind}=${encodeURIComponent(name)}` });

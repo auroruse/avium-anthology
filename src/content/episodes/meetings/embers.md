@@ -13,7 +13,7 @@ words: 2078
 discord: "1498792730934120478"
 ---
 
-# Kār-e Shushestan Banking House, [Shushabad](https://auroruse.github.io/avium-map/#city=Shushabad) | 8:30, 24 June 1930
+# Kār-e Shushestan Banking House, [Shushabad](https://auroruse.github.io/avium-atlas/#city=Shushabad) | 8:30, 24 June 1930
 *Attendees*:
 ***Minister of Foreign Affairs *** Arsalan Ershadi
 ***Aide to the Minister*** Dorsa Fathi

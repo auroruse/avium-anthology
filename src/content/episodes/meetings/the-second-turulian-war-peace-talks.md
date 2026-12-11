@@ -14,7 +14,7 @@ words: 1537
 discord: "1506062637325226034"
 ---
 
-# [Fehérváros](https://auroruse.github.io/avium-map/#city=Feh%C3%A9rv%C3%A1ros) | 27 September, 1930
+# [Fehérváros](https://auroruse.github.io/avium-atlas/#city=Feh%C3%A9rv%C3%A1ros) | 27 September, 1930
 
 ## Attendees
 

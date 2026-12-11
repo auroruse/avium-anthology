@@ -13,7 +13,7 @@ words: 4131
 discord: "1463113606584336529"
 ---
 
-# Ferros Boulevard, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus), [Elysian State of Unity](https://auroruse.github.io/avium-map/#nation=E.S.U.). 2nd of November, 1928.
+# Ferros Boulevard, [Nexus](https://auroruse.github.io/avium-atlas/#city=Nexus), [Elysian State of Unity](https://auroruse.github.io/avium-atlas/#nation=E.S.U.). 2nd of November, 1928.
 
 *Rain pattered on the murky evening streets of Nexus, the dark concrete and brick facadés of buildings slowly drenched into mirrors, reflecting the warm orange hues of the streetlights into hypnotizing pillars of light.*
 *The city was the same it’d always been. No matter how much time goes by, I felt like there was something hiding just underneath the proverbial surface. It was to me, like a cheap escort. It may not have wanted me, but it sure as hell needed someone like me.*

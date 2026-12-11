@@ -13,7 +13,7 @@ import { readHead, readLoose } from '../src/lib/heads.mjs';
 import { plain } from '../src/lib/plain.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), EPISODES = path.join(ROOT, 'src/content/episodes');
-const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/places.json'), 'utf8')), MAP = 'https://auroruse.github.io/avium-map/';
+const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/places.json'), 'utf8')), MAP = 'https://auroruse.github.io/avium-atlas/';
 const low = (s) => plain(s).replace(/\.$/, '');
 const NATION = new Map(PLACES.nations.flatMap(([common, official]) => [[low(common), common], ...(official ? [[low(official), common]] : [])]));
 const CITY = new Map(PLACES.cities.map(([name]) => [plain(name), name]));
