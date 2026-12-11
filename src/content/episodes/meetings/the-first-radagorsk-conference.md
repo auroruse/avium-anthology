@@ -13,7 +13,7 @@ discord: "1489873410061504643"
 ---
 
 # The Hall of Martyrs
-# Radagorsk
+# [Radagorsk](https://auroruse.github.io/avium-map/#city=Radagorsk)
 
 **February 22nd, 1930**
 

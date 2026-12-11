@@ -24,17 +24,21 @@ const low = (s) => plain(s).replace(/\.$/, '');
 const NATION = new Map(PLACES.nations.flatMap(([common, official]) => [[low(common), common], ...(official ? [[low(official), common]] : [])]));
 const cityOf = (s) => PLACES.cities.find(([name]) => plain(name) === plain(s.trim()));
 // A city and a nation on the map are linked to it (Kirin, 9 December 2026: "City can have a link to its Talopedia link. As
-// can nation", with the map's own addresses as the examples). The links are made from the place as it is written, so they
-// follow it; any other link a writer gave the place's words is kept.
+// can nation", with the map's own addresses as the examples), and only by the editor's City / Nation list (Kirin, 11 December
+// 2026: "cities/nations should only be linked if added thru the dropdown, and it should be made clear"): a name typed is words.
+// A link belongs to the words it was made on, so it goes if they are taken out of the place; any other link a writer gave the
+// place's words is kept the same way.
 const MAP = 'https://auroruse.github.io/avium-map/';
-const ours = (url) => url.startsWith(`${MAP}#city=`) || url.startsWith(`${MAP}#nation=`);
-/** A place's links: the writer's own, then the map's for each nation in it and for the city (the last part that is one). A link stands on a whole part of the place. */
-export function placeLinks(place, had = []) {
-  const out = (had || []).filter((l) => !ours(l.url)), parts = (place || '').split(/\s*,\s*/).map((p) => p.trim()).filter(Boolean), used = new Set();
-  for (const w of parts) { const hit = NATION.get(low(w)); if (hit && !used.has(low(w))) { used.add(low(w)); out.push({ words: w, url: `${MAP}#nation=${encodeURIComponent(hit)}` }); } }
-  for (let i = parts.length - 1; i >= 0; i--) { const hit = !used.has(low(parts[i])) && cityOf(parts[i]); if (hit) { out.push({ words: parts[i], url: `${MAP}#city=${encodeURIComponent(hit[0])}` }); break; } }
+export const mapped = (l) => l.url.startsWith(`${MAP}#city=`) || l.url.startsWith(`${MAP}#nation=`);
+/** The link the list makes for a picked city or nation. */
+export const mapLink = (kind, name) => ({ words: name, url: `${MAP}#${kind}=${encodeURIComponent(name)}` });
+/** The links that still have their words in the place, or null. */
+export function keepLinks(place, links) {
+  const t = (place || '').toLowerCase(), out = (links || []).filter((l) => t.includes(l.words.toLowerCase()));
   return out.length ? out : null;
 }
+/** The links with one more (a name linked twice is linked once). */
+export const addLink = (links, link) => [...(links || []).filter((l) => l.words.toLowerCase() !== link.words.toLowerCase()), link];
 /** The place with a city or a nation added to it: after what is there, but a city goes before the nation that ends it. */
 export function addPlace(place, kind, name) {
   const parts = (place || '').split(/\s*,\s*/).map((p) => p.trim()).filter(Boolean);
@@ -44,8 +48,8 @@ export function addPlace(place, kind, name) {
 }
 /** The list for the place: every nation, then every city (largest first) with its nation beside it. A <select> the editor dresses (pick.js); `take(kind, name)` is told what is picked. */
 export function placeChoice(take) {
-  const sel = el('select', { className: 'place-pick' }), none = el('option', { value: '', textContent: 'City / Nation' });
-  sel.setAttribute('aria-label', 'City or nation'); sel.dataset.search = ''; none.dataset.none = '';
+  const sel = el('select', { className: 'place-pick' }), none = el('option', { value: '', textContent: 'Link City / Nation' });
+  sel.setAttribute('aria-label', 'Link a city or nation'); sel.dataset.search = ''; none.dataset.none = '';
   const opt = (value, text, note, find) => { const o = el('option', { value, textContent: text }); if (note) o.dataset.note = note; if (find) o.dataset.find = find; return o; };
   sel.append(none,
     el('optgroup', { label: 'Nations' }, ...PLACES.nations.map(([common, official]) => opt(`nation:${common}`, common, '', official || ''))),

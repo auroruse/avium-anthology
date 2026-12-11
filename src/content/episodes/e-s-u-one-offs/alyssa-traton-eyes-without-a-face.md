@@ -13,7 +13,7 @@ words: 2241
 discord: "1471653679273738413"
 ---
 
-# Hall of Congress, Nexus, E.S.U. December 6th, 1928.
+# Hall of Congress, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus), [E.S.U](https://auroruse.github.io/avium-map/#nation=E.S.U.). December 6th, 1928.
 
 *The Politburo. The second most powerful political entity in the Unity State.*
 *Second only to the Supreme Protector himself, of course.*
@@ -116,7 +116,7 @@ Alyssa Traton: Right, right, by 2. I'll see you then.
 
 *A date it was. Him saying it out loud made it easier for her to accept. Her heart had finally settled back to a regular pulse.*
 
-# Spike Inn, Nexus, E.S.U.
+# Spike Inn, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus), [E.S.U](https://auroruse.github.io/avium-map/#nation=E.S.U.).
 
 *Alyssa walked down the street, the snow gently fluttering down onto her coat. The breeze of the early December air gently caressed what little of her skin was exposed to the elements.*
 

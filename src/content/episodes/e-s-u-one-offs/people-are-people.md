@@ -12,7 +12,7 @@ words: 1403
 discord: "1435715530492477461"
 ---
 
-# __Griffon Hall, Moose Pen, 31st October 1926__
+# __Griffon Hall, [Moose Pen](https://auroruse.github.io/avium-map/#city=Moose%20Pen), 31st October 1926__
 
 *It was a cold and damp autumn evening in the compound. Rain pattered against the roof tiles and large windows of the old main building, with all light from inside being suppressed by the curtains and blinds set up to mask it from aerial recon.*
 *Inside, Supreme Protector Archer Maine was standing at the end of a large table, with a map of the ESU spread on top. Across its surface, multicolored stands representing military units and formations are placed and moved by personnel on the line with unknown callers. His slight trance is interrupted when two men walk into the room.*

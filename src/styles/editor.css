@@ -68,6 +68,15 @@
 .ed .text .scene-edit input::placeholder { color: var(--text-3); opacity: 1; }
 .ed .text .scene-edit .mode, .ed .text .scene-edit .sel { flex: none; align-self: baseline; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
 .ed .text .scene-edit .sel { padding: 0; border: 0; }
+.ed .text .scene-edit .part.place input.custom { flex: 0 1 auto; field-sizing: content; width: auto; max-width: 100%; }
+/* What the place links to the map stands beside it as tags, always shown. */
+.ed .text .scene-edit .ties { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-left: 14px; }
+.ed .text .scene-edit .ties:empty { display: none; }
+.ed .text .scene-edit .tie-label { font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); }
+.ed .text .scene-edit .tie { display: inline-flex; align-items: center; gap: 7px; height: 22px; padding: 0 7px 0 8px; border: 1px solid var(--ignis); color: var(--ignis); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; }
+.ed .text .scene-edit .tie i { font-style: normal; opacity: 0.7; }
+.ed .text .scene-edit .tie:hover { background: #7fa8ff1f; }
+.ed .text .scene-edit .tie:hover i { opacity: 1; }
 .ed .text .scene-edit .sel-now { height: 22px; padding: 0 8px; border-color: var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); }
 .ed .text .scene-edit:hover .mode, .ed .text .scene-edit:focus-within .mode, .ed .text .scene-edit:hover .sel, .ed .text .scene-edit:focus-within .sel, .ed .text .scene-edit .sel:has([aria-expanded='true']) { opacity: 1; }
 .ed .text .scene-edit .mode:hover, .ed .text .scene-edit .sel-now:hover { color: var(--text); border-color: var(--text-2); }

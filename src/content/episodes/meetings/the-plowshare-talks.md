@@ -13,7 +13,7 @@ words: 4377
 discord: "1537166459212538017"
 ---
 
-# Meeting Room in the Ministry of Foreign Affairs, Nourabad, Varahmehr | 12:45, 17 June 1933
+# Meeting Room in the Ministry of Foreign Affairs, [Nourabad](https://auroruse.github.io/avium-map/#city=Nourabad), [Varahmehr](https://auroruse.github.io/avium-map/#nation=Varahmehr) | 12:45, 17 June 1933
 
 **__Attendees__**:
 **E.S.U**:

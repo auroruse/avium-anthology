@@ -13,7 +13,7 @@ words: 1495
 discord: "1467948204736647382"
 ---
 
-# Ministry of Defense, Nexus, Elysian State of Unity. 16th of January, 1929.
+# Ministry of Defense, [Nexus](https://auroruse.github.io/avium-map/#city=Nexus), [Elysian State of Unity](https://auroruse.github.io/avium-map/#nation=E.S.U.). 16th of January, 1929.
 
 *A strange kind of tension permeated throughout the Ministry. A tension that Elysia hadn't felt for a long time. It hung heavy in the air like a musky summer day.*
 *War loomed on the horizon. Even with Hollosend, there was always the reassurances from the government, the mutual assistance treaties with Rudania and Nordmark and ramp up of defense funding that made attacking their home seem like it wouldn't happen, but that was nothing like what they were preparing for now. Elysia would be on the attack.*

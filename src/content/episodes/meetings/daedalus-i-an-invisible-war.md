@@ -13,7 +13,7 @@ words: 2050
 discord: "1462687157880754420"
 ---
 
-# Dynamo Tower, Axiom, Elysian State of Unity. 23rd of September, 1928.
+# Dynamo Tower, [Axiom](https://auroruse.github.io/avium-map/#city=Axiom), [Elysian State of Unity](https://auroruse.github.io/avium-map/#nation=E.S.U.). 23rd of September, 1928.
 
 *Dynamo Tower. Construction of its foundations had begun in 1920 after being commissioned by the then head of the Dynamo Automotive Company, Walter Simmons. However, with the imminent Civil War, rise of the Unity State, and nationalization of the Dynamo Company, construction screeched to a halt for some time. However, the building eventually continued construction during the Reconstruction Period, being completed in late May of 1924, subsequently becoming the tallest building in the world at 319 meters.*
 
