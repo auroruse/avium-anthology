@@ -13,7 +13,7 @@ words: 2798
 discord: "1516894733392285696"
 ---
 
-# Ballhausplatz, [Veynach](https://auroruse.github.io/avium-map/#city=Veynach), Arlbern | 1 March, 1931
+# Ballhausplatz, [Veynach](https://auroruse.github.io/avium-atlas/#city=Veynach), Arlbern | 1 March, 1931
 
 ## Attendees
 

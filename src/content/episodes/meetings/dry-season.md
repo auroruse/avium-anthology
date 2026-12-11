@@ -13,7 +13,7 @@ words: 2160
 discord: "1508768663485026376"
 ---
 
-# [Bachstadt](https://auroruse.github.io/avium-map/#city=Bachstadt) | 9 November, 1930
+# [Bachstadt](https://auroruse.github.io/avium-atlas/#city=Bachstadt) | 9 November, 1930
 
 ## Attendees
 

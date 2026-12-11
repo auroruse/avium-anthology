@@ -13,7 +13,7 @@ words: 1226
 discord: "1498113010806558932"
 ---
 
-# House of Peoples, [Bramytolne](https://auroruse.github.io/avium-map/#city=Bramytolne), [Sylesyjo](https://auroruse.github.io/avium-map/#nation=Sylesyjo). | 13:22 May 25th, 1930
+# House of Peoples, [Bramytolne](https://auroruse.github.io/avium-atlas/#city=Bramytolne), [Sylesyjo](https://auroruse.github.io/avium-atlas/#nation=Sylesyjo). | 13:22 May 25th, 1930
 
 *Elwood kept the curtains of the agreed meeting room's window open to stare at the scarred city of Bramytolne below. Ever since Shinkeisei, he'd felt anxious every time he'd ventured outside Elysia, always bothered by a nagging feeling that around any corner could be something set to kill him.*
 *After hearing footsteps approach from down the hall, he noticed he'd been clutching the curtains with a powerful grip, enough to leave clear crumbles on the fabric. He tried quickly straightening it, before giving up and turning to face the door at attention.*

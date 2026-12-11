@@ -156,7 +156,7 @@ Archer Maine: I'm a friend... Want to help... Due for execution... Window of opp
 
 *After a moment, he'd done it. The fire was out, but the scars hurt like hell. He took his now dirty and weathered undershirt, ripped it and used the fabric to make a makeshift bandage. It'd have to do for now. He climbed to the edge of the pit he was in to see where he was. From there, he could see the camp stretching below him, the fences, the barracks, the execution points, they were all now behind him. He felt an incredible wave of relief wash over him, tears swelling from his eyes. Before too long however, he remembered the rest of the message given to him by the guard. He quickly turned around and started running towards the nearest road, using any cover to his advantage.*
 
-# __[Moose Pen](https://auroruse.github.io/avium-map/#city=Moose%20Pen), August 15th 1920__
+# __[Moose Pen](https://auroruse.github.io/avium-atlas/#city=Moose%20Pen), August 15th 1920__
 
 *Archer was sitting in a tavern in Moose Pen. The late summer sun was casting its last rays onto the now pink sky. He'd managed to get himself new clothing and fresh bandages with the little money he still happened to have on him. He was sitting in a quiet corner, eyeing anyone who entered the place, waiting to see when the guard would show up. Out of nowhere however, a man sat next to him holding two pints of beer.*
 

@@ -13,7 +13,7 @@ const { at = null } = Astro.props;
   <div class="small">
     <p>Under the NationStates Artificial Intelligence Act and RA#6, The Human Standard Act, LLM-generated prose is prohibited. AI-generated visualizers may appear, falling under supplementary images.</p>
     <nav aria-label="Sister sites">
-      {[['the-talopedia', 'talopedia', 'The Talopedia'], ['avium-map', 'map', 'Avium Maps'], ['avium-football-engine', 'engine', 'Avium Football Engine']].map(([site, icon, name]) =>
+      {[['the-talopedia', 'talopedia', 'The Talopedia'], ['avium-atlas', 'map', 'Avium Maps'], ['avium-football-engine', 'engine', 'Avium Football Engine']].map(([site, icon, name]) =>
         <a href={`https://auroruse.github.io/${site}/`} aria-label={name} title={name}><img src={url(`/sites/${icon}.svg`)} alt="" width="32" height="32" /></a>)}
     </nav>
   </div>

@@ -13,7 +13,7 @@ words: 4479
 discord: "1532523952113451068"
 ---
 
-# Office of the President of Shivon, [Eretz](https://auroruse.github.io/avium-map/#city=Eretz), [Shivon](https://auroruse.github.io/avium-map/#nation=Shivon) | 11:30,  25 April
+# Office of the President of Shivon, [Eretz](https://auroruse.github.io/avium-atlas/#city=Eretz), [Shivon](https://auroruse.github.io/avium-atlas/#nation=Shivon) | 11:30,  25 April
 
 **__Attendees__**:
 *Shivon*:
