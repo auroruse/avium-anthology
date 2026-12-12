@@ -311,13 +311,14 @@ a.row:hover .marks, a.row:focus-visible .marks { color: var(--text-2); }
   .name.long > span { animation: none; }
 }
 
-/* The entrance (intro.js; Kirin, 11 December 2026): a black veil with a hole in it that opens, the wordmark, and the frame's line. */
+/* The entrance (intro.js; Kirin, 11 December 2026): a black veil, the wordmark and its loading bar. */
 .intro-ui { display: none; }
 html.intro { overflow: hidden; }
 html.intro .intro-ui { display: grid; place-items: center; position: fixed; inset: 0; z-index: 90; }
 .intro-ui .veil { position: absolute; inset: 0; background: #000; }
 .intro-ui .logo { position: relative; display: block; width: min(440px, 72vw); aspect-ratio: 1032 / 96; pointer-events: none; }
-/* The whole wordmark is one picture, wiped on left to right under one soft edge (--p, in percent, moved by intro.js). */
-.intro-ui .logo img { position: absolute; inset: 0; width: 100%; height: 100%; --p: 0; opacity: 0;
-  mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 14%), #0000 calc(var(--p) * 1%)); -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 14%), #0000 calc(var(--p) * 1%)); }
-.intro-ui .frame { position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: 0; height: 1px; border: 1px solid #ffffffb8; opacity: 0; pointer-events: none; }
+.intro-ui .logo img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+/* The loading bar, as the Avium Atlas's (Kirin, 12 December 2026): a hairline under the wordmark, filled as the page's own steps finish (intro.js `progress`). */
+.intro-ui .meter { position: absolute; left: 0; right: 0; top: calc(100% + 26px); height: 1px; background: #ffffff24; overflow: hidden; }
+.intro-ui .meter i { display: block; height: 100%; background: #ffffffb8; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .intro-ui .meter i { transition: none; } }

@@ -603,16 +603,16 @@ async function make(root, entrance) {
   frame(); leave(); place();
   const standing = books.filter((b) => Math.abs(b.x) < reach).sort((a, b) => a.x - b.x);
   if (entrance) {
-    // The page is finished before the frame opens on it (intro.js; Kirin, 11 December 2026: "Why doesn't the thing just open with the
+    // The page is finished before the black fades off it (intro.js; Kirin, 11 December 2026: "Why doesn't the thing just open with the
     // page already loaded actually"): the lamp is up, the books are on the board, the titles and the facts are in. It is drawn from now,
     // so the shaders are compiled and the pictures are on the books, and the loading screen is the wait.
     glow.v = 1; standing.forEach((b) => { b.rise = 0; });
     gsap.ticker.add(tick);
     stage.classList.add('lit');
-    // The covers near the middle, which are being fetched, have to be on the books (a few seconds at most), and the titles faded in.
-    for (const t0 = performance.now(); alive && performance.now() - t0 < 3000 && books.some((b) => b.dressing && !b.cover);) await new Promise((r) => setTimeout(r, 40));
-    if (!alive) return null;
-    await new Promise((r) => setTimeout(r, 1300));
+    // The covers near the middle, which are being fetched, have to be on the books (a few seconds at most). The bar is how many of them are:
+    // the Atlas's, which counts its tiles. The titles fade in over the entrance's own minimum and delay, so they are in when it lifts.
+    const dressing = () => books.filter((b) => b.dressing && !b.cover).length, wanted = dressing() || 1;
+    for (const t0 = performance.now(); alive && performance.now() - t0 < 3000 && dressing();) { entrance.progress(1 - dressing() / wanted); await new Promise((r) => setTimeout(r, 40)); }
     if (!alive) return null;
     entrance.ready();
     return stop;
