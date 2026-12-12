@@ -12,7 +12,7 @@
  * A file is matched to a character by its name: "Suiren Makinami Portrait.jpg", "Suiren Makinami Headshot.jpg",
  * "[ESU] George Elwood.jpg", "GeorgeElwood_Coat.png", "Conway_Vest.png". A name ending in Portrait is the character's
  * portrait; every other file is one of their profile pictures, the plain one first and the rest (a coat, a disguise) after
- * it. A name is looked for whole, then among the other labels the character speaks under, then as a surname or given
+ * it, saved as <character>-1.webp, <character>-2.webp and so on. A name is looked for whole, then among the other labels the character speaks under, then as a surname or given
  * name only one character has. NAMES settles the ones a name alone cannot, and leaves out the files that are no one.
  *
  * Each picture is written under public/cast/<character>/ as WebP (a portrait at 1200 wide with a 480 for the cards, a
@@ -42,7 +42,7 @@
  * Where a character changes picture part way through an episode, the lines that had the other one are recorded by their
  * first words (src/lib/lines.mjs). A character whose lines in an episode were typed and not posted by a tupper is given
  * the picture they were posting under nearest the day it was posted. src/data/posted.json records it, by thread: the reader and
- * the editor show that picture for an episode that names none of its own. A picture kept here is its own file (`was-`, or the
+ * the editor show that picture for an episode that names none of its own. A picture kept here is its own file (`<character>-was-<hash>`, or the
  * tupper picture it is) and never one of the files Kirin supplies, so replacing those leaves the past as it was.
  *
  * --talopedia gives a portrait to every character who has an article with a picture and no portrait of their own from
@@ -65,8 +65,8 @@ const CAST = path.join(ROOT, 'public', 'cast'), RECORD = path.join(ROOT, 'src', 
 // keeps both: a swapped picture is never brought back, the lines it was posted on show its replacement, and a hidden one stays
 // on those lines and off the character's list.
 const SWAPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'picture-swaps.json'), 'utf8')); } catch { return { swap: {}, hide: [] }; } })();
-// Matched by the character and the picture's Discord hash, so a picture brought back as t-<hash> or was-<hash> is the same one.
-const byHash = (p) => (p || '').replace(/\/(?:t|was)-([0-9a-f]{10})\.webp$/, '/#$1');
+// Matched by the character and the picture's Discord hash, so a picture brought back as <character>-t-<hash> or <character>-was-<hash> (or as t-<hash>, as they were once named) is the same one.
+const byHash = (p) => (p || '').replace(/\/(?:[^/]*-)?(?:t|was)-([0-9a-f]{10})\.webp$/, '/#$1');
 const SWAP = new Map(Object.entries(SWAPS.swap || {}).map(([old, to]) => [byHash(old), to])), HIDE = new Set((SWAPS.hide || []).map(byHash));
 const swapped = (p) => SWAP.get(byHash(p)) || p, offered = (p) => !SWAP.has(byHash(p)) && !HIDE.has(byHash(p));
 const TALOPEDIA = path.resolve(ROOT, '..', 'the-talopedia');
@@ -210,12 +210,10 @@ for (const [name, files] of Object.entries(found)) {
     const uploaded = (mine.pictures || []).filter((p) => /\/u-[^/]+$/.test(p));
     for (const old of (mine.pictures || []).filter((p) => !uploaded.includes(p))) fs.rmSync(path.join(ROOT, 'public', old), { force: true });
     mine.pictures = [];
-    const taken = new Set(['portrait', 'portrait-480']);
+    // Named for the character and numbered in the order they are listed (Kirin, 12 December 2026), so one search finds them all.
+    let n = 0;
     for (const f of rest) {
-      const stem = slug(f.file.replace(/\.[^.]+$/, '').replace(/^\[\w+\]\s*/, '')) || 'picture';
-      let as = stem;
-      for (let n = 2; taken.has(as); n++) as = `${stem}-${n}`;
-      taken.add(as); as += '.webp';
+      const as = `${id}-${++n}.webp`;
       const white = await backdrop(f.from), square = framed(seen[f.from], white);
       if (square) cut++;
       if (seen[f.from] && !seen[f.from].face) uncut.push(f.file);
@@ -280,7 +278,7 @@ if (tuppers) {
       gaps.push(near);
       if (near < SAME) { repeats++; continue; }
       have.push(small);
-      const as = `t-${p.hash.slice(0, 10)}.webp`;
+      const as = `${id}-t-${p.hash.slice(0, 10)}.webp`;
       await img.resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, as));
       rec.tupper.push(`/cast/${id}/${as}`); made++;
     }
@@ -381,24 +379,27 @@ if (posted) {
   const need = new Map();
   const every = (pin) => [pin.most, ...Object.values(pin.lines || {}).flat()];
   for (const of of Object.values(pins)) for (const [name, pin] of Object.entries(of)) for (const use of every(pin)) need.set(`${name}\n${use.hash}`, { name, use });
-  const mine = (name, hash) => path.join(CAST, slug(name), `t-${hash.slice(0, 10)}.webp`);
+  const mine = (name, hash) => path.join(CAST, slug(name), `${slug(name)}-t-${hash.slice(0, 10)}.webp`);
   const toCut = [...need.values()].filter(({ name, use }) => !fs.existsSync(mine(name, use.hash)));
   const seenP = faces([...new Set(toCut.map(({ use }) => use.file))]), looks = {}, at = new Map(), keep = new Set();
   let own = 0;
   for (const { name, use } of need.values()) {
     const id = slug(name), key = `${name}\n${use.hash}`;
-    if (fs.existsSync(mine(name, use.hash))) { at.set(key, `/cast/${id}/t-${use.hash.slice(0, 10)}.webp`); continue; }
+    if (fs.existsSync(mine(name, use.hash))) { at.set(key, `/cast/${id}/${id}-t-${use.hash.slice(0, 10)}.webp`); continue; }
+    // A copy removed as a duplicate (picture-swaps.json) is not made again: the lines show what replaced it.
+    const was = `/cast/${id}/${id}-was-${use.hash.slice(0, 10)}.webp`;
+    if (SWAP.has(byHash(was))) { at.set(key, SWAP.get(byHash(was))); continue; }
     const white = await backdrop(use.file), square = framed(seenP[use.file], white), img = await cutOut(use.file, square, white);
     const small = await look(sharp(await img.clone().png().toBuffer()));
     looks[name] ||= await Promise.all((record[name]?.tupper || []).map(async (p) => ({ p, small: await look(sharp(path.join(ROOT, 'public', p))) })));
     const twin = looks[name].map((l) => ({ p: l.p, d: apart(l.small, small) })).sort((a, b) => a.d - b.d)[0];
     if (twin && twin.d < SAME) { at.set(key, twin.p); continue; }
-    const as = `was-${use.hash.slice(0, 10)}.webp`;
+    const as = `${id}-was-${use.hash.slice(0, 10)}.webp`;
     fs.mkdirSync(path.join(CAST, id), { recursive: true });
     await img.resize({ width: 256, height: 256, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(CAST, id, as));
     at.set(key, `/cast/${id}/${as}`); keep.add(path.join(CAST, id, as)); own++;
   }
-  for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (f.startsWith('was-') && !keep.has(path.join(dir, f))) fs.rmSync(path.join(dir, f)); }
+  for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (/(^|-)was-[0-9a-f]{10}(-s)?\.webp$/.test(f) && !keep.has(path.join(dir, f))) fs.rmSync(path.join(dir, f)); }
   // What is recorded: the picture, or where it changes part way, the one most lines had and the lines that had another.
   const where = (name, use) => swapped(at.get(`${name}\n${use.hash}`));
   const told = (name, pin) => {
@@ -439,7 +440,7 @@ if (posted) {
 // The Talopedia's pictures: the one at the head of the article, from its own files or from where the article keeps it.
 const failed = [];
 // Every studio headshot on white cut again to the standard frame (Kirin, 9 December 2026: "Use vision and refit everything right
-// now"; "Maybe only use it for the white background proper headshots?"): a tupper picture and an episode's own copy (`t-`, `was-`) from the picture Discord has, as far as it reaches. A picture Kirin
+// now"; "Maybe only use it for the white background proper headshots?"): a tupper picture and an episode's own copy (`<character>-t-<hash>`, `<character>-was-<hash>`) from the picture Discord has, as far as it reaches. A picture Kirin
 // supplied was cut from the full picture when it came in, and is cut again from itself only where it sits well off the
 // standard: Vision measures a face a little differently in every cut, so a small difference is the measuring.
 if (refit) {
@@ -451,7 +452,7 @@ if (refit) {
   }
   const all = [];
   for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (f.endsWith('.webp') && !/^(portrait|portrait-480|face)\.webp$/.test(f)) all.push(path.join(dir, f)); }
-  const sourceOf = (f) => original[path.basename(f).match(/^(?:t|was)-([0-9a-f]{10})\.webp$/)?.[1]] || null;
+  const sourceOf = (f) => original[path.basename(f).match(/(?:^|-)(?:t|was)-([0-9a-f]{10})\.webp$/)?.[1]] || null;
   const now = faces(all), src = faces([...new Set(all.map(sourceOf).filter(Boolean))]);
   const off = (l, by) => !l?.face || Math.abs(l.face.h / l.h - FRAME.face) > by || Math.abs((l.face.x + l.face.w / 2) / l.w - FRAME.x) > by || Math.abs((l.face.y + l.face.h / 2) / l.h - FRAME.y) > by;
   let redone = 0, faceless = 0, short = 0, other = 0;
@@ -461,18 +462,18 @@ if (refit) {
     const white = await backdrop(from);
     if (!white) { other++; continue; }
     // A picture cut from itself is cut again only where it is clearly off: Vision measures a face a little differently in every cut.
-    if (from === f && (path.basename(f).startsWith('a-') || !off(now[f], 0.03))) continue;
+    if (from === f && !off(now[f], 0.03)) continue;
     const square = framed(seenS, white);
     if (!square) continue;
     if (square.left < 0 || square.top < 0 || square.left + square.width > seenS.w || square.top + square.height > seenS.h) short++;
-    const most = path.basename(f).startsWith('was-') ? 256 : 640;
+    const most = /(^|-)was-[0-9a-f]{10}\.webp$/.test(path.basename(f)) ? 256 : 640;
     await (await cutOut(from, square, white)).resize({ width: most, height: most, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${f}.tmp`);
     fs.renameSync(`${f}.tmp`, f); redone++;
   }
   console.log(`${redone} profile pictures cut again to the standard frame, ${short} of them reaching past the picture they were cut from; ${faceless} have no face to frame by and ${other} are not headshots on white, and are left as they are`);
 }
 
-// A picture an episode keeps as a file of its own (a `was-`, or a tupper picture since swapped) that is a copy of one of the
+// A picture an episode keeps as a file of its own (a `<character>-was-<hash>`, or a tupper picture since swapped) that is a copy of one of the
 // character's listed pictures, by name: src/data/picture-twins.json, { kept: listed }. A character's pictures are listed
 // latest first (src/lib/characters.mjs), and a listed picture is as recent as its latest copy.
 if (twins) {
