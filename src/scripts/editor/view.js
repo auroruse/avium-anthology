@@ -11,7 +11,7 @@ import { inputRules, InputRule, undoInputRule } from 'prosemirror-inputrules';
 import { dropCursor } from 'prosemirror-dropcursor';
 import { schema, toDoc, fromDoc, isWords, PAPERS, LABEL } from './schema.js';
 import { read } from '../../lib/script.mjs';
-import { readHead } from '../../lib/heads.mjs';
+import { readHead, spot } from '../../lib/heads.mjs';
 import { block as setBlock } from '../../lib/blocks.mjs';
 import { facesFor, face, faceStyle } from '../../lib/hands.mjs';
 import { quoteMarks } from '../../lib/quotes.mjs';
@@ -230,20 +230,35 @@ function sceneView() {
     };
     // The place has no fields: one line of words, and where the time has Custom, a list to pick a city or a nation from.
     const placeRow = () => {
-      const input = field('custom', 'Place'), ties = el('span', { className: 'ties' }), box = el('span', { className: 'part place custom' }, input, ties);
+      const input = field('custom', 'Place'), mirror = el('span', { className: 'place-mirror', ariaHidden: 'true' }), field2 = el('span', { className: 'place-field' }, mirror, input), box = el('span', { className: 'part place custom' }, field2);
       const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; fit(input); setAttrs(view, getPos, { place: v, links: addLink(keepLinks(v, node.attrs.links), mapLink(kind, name)) }); input.focus(); });
       box.append(pick);
-      const show = (value) => { input.value = value; fit(input); };
-      input.oninput = () => { fit(input); setAttrs(view, getPos, { place: input.value, links: keepLinks(input.value, node.attrs.links) }); };
-      // What is linked stands beside the place as tags, so it is clear: the words, and a cross that takes the link off.
-      const paint = (links) => {
-        const mine = (links || []).filter(mapped);
-        ties.replaceChildren(...(mine.length ? [el('span', { className: 'tie-label', textContent: 'Linked' })] : []), ...mine.map((l) => {
-          const t = el('button', { type: 'button', className: 'tie', tabIndex: -1, title: 'Linked to the map. Press to take the link off.' }, el('span', { textContent: l.words }), el('i', { textContent: '×' }));
-          t.onclick = () => { const rest = (node.attrs.links || []).filter((x) => x.url !== l.url || x.words !== l.words); setAttrs(view, getPos, { links: rest.length ? rest : null }); };
-          return t;
-        }));
+      // What is linked to the map is underlined in the line itself: a copy of the line sits behind the input, its words invisible and
+      // the linked ones underlined. A link goes when its words are taken out of the place (keepLinks).
+      let held = null;
+      const ranges = () => {
+        const spans = [];
+        for (const l of (held || []).filter(mapped)) { const at = spot(input.value, l.words); if (at >= 0) spans.push([at, at + l.words.length]); }
+        return spans.sort((x, y) => x[0] - y[0]);
       };
+      const paint = (links) => {
+        if (links !== undefined) held = links;
+        const text = input.value, spans = ranges();
+        const parts = []; let from = 0;
+        for (const [x, y] of spans) { if (x < from) continue; if (x > from) parts.push(text.slice(from, x)); parts.push(el('u', { textContent: text.slice(x, y) })); from = y; }
+        if (from < text.length) parts.push(text.slice(from));
+        mirror.replaceChildren(...parts);
+      };
+      const show = (value) => { input.value = value; fit(input); paint(); };
+      // Linked words go as a whole: Backspace into one (or Delete up to one) selects it, and the next press takes it out.
+      input.addEventListener('keydown', (ev) => {
+        if ((ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+        const a = input.selectionStart, b = input.selectionEnd;
+        if (a !== b) return;
+        const hit = ranges().find(([x, y]) => (ev.key === 'Backspace' ? a > x && a <= y : a >= x && a < y));
+        if (hit) { ev.preventDefault(); ev.stopPropagation(); input.setSelectionRange(hit[0], hit[1]); }
+      });
+      input.oninput = () => { fit(input); const links = keepLinks(input.value, node.attrs.links); paint(links); setAttrs(view, getPos, { place: input.value, links }); };
       return { box, show, paint, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
     };
     const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);
