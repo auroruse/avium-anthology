@@ -39,6 +39,14 @@ const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 const SMALL = /^-# ?/;
 const part = (name, children) => ({ type: 'emphasis', data: { hName: 'span', hProperties: { className: [name] } }, children });
 const word = (value) => ({ type: 'text', value });
+// The typeface sheets the page has to load for its written and sent things (hands.mjs, needs), handed on as `typefaces`.
+// Both readings of an episode (format 2, saved by the editor, and the older one) hand them on.
+function typefaces(tree, file) {
+  const sheet = new Set();
+  for (const p of tree.children) { const src = p.data?.src; if (src && KINDS.includes(src.lang)) needs(src.lang, face(src.meta?.trim())?.id, src.value).forEach((id) => sheet.add(id)); }
+  if (file.data?.astro?.frontmatter) file.data.astro.frontmatter.typefaces = [...sheet];
+}
+
 const linksIn = (node, found = []) => { if (node.type === 'link') found.push({ words: text(node), node }); else (node.children || []).forEach((c) => linksIn(c, found)); return found; };
 // Speech typed as prose. A paragraph is one quotation when it opens and closes with quotation marks and has none between.
 const MARKS = /["“”]/g;
@@ -228,7 +236,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
       node.children.forEach((c) => breaks(c, at));
     };
     breaks(tree);
-    if (front.format === 2) { strict(tree, cast, sizes, BASE, faced); turn(); tree.children = tree.children.filter((p) => !['close', 'after'].includes(p.data?.hProperties?.className?.[0])); stressed(tree); if (BASE) based(tree); return; }
+    if (front.format === 2) { strict(tree, cast, sizes, BASE, faced); turn(); tree.children = tree.children.filter((p) => !['close', 'after'].includes(p.data?.hProperties?.className?.[0])); stressed(tree); if (BASE) based(tree); typefaces(tree, file); return; }
     sheets(tree, (file.path || '').split('/').pop().replace(/\.md$/, ''), attendees);
     // Several quotations stacked in one paragraph, a line each, are several people speaking: each becomes its own line.
     tree.children = tree.children.flatMap((p) => {
@@ -401,9 +409,6 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
     stressed(tree);
     turn();
     if (BASE) based(tree);
-    // The typeface sheets the page has to load for its written and sent things (hands.mjs, needs), handed on as `typefaces`.
-    const sheet = new Set();
-    for (const p of tree.children) { const src = p.data?.src; if (src && KINDS.includes(src.lang)) needs(src.lang, face(src.meta?.trim())?.id, src.value).forEach((id) => sheet.add(id)); }
-    if (file.data?.astro?.frontmatter) file.data.astro.frontmatter.typefaces = [...sheet];
+    typefaces(tree, file);
   };
 }
