@@ -7,14 +7,14 @@ ic_dates: ["1925-12-27"]
 set_from: "1925-12-27"
 set_to: "1925-12-27"
 tags: ["Early Work"]
-cast: ["Hideki Otonashi", "Masashi Miyamoto", "Suiren Makinami", "Mayu Kitta"]
+cast: ["Hyōbu Otonashi", "Masashi Miyamoto", "Suiren Makinami", "Mayu Kitta"]
 words: 1095
 discord: "1427773599045124280"
 ---
 
 Otonashi raises his cup cheerfully.
 
-Hideki Otonashi: To the Shogun! Another year of strong leadership and... uh... prosperity for Nichirin!
+Hyōbu Otonashi: To the Shogun! Another year of strong leadership and... uh... prosperity for Nichirin!
 
 The toast falls completely flat. Kitta stares into his cup. Makinami's smile doesn't reach her eyes. Tachibana simply nods politely before turning away.
 
@@ -48,11 +48,11 @@ Masashi blinks. Kitta hides a small smirk behind his cup. Even Tachibana's shoul
 
 Otonashi is completely oblivious.
 
-Hideki Otonashi: So! I was reviewing the new agricultural subsidies for Tohanto, and I noticed they're structured similarly to how Okamura organized Sangai's mining operations. Very efficient model, actually...
+Hyōbu Otonashi: So! I was reviewing the new agricultural subsidies for Tohanto, and I noticed they're structured similarly to how Okamura organized Sangai's mining operations. Very efficient model, actually...
 
 The room goes deathly silent. Otonashi finally realizes what he's said, his face going pale.
 
-Hideki Otonashi: I–I mean, not that... I wasn't suggesting–
+Hyōbu Otonashi: I–I mean, not that... I wasn't suggesting–
 
 Mayu Kitta: It's fine, Otonashi.
 
@@ -124,7 +124,7 @@ Everyone looks at Kitta in surprise.
 
 Mayu Kitta: The tribunal found her not guilty, and you overrode them. That was your right as Shogun, but... it also kind of shivered my timbers. I helped build the case that led to that moment. Sometimes, I wonder if I had let my own anger over my dead soldiers cloud my judgment.
 
-Hideki Otonashi: She did kill Princess Keiko. And she did shoot you, Shogun. Those aren't... those aren't in dispute.
+Hyōbu Otonashi: She did kill Princess Keiko. And she did shoot you, Shogun. Those aren't... those aren't in dispute.
 
 Suiren Makinami: Yeah, we can tell.
 
@@ -152,7 +152,7 @@ Suiren Makinami: You're welcome.
 
 Tachibana reaches over and squeezes Masashi's hand briefly. Otonashi raises his cup again, more carefully this time.
 
-Hideki Otonashi: To surviving another year?
+Hyōbu Otonashi: To surviving another year?
 
 This time, the toast doesn't fall flat, and they all drink together. Outside, the sun has fully set. Somewhere in the distance, the first stars begin to appear.
 

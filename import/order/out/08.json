@@ -5,7 +5,7 @@
       "id": "beyond-the-northern-wall/s3e01-yomotsu-hirasaka",
       "about": "Eight convicts of a penal vanguard squad (Mikumo, Katsuragi, Kujo, Mako, Tsujimura, Hanagata, Tsubaki, Aoyagi) descend the priestly route under the Northern Wall glacier on 7 October 1930, guided by Kanade's radio voice from Keter. They confess their crimes to one another, and a pale descendant drops from the ceiling onto Katsuragi at 600 m.",
       "needs": [
-        { "what": "That Kujo is the Chief Operative who shot Hideki Otonashi from a Tenjin-dori rooftop on Tsujimura's order, and that she wore a mask and a different face (Uzume the caterer) in Tsujimura's Mizuhara operation. Tsujimura recognises her here.", "from": "nichirin/s2e05-thanatos", "hard": true, "where": "Kujo's 'I killed Hideki Otonashi' and Tsujimura's realisation that his Chief Operative is the woman beside him. Exact Nichirin episodes unconfirmed: S2 e05-e12 mention Tenjin and S2 e12 covers the Katsuragi trial." },
+        { "what": "That Kujo is the Chief Operative who shot Hyōbu Otonashi from a Tenjin-dori rooftop on Tsujimura's order, and that she wore a mask and a different face (Uzume the caterer) in Tsujimura's Mizuhara operation. Tsujimura recognises her here.", "from": "nichirin/s2e05-thanatos", "hard": true, "where": "Kujo's 'I killed Hyōbu Otonashi' and Tsujimura's realisation that his Chief Operative is the woman beside him. Exact Nichirin episodes unconfirmed: S2 e05-e12 mention Tenjin and S2 e12 covers the Katsuragi trial." },
         { "what": "That Katsuragi is the disgraced SEELE intelligence director convicted of treason, who sourced weapons to Tsujimura's yakuza.", "from": "nichirin", "hard": true, "where": "Hanagata's joke about the Katsuragi trial; Tsubaki's 'We know who you are, Katsuragi-sama'; the 'architect' line." },
         { "what": "Who Kanade Tachibana is (white-haired Chief Historian at Keter) and that she crossed this cave alone in July 1930 (Beyond the Northern Wall S2).", "from": "beyond-the-northern-wall", "hard": false, "where": "Her radio voice guiding the squad along the 'priestly route'." },
         { "what": "What the 'descendants' are, and the Hyperborea expedition and Keter base setup.", "from": "beyond-the-northern-wall/s2e05-dolce-color-doriental-zaffiro", "hard": false, "where": "The briefing at Keter is referred to but not shown; Mikumo's 'thousand years of things that hunt in the dark'." },
@@ -13,7 +13,7 @@
       ],
       "gives_away": [],
       "shares": [
-        { "name": "Hideki Otonashi (death)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Hyōbu Otonashi (death)", "with": "nichirin", "how": "mentioned" },
         { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
         { "name": "Kiyonari Tsujimura (Mizuhara yakuza boss)", "with": "nichirin", "how": "appears" },
         { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "appears" },
@@ -94,7 +94,7 @@
         { "name": "Sae Kujo", "with": "nichirin", "how": "appears" },
         { "name": "Hideaki Katsuragi", "with": "nichirin", "how": "appears" },
         { "name": "Mizuhara Waterfront / Uzume cover", "with": "nichirin", "how": "mentioned" },
-        { "name": "Hideki Otonashi's skull (Kujo's long-range-shot story)", "with": "nichirin", "how": "mentioned" },
+        { "name": "Hyōbu Otonashi's skull (Kujo's long-range-shot story)", "with": "nichirin", "how": "mentioned" },
         { "name": "Kanade Tachibana's July route", "with": "beyond-the-northern-wall", "how": "mentioned" }
       ],
       "stands_alone": false,
