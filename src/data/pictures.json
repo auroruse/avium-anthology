@@ -696,11 +696,6 @@
    "/cast/hideaki-katsuragi/hideaki-katsuragi-t-f6c4e4e5dd.webp"
   ]
  },
- "Hyōbu Otonashi": {
-  "pictures": [
-   "/cast/hyobu-otonashi/hyobu-otonashi-1.webp"
-  ]
- },
  "Hideyoshi Hayashi": {
   "pictures": [
    "/cast/hideyoshi-hayashi/hideyoshi-hayashi-1.webp"
@@ -730,6 +725,12 @@
   "tupper": [
    "/cast/hussain/hussain-t-c7f8f397a0.webp"
   ]
+ },
+ "Hyōbu Otonashi": {
+  "pictures": [
+   "/cast/hyobu-otonashi/hyobu-otonashi-1.webp"
+  ],
+  "portrait": "/cast/hyobu-otonashi/portrait.webp"
  },
  "Ian Wesley": {
   "tupper": [
