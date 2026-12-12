@@ -69,6 +69,9 @@ const SWAPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, '
 const byHash = (p) => (p || '').replace(/\/(?:[^/]*-)?(?:t|was)-([0-9a-f]{10})\.webp$/, '/#$1');
 const SWAP = new Map(Object.entries(SWAPS.swap || {}).map(([old, to]) => [byHash(old), to])), HIDE = new Set((SWAPS.hide || []).map(byHash));
 const swapped = (p) => SWAP.get(byHash(p)) || p, offered = (p) => !SWAP.has(byHash(p)) && !HIDE.has(byHash(p));
+// Pictures that are no one's face (the VOICE ONLY placeholder), by Discord hash: `drop` in picture-swaps.json (Kirin, 12 December 2026:
+// "I do want that actually"). An import never brings one in, and a line posted under one has the character's own picture.
+const DROP = new Set((SWAPS.drop || []).map((h) => h.slice(0, 10)));
 const TALOPEDIA = path.resolve(ROOT, '..', 'the-talopedia');
 // A portrait fills a plate three wide and four tall, so it is kept large enough to cover one whatever its own shape.
 const portray = async (from, dir) => {
@@ -273,6 +276,7 @@ if (tuppers) {
     const have = [];
     for (const p of rec.pictures || []) have.push(await look(sharp(path.join(ROOT, 'public', p))));
     for (const p of pics.sort((a, b) => b.count - a.count || a.hash.localeCompare(b.hash))) {
+      if (DROP.has(p.hash.slice(0, 10))) continue;
       const white = await backdrop(p.from), square = framed(seenT[p.from], white), img = await cutOut(p.from, square, white);
       const small = await look(sharp(await img.clone().png().toBuffer())), near = Math.min(255, ...have.map((h) => apart(h, small)));
       gaps.push(near);
@@ -385,6 +389,7 @@ if (posted) {
   let own = 0;
   for (const { name, use } of need.values()) {
     const id = slug(name), key = `${name}\n${use.hash}`;
+    if (DROP.has(use.hash.slice(0, 10))) { at.set(key, null); continue; }
     if (fs.existsSync(mine(name, use.hash))) { at.set(key, `/cast/${id}/${id}-t-${use.hash.slice(0, 10)}.webp`); continue; }
     // A copy removed as a duplicate (picture-swaps.json) is not made again: the lines show what replaced it.
     const was = `/cast/${id}/${id}-was-${use.hash.slice(0, 10)}.webp`;
@@ -401,12 +406,18 @@ if (posted) {
   }
   for (const id of fs.readdirSync(CAST)) { const dir = path.join(CAST, id); if (fs.statSync(dir).isDirectory()) for (const f of fs.readdirSync(dir)) if (/(^|-)was-[0-9a-f]{10}(-s)?\.webp$/.test(f) && !keep.has(path.join(dir, f))) fs.rmSync(path.join(dir, f)); }
   // What is recorded: the picture, or where it changes part way, the one most lines had and the lines that had another.
-  const where = (name, use) => swapped(at.get(`${name}\n${use.hash}`));
+  const where = (name, use) => { const f = at.get(`${name}\n${use.hash}`); return f ? swapped(f) : null; };
   const told = (name, pin) => {
-    const most = where(name, pin.most), lines = Object.entries(pin.lines || {}).map(([key, u]) => [key, Array.isArray(u) ? u.map((x) => where(name, x)) : where(name, u)]).filter(([, f]) => (Array.isArray(f) ? f.some((x) => x !== most) : f !== most));
-    return lines.length ? { most, lines: Object.fromEntries(lines) } : most;
+    // A picture dropped (DROP) is left out; where it was the one most lines had, the one most of the rest had stands in, and a character left with none has no entry.
+    const lines = {};
+    for (const [key, u] of Object.entries(pin.lines || {})) { const f = (Array.isArray(u) ? u : [u]).map((x) => where(name, x)).filter(Boolean); if (f.length) lines[key] = Array.isArray(u) && f.length > 1 ? f : f[0]; }
+    let most = where(name, pin.most);
+    if (!most) { const n = {}; for (const f of Object.values(lines).flat()) n[f] = (n[f] || 0) + 1; most = Object.keys(n).sort((a, b) => n[b] - n[a])[0] || null; }
+    if (!most) return null;
+    const rest = Object.entries(lines).filter(([, f]) => (Array.isArray(f) ? f.some((x) => x !== most) : f !== most));
+    return rest.length ? { most, lines: Object.fromEntries(rest) } : most;
   };
-  const out = Object.fromEntries(Object.keys(pins).sort().filter((t) => Object.keys(pins[t]).length).map((t) => [t, Object.fromEntries(Object.keys(pins[t]).sort((a, b) => a.localeCompare(b)).map((name) => [name, told(name, pins[t][name])]))]));
+  const out = Object.fromEntries(Object.keys(pins).sort().filter((t) => Object.keys(pins[t]).length).map((t) => [t, Object.fromEntries(Object.keys(pins[t]).sort((a, b) => a.localeCompare(b)).map((name) => [name, told(name, pins[t][name])]).filter(([, v]) => v))]).filter(([, v]) => Object.keys(v).length));
   // A character's pictures set by hand for one episode (picture-swaps.json "episodes": { thread: { name: picture, or { most,
   // lines } } }) stand in for what the thread says, as where a picture spans arcs it is to be shown in only some of.
   for (const [t, set] of Object.entries(SWAPS.episodes || {})) for (const [name, pin] of Object.entries(set)) if (out[t]?.[name]) out[t][name] = pin;
