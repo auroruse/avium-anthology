@@ -230,8 +230,8 @@ function sceneView() {
     };
     // The place has no fields: one line of words, and where the time has Custom, a list to pick a city or a nation from.
     const placeRow = () => {
-      const input = field('custom', 'Place'), mirror = el('span', { className: 'place-mirror', ariaHidden: 'true' }), field2 = el('span', { className: 'place-field' }, mirror, input), box = el('span', { className: 'part place custom' }, field2);
-      const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; fit(input); setAttrs(view, getPos, { place: v, links: addLink(keepLinks(v, node.attrs.links), mapLink(kind, name)) }); input.focus(); });
+      const input = el('textarea', { className: 'f custom', rows: 1, placeholder: 'Place', spellcheck: false, autocomplete: 'off', ariaLabel: 'Place' }), mirror = el('span', { className: 'place-mirror', ariaHidden: 'true' }), field2 = el('span', { className: 'place-field' }, mirror, input), box = el('span', { className: 'part place custom' }, field2);
+      const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; paint(); setAttrs(view, getPos, { place: v, links: addLink(keepLinks(v, node.attrs.links), mapLink(kind, name)) }); input.focus(); });
       box.append(pick);
       // What is linked to the map is underlined in the line itself: a copy of the line sits behind the input, its words invisible and
       // the linked ones underlined. A link goes when its words are taken out of the place (keepLinks).
@@ -249,7 +249,7 @@ function sceneView() {
         if (from < text.length) parts.push(text.slice(from));
         mirror.replaceChildren(...parts);
       };
-      const show = (value) => { input.value = value; fit(input); paint(); };
+      const show = (value) => { input.value = value; paint(); };
       // Linked words go as a whole: Backspace into one (or Delete up to one) selects it, and the next press takes it out.
       input.addEventListener('keydown', (ev) => {
         if ((ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
@@ -258,7 +258,7 @@ function sceneView() {
         const hit = ranges().find(([x, y]) => (ev.key === 'Backspace' ? a > x && a <= y : a >= x && a < y));
         if (hit) { ev.preventDefault(); ev.stopPropagation(); input.setSelectionRange(hit[0], hit[1]); }
       });
-      input.oninput = () => { fit(input); const links = keepLinks(input.value, node.attrs.links); paint(links); setAttrs(view, getPos, { place: input.value, links }); };
+      input.oninput = () => { if (/\n/.test(input.value)) input.value = input.value.replace(/\s*\n\s*/g, ' '); const links = keepLinks(input.value, node.attrs.links); paint(links); setAttrs(view, getPos, { place: input.value, links }); };
       return { box, show, paint, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
     };
     const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);

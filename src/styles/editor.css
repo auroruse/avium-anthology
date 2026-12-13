@@ -68,11 +68,13 @@
 .ed .text .scene-edit input::placeholder { color: var(--text-3); opacity: 1; }
 .ed .text .scene-edit .mode, .ed .text .scene-edit .sel { flex: none; align-self: baseline; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
 .ed .text .scene-edit .sel { padding: 0; border: 0; }
-.ed .text .scene-edit .part.place input.custom { flex: 0 1 auto; field-sizing: content; width: auto; max-width: 100%; }
 /* What the place links to the map stands beside it as tags, always shown. */
 .ed .text .scene-edit .place-field { display: inline-grid; min-width: 0; max-width: 100%; }
+.ed .text .scene-edit .place-field textarea { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: 0; border-bottom: 1px solid transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; outline: 0; }
+.ed .text .scene-edit .place-field textarea:focus { border-bottom-color: var(--text-3); }
+.ed .text .scene-edit .place-field textarea::placeholder { color: var(--text-3); opacity: 1; }
 .ed .text .scene-edit .place-field > * { grid-area: 1 / 1; min-width: 0; }
-.ed .text .scene-edit .place-mirror { white-space: pre; overflow: hidden; border-bottom: 1px solid transparent; color: transparent; pointer-events: none; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.ed .text .scene-edit .place-mirror { white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid transparent; color: transparent; pointer-events: none; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .ed .text .scene-edit .place-mirror u { text-decoration: underline 1px var(--ignis); text-underline-offset: 0.14em; }
 .ed .text .scene-edit .sel-now { height: 22px; padding: 0 8px; border-color: var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); }
 .ed .text .scene-edit:hover .mode, .ed .text .scene-edit:focus-within .mode, .ed .text .scene-edit:hover .sel, .ed .text .scene-edit:focus-within .sel, .ed .text .scene-edit .sel:has([aria-expanded='true']) { opacity: 1; }
