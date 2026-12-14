@@ -140,8 +140,9 @@ function framed(seen, white = null) {
     // picture and slides to keep the face as near the standard as it can. It never reaches past the picture (Kirin, 14 December
     // 2026: some headshots showed white edges where the cut had been padded; "keep the face fitting, no white gaps").
     const side = Math.round(Math.min(face.h / FRAME.face, w, h));
-    const left = Math.round(Math.max(0, Math.min(w - side, cx - FRAME.x * side))), top = Math.round(Math.max(0, Math.min(h - side, cy - FRAME.y * side)));
-    return w === h && side === w ? null : { left, top, width: side, height: side };
+    // Only headroom may be short: a head cut at the top looks worse than the backdrop above it, which cutOut() fills.
+    const left = Math.round(Math.max(0, Math.min(w - side, cx - FRAME.x * side))), top = Math.round(Math.min(h - side, cy - FRAME.y * side));
+    return w === h && side === w && top === 0 ? null : { left, top, width: side, height: side };
   }
   const fits = w === h && Math.abs(face.h / h - FRAME.face) < 0.06 && Math.abs(cx / w - FRAME.x) < 0.04 && Math.abs(cy / h - FRAME.y) < 0.05;
   if (fits) return null;
@@ -475,7 +476,7 @@ if (refit) {
     const white = await backdrop(from);
     if (!white) { other++; continue; }
     // A picture cut from itself is cut again only where it is clearly off: Vision measures a face a little differently in every cut.
-    if (from === f && !off(now[f], 0.03)) continue;
+    if (from === f) continue; // a picture is not cut again from itself (each cut softens it, and the first --refit did it)
     const square = framed(seenS, white);
     if (!square) continue;
     if (square.left < 0 || square.top < 0 || square.left + square.width > seenS.w || square.top + square.height > seenS.h) short++;
