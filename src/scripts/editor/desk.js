@@ -5,6 +5,7 @@ import { make, namelike } from './view.js';
 import { index, resolve as find, exact as same, entry as one, offer, tag as tagOf, fold } from './cast.js';
 import { dressAll } from './pick.js';
 import { LABEL } from './schema.js';
+import { hold } from './hold.js';
 import { readHead } from '../../lib/heads.mjs';
 import { LIVE } from '../../lib/server.mjs';
 import { read, details, file as fileText } from '../../lib/script.mjs';
@@ -512,7 +513,11 @@ function menus() {
   });
   const toggle = (drop, by, fill) => { $(by).onmousedown = (ev) => ev.preventDefault(); $(by).onclick = () => { const d = $(drop); shutAll(d); d.hidden = !d.hidden; $(by).setAttribute('aria-expanded', String(!d.hidden)); if (!d.hidden) fill?.(); }; };
   toggle('#ed-scenes', '#ed-where', listScenes);
-  $('#save').onclick = save;
+  // Publishing and deleting cannot be taken back, so each is held rather than clicked (a misclick on Preview's neighbour published a scene).
+  const saveBtn = $('#save');
+  saveBtn.onclick = () => { if (!publishing()) save(); };
+  hold(saveBtn, () => { if (publishing()) save(); });
+  hold($('#ed-bar [data-do="remove"]'), () => { if (cur?.dirty) dropDraft(); else remove(); });
   $('#open-q').oninput = () => listOpen($('#open-q').value);
   document.querySelectorAll('.ed-fields').forEach((box) => { box.oninput = (ev) => { if (ev.target.id === 'f-title') fit(); changed(); }; });
   // A title is one line of words: Enter goes to the page.
@@ -560,7 +565,7 @@ function menus() {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('#ed')) shutAll(null); });
   document.addEventListener('click', async (ev) => {
     const b = ev.target.closest?.('.ed-ui button');
-    if (!b || !page || !$('#ed')) return;
+    if (!b || !page || !$('#ed') || b.dataset.hold != null) return;
     // A row with an arrow opens the list beside it.
     if (b.hasAttribute('data-sub')) { const w = b.parentElement, on = !w.classList.contains('sub-on'); w.parentElement.querySelectorAll('.sub-wrap.sub-on').forEach((o) => o.classList.remove('sub-on')); w.classList.toggle('sub-on', on); b.setAttribute('aria-expanded', String(on)); return; }
     if (b.closest('.ed-menu')) shutAll(null);
@@ -665,7 +670,9 @@ function put({ was = null, front = {}, blocks = [], pictures = [], still = null,
   drawCast();
   state(dirty ? 'Draft' : was ? 'Saved' : '');
   removable();
-  $('#save').textContent = setup ? 'Start Session' : data.dev && !SERVER ? 'Save' : 'Publish';
+  const saveBtn = $('#save');
+  saveBtn.textContent = setup ? 'Start Session' : data.dev && !SERVER ? 'Save' : 'Hold To Publish';
+  saveBtn.classList.toggle('hold', publishing(setup));
   localStorage.setItem('aa:editor-last', cur.key);
   scrollTo(0, 0);
 }
@@ -716,6 +723,8 @@ async function open(id) {
     put({ was: id, front, blocks, dates });
   } catch (e) { note(e.message, true); }
 }
+/** Publishing goes to the live site: that is the Save that is held. A save on the dev server and a session's start are clicked. */
+const publishing = (setup = !!cur?.session) => !setup && !(data.dev && !SERVER);
 async function save() {
   if (!cur) return;
   if (cur.session) return startSession();
@@ -763,7 +772,8 @@ function removable() {
   const b = $('#ed-bar [data-do="remove"]');
   if (!b) return;
   const what = cur?.dirty ? 'Delete Draft' : cur?.was ? 'Delete Episode' : 'Delete';
-  b.disabled = !cur?.dirty && !cur?.was; b.title = what; b.setAttribute('aria-label', what);
+  b.title = `Hold To ${what}`;
+  b.disabled = !cur?.dirty && !cur?.was; b.setAttribute('aria-label', `Hold To ${what}`);
 }
 /** Preview: the page as a reader will have it, nothing on it to change, until Preview is pressed again or the episode is left. */
 function preview(on) {
@@ -778,8 +788,7 @@ function preview(on) {
 }
 async function remove() {
   if (!cur?.was) return;
-  if (!await ask(`Delete ${cur.front.title}`, 'Confirm Delete')) return;
-  try {
+    try {
     await send('delete', { id: cur.was });
     await drafts.drop(cur.key);
     data.episodes = data.episodes.filter((e) => e.id !== cur.was);
@@ -788,7 +797,7 @@ async function remove() {
 }
 /** The draft on the desk is thrown away: the published episode comes back, or an empty page. */
 async function dropDraft() {
-  if (!cur || !await ask('Delete Draft', 'Confirm Delete')) return;
+  if (!cur) return;
   await drafts.drop(cur.key);
   const was = cur.was; cur.dirty = false;
   if (was) open(was); else desk();
