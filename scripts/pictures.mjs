@@ -126,20 +126,22 @@ function faces(files) {
 /** The square to cut from a picture so its face sits as the standard has it, or nothing where it already does. One with no face
  *  to find (a mask, a cat) is cut square from its top, where a head is.
  *
- *  A studio headshot on white (`white`, its backdrop's colour) is cut to the standard exactly (Kirin, 9 December 2026: "Use
- *  vision and refit everything right now", then "Maybe only use it for the white background proper headshots?"): where it is
- *  cut too close to the face for that, the square reaches past its top and sides, which cutOut() fills with the backdrop, and
- *  past its foot by at most BELOW of the square, which it fills by drawing the foot out (a few pixels at the size a face is
- *  shown); beyond that the square stands higher. Anything else that sits near the standard is left as it came, and is cut
- *  only as far as the picture reaches. (Drawing out every edge of every picture was tried that day and streaked them all.) */
-const BELOW = 0.08;
+ *  A studio headshot on white (`white`, its backdrop's colour) is cut to the standard wherever the picture reaches it, and where it
+ *  does not the square shrinks to the picture and slides to keep the face as near the standard as it can; it never reaches past
+ *  the picture, so no cut carries a padded edge (14 December 2026: padding with the backdrop left white gaps beside the shoulders,
+ *  and drawing the foot out streaked it). Anything else that sits near the standard is left as it came. (Drawing out every edge
+ *  of every picture was tried on 9 December and streaked them all.) */
 function framed(seen, white = null) {
   if (!seen) return null;
   if (!seen.face) { const side = Math.min(seen.w, seen.h); return seen.w === seen.h ? null : { left: Math.round((seen.w - side) / 2), top: 0, width: side, height: side }; }
   const { w, h, face } = seen, cx = face.x + face.w / 2, cy = face.y + face.h / 2;
   if (white) {
-    const side = Math.round(face.h / FRAME.face), left = Math.round(cx - FRAME.x * side), top = Math.round(Math.min(cy - FRAME.y * side, h + BELOW * side - side));
-    return w === h && side === w && !left && !top ? null : { left, top, width: side, height: side };
+    // The face is fitted as the standard has it wherever the picture reaches; where it does not the square shrinks to the
+    // picture and slides to keep the face as near the standard as it can. It never reaches past the picture (Kirin, 14 December
+    // 2026: some headshots showed white edges where the cut had been padded; "keep the face fitting, no white gaps").
+    const side = Math.round(Math.min(face.h / FRAME.face, w, h));
+    const left = Math.round(Math.max(0, Math.min(w - side, cx - FRAME.x * side))), top = Math.round(Math.max(0, Math.min(h - side, cy - FRAME.y * side)));
+    return w === h && side === w ? null : { left, top, width: side, height: side };
   }
   const fits = w === h && Math.abs(face.h / h - FRAME.face) < 0.06 && Math.abs(cx / w - FRAME.x) < 0.04 && Math.abs(cy / h - FRAME.y) < 0.05;
   if (fits) return null;
