@@ -360,5 +360,25 @@
  "Wen Yulan": {
   "bracket": "Yulan",
   "full": true
+ },
+ "Fishmonger": {
+  "bracket": "Fishmonger",
+  "full": true
+ },
+ "Takeru Mikado": {
+  "bracket": "Mikado",
+  "full": true
+ },
+ "Kiku Yoshida": {
+  "bracket": "Kiku",
+  "full": true
+ },
+ "Stationmaster": {
+  "bracket": "Stationmaster",
+  "full": true
+ },
+ "Old Soldier": {
+  "bracket": "Soldier",
+  "full": true
  }
 }

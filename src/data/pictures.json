@@ -488,6 +488,11 @@
       "/cast/feng-ruixiang/feng-ruixiang-1.webp"
     ]
   },
+  "Fishmonger": {
+    "pictures": [
+      "/cast/fishmonger/u-a4f665.webp"
+    ]
+  },
   "Freddie Carrow": {
     "tupper": [
       "/cast/freddie-carrow/freddie-carrow-t-f501e4718d.webp"
@@ -703,7 +708,9 @@
   },
   "Hideyoshi Hayashi": {
     "pictures": [
-      "/cast/hideyoshi-hayashi/hideyoshi-hayashi-1.webp"
+      "/cast/hideyoshi-hayashi/hideyoshi-hayashi-1.webp",
+      "/cast/hideyoshi-hayashi/u-499ad6.webp",
+      "/cast/hideyoshi-hayashi/u-6349d1.webp"
     ]
   },
   "Hiroshi Tanaka": {
@@ -892,6 +899,11 @@
       "/cast/kenji-nakamura/kenji-nakamura-t-d11e4dfe7a.webp"
     ]
   },
+  "Kensuke Yoshida": {
+    "pictures": [
+      "/cast/kensuke-yoshida/u-5d10cc.webp"
+    ]
+  },
   "Kenzō Kamiya": {
     "portrait": "/cast/kenzo-kamiya/portrait.webp",
     "pictures": [
@@ -899,6 +911,11 @@
     ],
     "tupper": [
       "/cast/kenzo-kamiya/kenzo-kamiya-t-7bf5f1ddc0.webp"
+    ]
+  },
+  "Kiku Yoshida": {
+    "pictures": [
+      "/cast/kiku-yoshida/u-48056c.webp"
     ]
   },
   "Kippei Hanagata": {
@@ -920,7 +937,8 @@
   },
   "Kiyonari Tsujimura": {
     "pictures": [
-      "/cast/kiyonari-tsujimura/kiyonari-tsujimura-1.webp"
+      "/cast/kiyonari-tsujimura/kiyonari-tsujimura-1.webp",
+      "/cast/kiyonari-tsujimura/u-2a3b88.webp"
     ],
     "tupper": [
       "/cast/kiyonari-tsujimura/kiyonari-tsujimura-t-5ae3c27640.webp"
@@ -929,7 +947,8 @@
   "Kiyoshi Kiryū": {
     "portrait": "/cast/kiyoshi-kiryu/portrait.webp",
     "pictures": [
-      "/cast/kiyoshi-kiryu/kiyoshi-kiryu-1.webp"
+      "/cast/kiyoshi-kiryu/kiyoshi-kiryu-1.webp",
+      "/cast/kiyoshi-kiryu/u-e0dc15.webp"
     ]
   },
   "Klaus Grimm": {
@@ -1206,7 +1225,8 @@
       "/cast/mayu-kitta/mayu-kitta-1.webp",
       "/cast/mayu-kitta/mayu-kitta-2.webp",
       "/cast/mayu-kitta/mayu-kitta-3.webp",
-      "/cast/mayu-kitta/u-dd4d45.webp"
+      "/cast/mayu-kitta/u-dd4d45.webp",
+      "/cast/mayu-kitta/u-81bc46.webp"
     ],
     "tupper": [
       "/cast/mayu-kitta/mayu-kitta-t-5310cedd43.webp",
@@ -1396,6 +1416,11 @@
   "Number 9": {
     "tupper": [
       "/cast/number-9/number-9-t-260d23282d.webp"
+    ]
+  },
+  "Old Soldier": {
+    "pictures": [
+      "/cast/old-soldier/u-6fac15.webp"
     ]
   },
   "Olli": {
@@ -1665,6 +1690,11 @@
       "/cast/stanley-montford/stanley-montford-t-3f580a5e83.webp"
     ]
   },
+  "Stationmaster": {
+    "pictures": [
+      "/cast/stationmaster/u-bbcbfe.webp"
+    ]
+  },
   "Stern": {
     "pictures": [
       "/cast/stern/stern-1.webp"
@@ -1734,6 +1764,11 @@
       "/cast/takemikazuchi/takemikazuchi-t-5725f2f7bd.webp"
     ]
   },
+  "Takeru Mikado": {
+    "pictures": [
+      "/cast/takeru-mikado/u-c65e66.webp"
+    ]
+  },
   "Tariq Mansour": {
     "tupper": [
       "/cast/tariq-mansour/tariq-mansour-t-deeef43d10.webp"
@@ -1785,6 +1820,9 @@
   "Tomoko Kitta": {
     "tupper": [
       "/cast/tomoko-kitta/tomoko-kitta-t-d6327047a2.webp"
+    ],
+    "pictures": [
+      "/cast/tomoko-kitta/u-93f527.webp"
     ]
   },
   "Toranosuke Saionji": {
@@ -1875,6 +1913,11 @@
     "tupper": [
       "/cast/yuriko-okamura/yuriko-okamura-t-c802bd27ca.webp",
       "/cast/yuriko-okamura/yuriko-okamura-t-142cbd4acf.webp"
+    ]
+  },
+  "Zhang Wei": {
+    "pictures": [
+      "/cast/zhang-wei/u-4ba7b9.webp"
     ]
   },
   "Ziba Kardan": {
