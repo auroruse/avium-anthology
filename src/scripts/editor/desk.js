@@ -81,6 +81,7 @@ function keep() {
     if (!cur?.dirty) return;
     await drafts.put({ key: cur.key, at: Date.now(), was: cur.was, front: collect(), blocks: page.blocks(), newSeries: cur.newSeries, dates: cur.dates, made: cur.made, session: cur.session,
       pictures: [...cur.pictures].map(([name, p]) => ({ name, type: p.type, blob: p.blob })), still: cur.still?.src ? { src: cur.still.src } : cur.still ? { name: cur.still.name, type: cur.still.type, blob: cur.still.blob } : null });
+    for (const [name, p] of cur.pictures) kept.put(name, p);
     state('Draft'); removable();
     localStorage.setItem('aa:editor-last', cur.key);
   }, 900);
@@ -851,6 +852,7 @@ async function carried(front, blocks, had) {
   const found = new Map([...had].filter(([name]) => want.has(name)));
   for (const name of want) if (!found.has(name)) { const p = await kept.get(name); if (p?.blob) found.set(name, { name, type: p.type, blob: p.blob }); }
   if ([...want].some((name) => !found.has(name))) for (const d of (await drafts.all()) || []) for (const p of d.pictures || []) if (want.has(p.name) && !found.has(p.name) && p.blob) found.set(p.name, { name: p.name, type: p.type, blob: p.blob });
+  for (const p of found.values()) kept.put(p.name, p);   // whatever was found is kept for good
   const lost = { faces: [], images: 0, banner: false };
   if (front.banner?.startsWith('staged:') && !found.has(front.banner.slice(7))) { lost.banner = true; delete front.banner; }
   for (const e of front.roster || []) if (e.face?.startsWith('staged:') && !found.has(e.face.slice(7))) { lost.faces.push(e.is ? `${e.name} (${e.is})` : e.name); delete e.face; }
