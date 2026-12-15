@@ -499,6 +499,7 @@ html:not(.live-on) .live-only { display: none !important; }
 .sel-now:hover { border-color: #ffffff2e; }
 .sel-now:focus-visible, .sel-now[aria-expanded='true'] { border-color: var(--ignis); outline: 0; }
 .sel.none .sel-label { color: var(--text-3); }
+.sel.none { padding: 0; border-bottom: 0; }   /* global.css's .none is the empty-list look: not for this */
 .ed .open .over .sel { margin-left: -9px; }
 .ed .open .chips .sel-now { height: 26px; padding: 0 6px; font: 500 13px/1 var(--ui); color: var(--text-3); }
 .ed .open .chips .sel { margin-left: -7px; }
