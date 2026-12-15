@@ -70,8 +70,10 @@ async function send(path, body) {
 }
 
 /* ---------- drafts, kept in the browser ---------- */
-const db = () => new Promise((done, fail) => { const r = indexedDB.open('aa-editor', 1); r.onupgradeneeded = () => r.result.createObjectStore('drafts', { keyPath: 'key' }); r.onsuccess = () => done(r.result); r.onerror = () => fail(r.error); });
-const store = async (mode, run) => { try { const d = await db(); return await new Promise((done, fail) => { const t = d.transaction('drafts', mode), q = run(t.objectStore('drafts')); t.oncomplete = () => done(q?.result); t.onerror = () => fail(t.error); }); } catch { return null; } };
+const db = () => new Promise((done, fail) => { const r = indexedDB.open('aa-editor', 2); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('drafts')) r.result.createObjectStore('drafts', { keyPath: 'key' }); if (!r.result.objectStoreNames.contains('pics')) r.result.createObjectStore('pics', { keyPath: 'name' }); }; r.onsuccess = () => done(r.result); r.onerror = () => fail(r.error); });
+const store = async (mode, run, name = 'drafts') => { try { const d = await db(); return await new Promise((done, fail) => { const t = d.transaction(name, mode), q = run(t.objectStore(name)); t.oncomplete = () => done(q?.result); t.onerror = () => fail(t.error); }); } catch { return null; } };
+// Every picture uploaded here is kept under its name, so an episode file that names it (staged:<name>) finds it again whenever it is imported (Kirin, 15 December 2026: import is never destructive).
+const kept = { put: (name, p) => store('readwrite', (s) => s.put({ name, type: p.type, blob: p.blob }), 'pics'), get: (name) => store('readonly', (s) => s.get(name), 'pics') };
 const drafts = { get: (key) => store('readonly', (s) => s.get(key)), all: () => store('readonly', (s) => s.getAll()), put: (v) => store('readwrite', (s) => s.put(v)), drop: (key) => store('readwrite', (s) => s.delete(key)) };
 function keep() {
   clearTimeout(timer);
@@ -102,6 +104,7 @@ async function prepare(f) {
 async function stage(f, kind = 'image') {
   const p = await prepare(f), name = `${kind}-${hex()}`;
   cur.pictures.set(name, { ...p, url: URL.createObjectURL(p.blob) });
+  kept.put(name, p);
   return `staged:${name}`;
 }
 // A picture is shown from where it is: one added here and not yet sent, one a live session keeps, or one the site has.
@@ -814,13 +817,24 @@ async function importFile() {
   const text = await f.text();
   // The pictures uploaded on the desk so far, by name, before it is put away (they go with it).
   const had = new Map([...(cur?.pictures || [])].map(([name, p]) => [name, { name, type: p.type, blob: p.blob }]));
+  // And what else the desk holds that the file cannot: the characters made here and not yet published, the series being made, the series' still.
+  const desk = cur ? { made: [...cur.made], newSeries: cur.newSeries, series: collect().series, still: cur.still } : null;
   await leave();
   try {
     if (/^---\n[\s\S]*?\n---/.test(text)) {
       const { front, blocks } = read(text, { media: data.media, attendees: data.attendees });
       const { pictures, lost } = await carried(front, blocks, had);
-      put({ front: { ...front, banner: undefined }, blocks: lost.images ? blocks.filter((b) => !(b.type === 'picture' && b.src?.startsWith('staged:') && !pictures.some((p) => `staged:${p.name}` === b.src))) : blocks, pictures, dirty: true });
-      if (lost.faces.length || lost.images) note([lost.faces.length ? `Faces Missing: ${lost.faces.join(', ')}` : '', lost.images ? `Images Missing: ${lost.images}` : ''].filter(Boolean).join('. '), true);
+      const said = details(blocks), dates = !!front.ic_dates?.length && JSON.stringify(front.ic_dates) !== JSON.stringify(said.ic_dates || []);
+      // A series the file names that is not the site's yet is the one being made on the desk, or else is made from its name.
+      const have = data.series.some((s) => s.id === front.series);
+      const newSeries = have || !front.series ? '' : desk?.newSeries && slug(desk.newSeries) === front.series ? desk.newSeries : front.series.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      // Characters made here and not yet published stay made; so does anyone the file's cast has that the site does not know.
+      const used = new Set([...(front.roster || []).map((e) => e.is || e.name), ...blocks.filter((b) => b.type === 'speech' && b.speaker).map((b) => b.speaker)]);
+      const made = (desk?.made || []).filter((m) => used.has(m.name));
+      for (const e of front.roster || []) if (!e.is && !made.some((m) => m.name === e.name) && !data.cast.some((c) => c.name === e.name)) made.push({ name: e.name, bracket: e.bracket });
+      const still = desk?.still && desk.series === front.series ? desk.still : null;
+      put({ front, blocks: lost.images ? blocks.filter((b) => !(b.type === 'picture' && b.src?.startsWith('staged:') && !pictures.some((p) => `staged:${p.name}` === b.src))) : blocks, pictures, still, newSeries, made, dates, dirty: true });
+      if (lost.faces.length || lost.images || lost.banner) note([lost.faces.length ? `Faces Missing: ${lost.faces.join(', ')}` : '', lost.images ? `Images Missing: ${lost.images}` : '', lost.banner ? 'Banner Missing' : ''].filter(Boolean).join('. '), true);
     }
     else { const { textToBlocks } = await import('./view.js'); put({ front: { authors: scope.nations.slice(0, 1), tags: [], title: f.name.replace(/\.\w+$/, '') }, blocks: textToBlocks(text, known, exact), dirty: true }); }
     changed();
@@ -833,10 +847,12 @@ async function importFile() {
  * its character and an image found nowhere is taken out, and the writer is told which.
  */
 async function carried(front, blocks, had) {
-  const want = new Set([...(front.roster || []).map((e) => e.face), ...blocks.filter((b) => b.type === 'picture').map((b) => b.src)].filter((s) => s?.startsWith('staged:')).map((s) => s.slice(7)));
+  const want = new Set([front.banner, ...(front.roster || []).map((e) => e.face), ...blocks.filter((b) => b.type === 'picture').map((b) => b.src)].filter((s) => s?.startsWith('staged:')).map((s) => s.slice(7)));
   const found = new Map([...had].filter(([name]) => want.has(name)));
+  for (const name of want) if (!found.has(name)) { const p = await kept.get(name); if (p?.blob) found.set(name, { name, type: p.type, blob: p.blob }); }
   if ([...want].some((name) => !found.has(name))) for (const d of (await drafts.all()) || []) for (const p of d.pictures || []) if (want.has(p.name) && !found.has(p.name) && p.blob) found.set(p.name, { name: p.name, type: p.type, blob: p.blob });
-  const lost = { faces: [], images: 0 };
+  const lost = { faces: [], images: 0, banner: false };
+  if (front.banner?.startsWith('staged:') && !found.has(front.banner.slice(7))) { lost.banner = true; delete front.banner; }
   for (const e of front.roster || []) if (e.face?.startsWith('staged:') && !found.has(e.face.slice(7))) { lost.faces.push(e.is ? `${e.name} (${e.is})` : e.name); delete e.face; }
   lost.images = blocks.filter((b) => b.type === 'picture' && b.src?.startsWith('staged:') && !found.has(b.src.slice(7))).length;
   return { pictures: [...found.values()], lost };
