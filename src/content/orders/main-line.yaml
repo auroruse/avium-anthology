@@ -5,9 +5,9 @@
 # optional: it touches it lightly), or a `title` with a `kind` for something not hosted here (none at present). The evidence
 # for each placing is in import/order/out/.
 # 16 December 2026 (Kirin): the Rebuild replaces the old backstories. Its episodes 1 to 3 stand in the Prologue, and the old
-# backstories moved to the last section, Original Cut, all optional. Clarity 4 to 6 (November 1926) stay in the Prologue
-# until Rebuild episode 6 is posted, since nothing else in the list shows Kitta's death yet; then they join Original Cut.
-# NICHIRIN seasons 1 and 2 stay where they are until the Rebuild replaces them.
+# backstories (Akane Shikigami Hoffmann, NCH Fubuki, Clarity 1 to 3, Arlbern 1926) are out of the list, their files still hosted.
+# Clarity 4 to 6 (November 1926) stay in the Prologue until Rebuild episode 6 is posted, since nothing else in the list shows
+# Kitta's death yet. NICHIRIN seasons 1 and 2 stay where they are until the Rebuild replaces them.
 # Every meeting and war room is in the list too (7 December 2026), each placed and tiered from a reader's report on it
 # (import/order/out/m01.json to m08.json; Soldiers Defying Borders had no reader and is placed by its date).
 # Not in the list, having no link to the main line: Turulia, Turulia Standalones, False Stars, What the Snow Preserves, Exodus.
@@ -306,18 +306,3 @@ entries:
   - { episode: e-s-u/s3e09, tier: required }
   - { episode: war-room/the-kadmona-bank-shooting, tier: optional }
   - { episode: e-s-u/s3e10, tier: required }
-  - { section: "Original Cut" }
-  - { episode: akane-shikigami-hoffmann/s1e01, tier: optional }
-  - { episode: akane-shikigami-hoffmann/s1e02, tier: optional }
-  - { episode: akane-shikigami-hoffmann/s1e03, tier: optional }
-  - { episode: akane-shikigami-hoffmann/s1e04, tier: optional }
-  - { episode: akane-shikigami-hoffmann/s1e05, tier: optional }
-  - { episode: akane-shikigami-hoffmann/s1e06, tier: optional }
-  - { episode: nch-fubuki/s1e01, tier: optional }
-  - { episode: nch-fubuki/s1e02, tier: optional }
-  - { episode: nch-fubuki/s1e03, tier: optional }
-  - { episode: clarity/s1e01, tier: optional }
-  - { episode: clarity/s1e02, tier: optional }
-  - { episode: clarity/s1e03, tier: optional }
-  - { episode: arlbern-1926/s1e01, tier: optional }
-  - { episode: arlbern-1926/s1e02, tier: optional }
