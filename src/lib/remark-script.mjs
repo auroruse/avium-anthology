@@ -334,7 +334,7 @@ export default function remarkScript({ media = {}, attendees = {}, kinds = {}, f
         continue;
       }
       before = null;
-      const m = first.type === 'text' && first.value.match(/^([^:\n]{1,40}): /);
+      const m = first.type === 'text' && first.value.match(/^([^:\n]{1,40}): +/);
       if (!m || !(cast.has(m[1]) || cast.has(straight(m[1])))) {
         last = null;
         if (quoted(p.children)) { nested(p); p.children = [part('say', upright(p.children))]; p.data = { hProperties: { className: ['line', 'anon'] } }; }

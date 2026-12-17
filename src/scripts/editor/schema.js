@@ -112,7 +112,7 @@ export function fromDoc(doc) {
     else if (t === 'scene') { if (a.place.trim() || a.time.trim()) out.push({ type: 'scene', place: a.place.trim(), time: a.time.trim(), ...(a.links ? { links: a.links } : {}) }); }
     else if (t === 'rule') out.push({ type: 'break' });
     else if (t === 'picture') { if (a.src) out.push({ type: 'picture', src: a.src, alt: a.alt }); }
-    else if (t === 'paper') { if (node.textContent.trim()) out.push({ type: 'paper', kind: a.kind, ...(a.font ? { font: a.font } : {}), value: node.textContent }); }
+    else if (t === 'paper') { if (node.textContent.trim()) out.push({ type: 'paper', kind: a.kind, value: node.textContent, ...(a.font ? { font: a.font } : {}) }); }
     else if (t === 'attendees') out.push({ type: 'attendees', venue: a.venue, rows: a.rows });
     else if (t === 'fixed') out.push({ type: a.kind, value: a.value });
     else if (t === 'raw') { if (node.textContent.trim()) out.push({ type: 'raw', value: node.textContent }); }
