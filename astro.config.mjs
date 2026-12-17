@@ -4,6 +4,7 @@ import net from 'node:net';
 import remarkScript from './src/lib/remark-script.mjs';
 import { faces, posted } from './src/lib/faces.mjs';
 import devEditor from './scripts/dev-editor.mjs';
+import { accountsModule } from './scripts/accounts.mjs';
 
 // A build rewrites what a running dev server works from (.astro and node_modules/.vite) and leaves it broken until it is
 // restarted: on 8 December 2026 the shelf on localhost lost three.js that way. So a build refuses to start while the dev
@@ -26,6 +27,8 @@ export default defineConfig({
   // On the dev server the editor saves straight to the files (scripts/dev-editor.mjs).
   integrations: [devEditor()],
   devToolbar: { enabled: false },
+  // Who writes for which nation, from the Talopedia's list (scripts/accounts.mjs): `import accounts from 'virtual:accounts'`.
+  vite: { plugins: [accountsModule()] },
   // Addresses that moved, so old links still land: Akane Shikinami-Hoffmann became Akane Shikigami-Hoffmann (Kirin, 9 December 2026).
   redirects: Object.fromEntries([['', ''], ...fs.readdirSync(new URL('./src/content/episodes/akane-shikigami-hoffmann/', import.meta.url)).filter((f) => f.endsWith('.md')).map((f) => [`/${f.slice(0, -3)}`, `/${f.slice(0, -3)}/`])]
     .map(([from, to]) => [`/akane-shikinami-hoffmann${from}`, `${(process.env.BASE_PATH || '').replace(/\/$/, '')}/akane-shikigami-hoffmann${to || '/'}`])),

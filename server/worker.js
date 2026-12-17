@@ -15,12 +15,13 @@
 //      GET  /live/<id>/socket   the session's socket (a writer sends its session first; anyone else watches)
 //
 // Secrets (wrangler secret put): PRIVATE_KEY (the App's key), SESSION_SECRET (the registry's own).
-// Vars (wrangler.toml): REPO, APP_ID, APP_ORIGINS, OVERSEERS. On this machine (.dev.vars) ACCOUNTS may stand in for
-// the repository's src/data/accounts.json, and TRIAL=1 hands out a session for any name (GET /trial-session?login=),
+// Vars (wrangler.toml): REPO, APP_ID, APP_ORIGINS, OVERSEERS. Who writes for which nation is the Talopedia's list, read
+// from its main as the server runs (src/lib/accounts.mjs). On this machine (.dev.vars) ACCOUNTS may stand in for it, and TRIAL=1 hands out a session for any name (GET /trial-session?login=),
 // so a live session can be tried with no GitHub App and no sign-in. Neither is ever set on the deployed server.
 import { load } from 'js-yaml';
 import { plan, planDelete } from '../src/lib/saving.mjs';
 import { scopeOf, mayAdd } from '../src/lib/rules.mjs';
+import { ACCOUNTS_URL, accountsFrom } from '../src/lib/accounts.mjs';
 
 const API = 'https://api.github.com', UA = 'avium-anthology', MAX_BODY = 40 * 1024 * 1024;
 const enc = new TextEncoder(), dec = new TextDecoder();
@@ -113,9 +114,18 @@ async function onMain(env, work) {
 
 /* ---------- who may do what ---------- */
 const overseers = (env) => String(env.OVERSEERS || '').split(',').map((s) => s.trim()).filter(Boolean);
-async function accountsOf(env, m) {
+// The Talopedia's writers list, kept a minute (GitHub's own copy of a file on main can be up to five minutes old). When it
+// cannot be read, nothing is saved: a 503, never everyone a reader.
+let writers = null;
+async function accountsOf(env) {
   if (env.ACCOUNTS) return JSON.parse(env.ACCOUNTS);
-  try { return JSON.parse(await (m || await main(env)).read('src/data/accounts.json')) || {}; } catch { return {}; }
+  if (writers && writers.until > Date.now()) return writers.list;
+  try {
+    const r = await fetch(ACCOUNTS_URL, { headers: { 'User-Agent': UA } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    writers = { list: accountsFrom(await r.text()), until: Date.now() + 60_000 };
+    return writers.list;
+  } catch { throw Object.assign(new Error('Writers List Unavailable'), { status: 503 }); }
 }
 const SIZED = /(?:-(?:800|1600|thumb))?\.webp$|\.upload\.\w+$/;
 const record = (text) => { try { return text == null ? null : load(text) || {}; } catch { return null; } };
@@ -239,7 +249,7 @@ async function handle(req, env) {
   if (path === '/save' && req.method === 'POST') {
     const save = await body(req);
     const out = await onMain(env, async (m) => {
-      const scope = scopeOf(login, await accountsOf(env, m), overseers(env));
+      const scope = scopeOf(login, await accountsOf(env), overseers(env));
       const p = await plan(save, { scope, read: m.read, today: new Date().toISOString().slice(0, 10) });
       if (p.errors) return p;
       const entries = await entriesOf(m, p);
@@ -251,7 +261,7 @@ async function handle(req, env) {
   if (path === '/delete' && req.method === 'POST') {
     const { id } = await body(req);
     const out = await onMain(env, async (m) => {
-      const scope = scopeOf(login, await accountsOf(env, m), overseers(env));
+      const scope = scopeOf(login, await accountsOf(env), overseers(env));
       const p = await planDelete(id, { scope, read: m.read });
       if (p.errors) return p;
       const entries = [...p.removes.map((r) => ({ path: r, gone: true })), ...(await m.list(p.folder)).map((f) => ({ path: f.path, gone: true })), ...await emptied(m, p.id.split('/')[0], p.removes[0])];

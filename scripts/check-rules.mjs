@@ -12,11 +12,12 @@ import { scopeOf, mayEdit, mayAdd, maySet } from '../src/lib/rules.mjs';
 import { plan, planDelete } from '../src/lib/saving.mjs';
 import { read as readEpisode } from '../src/lib/script.mjs';
 import { entriesOf } from '../server/worker.js';
+import { readAccounts } from './accounts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = async (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch { return null; } };
 const list = async (dir) => { try { return fs.readdirSync(path.join(ROOT, dir)).map((name) => ({ name, path: `${dir}/${name}`, sha: 'sha-' + name })); } catch { return []; } };
-const accounts = JSON.parse(await read('src/data/accounts.json'));
+const accounts = await readAccounts();
 let failed = 0;
 const check = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n       got  ${JSON.stringify(got)}\n       want ${JSON.stringify(want)}`}`); };
 

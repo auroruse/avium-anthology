@@ -19,7 +19,7 @@
  */
 const low = (s) => String(s || '').toLowerCase();
 
-/** What a person is here. `accounts` is nation id -> GitHub account (src/data/accounts.json). */
+/** What a person is here. `accounts` is nation id -> GitHub account (the Talopedia's list, src/lib/accounts.mjs). */
 export function scopeOf(login, accounts = {}, overseers = []) {
   if (!login) return { role: 'reader', nations: [] };
   if (overseers.some((o) => low(o) === low(login))) return { role: 'overseer', nations: Object.keys(accounts).filter((n) => low(accounts[n]) === low(login)) };

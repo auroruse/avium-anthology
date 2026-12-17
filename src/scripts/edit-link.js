@@ -1,5 +1,5 @@
 // At the foot of an episode, Edit: shown to whoever may change it (src/lib/rules.mjs), and to nobody else.
-import accounts from '../data/accounts.json';
+import accounts from 'virtual:accounts';
 import { session, standing } from './account.js';
 import { scopeOf, mayEdit } from '../lib/rules.mjs';
 import { SERVER } from '../lib/server.mjs';

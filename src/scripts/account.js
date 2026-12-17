@@ -2,7 +2,7 @@
 // (Avium Football Engine/server/worker.js). The session is the same one, kept under the same name, so on the same site
 // signing in to either signs in to both. It says who the person is and when it runs out; the server is asked again on
 // every page whether it still stands.
-import accounts from '../data/accounts.json';
+import accounts from 'virtual:accounts';
 import nations from '../data/nations.json';
 
 const REGISTRY = 'https://avium-registry.avium.workers.dev', SESSION = 'avium-session', SCOPE = 'avium-scope';
