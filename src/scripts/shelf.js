@@ -193,6 +193,21 @@ function own(img) {
   const h = 1536, w = Math.round(h * RATIO), [c, g] = sheet(w, h), k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   g.imageSmoothingQuality = 'high';
   g.drawImage(img, (w - img.naturalWidth * k) / 2, (h - img.naturalHeight * k) / 2, img.naturalWidth * k, img.naturalHeight * k);
+  // Printed on cloth, as the drawn covers are: the weave shades the picture, and the hinge folds beside the spine.
+  const tile = (src) => { const p = g.createPattern(src, 'repeat'); p.setTransform(new DOMMatrix().scale(h / CELLS / TILE)); return p; };
+  g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.55; g.fillStyle = tile(threads); g.fillRect(0, 0, w, h); g.restore();
+  const hinge = g.createLinearGradient(0, 0, w * 0.04, 0);
+  [[0, 'rgba(0,0,0,0.26)'], [0.45, 'rgba(0,0,0,0.04)'], [0.6, 'rgba(0,0,0,0.3)'], [0.74, 'rgba(255,255,255,0.05)'], [1, 'rgba(0,0,0,0)']].forEach(([at, c]) => hinge.addColorStop(at, c));
+  g.fillStyle = hinge; g.fillRect(0, 0, w * 0.04, h);
+  return c;
+}
+/** The relief under such a cover: the weave, with the hinge's groove cut into it. */
+function ownRelief(w, h) {
+  const [c, g] = sheet(w, h), p = g.createPattern(relief, 'repeat'); p.setTransform(new DOMMatrix().scale(h / CELLS / TILE));
+  g.fillStyle = p; g.fillRect(0, 0, w, h);
+  const groove = g.createLinearGradient(0, 0, w * 0.04, 0);
+  [[0, 'rgba(128,128,128,0)'], [0.3, 'rgba(190,190,190,0.9)'], [0.6, 'rgba(20,20,20,0.95)'], [0.8, 'rgba(128,128,128,0.8)'], [1, 'rgba(128,128,128,0)']].forEach(([at, col]) => groove.addColorStop(at, col));
+  g.fillStyle = groove; g.fillRect(0, 0, w * 0.04, h);
   return c;
 }
 
@@ -312,7 +327,7 @@ async function make(root, entrance) {
     const drawn = () => (b.still ? load(b.still.src, put, () => put(null)) : put(null));
     // Its own cover, when the series has one: printed paper, matt all over. If the picture will not load, the drawn cover stands in.
     // The part of it that the series' picture is cut from is its plate: what travels when the book is opened.
-    if (b.art) load(b.art, (img) => { wear(own(img), { roughness: 0.88, metalness: 0, sheen: 0 }); if (b.cut) b.plate = { x: b.cut[0], y: b.cut[1], w: b.cut[2], h: b.cut[3] }; }, drawn); else drawn();
+    if (b.art) load(b.art, (img) => { const face = own(img), bump = new CanvasTexture(ownRelief(face.width, face.height)); bump.anisotropy = sharpest; wear(face, { roughness: 0.88, metalness: 0, sheen: 0, bumpMap: bump }); if (b.cut) b.plate = { x: b.cut[0], y: b.cut[1], w: b.cut[2], h: b.cut[3] }; }, drawn); else drawn();
   };
   const strip = (b) => { if (!b.cover) return; b.mesh.material[0] = b.cloth3; b.cover.map.dispose(); b.cover.roughnessMap?.dispose(); if (b.cover.bumpMap !== grain) b.cover.bumpMap?.dispose(); b.cover.dispose(); b.cover = null; b.dressing = false; };
   tidy.push({ dispose: () => books.forEach(strip) });
