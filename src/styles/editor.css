@@ -55,7 +55,7 @@
 .ed .text .qclose::before { content: '’'; font-size: var(--size); }
 /* A scene's time and place are typed where they stand. */
 /* The time is a row of fields (scene.js), set as the heading will read, or one field for words typed as they are; the place is
-   words typed as they are. Custom (time) and the city and nation list (place) stand at the row's end, on the text's baseline so
+   words typed as they are. Custom (time) and the city and nation list (place) stand together at the right end of the time's row, on the text's baseline so
    the box sits on the line it belongs to, and show with the pointer over the heading or the caret in it. */
 .ed .text .scene-edit .part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-height: 1.2em; }
 .ed .text .scene-edit .slot { display: inline-flex; align-items: baseline; }
@@ -68,6 +68,7 @@
 .ed .text .scene-edit input::placeholder { color: var(--text-3); opacity: 1; }
 .ed .text .scene-edit .mode, .ed .text .scene-edit .sel { flex: none; align-self: baseline; height: 22px; margin-left: 14px; padding: 0 8px; border: 1px solid var(--line); font: 500 11px/1 var(--ui); letter-spacing: 0.04em; text-transform: none; color: var(--text-3); opacity: 0; }
 .ed .text .scene-edit .sel { padding: 0; border: 0; }
+.ed .text .scene-edit .tail { display: inline-flex; align-items: baseline; margin-left: auto; }
 /* What the place links to the map stands beside it as tags, always shown. */
 .ed .text .scene-edit .place-field { display: inline-grid; min-width: 0; max-width: 100%; }
 .ed .text .scene-edit .place-field textarea { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: 0; border-bottom: 1px solid transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; outline: 0; }

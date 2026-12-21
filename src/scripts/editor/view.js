@@ -167,18 +167,20 @@ function sceneView() {
   return (node, view, getPos) => {
     const field = (cls, ph) => { const f = el('input', { className: `f ${cls}`, type: 'text', placeholder: ph, spellcheck: false, autocomplete: 'off' }); f.setAttribute('aria-label', ph); return f; };
     const fit = (f) => { f.size = Math.max(1, (f.value || f.placeholder).length); };
-    const row = (key, keys, labels, read, write) => {
+    const row = (key, keys, labels, read, write, extra) => {
       const fields = Object.fromEntries(keys.map((k, i) => [k, field(k, labels[i])]));
       const custom = field('custom', key === 'time' ? 'Time' : 'Place');
       const box = el('span', { className: `part ${key}` });
       const toggle = el('button', { type: 'button', className: 'mode', tabIndex: -1 });
+      // Custom and whatever goes with it stand at the line's right end, where the words typed before them do not move them.
+      const tail = el('span', { className: 'tail' }, toggle, extra);
       // Each field stands in a slot with what comes before it. Away from the heading only the filled ones show, so it reads as
       // the reader will set it; in it, every field shows, empty ones by their names.
       const seps = Object.fromEntries(keys.map((k) => [k, el('span', { className: 'sep' })]));
       const slots = Object.fromEntries(keys.map((k) => [k, el('span', { className: 'slot' }, seps[k], fields[k])]));
       const kids = keys.map((k) => slots[k]);
       const mark = () => {
-        const editing = box.contains(document.activeElement), none = keys.every((k) => !fields[k].value.trim());
+        const editing = box.contains(document.activeElement) && !tail.contains(document.activeElement), none = keys.every((k) => !fields[k].value.trim());
         let prev = null;
         for (const k of keys) {
           const on = editing || none || !!fields[k].value.trim();
@@ -198,7 +200,7 @@ function sceneView() {
         if (mode === 'fields' && f) for (const k of keys) fields[k].value = f[k];
         if (mode === 'fields' && !f) for (const k of keys) fields[k].value = '';
         custom.value = value;
-        box.replaceChildren(...(mode === 'fields' ? kids : [custom]), toggle);
+        box.replaceChildren(...(mode === 'fields' ? kids : [custom]), tail);
         toggle.textContent = mode === 'fields' ? 'Custom' : 'Fields';
         toggle.title = mode === 'fields' ? 'Custom Words' : 'Fields';
         [...keys.map((k) => fields[k]), custom].forEach(fit);
@@ -228,11 +230,10 @@ function sceneView() {
       const order = () => (mode === 'fields' ? keys.map((k) => fields[k]) : [custom]);
       return { box, show, order, get mode() { return mode; }, set node(nd) { node = nd; } };
     };
-    // The place has no fields: one line of words, and where the time has Custom, a list to pick a city or a nation from.
+    // The place has no fields: one line of words. The list to pick a city or a nation from stands on the time's line, by Custom.
     const placeRow = () => {
       const input = el('textarea', { className: 'f custom', rows: 1, placeholder: 'Place', spellcheck: false, autocomplete: 'off', ariaLabel: 'Place' }), mirror = el('span', { className: 'place-mirror', ariaHidden: 'true' }), field2 = el('span', { className: 'place-field' }, mirror, input), box = el('span', { className: 'part place custom' }, field2);
       const pick = placeChoice((kind, name) => { const v = addPlace(input.value, kind, name); input.value = v; paint(); setAttrs(view, getPos, { place: v, links: addLink(keepLinks(v, node.attrs.links), mapLink(kind, name)) }); input.focus(); });
-      box.append(pick);
       // What is linked to the map is underlined in the line itself: a copy of the line sits behind the input, its words invisible and
       // the linked ones underlined. A link goes when its words are taken out of the place (keepLinks).
       let held = null;
@@ -259,10 +260,10 @@ function sceneView() {
         if (hit) { ev.preventDefault(); ev.stopPropagation(); input.setSelectionRange(hit[0], hit[1]); }
       });
       input.oninput = () => { if (/\n/.test(input.value)) input.value = input.value.replace(/\s*\n\s*/g, ' '); const links = keepLinks(input.value, node.attrs.links); paint(links); setAttrs(view, getPos, { place: input.value, links }); };
-      return { box, show, paint, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
+      return { box, pick, show, paint, order: () => [input], get mode() { return 'custom'; }, set node(nd) { node = nd; } };
     };
-    const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime);
     const place = placeRow();
+    const time = row('time', TIME, ['Hour', 'Day', 'Month', 'Year'], readTime, writeTime, place.pick);
     time.show(node.attrs.time); place.show(node.attrs.place); place.paint(node.attrs.links);
     const dom = el('h2', { className: 'scene scene-edit', contentEditable: 'false' }, time.box, place.box);
     // Enter goes on to the next field, and from the last out of the heading; Backspace in an empty heading makes it prose.
