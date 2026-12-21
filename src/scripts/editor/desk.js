@@ -523,6 +523,11 @@ function menus() {
   hold(saveBtn, () => { if (publishing()) save(); });
   hold($('#ed-bar [data-do="remove"]'), () => { if (cur?.dirty) dropDraft(); else remove(); });
   $('#open-q').oninput = () => listOpen($('#open-q').value);
+  for (const b of document.querySelectorAll('#open-sort button')) b.onclick = () => {
+    order = b.dataset.sort;
+    for (const o of document.querySelectorAll('#open-sort button')) o.setAttribute('aria-pressed', String(o === b));
+    listOpen($('#open-q').value);
+  };
   document.querySelectorAll('.ed-fields').forEach((box) => { box.oninput = (ev) => { if (ev.target.id === 'f-title') fit(); changed(); }; });
   // A title is one line of words: Enter goes to the page.
   $('#f-title').onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); page.focus(); } };
@@ -610,9 +615,11 @@ async function desk() {
   $('#ed-desk').hidden = false;
   $('#open-q').value = '';
   scrollTo(0, 0);
-  const day = (at) => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const kept = (await drafts.all() || []).sort((a, b) => b.at - a.at);
-  ledger($('#desk-drafts'), 'Drafts', kept.map((d) => ({ code: code(d.front), title: d.front.title || 'Untitled', series: seriesOf(d.front.series)?.name || d.newSeries || '', state: day(d.at), go: () => openDraft(d) })));
+  const day = (at) => { const t = new Date(at); return `${t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`; };
+  // Last touched: saved or opened, whichever is later.
+  const touched = (d) => Math.max(d.at || 0, d.opened || 0);
+  const kept = (await drafts.all() || []).sort((a, b) => touched(b) - touched(a));
+  ledger($('#desk-drafts'), 'Drafts', kept.map((d) => ({ code: code(d.front), title: d.front.title || 'Untitled', series: seriesOf(d.front.series)?.name || d.newSeries || '', state: day(touched(d)), go: () => openDraft(d) })));
   listOpen('');
   const { mine } = await liveNow($('#desk-live'));
   if ($('#ed-desk').hidden) return;
@@ -639,16 +646,31 @@ async function liveNow(box) {
   }));
   return found;
 }
-/** The episodes a person may open: the ones whose title or series holds what is typed. */
+/**
+ * The episodes a person may open: the ones whose title or series holds what is typed. Their own come first (the ones they
+ * could change as a writer of their nation), and whatever else they may change (an overseer's case) sits below.
+ */
+let order = 'new';
 function listOpen(q) {
   const want = plain(q.trim());
-  const mine = data.episodes.filter((e) => mayEdit(scope, e, seriesOf(e.series)));
   const name = (e) => seriesOf(e.series)?.name || e.series;
-  const rows = mine.filter((e) => !want || plain(e.title).includes(want) || plain(`${name(e)} ${code(e)}`).includes(want))
-    .sort((a, b) => `${name(a)} ${code(a)}`.localeCompare(`${name(b)} ${code(b)}`, 'en', { numeric: true }) || a.title.localeCompare(b.title))
-    .map((e) => ({ code: code(e), title: e.title, series: name(e), go: () => open(e.id) }));
-  ledger($('#open-list'), '', rows);
-  if (!rows.length) $('#open-list').replaceChildren(el('p', { className: 'desk-none', textContent: 'None' }));
+  const inStory = (a, b) => `${name(a)} ${code(a)}`.localeCompare(`${name(b)} ${code(b)}`, 'en', { numeric: true }) || a.title.localeCompare(b.title);
+  const byPosted = (a, b) => String(a.posted || '').localeCompare(String(b.posted || ''));
+  const sorts = { new: (a, b) => byPosted(b, a) || inStory(b, a), old: (a, b) => byPosted(a, b) || inStory(a, b), series: inStory };
+  const found = data.episodes.filter((e) => mayEdit(scope, e, seriesOf(e.series)))
+    .filter((e) => !want || plain(e.title).includes(want) || plain(`${name(e)} ${code(e)}`).includes(want))
+    .sort(sorts[order]);
+  const own = (e) => mayEdit({ role: 'writer', nations: scope.nations }, e, seriesOf(e.series));
+  const mine = found.filter(own), others = found.filter((e) => !own(e));
+  const date = (p) => p ? new Date(`${p}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const rows = (list) => list.map((e) => ({ code: code(e), title: e.title, series: name(e), state: date(e.posted), go: () => open(e.id) }));
+  const box = $('#open-list');
+  const part = (heading, list) => { const div = el('div'); ledger(div, heading, rows(list)); return div; };
+  // Headed only where there are two lists to tell apart.
+  const split = scope.nations.length && data.episodes.some((e) => mayEdit(scope, e, seriesOf(e.series)) && !own(e));
+  $('#open-head').textContent = split ? 'My Episodes' : 'Episodes';
+  box.replaceChildren(...(split ? [part('', mine), part('Other Episodes', others)] : [part('', found)]));
+  if (!found.length) box.replaceChildren(el('p', { className: 'desk-none', textContent: 'None' }));
 }
 
 /* ---------- opening, saving, taking down ---------- */
@@ -715,7 +737,7 @@ async function startSession() {
     location.href = `${location.pathname}?${q}`;
   } catch (e) { state(''); note(e.message, true); button.disabled = false; }
 }
-function openDraft(d) { put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates, made: d.made || [], session: !!d.session }); }
+function openDraft(d) { drafts.put({ ...d, opened: Date.now() }); put({ was: d.was, front: d.front, blocks: d.blocks, pictures: d.pictures || [], still: d.still, newSeries: d.newSeries, key: d.key, dirty: true, dates: d.dates, made: d.made || [], session: !!d.session }); }
 async function open(id) {
   const draft = await drafts.get(id);
   if (draft) { openDraft(draft); note('Draft Open'); return; }
@@ -756,7 +778,7 @@ async function save() {
     await drafts.drop(cur.key);
     const moved = (src) => (from && from !== to && src?.startsWith(from) ? to + src.slice(from.length) : src);
     // What was saved is what is on the desk now: its pictures at their own addresses, and its place in the lists.
-    const entry = { id: out.id, title: front.title, series: front.series, season: front.season ?? null, episode: front.episode ?? null, authors: front.authors };
+    const entry = { id: out.id, title: front.title, series: front.series, season: front.season ?? null, episode: front.episode ?? null, authors: front.authors, posted: data.episodes.find((e) => e.id === cur.was)?.posted || cur.front.posted || new Date().toISOString().slice(0, 10) };
     data.episodes = [...data.episodes.filter((e) => e.id !== cur.was && e.id !== out.id), entry];
     if (cur.newSeries && !seriesOf(front.series)) data.series.push({ id: front.series, name: cur.newSeries.trim(), kind: 'side', owner: front.authors[0] || null });
     const sel = page.view.state.selection.anchor, previewing = document.documentElement.classList.contains('previewing');
@@ -868,7 +890,8 @@ export async function start() {
   all = index(data.cast, data.labels); ix = index([], data.labels);
   const s = session(), dev = data.dev && !SERVER;
   // Who this is. On this machine the dev server saves as the overseer; on the site the server says.
-  scope = dev ? { role: 'overseer', nations: s ? scopeOf(s.login, data.accounts).nations : [] } : { role: 'reader', nations: [] };
+  // The dev server is the overseer's own machine, signed in or not (OVERSEERS, server/wrangler.toml).
+  scope = dev ? { role: 'overseer', nations: scopeOf(s?.login || 'auroruse', data.accounts).nations } : { role: 'reader', nations: [] };
   if (!dev && s && SERVER) { try { scope = await send('me'); } catch { /* a reader */ } }
   const shut = $('#ed-shut'), who = $('#desk');
   if (scope.role === 'reader') {
@@ -900,7 +923,7 @@ export async function start() {
     if (there) {
       await drafts.drop(saving.key); await drafts.drop(saving.id);
       const { front } = read(there.text, {});
-      if (!data.episodes.some((e) => e.id === saving.id)) data.episodes.push({ id: saving.id, title: front.title, series: front.series, season: front.season ?? null, episode: front.episode ?? null, authors: front.authors || [] });
+      if (!data.episodes.some((e) => e.id === saving.id)) data.episodes.push({ id: saving.id, title: front.title, series: front.series, season: front.season ?? null, episode: front.episode ?? null, authors: front.authors || [], posted: front.posted || '' });
       await open(saving.id); note('Saved'); return;
     }
     const kept = await drafts.get(saving.key);

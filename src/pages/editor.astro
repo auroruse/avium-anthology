@@ -19,7 +19,7 @@ import { MENU, LABEL, PAPERS } from '../scripts/editor/schema.js';
 
 // What the editor is handed with the page (DESIGN.md section 5): every episode and series, so it can list what a person may
 // open; the nations and whose they are; and the characters, so a line of speech is given to one by their bracket.
-const episodes = (await getCollection('episodes')).map((e) => ({ id: e.id, title: e.data.title, series: e.data.series, season: e.data.season ?? null, episode: e.data.episode ?? null, authors: e.data.authors }));
+const episodes = (await getCollection('episodes')).map((e) => ({ id: e.id, title: e.data.title, series: e.data.series, season: e.data.season ?? null, episode: e.data.episode ?? null, authors: e.data.authors, posted: e.data.posted }));
 const all = await getCollection('episodes');
 const series = (await getCollection('series')).map((s) => ({ id: s.id, name: s.data.name, kind: s.data.kind, owner: s.data.owner || null, cover: s.data.cover || null, book: covers[s.id]?.still?.src || null })).sort((a, b) => a.name.localeCompare(b.name));
 // The characters, one each (src/lib/characters.mjs): the bracket a line is given to them by, the names they also go by, the
@@ -91,7 +91,7 @@ const data = { pics, episodes, series, nations: names, accounts, cast, labels, m
       <div class="live-now" id="desk-live"></div>
       <div id="desk-sessions"></div>
       <div id="desk-drafts"></div>
-      <div class="desk-find"><h2>Episodes</h2><input type="search" id="open-q" placeholder="Search" autocomplete="off" aria-label="Search" /></div>
+      <div class="desk-find"><h2 id="open-head">Episodes</h2><div class="desk-sort" id="open-sort" role="group" aria-label="Sort"><button type="button" class="tool" data-sort="new" aria-pressed="true">Newest</button><button type="button" class="tool" data-sort="old" aria-pressed="false">Oldest</button><button type="button" class="tool" data-sort="series" aria-pressed="false">Series</button></div><input type="search" id="open-q" placeholder="Search" autocomplete="off" aria-label="Search" /></div>
       <div class="desk-list" id="open-list"></div>
     </section>
 
