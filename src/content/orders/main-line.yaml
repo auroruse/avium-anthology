@@ -4,25 +4,22 @@
 # id with its `tier` (required: the main story cannot be followed without it; recommended: it gives the main story weight;
 # optional: it touches it lightly), or a `title` with a `kind` for something not hosted here (none at present). The evidence
 # for each placing is in import/order/out/.
-# 16 December 2026 (Kirin): the Rebuild replaces the old backstories. Its episodes 1 to 3 stand in the Prologue, and the old
+# 16 December 2026 (Kirin): the Rebuild replaces the old backstories. Its episodes 1 to 4 stand in the Prologue, and the old
 # backstories (Akane Shikigami Hoffmann, NCH Fubuki, Clarity 1 to 3, Arlbern 1926) are out of the list, their files still hosted.
 # Clarity 4 to 6 (November 1926) stay in the Prologue until Rebuild episode 6 is posted, since nothing else in the list shows
 # Kitta's death yet. NICHIRIN seasons 1 and 2 stay where they are until the Rebuild replaces them.
-# Every meeting and war room is in the list too (7 December 2026), each placed and tiered from a reader's report on it
+# 22 December 2026 (Kirin): six early meetings before 1926 (Military Tribunal, Emergency Meeting, The Trial of Yuriko
+# Okamura, Shogun's Study, Undisclosed Execution Ground, Shogun's Quarters) are out of the list as outdated, still hosted.
+# The other meetings and every war room are in the list (7 December 2026), each placed and tiered from a reader's report on it
 # (import/order/out/m01.json to m08.json; Soldiers Defying Borders had no reader and is placed by its date).
 # Not in the list, having no link to the main line: Turulia, Turulia Standalones, False Stars, What the Snow Preserves, Exodus.
 name: Main Line
 entries:
   - { section: "Prologue" }
-  - { episode: meetings/military-tribunal, tier: optional }
-  - { episode: meetings/emergency-meeting, tier: recommended }
-  - { episode: meetings/the-trial-of-yuriko-okamura, tier: recommended }
-  - { episode: meetings/shoguns-study, tier: optional }
-  - { episode: meetings/undisclosed-execution-ground, tier: recommended }
-  - { episode: meetings/shoguns-quarters, tier: optional }
   - { episode: rebuild-of-nichirin/s1e01, tier: required }
   - { episode: rebuild-of-nichirin/s1e02, tier: required }
   - { episode: rebuild-of-nichirin/s1e03, tier: required }
+  - { episode: rebuild-of-nichirin/s1e04, tier: required }
   - { episode: clarity/s1e04, tier: recommended }
   - { episode: clarity/s1e05, tier: recommended }
   - { episode: clarity/s1e06, tier: recommended }
