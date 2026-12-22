@@ -6,10 +6,10 @@
 # for each placing is in import/order/out/.
 # 16 December 2026 (Kirin): the Rebuild replaces the old backstories. Its episodes 1 to 4 stand in the Prologue, and the old
 # backstories (Akane Shikigami Hoffmann, NCH Fubuki, Clarity 1 to 3, Arlbern 1926) are out of the list, their files still hosted.
-# Clarity 4 to 6 (November 1926) stay in the Prologue until Rebuild episode 6 is posted, since nothing else in the list shows
-# Kitta's death yet. NICHIRIN seasons 1 and 2 stay where they are until the Rebuild replaces them.
 # 22 December 2026 (Kirin): six early meetings before 1926 (Military Tribunal, Emergency Meeting, The Trial of Yuriko
 # Okamura, Shogun's Study, Undisclosed Execution Ground, Shogun's Quarters) are out of the list as outdated, still hosted.
+# Also 22 December 2026 (Kirin): everything the Rebuild supersedes is out, without waiting for the episode that replaces it:
+# Clarity 4 to 6, In My Beginning Is My End, NICHIRIN seasons 1 and 2, SEELE I and II and Kakugi I and II, files still hosted.
 # The other meetings and every war room are in the list (7 December 2026), each placed and tiered from a reader's report on it
 # (import/order/out/m01.json to m08.json; Soldiers Defying Borders had no reader and is placed by its date).
 # Not in the list, having no link to the main line: Turulia, Turulia Standalones, False Stars, What the Snow Preserves, Exodus.
@@ -20,9 +20,6 @@ entries:
   - { episode: rebuild-of-nichirin/s1e02, tier: required }
   - { episode: rebuild-of-nichirin/s1e03, tier: required }
   - { episode: rebuild-of-nichirin/s1e04, tier: required }
-  - { episode: clarity/s1e04, tier: recommended }
-  - { episode: clarity/s1e05, tier: recommended }
-  - { episode: clarity/s1e06, tier: recommended }
   - { episode: george-elwood/s1e01, tier: recommended }
   - { episode: george-elwood/s1e02, tier: recommended }
   - { episode: george-elwood/s1e03, tier: recommended }
@@ -62,25 +59,10 @@ entries:
   - { episode: meetings/a-stormy-encounter, tier: recommended }
   - { episode: archer-maine/s1e04, tier: recommended }
   - { episode: archer-maine/s1e05, tier: recommended }
-  - { episode: in-my-beginning-is-my-end/s1e01, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e02, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e03, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e04, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e05, tier: optional }
-  - { episode: in-my-beginning-is-my-end/s1e06, tier: optional }
   - { episode: meetings/rudania-e-s-u-meeting, tier: recommended }
   - { section: "Part Two: MAJESTY" }
   - { episode: majesty/s1e01, tier: required }
-  - { episode: nichirin/s1e01, tier: required }
-  - { episode: nichirin/s1e02, tier: required }
-  - { episode: nichirin/s1e03, tier: required }
-  - { episode: nichirin/s1e04, tier: required }
-  - { episode: meetings/seele-i-after-the-knowledge-what-forgiveness, tier: recommended }
-  - { episode: nichirin/s1e05, tier: required }
-  - { episode: nichirin/s1e06, tier: required }
-  - { episode: nichirin/s1e07, tier: required }
   - { episode: blue-moon/s1e01, tier: recommended }
-  - { episode: nichirin/s1e08, tier: required }
   - { episode: blue-moon/s1e02, tier: recommended }
   - { episode: george-elwood/s1e05, tier: required }
   - { episode: george-elwood/s1e06, tier: required }
@@ -93,10 +75,6 @@ entries:
   - { episode: e-s-u-one-offs/alyssa-traton-eyes-without-a-face, tier: optional }
   - { episode: meetings/rosa-industries-and-subsidiaries-turulia, tier: optional }
   - { episode: meetings/the-danube-conference, tier: optional }
-  - { episode: nichirin/s1e09, tier: required }
-  - { episode: nichirin/s1e10, tier: required }
-  - { episode: nichirin/s1e11, tier: required }
-  - { episode: nichirin/s1e12, tier: required }
   - { episode: george-elwood/s1e08, tier: recommended }
   - { episode: george-elwood/s1e09, tier: recommended }
   - { episode: george-elwood/s1e10, tier: recommended }
@@ -126,7 +104,6 @@ entries:
   - { episode: majesty/s1e03, tier: recommended }
   - { episode: meetings/turulian-invasion-of-slytlia-peace-talks, tier: recommended }
   - { episode: majesty/s1e04, tier: recommended }
-  - { episode: meetings/seele-ii-the-four-headed-dragon, tier: recommended }
   - { episode: majesty/s1e05, tier: recommended }
   - { episode: e-s-u/s1e02, tier: required }
   - { episode: meetings/e-s-u-sylesyjo-summit, tier: optional }
@@ -141,24 +118,10 @@ entries:
   - { episode: e-s-u/s1e10, tier: required }
   - { episode: e-s-u/s1e11, tier: required }
   - { episode: e-s-u/s1e12, tier: required }
-  - { episode: nichirin/s2e01, tier: required }
-  - { episode: nichirin/s2e02, tier: required }
-  - { episode: nichirin/s2e03, tier: required }
-  - { episode: nichirin/s2e04, tier: required }
-  - { episode: nichirin/s2e05, tier: required }
-  - { episode: nichirin/s2e06, tier: required }
-  - { episode: nichirin/s2e07, tier: required }
-  - { episode: nichirin/s2e08, tier: required }
   - { episode: meetings/binkowiczs-interrogation, tier: recommended }
   - { episode: meetings/trial-of-the-directorate, tier: recommended }
   - { episode: meetings/the-interview, tier: recommended }
   - { episode: meetings/peacekeepers, tier: optional }
-  - { episode: nichirin/s2e09, tier: required }
-  - { episode: meetings/kakugi-i, tier: recommended }
-  - { episode: nichirin/s2e10, tier: required }
-  - { episode: meetings/kakugi-ii, tier: recommended }
-  - { episode: nichirin/s2e11, tier: required }
-  - { episode: nichirin/s2e12, tier: required }
   - { episode: god-and-shivon/s1e04, tier: recommended }
   - { episode: god-and-shivon/s1e05, tier: recommended }
   - { episode: nichirin/s3e01, tier: required }
