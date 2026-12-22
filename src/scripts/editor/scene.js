@@ -3,7 +3,8 @@
 // 1930"): the fields are read out of that line and written back into it, so a file is the same either way. The place is words
 // as typed, with no template (Kirin, 11 December 2026: "location shouldn't have a set template"), and a picker adds a city or a
 // nation to it.
-import PLACES from '../../data/places.json';
+import BUILT from 'virtual:places';
+import { placesFrom, fromAtlas } from '../../lib/places.mjs';
 import { plain } from '../../lib/plain.mjs';
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -21,8 +22,19 @@ export function readTime(s) {
 export const writeTime = (f) => [f.hour, [f.day, f.month, f.year].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
 const low = (s) => plain(s).replace(/\.$/, '');
-const NATION = new Map(PLACES.nations.flatMap(([common, official]) => [[low(common), common], ...(official ? [[low(official), common]] : [])]));
-const cityOf = (s) => PLACES.cities.find(([name]) => plain(name) === plain(s.trim()));
+// The Atlas's list as it stood when the site was built, then as it stands now: read when the editor opens, and again when a
+// tab left open is come back to after five minutes. If the Atlas cannot be reached, the list in hand stays.
+let PLACES, NATION, readAt = 0;
+function have(list) {
+  PLACES = list;
+  NATION = new Set(list.nations.flat().filter(Boolean).map(low));
+  document.querySelectorAll('select.place-pick').forEach(fill);
+}
+async function refresh() {
+  if (Date.now() - readAt < 300_000) return;
+  readAt = Date.now();
+  try { have(await placesFrom(fromAtlas)); } catch (e) { readAt = 0; console.warn(`The Atlas's places could not be read: ${e.message}`); }
+}
 // A city and a nation on the map are linked to it (Kirin, 9 December 2026: "City can have a link to its Talopedia link. As
 // can nation", with the map's own addresses as the examples), and only by the editor's City / Nation list (Kirin, 11 December
 // 2026: "cities/nations should only be linked if added thru the dropdown, and it should be made clear"): a name typed is words.
@@ -48,14 +60,19 @@ export function addPlace(place, kind, name) {
 }
 /** The list for the place: every nation, then every city (largest first) with its nation beside it. A <select> the editor dresses (pick.js); `take(kind, name)` is told what is picked. */
 export function placeChoice(take) {
-  const sel = el('select', { className: 'place-pick' }), none = el('option', { value: '', textContent: 'Link City / Nation' });
-  sel.setAttribute('aria-label', 'Link a city or nation'); sel.dataset.search = ''; none.dataset.none = '';
-  const opt = (value, text, note, find) => { const o = el('option', { value, textContent: text }); if (note) o.dataset.note = note; if (find) o.dataset.find = find; return o; };
-  sel.append(none,
-    el('optgroup', { label: 'Nations' }, ...PLACES.nations.map(([common, official]) => opt(`nation:${common}`, common, '', official || ''))),
-    el('optgroup', { label: 'Cities' }, ...PLACES.cities.map(([name, nation]) => opt(`city:${name}`, name, nation, nation))));
+  const sel = el('select', { className: 'place-pick' });
+  sel.setAttribute('aria-label', 'Link a city or nation'); sel.dataset.search = '';
+  fill(sel);
   sel.onchange = () => { const [kind, ...name] = sel.value.split(':'); sel.value = ''; if (kind && name.length) take(kind, name.join(':')); };
   return sel;
+}
+function fill(sel) {
+  const none = el('option', { value: '', textContent: 'Link City / Nation' });
+  none.dataset.none = '';
+  const opt = (value, text, note, find) => { const o = el('option', { value, textContent: text }); if (note) o.dataset.note = note; if (find) o.dataset.find = find; return o; };
+  sel.replaceChildren(none,
+    el('optgroup', { label: 'Nations' }, ...PLACES.nations.map(([common, official]) => opt(`nation:${common}`, common, '', official || ''))),
+    el('optgroup', { label: 'Cities' }, ...PLACES.cities.map(([name, nation]) => opt(`city:${name}`, name, nation, nation))));
 }
 
 /** A field as the reader's form, or null where it cannot be one: 1430 and 14.30 are 14:30, jul and 7 are July. */
@@ -76,6 +93,8 @@ export function offers(kind, typed, near = '') {
 
 /* ---------- the list a field offers, in the editor's own look ---------- */
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter((k) => k != null)); return node; };
+have(BUILT); refresh();
+addEventListener('focus', refresh);
 let shown = null;
 const shut = () => { shown?.list.remove(); shown = null; };
 /** Gives an input a list of what it may be: shown as it is typed or focused, moved through with the arrows, taken with Enter or Tab or a press. */
