@@ -380,5 +380,9 @@
  "Old Soldier": {
   "bracket": "Soldier",
   "full": true
+ },
+ "Number 1": {
+  "bracket": "Number 1",
+  "full": true
  }
 }

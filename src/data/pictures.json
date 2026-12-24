@@ -137,7 +137,8 @@
       "/cast/arianne-malloran/arianne-malloran-5.webp",
       "/cast/arianne-malloran/arianne-malloran-6.webp",
       "/cast/arianne-malloran/arianne-malloran-7.webp",
-      "/cast/arianne-malloran/arianne-malloran-8.webp"
+      "/cast/arianne-malloran/arianne-malloran-8.webp",
+      "/cast/arianne-malloran/u-b3b3ed.webp"
     ],
     "portrait": "/cast/arianne-malloran/portrait.webp",
     "from": "talopedia",
@@ -967,7 +968,8 @@
   "Konrad Aalto": {
     "pictures": [
       "/cast/konrad-aalto/konrad-aalto-1.webp",
-      "/cast/konrad-aalto/konrad-aalto-2.webp"
+      "/cast/konrad-aalto/konrad-aalto-2.webp",
+      "/cast/konrad-aalto/u-08122f.webp"
     ],
     "tupper": [
       "/cast/konrad-aalto/konrad-aalto-t-67fb6fadcc.webp",
@@ -1359,7 +1361,9 @@
   },
   "Natalie Bower": {
     "pictures": [
-      "/cast/natalie-bower/natalie-bower-1.webp"
+      "/cast/natalie-bower/natalie-bower-1.webp",
+      "/cast/natalie-bower/u-fc7842.webp",
+      "/cast/natalie-bower/u-354b17.webp"
     ]
   },
   "Nicholas A. Andersen": {
@@ -1401,6 +1405,11 @@
     "from": "talopedia",
     "tupper": [
       "/cast/nozar-shariati/nozar-shariati-t-b22b910210.webp"
+    ]
+  },
+  "Number 1": {
+    "pictures": [
+      "/cast/number-1/u-ce4bfd.webp"
     ]
   },
   "Number 4": {
