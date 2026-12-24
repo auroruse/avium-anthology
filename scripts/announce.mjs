@@ -8,6 +8,8 @@
 // own deploy was cancelled by a later push is told of by the next one. An episode moved to a new address, or changed, is
 // not new. More than MOST in one go is an import of old work, and nothing is posted. --only posts one episode whatever the
 // history says (to see how a message looks); --dry prints the messages and posts nothing.
+// A webhook cannot react, so Little Bird (the bot behind DISCORD_BOT_TOKEN) puts the first REACTION on each message; without
+// the token, or if Discord refuses, the message stands without one.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load } from 'js-yaml';
@@ -16,11 +18,11 @@ import { span } from '../src/lib/dates.mjs';
 import { opening } from '../src/lib/opening.mjs';
 import { MARKS } from '../src/lib/marks.mjs';
 
-const MOST = 4, ACCENT = '#7fa8ff';
+const MOST = 4, ACCENT = '#7fa8ff', REACTION = 'talofire:1585670463554592878';
 const argv = process.argv.slice(2), flag = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 const dry = argv.includes('--dry'), only = flag('--only'), from = flag('--from');
 const site = (argv.find((a, i) => !a.startsWith('--') && !['--from', '--only'].includes(argv[i - 1])) || '').replace(/\/?$/, '/');
-const hook = process.env.DISCORD_WEBHOOK;
+const hook = process.env.DISCORD_WEBHOOK, bot = process.env.DISCORD_BOT_TOKEN;
 if (!/^https?:\/\//.test(site)) { console.error('announce: give the site address'); process.exit(1); }
 if (!hook && !dry) { console.log('announce: no DISCORD_WEBHOOK secret, nothing posted'); process.exit(0); }
 
@@ -97,14 +99,31 @@ async function live(url) {
   for (let i = 0; i < 24; i++) { try { if ((await fetch(url, { method: 'HEAD' })).ok) return true; } catch { /* not yet */ } await sleep(5000); }
   return false;
 }
+/** Posts a message and gives back Discord's record of it. */
 async function post(payload) {
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`${hook}?wait=true`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (r.ok) return;
+    if (r.ok) return r.json();
     if (r.status === 429) { await sleep(Math.ceil(((await r.json().catch(() => ({}))).retry_after || 2) * 1000)); continue; }
     throw new Error(`Discord ${r.status}: ${(await r.text()).slice(0, 300)}`);
   }
   throw new Error('Discord kept refusing for too many requests');
+}
+
+/** Puts the first reaction on a message. A failure is said and passed over: the message is already up. */
+async function react({ id, channel_id }) {
+  if (!bot) { console.log('announce: no DISCORD_BOT_TOKEN secret, no reaction added'); return; }
+  try {
+    for (let i = 0; i < 3; i++) {
+      const r = await fetch(`https://discord.com/api/v10/channels/${channel_id}/messages/${id}/reactions/${encodeURIComponent(REACTION)}/@me`, {
+        method: 'PUT', headers: { Authorization: `Bot ${bot}`, 'User-Agent': 'DiscordBot (https://discord.com, 1)' },
+      });
+      if (r.ok) return;
+      if (r.status !== 429) throw new Error(`Discord ${r.status}: ${(await r.text()).slice(0, 300)}`);
+      await sleep(Math.ceil(((await r.json().catch(() => ({}))).retry_after || 2) * 1000));
+    }
+    throw new Error('too many requests');
+  } catch (e) { console.log(`::warning::announce: no reaction added: ${e.message}`); }
 }
 
 const ids = added();
@@ -114,7 +133,7 @@ for (const id of ids) {
   const payload = await message(id);
   if (dry) { console.log(JSON.stringify(payload, null, 2)); continue; }
   if (!await live(payload.embeds[0].url)) console.log(`announce: ${payload.embeds[0].url} is not up yet, posting anyway`);
-  await post(payload);
+  await react(await post(payload));
   console.log(`announce: posted ${id}`);
   await sleep(1500);
 }

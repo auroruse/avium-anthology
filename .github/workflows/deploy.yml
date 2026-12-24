@@ -47,6 +47,7 @@ jobs:
       - name: Tell Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           SITE: ${{ needs.deploy.outputs.url }}
           EPISODE: ${{ inputs.episode }}
